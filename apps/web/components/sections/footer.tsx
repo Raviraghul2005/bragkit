@@ -10,7 +10,7 @@ const columns: { title: string; links: FootLink[] }[] = [
     title: "Collection",
     links: [
       { label: "Now Playing", href: "/exhibits#now-playing" },
-      { label: "Shipping Streak", href: "/exhibits#streak" },
+      { label: "Days Since", href: "/exhibits/days-since" },
       { label: "Local Time", href: "/exhibits#local-time" },
       { label: "Status Card", href: "/exhibits#status-card" },
       { label: "Tech Stack Keyboard", href: "/exhibits/tech-stack" },

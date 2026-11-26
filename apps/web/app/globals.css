@@ -939,12 +939,6 @@ select:focus-visible {
 }
 
 /* The real widgets, bare inside their cases, sized up with their CSS variables. */
-.floor-streak .bk {
-  --bk-gap: 16px;
-  --bk-big: clamp(96px, 10vw, 140px);
-  --bk-unit-size: 20px;
-}
-
 .floor-time .bk {
   --bk-gap: 14px;
   --bk-big: clamp(72px, 7.4vw, 104px);

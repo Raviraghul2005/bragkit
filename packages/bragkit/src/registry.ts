@@ -2,7 +2,6 @@
 // add an exhibit here (and to index.ts and styles.css) and it appears on the site.
 import type { ExhibitMeta } from "./internal/meta";
 import { meta as nowPlaying } from "./exhibits/now-playing/meta";
-import { meta as shippingStreak } from "./exhibits/shipping-streak/meta";
 import { meta as localTime } from "./exhibits/local-time/meta";
 import { meta as statusCard } from "./exhibits/status-card/meta";
 import { meta as techStack } from "./exhibits/tech-stack/meta";
@@ -28,7 +27,6 @@ export type { ExhibitMeta, PropSpec, Wing } from "./internal/meta";
 
 const all: ExhibitMeta[] = [
   nowPlaying,
-  shippingStreak,
   localTime,
   statusCard,
   techStack,

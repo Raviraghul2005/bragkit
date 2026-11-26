@@ -14,8 +14,6 @@ export type { BrassPlateProps } from "./primitives/BrassPlate";
 // Exhibits
 export { NowPlaying } from "./exhibits/now-playing/NowPlaying";
 export type { NowPlayingProps } from "./exhibits/now-playing/NowPlaying";
-export { ShippingStreak } from "./exhibits/shipping-streak/ShippingStreak";
-export type { ShippingStreakProps } from "./exhibits/shipping-streak/ShippingStreak";
 export { LocalTime } from "./exhibits/local-time/LocalTime";
 export type { LocalTimeProps } from "./exhibits/local-time/LocalTime";
 export { StatusCard } from "./exhibits/status-card/StatusCard";

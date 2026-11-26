@@ -42,7 +42,7 @@ export function Developers() {
               <Glint pose="shades" size={160} sticker />
             </div>
             <pre className="code">
-              <em>import</em> {"{ NowPlaying, ShippingStreak, LocalTime }"} <em>from</em> {'"bragkit"'}
+              <em>import</em> {"{ NowPlaying, ContributionAlmanac, LocalTime }"} <em>from</em> {'"bragkit"'}
               {"\n"}
               <em>import</em> {'"bragkit/styles.css"'}
               {"\n\n"}
@@ -51,7 +51,7 @@ export function Developers() {
               {" (\n    <section>\n      "}
               <mark>{'<NowPlaying track="Baby" artist="Justin Bieber" />'}</mark>
               {"\n      "}
-              <mark>{'<ShippingStreak start="2026-09-29" />'}</mark>
+              <mark>{'<ContributionAlmanac user="octocat" />'}</mark>
               {"\n      "}
               <mark>{'<LocalTime zone="Europe/Lisbon" />'}</mark>
               {"\n    </section>\n  )\n}"}

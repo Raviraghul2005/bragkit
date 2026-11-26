@@ -2,12 +2,12 @@
 
 import type { ComponentType } from "react";
 import * as bragkit from "bragkit";
-import { bySlug, type Values } from "@/lib/exhibits";
+import { bySlug, demoProps, type Values } from "@/lib/exhibits";
 
 type Any = ComponentType<Record<string, unknown>>;
 const noop = () => {};
 
-/** Renders an exhibit from the registry by its slug, with its example props unless told otherwise. */
+/** Renders an exhibit from the registry by its slug, with its demo props unless told otherwise. */
 export function ExhibitView({
   slug,
   props,
@@ -31,5 +31,5 @@ export function ExhibitView({
       .filter(([, spec]) => spec.type === "function")
       .map(([name]) => [name, noop]),
   );
-  return <Exhibit {...handlers} {...(props ?? meta.example)} size={size} theme={theme} />;
+  return <Exhibit {...handlers} {...(props ?? demoProps(meta))} size={size} theme={theme} />;
 }

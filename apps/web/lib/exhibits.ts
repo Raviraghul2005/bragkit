@@ -45,13 +45,31 @@ export const sharedProps: Array<[name: string, type: string, note: string]> = [
   ["className, style, id", "", "Passed to the outer element. style takes bragkit variables such as --bk-accent."],
 ];
 
-/** The starting values of the props panel: defaults, then the example on top. */
+/**
+ * Website-only extras for the demos, on top of each exhibit's example. The owner asked for two real
+ * covers: "My World 2.0" on Now Playing, and Theodor von Holst's 1831 Frankenstein frontispiece
+ * (public domain) on Currently Reading. The images live in `apps/web/public`, never in the package,
+ * and the package examples stay free of them. They are ordinary values: the room's props panel
+ * shows them and can clear them. Only add props here, never a value that overrides another
+ * control (a fixed `color` would leave the tone swatches doing nothing).
+ */
+const demoExtras: Record<string, Values> = {
+  "now-playing": { cover: "/assets/now-playing-cover.png" },
+  "currently-reading": { cover: "/assets/currently-reading-cover.jpg" },
+};
+
+/** The props a demo shows: the exhibit's example plus the site's extras. */
+export function demoProps(meta: ExhibitMeta): Values {
+  return { ...meta.example, ...demoExtras[meta.slug] };
+}
+
+/** The starting values of the props panel: defaults, then the demo on top. */
 export function startValues(meta: ExhibitMeta): Values {
   const values: Values = {};
   for (const [name, spec] of Object.entries(meta.props)) {
     if (spec.type !== "function" && spec.default !== undefined) values[name] = spec.default;
   }
-  return { ...values, ...meta.example };
+  return { ...values, ...demoProps(meta) };
 }
 
 function literal(value: unknown, indent: string): string {

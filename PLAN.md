@@ -7,7 +7,7 @@
 Done:
 
 - The foundation: `--bk-` tokens, one stylesheet, `size` / `tone` / `theme` on every exhibit, seven primitives, the registry, subpath exports, render tests.
-- All 21 exhibits (see the table below).
+- All 20 exhibits (see the table below). No. 002 was cut on 23 Nov.
 - The site: landing page with six highlights, the gallery wall at `/exhibits`, a room per exhibit at `/exhibits/[slug]`, docs at `/docs`, a contact sheet per exhibit at `/sheet/[slug]` (not linked; for visual review).
 
 ## Next, in order
@@ -22,7 +22,6 @@ Done:
 | No. | Exhibit | Wing | Component | Client or server |
 |---|---|---|---|---|
 | 001 | Now Playing | East | `NowPlaying` | server |
-| 002 | Shipping Streak | East | `ShippingStreak` | client |
 | 003 | Local Time | East | `LocalTime` | client |
 | 004 | Status Card | East | `StatusCard` | client |
 | 005 | Tech Stack Keyboard | West | `TechStack`, `TechKeyboard` | server |

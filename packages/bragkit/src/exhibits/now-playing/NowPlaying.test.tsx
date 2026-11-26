@@ -18,6 +18,15 @@ describe("NowPlaying", () => {
     expect(out).toContain("Paused: Baby by Justin Bieber");
   });
 
+  it("prints a cover image on the sleeve only when given one", () => {
+    const withCover = html(NowPlaying, { cover: "/cover.png" });
+    expect(withCover).toContain('src="/cover.png"');
+    expect(withCover).toContain("bk-np-cover");
+    expect(withCover).not.toContain("33 RPM");
+    expect(html(NowPlaying, {})).not.toContain("bk-np-cover");
+    expect(html(NowPlaying, {})).toContain("33 RPM");
+  });
+
   it("links the title when given an href", () => {
     expect(html(NowPlaying, { href: "https://example.com/track" })).toContain('href="https://example.com/track"');
   });

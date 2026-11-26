@@ -103,7 +103,7 @@ The website reads the registry to build `/exhibits` automatically. Adding an exh
 - **Static first.** Every exhibit works fully from props with no network calls and no API keys. This is v1.
 - **Live is optional, later, and never with secrets in the browser.** Where an exhibit can be live (GitHub, Discord presence), design the props so data can be passed in, and add a tiny optional helper for fetching **only from public, keyless APIs**. Anything that needs a secret key is a later server-side "adapter", not part of this job. Write those ideas in the log instead.
 - Never fake liveness. The `LiveDot` and the word "Live" appear only when data is actually live.
-- Demo data on the website is invented but plausible, and the page must not pretend it is the maintainer's real data. Now Playing demo is "Baby" by Justin Bieber, with **no album art** (use our own abstract cover and the spinning record).
+- Demo data on the website is invented but plausible, and the page must not pretend it is the maintainer's real data. Now Playing demo is "Baby" by Justin Bieber, with our own abstract cover by default. The website demo prints the real "My World 2.0" cover at the owner's request, passed in from `apps/web`, never from the package.
 
 ### 2.6 Non-negotiables for every exhibit
 
@@ -152,18 +152,17 @@ After building each exhibit, render it in a browser at sm, md and lg, light and 
 
 ## 5. The collection
 
-Group exhibits into **wings** (categories). Numbers run in order. The first five already exist: rebuild them on the new foundation and raise them to the quality bar.
+Group exhibits into **wings** (categories). Numbers run in order. No. 002 (Shipping Streak) was cut on 23 Nov 2026 and its number is retired, not reused. The first five already exist: rebuild them on the new foundation and raise them to the quality bar.
 
 ### East Wing — What you are doing (live and current)
 
 | No. | Exhibit | Object | Signature moment | Key props |
 |---|---|---|---|---|
 | 001 | **Now Playing** | A record sleeve with the vinyl sliding out | Record slides further out and spins faster on hover; equaliser bars move | `track`, `artist`, `progress`, `paused` |
-| 002 | **Shipping Streak** | A wall of tiles, one per day | Hovering a tile lifts it and shows the date; today's tile pulses once on load | `days`, `start`, `history` |
 | 003 | **Local Time** | A small window with the sky behind it | The sky gradient matches the real time of day where you live; sun or moon moves along an arc | `zone`, `label`, `format` |
 | 004 | **Status Card** | Rebuild as a **departures board**: split-flap letters | Letters flip into place on load, like an airport board | `title`, `note`, `progress` |
 | 006 | **Open For Work** | A hanging door sign on a string, OPEN on one side, CLOSED on the other | Click flips the sign over with a 3D turn; it swings and settles | `open`, `note`, `href` |
-| 007 | **Currently Reading** | A book standing on a shelf, spine out | On hover the book tilts out to show the cover and a ribbon bookmark at the reading progress | `title`, `author`, `progress`, `color` |
+| 007 | **Currently Reading** | A book standing on a shelf, spine out | On hover the book tilts out to show the cover and a ribbon bookmark at the reading progress | `title`, `author`, `progress`, `cover`, `shelf` |
 | 008 | **Coding Today** | A row of paint chips, one per language | Chips fan out on hover showing language and time | `languages: {name, minutes}[]` |
 
 ### West Wing — What you have done (proof and history)

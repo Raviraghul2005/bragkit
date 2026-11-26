@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import type { ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "007",
@@ -7,19 +7,27 @@ export const meta: ExhibitMeta = {
   component: "CurrentlyReading",
   wing: "East",
   summary: "The book on your desk, and how far in you are.",
-  object: "A cloth-bound book standing on a shelf, spine out, between plainer books.",
+  object: "A cloth-bound book standing on a shelf, spine out, among other cloth-bound books, one leaning and two lying flat.",
   moment: "Hover it and the book tilts out of the row in 3D to show its cover, with a ribbon hanging as far down as you have read.",
-  how: "Pass the title, the author and how far through you are. The cover is plain cloth in the tone, or any colour you give it: there is no cover image, so there is nothing to host and no artwork to copy. It is plain HTML and CSS and renders on the server.",
+  how: "Pass the title, the author and how far through you are. Pass a cover image URL to print the real cover on it; without one the cover is plain dark cloth with the title. Books you list in shelf stand beside it with their titles on the spines. It is plain HTML and CSS, renders on the server, and on phones a tap pulls the book out.",
   props: {
     title: { type: "string", default: "Untitled", description: "The book's title." },
     author: { type: "string", placeholder: "Who wrote it", description: "Who wrote it." },
     progress: { type: "number", default: 0, min: 0, max: 1, step: 0.01, description: "How far through, 0 to 1." },
-    color: { type: "string", placeholder: "#7a2e2e", description: "The colour of the cover, as any CSS colour. Default: from the tone." },
+    cover: { type: "string", placeholder: "https://", description: "Image URL of the front cover. Without it the cover is plain cloth with the title." },
+    shelf: { type: "json", shape: "{ title: string; author?: string; color?: string }[]", description: "Books that stand beside it, such as ones you have finished. Up to four." },
     href: { type: "string", placeholder: "https://", description: "Makes the book a link." },
     caption: { type: "string", default: "Currently reading", description: "Small heading." },
-    tone: toneProp("cobalt", "the cloth cover"),
   },
-  example: { title: "Frankenstein", author: "Mary Shelley", progress: 0.62 },
+  example: {
+    title: "Frankenstein",
+    author: "Mary Shelley",
+    progress: 0.62,
+    shelf: [
+      { title: "Dracula", author: "Bram Stoker" },
+      { title: "The Time Machine", author: "H. G. Wells" },
+    ],
+  },
   live: false,
   client: false,
 };

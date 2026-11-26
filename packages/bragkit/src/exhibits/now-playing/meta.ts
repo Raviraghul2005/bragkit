@@ -9,7 +9,7 @@ export const meta: ExhibitMeta = {
   summary: "The track you want on display.",
   object: "A record sleeve with the vinyl sliding out.",
   moment: "The record slides further out and spins faster when you hover it.",
-  how: "You pass the track and the artist as props, so it works with no account and no keys. The cover is drawn in CSS from the tone, never from album art. Set paused to stop the record.",
+  how: "You pass the track and the artist as props, so it works with no account and no keys. The sleeve is drawn in CSS from the tone, or pass a cover image URL to print your own on it. Set paused to stop the record.",
   props: {
     track: { type: "string", default: "Untitled", description: "The song title." },
     artist: { type: "string", default: "Unknown artist", description: "Who it is by." },
@@ -17,6 +17,7 @@ export const meta: ExhibitMeta = {
     paused: { type: "boolean", default: false, description: "Stops the record and the equaliser." },
     href: { type: "string", placeholder: "https://", description: "Makes the title a link." },
     caption: { type: "string", placeholder: "Now playing", description: "Small heading above the title." },
+    cover: { type: "string", placeholder: "https://", description: "Image URL for the sleeve. Without it the sleeve is drawn from the tone." },
     tone: toneProp("lilac", "the sleeve"),
   },
   example: { track: "Baby", artist: "Justin Bieber", progress: 0.62 },

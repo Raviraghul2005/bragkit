@@ -48,13 +48,13 @@ Scores are for the eight questions in the quality bar, in order (screenshot-wort
 
 | No. | Exhibit | Status | Scores (1–8) | JS gzip | CSS gzip | Notes |
 |---|---|---|---|---|---|---|
-| 001 | Now Playing | done | 4.5 5 4.5 4 4.5 5 5 5 | 0.7 KB | 1.2 KB | Server component. Sleeve art is drawn from the tone; no album art. |
-| 002 | Shipping Streak | done | 4 4 4 4.5 4.5 5 4 5 | 1.9 KB | 0.7 KB | Wall is drawn in the browser (needs the visitor's date). GitHub mode is the only live path. |
+| 001 | Now Playing | done | 4.5 5 4.5 4 4.5 5 5 5 | 0.7 KB | 1.2 KB | Server component. Sleeve art is drawn from the tone by default. Optional `cover` URL prints an image on the sleeve; the website demo uses the real "My World 2.0" cover at the owner's request (Nov 2026), kept out of the package. |
+| 002 | Shipping Streak | cut (23 Nov) | 4 4 4 4.5 4.5 5 4 5 | – | – | Removed from the package and the site at the owner's request. See Skipped or cut. |
 | 003 | Local Time | done | 5 5 4 5 4.5 4.5 4.5 5 | 1.9 KB | 1.1 KB | Sky follows the clock, not real sunrise times. `at` fixes the moment for demos and tests. |
 | 004 | Status Card | done | 5 5 4.5 5 4.5 4 5 4.5 | 1.5 KB | 0.7 KB | Departures board. Flips when it scrolls into view and when the title changes. |
-| 005 | Tech Stack Keyboard | done (third version) | 5 5 4.5 5 4.5 5 4.5 5 | 91.5 KB with all logos | 1.6 KB | Rebuilt as a keyboard on 18 Nov, see Decisions. Server component. |
+| 005 | Tech Stack Keyboard | done (third version) | 5 5 4.5 5 4.5 5 4.5 5 | 91.5 KB with all logos | 1.7 KB | Rebuilt as a keyboard on 18 Nov, see Decisions. Server component. When fewer keys fit than `columns`, the keys grow a little to fill the row, so a narrow keyboard has no empty strip on the right. |
 | 006 | Open For Work | done | 5 5 5 4.5 4.5 5 5 5 | 0.8 KB | 1.2 KB | Door sign. Turning it is local to the visitor. |
-| 007 | Currently Reading | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 | 0.8 KB | 1.4 KB | Built in the second pass (16 Nov). A real 3D box: the cover is the side of the spine. No cover image. Server component. |
+| 007 | Currently Reading | done (upgraded 23 Nov) | 5 5 4.5 4.5 4.5 5 5 4.5 | 1.0 KB | 1.9 KB | Built in the second pass (16 Nov). A real 3D box: the cover is the side of the spine. Upgraded on 23 Nov at the owner's request: optional `cover` image, cloth-bound neighbours (bands, labels, one leaning, two lying flat), optional `shelf` of titled books, tap to pull out on touch screens. The hover is unchanged. Neighbours carry no invented titles. Server component. |
 | 008 | Coding Today | done (one redesign round) | 4.5 5 4.5 4.5 4 5 5 4.5 | 0.9 KB | 0.8 KB | Labels moved to the far end of each chip so they show when the deck fans. Server component. |
 | 009 | Contribution Almanac | done (replaced the Tapestry) | 5 4.5 4.5 5 5 5 4.5 5 | 3.7 KB | 1.7 KB | Rebuilt on 18 Nov, see Decisions. Client component (hover readout, optional live data). |
 | 010 | Trophy Case | done | 5 5 4.5 5 4.5 5 4.5 5 | 1.7 KB | 1.2 KB | Ten built-in line icons. Brass rims count as trophies. |
@@ -66,7 +66,7 @@ Scores are for the eight questions in the quality bar, in order (screenshot-wort
 | 016 | Signature | done | 4 4.5 4.5 4.5 4 4.5 5 4.5 | 1.0 KB | 0.8 KB | Name mode uses a script face from the visitor's device, so it varies by system. `path` mode is exact. |
 | 017 | Postcard | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 | 0.8 KB | 1.3 KB | Picture and stamp drawn in CSS. The hidden side is out of the tab order. |
 | 018 | Desk Setup | done | 4 4 4.5 4 4 5 5 4.5 | 1.4 KB | 0.8 KB | Built in the second pass. Ten line drawings. The plainest of the set: line art, not a lit object. Server component. |
-| 019 | Visitors' Book | done (one redesign round) | 4.5 4.5 4.5 4.5 4 4.5 4.5 4.5 | 1.4 KB | 1.7 KB | Stores nothing; `onSign` hands over each entry. On the site signing is a demo and nothing is saved. |
+| 019 | Visitors' Book | done (one redesign round) | 4.5 4.5 4.5 4.5 4 4.5 4.5 4.5 | 1.6 KB | 1.8 KB | Stores nothing; `onSign` hands over each entry. On the site signing is a demo and nothing is saved. The page turn now lifts the written page itself, with the next page on its back, instead of a blank sheet over pages that had already changed. |
 | 020 | Head Count | done | 4.5 5 4.5 4.5 4.5 5 5 5 | 1.0 KB | 0.8 KB | Counts nothing itself; you pass the number. |
 | 021 | Days Since | done | 4.5 4.5 4.5 4.5 4.5 5 5 5 | 1.6 KB | 0.8 KB | Shares the split-flap cell with the Status Card. |
 
@@ -91,7 +91,8 @@ The scores are my own reading of the screenshots. Question 3 (smooth at 60 fps) 
 
 ## Skipped or cut
 
-- Nothing from the list of 21 is skipped now. 007, 014 and 018 were left out of the first pass and built in a second one on 16 Nov, at the owner's request.
+- **No. 002 Shipping Streak, cut on 23 Nov at the owner's request.** The tile wall carried no information beyond its number (every tile the same colour, a black "today" tile that read as an error), was not a real object, and overlapped the Contribution Almanac (days and streaks) and Days Since (a big running number). A paper-chain redesign was tried the same day and also rejected. `ShippingStreak` and its old alias `Streak` are no longer exported; the number 002 is retired, not reused. On the site, Days Since took its place in the hero, and the developers code sample shows `ContributionAlmanac` instead. If a streak comes back, it should be a new exhibit with its own number.
+- 007, 014 and 018 were left out of the first pass and built in a second one on 16 Nov, at the owner's request.
 - **`since` on the Status Card** (week counter) was dropped; `note` covers it.
 - **The `variant="bare"` prop** of the old widgets is gone. Exhibits are objects, not cards with an optional frame.
 - **A site-wide dark switch.** The exhibits and their rooms have dark.

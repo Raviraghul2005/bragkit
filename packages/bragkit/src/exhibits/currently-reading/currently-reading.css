@@ -1,16 +1,34 @@
 /* No. 007 Currently Reading: a book on a shelf, spine out. Touched, it tilts out to show its cover. */
 .bk-currently-reading { --bk-cr-cloth: var(--bk-a); --bk-cr-ink: #fdf8ea; display: grid; width: 16em; }
-/* A plain book follows no theme: dark cloth, cream lettering. */
-.bk-currently-reading[data-tone="plain"] { --bk-cr-cloth: var(--bk-accent, var(--bk-night)); }
+/* By default the book is dark cloth with cream lettering, whatever the theme. */
+.bk-currently-reading[data-tone="plain"] { --bk-cr-cloth: var(--bk-accent, #2f2a26); }
 
 .bk-cr-row { display: flex; align-items: flex-end; gap: 0.14em; height: 10.4em; padding: 0 1.1em; perspective: 46em; perspective-origin: 30% 40%; }
 
-/* The neighbours: plain books that stay where they are. */
-.bk-cr-prop { flex: none; width: 1.3em; height: 8.4em; border-radius: 0.12em 0.12em 0 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), transparent 30%, rgba(0, 0, 0, 0.08)), linear-gradient(var(--bk-wall-alt), var(--bk-hairline)); box-shadow: inset 0 1px 0 var(--bk-rim), inset 0 0 0 1px color-mix(in srgb, var(--bk-ink) 10%, transparent), inset 0 -1.6em 0 -1.5em var(--bk-ink-faint), inset 0 1.6em 0 -1.5em var(--bk-ink-faint); }
-.bk-cr-prop[data-n="1"] { width: 1.6em; height: 9em; }
-.bk-cr-prop[data-n="2"] { width: 1.05em; height: 7.8em; }
-.bk-cr-prop[data-n="3"] { width: 1.45em; height: 8.8em; }
-.bk-cr-prop[data-n="4"] { width: 1.2em; height: 7.4em; transform-origin: 0 100%; transform: rotate(7deg) translateX(0.1em); }
+/* The neighbours: cloth-bound books that stay where they are. Each has a rounded spine, two pairs
+   of lines at head and tail, and a label, or its title when it is one of yours. */
+.bk-cr-prop { --bk-cr-prop: #e7dfcc; --bk-cr-band: rgba(70, 52, 30, 0.42); --bk-cr-label: rgba(255, 252, 244, 0.7); --bk-cr-letter: #4a3b28;
+  position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 1.3em; height: 8.4em; border-radius: 0.12em 0.12em 0 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.24), transparent 26%, transparent 68%, rgba(0, 0, 0, 0.24)), linear-gradient(var(--bk-cr-label), var(--bk-cr-label)) 50% 1.7em / 58% 1.25em no-repeat, var(--bk-cr-prop);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(0, 0, 0, 0.1), 0 0.5em 0.6em -0.45em var(--bk-shade); }
+.bk-cr-prop::before,
+.bk-cr-prop::after { content: ""; position: absolute; left: 0.12em; right: 0.12em; height: 0.26em; border-block: 1px solid var(--bk-cr-band); }
+.bk-cr-prop::before { top: 0.55em; }
+.bk-cr-prop::after { bottom: 0.55em; }
+.bk-cr-prop[data-n="1"] { --bk-cr-prop: #8b9a83; --bk-cr-band: rgba(250, 246, 234, 0.55); --bk-cr-label: rgba(250, 246, 234, 0.78); --bk-cr-letter: #f8f4e8; width: 1.6em; height: 9em; }
+.bk-cr-prop[data-n="2"] { --bk-cr-prop: #e9e1cd; width: 1.05em; height: 7.8em; }
+.bk-cr-prop[data-n="3"] { --bk-cr-prop: #8c4a46; --bk-cr-band: rgba(236, 204, 150, 0.7); --bk-cr-label: rgba(236, 204, 150, 0.32); --bk-cr-letter: #f6ead4; width: 1.45em; height: 8.8em; }
+/* The last one leans on its neighbour, its foot a little way out. */
+.bk-cr-prop[data-n="4"] { --bk-cr-prop: #c9a35c; --bk-cr-band: rgba(74, 52, 20, 0.45); --bk-cr-label: rgba(255, 250, 236, 0.55); width: 1.2em; height: 7.4em; margin-left: 0.95em; transform-origin: 100% 100%; transform: rotate(-7deg); }
+/* One of yours: its title runs up the spine instead of a label. */
+.bk-cr-prop[data-named] { background: linear-gradient(90deg, rgba(255, 255, 255, 0.24), transparent 26%, transparent 68%, rgba(0, 0, 0, 0.24)), var(--bk-cr-prop); }
+.bk-cr-prop-title { max-height: 10em; overflow: hidden; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--bk-font-serif); font-size: 0.6em; font-style: italic; line-height: 1; white-space: nowrap; text-overflow: ellipsis; color: var(--bk-cr-letter); }
+
+/* Two books lying flat at the end of the row. */
+.bk-cr-pile { display: grid; justify-items: start; margin-left: auto; }
+.bk-cr-pile > span { display: block; height: 0.62em; border-radius: 0 0.12em 0.12em 0; background: linear-gradient(rgba(255, 255, 255, 0.24), transparent 40%, rgba(0, 0, 0, 0.22)), var(--bk-cr-prop); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset -0.5em 0 0 -0.44em var(--bk-cr-band), inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
+.bk-cr-pile > span:first-child { --bk-cr-prop: #e9e1cd; --bk-cr-band: rgba(70, 52, 30, 0.42); width: 2.9em; margin-left: 0.25em; }
+.bk-cr-pile > span:last-child { --bk-cr-prop: #5c6377; --bk-cr-band: rgba(236, 222, 190, 0.6); width: 3.4em; height: 0.74em; }
 
 /* The book: the spine faces out; the cover is the side that runs back into the shelf. */
 .bk-cr-book { position: relative; z-index: 1; flex: none; display: block; width: 2.1em; height: 9.6em; transform-style: preserve-3d; transform-origin: 100% 50%; transition: transform 760ms var(--bk-ease-lift); }
@@ -24,9 +42,23 @@
 .bk-cr-cover-author { font-family: var(--bk-font-mono); font-size: 0.5em; font-weight: 500; letter-spacing: 0.1em; line-height: 1.3; text-transform: uppercase; opacity: 0.85; }
 .bk-cr-ribbon { position: absolute; right: 0.7em; top: 0; width: 0.42em; background: linear-gradient(90deg, var(--bk-cr-ink), color-mix(in srgb, var(--bk-cr-ink) 78%, #000)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.3em), 0 100%); box-shadow: 1px 0 1px rgba(0, 0, 0, 0.25); }
 
+/* A printed cover: the picture fills the board, with the hinge pressed in beside the spine and a
+   soft sheen across it. The ribbon still hangs over it. */
+.bk-cr-cover[data-art] { overflow: hidden; padding: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.bk-cr-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.bk-cr-cover[data-art]::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.08) 0.3em, rgba(255, 255, 255, 0.16) 0.42em, rgba(0, 0, 0, 0.16) 0.6em, transparent 0.85em, transparent 88%, rgba(0, 0, 0, 0.16)), linear-gradient(118deg, rgba(255, 255, 255, 0.16), transparent 38%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18); }
+.bk-cr-cover[data-art] .bk-cr-ribbon { z-index: 2; }
+
 .bk-currently-reading:hover .bk-cr-book,
 .bk-cr-book:focus-visible { transform: translateZ(4.4em) translateX(-0.6em) rotateY(-58deg); }
 a.bk-cr-book:focus-visible { outline-color: var(--bk-ink); outline-offset: 4px; }
+/* Touch screens have no hover. Marked as something to tap, a tap pulls the book out (phones keep
+   the hover state until the next tap elsewhere). No script needed. */
+@media (hover: none) {
+  .bk-currently-reading { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+}
 
 .bk-cr-plank { position: relative; z-index: 2; height: 0.75em; margin-top: -1px; border-radius: 0.14em; border: 1px solid var(--bk-hairline); background: linear-gradient(var(--bk-plinth), var(--bk-plinth-shade)); box-shadow: inset 0 1px 0 var(--bk-rim), 0 0.25em 0.3em -0.15em var(--bk-shade), 0 1em 1.2em -0.8em var(--bk-shade); }
 

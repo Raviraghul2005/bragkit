@@ -42,7 +42,6 @@ To ship only one exhibit, import it by name: `import { NowPlaying } from "bragki
 | No. | Exhibit | Component | What it is |
 |---|---|---|---|
 | 001 | Now Playing | `NowPlaying` | A record sleeve with the vinyl sliding out |
-| 002 | Shipping Streak | `ShippingStreak` | A wall of glazed tiles, one per day |
 | 003 | Local Time | `LocalTime` | An arched window with the sky of the hour behind it |
 | 004 | Status Card | `StatusCard` | A split-flap departures board |
 | 005 | Tech Stack Keyboard | `TechStack` | A keyboard where every key is a tool, with its logo |
@@ -97,7 +96,6 @@ Put `data-theme="dark"` on any ancestor for the dark theme, or pass `theme="dark
 
 Bragkit does not fetch, track or store anything by default. You pass the data.
 
-- `ShippingStreak` can read a GitHub user's public pushes when you give it `user` (no key).
 - `ContributionAlmanac` can load a GitHub user's contributions for the last year when you give it `user`. The data comes from github-contributions-api.jogruber.de, a free public service run by a third party (no key). Or pass your own `data`.
 - `LocalTime` reads the visitor's clock.
 - `VisitorsBook` hands each new signature to your `onSign` function. Where you save it is up to you.

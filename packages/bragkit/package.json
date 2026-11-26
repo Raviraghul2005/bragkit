@@ -1,7 +1,7 @@
 {
   "name": "bragkit",
   "version": "0.2.0",
-  "description": "Live React exhibits for your portfolio: now playing, shipping streak, local time, a departures board, a visitors' book and more. One import each.",
+  "description": "Live React exhibits for your portfolio: now playing, local time, a departures board, a visitors' book and more. One import each.",
   "license": "MIT",
   "author": "Ravi Raghul",
   "homepage": "https://bragkit.vercel.app",
@@ -57,7 +57,6 @@
     "portfolio",
     "components",
     "now-playing",
-    "github-streak",
     "local-time",
     "status",
     "tech-stack",

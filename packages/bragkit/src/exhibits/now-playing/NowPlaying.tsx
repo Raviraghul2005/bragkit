@@ -13,6 +13,8 @@ export interface NowPlayingProps extends BaseProps, ToneProps {
   href?: string;
   /** Small heading above the title. Default "Now playing", or "Paused". */
   caption?: string;
+  /** Image URL for the sleeve. Without it the sleeve is drawn in CSS from the tone. */
+  cover?: string;
 }
 
 /**
@@ -29,6 +31,7 @@ export function NowPlaying({
   paused = false,
   href,
   caption,
+  cover,
   tone = "lilac",
   ...base
 }: NowPlayingProps) {
@@ -48,9 +51,16 @@ export function NowPlaying({
             <div className="bk-np-disc" />
           </div>
         </div>
-        <div className="bk-np-sleeve">
-          <span className="bk-np-print">Side A</span>
-          <span className="bk-np-print">33 RPM</span>
+        <div className="bk-np-sleeve" data-cover={cover ? "" : undefined}>
+          {cover ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="bk-np-cover" src={cover} alt="" draggable={false} />
+          ) : (
+            <>
+              <span className="bk-np-print">Side A</span>
+              <span className="bk-np-print">33 RPM</span>
+            </>
+          )}
         </div>
       </div>
       <div className="bk-np-meta">

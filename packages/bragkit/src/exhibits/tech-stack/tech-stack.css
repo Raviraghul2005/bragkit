@@ -39,9 +39,11 @@
 .bk-kb-well { display: grid; gap: 0.7em; padding: var(--bk-kb-well-pad); border-radius: 0.5em; background: radial-gradient(ellipse 90% 60% at 50% 0, #27272b, #141416 75%); box-shadow: inset 0 0.18em 0.35em rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.18); }
 .bk-kb-row { display: grid; gap: 0.4em; min-width: 0; }
 .bk-kb-legend { padding-left: 0.15em; font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(244, 241, 232, 0.55); }
-.bk-kb-keys { display: grid; grid-template-columns: repeat(auto-fill, var(--bk-kb-u)); grid-auto-rows: var(--bk-kb-u); gap: var(--bk-kb-gap); }
-.bk-kb-keys > li { display: block; min-width: 0; }
-.bk-kb-keys > li[data-w="2"] { grid-column: span 2; }
+/* As many keys as fit across, then the keys grow a little to fill the row, so a narrow keyboard
+   has no empty strip on the right. Keys stay square; a wide key is as tall as its row. */
+.bk-kb-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--bk-kb-u), 1fr)); gap: var(--bk-kb-gap); }
+.bk-kb-keys > li { display: block; min-width: 0; aspect-ratio: 1; }
+.bk-kb-keys > li[data-w="2"] { grid-column: span 2; aspect-ratio: auto; min-height: var(--bk-kb-u); }
 
 /* A keycap: the skirt (darker below, so you see the front of the key) and the dished top. */
 .bk-kb-key { --bk-c-st: #ece7db; --bk-c-sb: #c7c0b0; --bk-c-face: #f5f1e7; --bk-c-hi: #fffdf7; --bk-c-ink: #26262a; --bk-c-rim: rgba(255, 255, 255, 0.88);

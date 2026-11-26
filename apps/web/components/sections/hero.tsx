@@ -65,7 +65,7 @@ export function Hero() {
           <ExhibitView slug="now-playing" size="sm" />
         </Hang>
         <Hang side="left" inset={["4.5%", 618]} drop={452} from={1.6} to={-1.2} dur={8} z={1}>
-          <ExhibitView slug="shipping-streak" size="sm" />
+          <ExhibitView slug="days-since" size="sm" />
         </Hang>
         <Hang side="right" inset={["2%", 650]} drop={196} from={2} to={-1.4} dur={7.4} z={2}>
           <div className="perched">

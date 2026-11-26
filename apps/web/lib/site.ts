@@ -10,8 +10,6 @@ export const site = {
   suggestExhibit: `${repo}/issues/new?template=suggest-an-exhibit.yml`,
   signBook: `${repo}/issues/new?title=${encodeURIComponent("Visitors' book: ")}`,
   curator: "Ravi Raghul",
-  /** GitHub user whose public pushes drive the demo streak. */
-  streakUser: "Raviraghul2005",
   install: "npm i bragkit",
 };
 

@@ -4,7 +4,6 @@
 @import "./primitives/primitives.css";
 @import "./internal/flap.css";
 @import "./exhibits/now-playing/now-playing.css";
-@import "./exhibits/shipping-streak/shipping-streak.css";
 @import "./exhibits/local-time/local-time.css";
 @import "./exhibits/status-card/status-card.css";
 @import "./exhibits/tech-stack/tech-stack.css";

@@ -70,20 +70,32 @@ export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book",
   // Signatures added in this visit, shown before the saved ones.
   const [added, setAdded] = useState<BookEntry[]>([]);
   const [spread, setSpread] = useState(0);
-  const [turn, setTurn] = useState<{ way: "next" | "prev"; n: number } | null>(null);
+  // The page being turned: from which spread, which way, and a counter so each turn restarts.
+  const [turn, setTurn] = useState<{ way: "next" | "prev"; from: number; n: number } | null>(null);
   const [name, setName] = useState("");
   const [note, setNote] = useState("");
 
   const all = [...added, ...entries];
   const spreads = Math.max(1, Math.ceil(all.length / (PER_PAGE * 2)));
   const at = Math.min(spread, spreads - 1);
-  const first = at * PER_PAGE * 2;
   const fresh = added.length > 0 && at === 0;
+
+  const pageAt = (s: number, side: "left" | "right") => {
+    const start = s * PER_PAGE * 2 + (side === "right" ? PER_PAGE : 0);
+    return all.slice(start, start + PER_PAGE);
+  };
 
   const go = (way: "next" | "prev") => {
     setSpread(way === "next" ? at + 1 : at - 1);
-    setTurn((t) => ({ way, n: (t?.n ?? 0) + 1 }));
+    setTurn((t) => ({ way, from: at, n: (t?.n ?? 0) + 1 }));
   };
+
+  // While a page turns, the page it lifts off and the page it will land on still show the old
+  // spread; the leaf carries the old page on its front and the new one on its back. At rest the
+  // leaf sits turned, showing the new page, so with motion off the book still reads right.
+  const turning = turn && turn.from !== at ? turn : null;
+  const leftEntries = turning?.way === "next" ? pageAt(turning.from, "left") : pageAt(at, "left");
+  const rightEntries = turning?.way === "prev" ? pageAt(turning.from, "right") : pageAt(at, "right");
 
   const sign = (e: FormEvent) => {
     e.preventDefault();
@@ -91,6 +103,7 @@ export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book",
     if (!entry.name) return;
     setAdded((list) => [{ ...entry, date: "Just now" }, ...list]);
     setSpread(0);
+    setTurn(null);
     setName("");
     setNote("");
     void onSign?.(entry);
@@ -99,11 +112,28 @@ export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book",
   return (
     <div {...root("visitors-book", { ...base, tone })} role="group" aria-label={caption}>
       <div className="bk-vb-book">
-        <Page side="left" entries={all.slice(first, first + PER_PAGE)} fresh={fresh} key={`l${added.length}`} />
-        <Page side="right" entries={all.slice(first + PER_PAGE, first + PER_PAGE * 2)} fresh={false} />
+        <Page side="left" entries={leftEntries} fresh={fresh} key={`l${added.length}`} />
+        <Page side="right" entries={rightEntries} fresh={false} />
         {all.length === 0 ? <span className="bk-vb-empty">The book is still empty.</span> : null}
         <span className="bk-vb-ribbon" aria-hidden="true" />
-        {turn ? <span className="bk-vb-leaf" data-turn={turn.way} key={turn.n} aria-hidden="true" /> : null}
+        {turning ? (
+          <span
+            className="bk-vb-leaf"
+            data-turn={turning.way}
+            key={turning.n}
+            aria-hidden="true"
+            onAnimationEnd={(e) => {
+              if (e.target === e.currentTarget) setTurn((t) => (t?.n === turning.n ? null : t));
+            }}
+          >
+            <span className="bk-vb-face bk-vb-front">
+              <Page side={turning.way === "next" ? "right" : "left"} entries={pageAt(turning.from, turning.way === "next" ? "right" : "left")} fresh={false} />
+            </span>
+            <span className="bk-vb-face bk-vb-back">
+              <Page side={turning.way === "next" ? "left" : "right"} entries={pageAt(at, turning.way === "next" ? "left" : "right")} fresh={false} />
+            </span>
+          </span>
+        ) : null}
       </div>
 
       <div className="bk-vb-bar">
