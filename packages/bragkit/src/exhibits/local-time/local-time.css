@@ -1,4 +1,5 @@
-/* No. 003 Local Time: a small arched window with the sky behind it. */
+/* No. 003 Local Time: a small arched window with the sky behind it. Clouds drift past, the stars
+   twinkle, the colon blinks; touched, birds fly by or a star falls. */
 .bk-local-time { display: grid; justify-items: start; width: 13em; }
 
 .bk-lt-window { position: relative; width: 11.4em; height: 12.6em; margin-left: 0.8em; padding: 0.62em; border-radius: 5.7em 5.7em 0.35em 0.35em; background: linear-gradient(var(--bk-t-top), var(--bk-t)); border: 1px solid var(--bk-t-edge);
@@ -35,6 +36,68 @@
 .bk-lt-time { font-size: 2.75em; font-weight: 450; line-height: 0.95; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; color: var(--bk-ink); }
 .bk-lt-period { margin-left: 0.4em; font-size: 0.875em; }
 .bk-lt-place { white-space: nowrap; }
+
+/* ---- Life in the window ------------------------------------------------------------------ */
+
+/* Stars: a second, finer field fades in and out over the first, so the night twinkles. */
+.bk-lt-twinkle { position: absolute; inset: 0;
+  background:
+    radial-gradient(circle, #fff 0 0.04em, transparent 0.055em) 78% 30% / 3.3em 2.6em,
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 0.03em, transparent 0.045em) 24% 64% / 2.6em 3.4em;
+  animation: bk-lt-twinkle 3.6s ease-in-out infinite; }
+@keyframes bk-lt-twinkle { 50% { opacity: 0.15; } }
+
+/* Clouds, lit by the sky behind them: white by day, warm at dusk, faint at night. They drift
+   slowly across and never stop, like the frames that sway on the rail. */
+.bk-lt-cloud { --bk-lt-cloud: color-mix(in srgb, #fff 74%, var(--bk-sky-bottom, #fff)); position: absolute; left: 0; width: 3.2em; height: 0.72em; border-radius: 1em; background: var(--bk-lt-cloud); opacity: calc(0.92 - var(--bk-stars, 0) * 0.7); transform: translateX(var(--bk-lt-x)) scale(var(--bk-lt-s, 1)); animation: bk-lt-drift var(--bk-lt-dur, 90s) linear var(--bk-lt-delay, 0s) infinite; }
+.bk-lt-cloud::before,
+.bk-lt-cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.bk-lt-cloud::before { left: 0.55em; bottom: 0.2em; width: 1.25em; height: 1.25em; }
+.bk-lt-cloud::after { left: 1.45em; bottom: 0.18em; width: 0.95em; height: 0.95em; }
+.bk-lt-cloud[data-n="1"] { top: 22%; --bk-lt-x: 1.2em; --bk-lt-dur: 84s; --bk-lt-delay: -30s; }
+.bk-lt-cloud[data-n="2"] { top: 37%; --bk-lt-x: 6.6em; --bk-lt-s: 0.7; --bk-lt-dur: 118s; --bk-lt-delay: -84s; }
+.bk-lt-cloud[data-n="3"] { top: 52%; --bk-lt-x: 3.4em; --bk-lt-s: 0.85; --bk-lt-dur: 150s; --bk-lt-delay: -20s; }
+@keyframes bk-lt-drift { from { transform: translateX(-4em) scale(var(--bk-lt-s, 1)); } to { transform: translateX(11.5em) scale(var(--bk-lt-s, 1)); } }
+
+/* The sun keeps a slow, warm glow. */
+.bk-lt-orb[data-kind="sun"] { animation: bk-lt-glow 5s ease-in-out infinite; }
+@keyframes bk-lt-glow { 50% { box-shadow: 0 0 0.6em 0.16em rgba(255, 244, 200, 0.95), 0 0 2.8em 1em rgba(255, 214, 140, 0.6); } }
+
+/* Coming into view: the sun or moon rises to its place on the arc, and the digits roll in. */
+.bk-local-time[data-phase="wait"] .bk-lt-orb { opacity: 0; }
+.bk-local-time[data-phase="run"] .bk-lt-orb { animation: bk-lt-rise 1500ms var(--bk-ease-unveil) backwards; }
+.bk-local-time[data-phase="run"] .bk-lt-orb[data-kind="sun"] { animation: bk-lt-rise 1500ms var(--bk-ease-unveil) backwards, bk-lt-glow 5s ease-in-out 1500ms infinite; }
+@keyframes bk-lt-rise { from { opacity: 0; transform: translateY(3.2em) scale(0.85); } }
+
+/* The clock: digits that change roll up into place; the colon blinks while it is ticking. */
+.bk-lt-digit,
+.bk-lt-colon { display: inline-block; }
+.bk-lt-digit { animation: bk-lt-roll 520ms var(--bk-ease-lift) backwards; }
+.bk-lt-colon { animation: bk-lt-blink 2s ease-in-out infinite; }
+.bk-local-time[data-still] .bk-lt-colon { animation: none; }
+@keyframes bk-lt-roll { from { opacity: 0; transform: translateY(0.45em); } }
+@keyframes bk-lt-blink { 50% { opacity: 0.25; } }
+
+/* Touched: two birds cross the sky by day; by night a star falls. Hidden at rest. */
+.bk-lt-birds { position: absolute; left: 0; top: 30%; display: block; width: 1.5em; height: 1em; opacity: 0; pointer-events: none; }
+.bk-lt-bird { position: absolute; width: 0.85em; height: 0.36em; fill: none; stroke: rgba(30, 32, 52, 0.62); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.bk-lt-bird:first-child { left: 0; top: 0; }
+.bk-lt-bird:last-child { left: 0.75em; top: 0.5em; width: 0.65em; }
+.bk-lt-shoot { position: absolute; left: 18%; top: 16%; width: 2.6em; height: 1.5px; border-radius: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95)); opacity: 0; transform: rotate(18deg); transform-origin: 100% 50%; pointer-events: none; }
+
+.bk-local-time:hover .bk-lt-sky[data-orb="sun"] .bk-lt-birds { animation: bk-lt-fly 3.2s ease-in-out 120ms; }
+.bk-local-time:hover .bk-lt-sky[data-orb="sun"] .bk-lt-bird { animation: bk-lt-flap 300ms ease-in-out infinite alternate; }
+.bk-local-time:hover .bk-lt-sky[data-orb="sun"] .bk-lt-bird:last-child { animation-delay: 150ms; }
+.bk-local-time:hover .bk-lt-sky[data-orb="moon"] .bk-lt-shoot { animation: bk-lt-shoot 1100ms ease-out 200ms; }
+@keyframes bk-lt-fly { from { opacity: 1; transform: translate(-1.5em, 1.6em); } 92% { opacity: 1; } to { opacity: 0; transform: translate(10.6em, -0.6em); } }
+@keyframes bk-lt-flap { to { transform: scaleY(0.35); } }
+@keyframes bk-lt-shoot { from { opacity: 0; transform: translate(-1em, -0.6em) rotate(18deg) scaleX(0.3); } 30% { opacity: 1; } to { opacity: 0; transform: translate(5em, 1.7em) rotate(18deg) scaleX(1); } }
+
+.bk-local-time:hover .bk-lt-orb { transform: scale(1.18); }
+/* Touch screens have no hover: marked as something to tap, a tap does the same. */
+@media (hover: none) {
+  .bk-local-time { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .bk-local-time:hover .bk-lt-orb { transform: none; }

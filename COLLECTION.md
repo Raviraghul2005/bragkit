@@ -152,18 +152,17 @@ After building each exhibit, render it in a browser at sm, md and lg, light and 
 
 ## 5. The collection
 
-Group exhibits into **wings** (categories). Numbers run in order. No. 002 (Shipping Streak) was cut on 23 Nov 2026 and its number is retired, not reused. The first five already exist: rebuild them on the new foundation and raise them to the quality bar.
+Group exhibits into **wings** (categories). Numbers run in order. Cut exhibits keep their numbers retired, never reused: No. 002 (Shipping Streak) on 23 Nov 2026, and No. 008 (Coding Today), 010 (Trophy Case), 011 (Ship Log), 013 (Pinned Repo) and 021 (Days Since) on 27 Nov 2026. The first five already exist: rebuild them on the new foundation and raise them to the quality bar.
 
 ### East Wing — What you are doing (live and current)
 
 | No. | Exhibit | Object | Signature moment | Key props |
 |---|---|---|---|---|
 | 001 | **Now Playing** | A record sleeve with the vinyl sliding out | Record slides further out and spins faster on hover; equaliser bars move | `track`, `artist`, `progress`, `paused` |
-| 003 | **Local Time** | A small window with the sky behind it | The sky gradient matches the real time of day where you live; sun or moon moves along an arc | `zone`, `label`, `format` |
+| 003 | **Local Time** | A small window with the sky behind it | The sky matches the time of day where you live; clouds drift, stars twinkle, the sun or moon rises to its place; touched, birds fly by or a star falls | `zone`, `label`, `format` |
 | 004 | **Status Card** | Rebuild as a **departures board**: split-flap letters | Letters flip into place on load, like an airport board | `title`, `note`, `progress` |
 | 006 | **Open For Work** | A hanging door sign on a string, OPEN on one side, CLOSED on the other | Click flips the sign over with a 3D turn; it swings and settles | `open`, `note`, `href` |
 | 007 | **Currently Reading** | A book standing on a shelf, spine out | On hover the book tilts out to show the cover and a ribbon bookmark at the reading progress | `title`, `author`, `progress`, `cover`, `shelf` |
-| 008 | **Coding Today** | A row of paint chips, one per language | Chips fan out on hover showing language and time | `languages: {name, minutes}[]` |
 
 ### West Wing — What you have done (proof and history)
 
@@ -171,10 +170,7 @@ Group exhibits into **wings** (categories). Numbers run in order. No. 002 (Shipp
 |---|---|---|---|---|
 | 005 | **Tech Stack Shelf** | Small objects on a shelf | Each item lifts and shows its name on hover; drag to reorder (optional) | `items` |
 | 009 | **Contribution Tapestry** | A year of activity woven as a textile | Hover a row and it lifts slightly like fabric; a tooltip shows the day | `data: {date, count}[]`, `weeks` |
-| 010 | **Trophy Case** | Enamel pins on a felt board | Each pin tilts toward the pointer (3D) with a metal glint | `pins: {label, icon?, tone}[]` |
-| 011 | **Ship Log** | A museum timeline with brass pins | Entries settle in one by one as the timeline enters the screen | `entries: {date, title, href?}[]` |
 | 012 | **Stats Plaque** | An engraved brass plaque | Numbers count up when it enters the screen; one shine sweep | `stats: {label, value}[]` |
-| 013 | **Pinned Repo** | A small framed exhibit card for a project | Star medal shimmers on hover; frame tilts gently with the pointer | `name`, `description`, `stars`, `language`, `href` |
 | 014 | **Polaroid Stack** | A stack of polaroids of your projects | Click to deal the top photo to the back; fan out on hover | `photos: {src, caption, href?}[]` |
 
 ### North Wing — Who you are (identity)
@@ -192,7 +188,6 @@ Group exhibits into **wings** (categories). Numbers run in order. No. 002 (Shipp
 |---|---|---|---|---|
 | 019 | **Visitors' Book** | An open guest book with signatures | New signature writes itself in; pages turn | `entries: {name, note, date}[]`, `onSign?` |
 | 020 | **Head Count** | A mechanical turnstile counter | Digits roll like an odometer when the number changes | `count`, `label` |
-| 021 | **Days Since** | A factory-style "days since" sign with flip numbers | Number flips to its value on load; click to "reset" in demo | `days`, `label` |
 
 That is 21 exhibits. If time is short, finish in this order and **ship fewer at full quality rather than more at half quality**: 001–005 rebuilt, then 006, 004 (departures board), 009, 010, 012, 015, 016, 019, 020, then the rest.
 

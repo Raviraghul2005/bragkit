@@ -6,9 +6,9 @@ export const meta: ExhibitMeta = {
   name: "Local Time",
   component: "LocalTime",
   wing: "East",
-  summary: "Your clock, for people in other time zones.",
-  object: "A small arched window with the sky behind it.",
-  moment: "The sky is the colour of the hour where you live, and the sun or the moon sits where it should on its arc.",
+  summary: "Your local time, so people know when to reach you.",
+  object: "A small arched window with the sky behind it, clouds drifting past.",
+  moment: "The sky is the colour of the hour where you live. Clouds drift past, stars twinkle at night, and the sun or moon rises to its place when the window comes into view. Touch it and two birds fly by, or at night a star falls.",
   how: "The time comes from the visitor's own clock and your time zone, so there is nothing to fetch. It is drawn in the browser: the server renders an empty window of the same size. The sky follows the clock, not the real sunrise for your latitude.",
   props: {
     zone: {

@@ -6,7 +6,7 @@ export const meta: ExhibitMeta = {
   name: "Currently Reading",
   component: "CurrentlyReading",
   wing: "East",
-  summary: "The book on your desk, and how far in you are.",
+  summary: "The book you are reading, and how far in you are.",
   object: "A cloth-bound book standing on a shelf, spine out, among other cloth-bound books, one leaning and two lying flat.",
   moment: "Hover it and the book tilts out of the row in 3D to show its cover, with a ribbon hanging as far down as you have read.",
   how: "Pass the title, the author and how far through you are. Pass a cover image URL to print the real cover on it; without one the cover is plain dark cloth with the title. Books you list in shelf stand beside it with their titles on the spines. It is plain HTML and CSS, renders on the server, and on phones a tap pulls the book out.",

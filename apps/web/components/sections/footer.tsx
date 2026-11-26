@@ -7,10 +7,10 @@ type FootLink = { label: string; href: string; external?: boolean };
 
 const columns: { title: string; links: FootLink[] }[] = [
   {
-    title: "Collection",
+    title: "Components",
     links: [
       { label: "Now Playing", href: "/exhibits#now-playing" },
-      { label: "Days Since", href: "/exhibits/days-since" },
+      { label: "Currently Reading", href: "/exhibits/currently-reading" },
       { label: "Local Time", href: "/exhibits#local-time" },
       { label: "Status Card", href: "/exhibits#status-card" },
       { label: "Tech Stack Keyboard", href: "/exhibits/tech-stack" },
@@ -27,9 +27,9 @@ const columns: { title: string; links: FootLink[] }[] = [
   {
     title: "Community",
     links: [
-      { label: "Visitors' book", href: site.signBook, external: true },
-      { label: "Patrons", href: "/#patrons" },
-      { label: "Suggest an exhibit", href: site.suggestExhibit, external: true },
+      { label: "Guestbook", href: site.signBook, external: true },
+      { label: "Sponsors", href: "/#patrons" },
+      { label: "Suggest a component", href: site.suggestExhibit, external: true },
     ],
   },
 ];
@@ -63,7 +63,7 @@ export function Footer() {
                 <Glint pose="pearl" size={44} sticker />
                 <Wordmark size={30} />
               </a>
-              <p>Your wins, on display. A small gallery of exhibits for your portfolio.</p>
+              <p>Interactive React components for your portfolio. Free and open source.</p>
               <a className="foot-icon" href={site.repo} aria-label="bragkit on GitHub">
                 <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor" aria-hidden="true">
                   <path d={github.path} />
@@ -93,8 +93,8 @@ export function Footer() {
             ))}
 
             <div className="foot-gift">
-              <span className="foot-label">Exit through the gift shop</span>
-              <div className="serif foot-gift-title">Glint stickers, opening soon.</div>
+              <span className="foot-label">Stickers</span>
+              <div className="serif foot-gift-title">Glint stickers, coming soon.</div>
               <div className="stickers" aria-hidden="true">
                 <div style={{ transform: "rotate(-9deg)" }}>
                   <Glint pose="pearl" size={64} sticker />
@@ -118,10 +118,9 @@ export function Footer() {
 
         <div className="wrap">
           <div className="foot-base">
-            <span>© 2026 Bragkit · MIT licence · Curated by {site.curator}</span>
-            <span>The gallery is closed for the night. The website is not.</span>
+            <span>© 2026 Bragkit · MIT licence · Made by {site.curator}</span>
             <a className="to-top" href="#top">
-              Back to the entrance
+              Back to top
               <Arrow up />
             </a>
           </div>

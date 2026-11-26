@@ -47,17 +47,17 @@ export function Hero() {
           <em>tastefully.</em>
         </h1>
         <p className="lede" style={{ maxWidth: "27em" }}>
-          Bragkit is a kit of exhibits for your portfolio: objects that show what you are playing, what you are
-          shipping, what time it is where you are. One import each.
+          Interactive React components for your portfolio. Show what you are listening to, what you are building
+          and what time it is where you are. One import each.
         </p>
         <div className="cta-row">
           <CopyPlate />
           <a className="btn btn-l" href="#collection">
-            Enter the gallery
+            Browse components
             <ArrowRight />
           </a>
         </div>
-        <span className="small">MIT licence · React 18 and 19 · No account needed</span>
+        <span className="small">Free and open source · React 18 and 19 · No account needed</span>
       </div>
 
       <div className="hangs">
@@ -65,7 +65,7 @@ export function Hero() {
           <ExhibitView slug="now-playing" size="sm" />
         </Hang>
         <Hang side="left" inset={["4.5%", 618]} drop={452} from={1.6} to={-1.2} dur={8} z={1}>
-          <ExhibitView slug="days-since" size="sm" />
+          <ExhibitView slug="postcard" size="sm" />
         </Hang>
         <Hang side="right" inset={["2%", 650]} drop={196} from={2} to={-1.4} dur={7.4} z={2}>
           <div className="perched">

@@ -6,7 +6,7 @@ export const meta: ExhibitMeta = {
   name: "Visitors' Book",
   component: "VisitorsBook",
   wing: "South",
-  summary: "Let people sign your portfolio.",
+  summary: "A guestbook visitors can sign.",
   object: "An open guest book with ruled pages and a ribbon.",
   moment: "A new signature writes itself onto the first line, and the pages turn with a leaf that swings across the spine.",
   how: "You pass the signatures, newest first, three to a page. Bragkit does not store anything: give it onSign and it shows a small form and hands you each new entry to save where you like (a database, a GitHub issue, a file). Without onSign the book is read-only. An empty book says so.",

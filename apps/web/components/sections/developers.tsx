@@ -4,8 +4,8 @@ import { Check } from "../icons";
 
 const facts = [
   "Typed props with autocomplete",
-  "You only ship the exhibits you import",
-  "Restyle everything with CSS variables",
+  "Your site only loads the components you import",
+  "Change colours, fonts and sizes with CSS variables",
 ];
 
 export function Developers() {
@@ -16,11 +16,11 @@ export function Developers() {
           <div className="stack-col" style={{ gap: 20 }}>
             <span className="mono">For developers</span>
             <h2 className="h2">
-              Hung in <em>three lines.</em>
+              Set up in <em>three lines.</em>
             </h2>
             <p className="dev-lede">
-              Import the stylesheet once, then the exhibits you want. Everything works from props: no keys, no
-              account, no server.
+              Import the stylesheet once, then the components you want. Everything works from props: no API keys,
+              no account, no server.
             </p>
             <ul className="facts">
               {facts.map((f) => (

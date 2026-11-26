@@ -56,14 +56,14 @@ Rules for package code:
 
 ## The idea: a small gallery
 
-Bragkit puts your wins on display, so the site is a small museum. The page is the quiet white room. The widgets are the exhibits: they carry all the colour, motion and attention. If something is not an exhibit, make it quieter.
+Bragkit puts your wins on display, so the site is a small museum. The page is the quiet white room. The widgets are the exhibits: they carry all the colour, motion and attention. If something is not an exhibit, make it quieter. The museum idea lives in the look only: the words on the site stay plain (see Voice).
 
 Six signatures make a screen look like Bragkit. Use them; do not invent new ones without asking.
 
 1. **Picture rail and hanging frames.** In the hero a thin brass rail runs across the page and the widgets hang from it on wires, swaying a little (see `.rail`, `.hang`, `.wire`, `.frame`).
 2. **Candy cases.** Feature blocks are soft gradient cards (lighter at the top, richer at the bottom) with a shadow tinted in their own colour: apricot, lilac, mint, rose, and one cobalt case per page for the developer pitch.
 3. **Brass.** The install command sits on an engraved brass plate with two screws. Star counts are small brass medals. The final call to action is a golden ticket. Brass is used nowhere else.
-4. **Museum voice.** Exhibits are numbered ("No. 001"), their titles are set in italic serif like artwork titles, and the copy is dry and short.
+4. **Italic titles.** Component titles are set in italic serif, and component cards carry a small numbered label inside the package. The copy is plain and short (see Voice).
 5. **Glint.** A magpie who collects shiny things. He appears a few times per page, always doing something that fits the spot (headphones by the music widget, sunglasses on the ticket, asleep in the footer).
 6. **Blue glow.** The footer is the only coloured page area: a blue glow rises out of the white page, with brand, links, the Glint stickers and a giant white wordmark. No big headline (the golden ticket is the call to action). No black. The nav Star button is brass with a dark medal for the count.
 
@@ -86,13 +86,17 @@ Six signatures make a screen look like Bragkit. Use them; do not invent new ones
 
 - One light source from above. Raised things get a 1px light top edge and layered soft shadows (the `--shadow-*` tokens). Objects in a case cast shadows in the case's `-shade` colour.
 - Hover lifts an object about 10px on `--ease-lift` (a small spring). Presses go down 1px. Brass gets one shine sweep on hover.
-- Hanging frames sway slowly and forever; the record in Now Playing spins; the marquee scrolls. Everything else is still until touched.
-- Honour `prefers-reduced-motion`: no sway, spin, marquee or lift.
+- Hanging frames sway slowly and forever; the record in Now Playing spins; the marquee scrolls; in Local Time the clouds drift, the stars twinkle and the colon blinks (the owner asked for a lively window). Everything else is still until touched.
+- Honour `prefers-reduced-motion`: no sway, spin, marquee, drift or lift.
 
 ## Voice
 
-The curator: dry, short, quietly proud. Museum words for normal things: exhibits (widgets), the collection, "12 in the gallery" (visitors), visitors' book (guestbook), patrons (sponsors), "Visitor information" (FAQ).
+Plain and direct (the owner's rule since 27 Nov 2026). Say what a thing is and what it does, in normal words. Write for a developer deciding whether to install it.
 
+- Use normal names on the site: components (not exhibits), all components (not the collection), categories (not wings), guestbook, sponsors, FAQ. No museum role-play: no rooms, curators, admission, tickets, opening hours, gift shop or lost property.
+- No jokes or clever lines in place of information. If a sentence does not tell the reader something useful, cut it.
+- FAQ items are real questions with direct answers ("Is it free?" "Yes. MIT licence.").
+- In code the exhibit folders, `meta.ts` and the `registry` keep their names; this rule is about the words people read.
 - Sentence case. No exclamation marks, no emoji, no hype words.
 - `bragkit` lowercase in code and the wordmark, Bragkit in prose.
 - Do not invent testimonials, user counts or stats. Empty states are honest ("The book is still empty").

@@ -2,10 +2,10 @@ import { CopyButton } from "../copy-command";
 import { Glint } from "../glint";
 
 const meta = [
-  ["Admission", "Free"],
-  ["Valid", "Forever"],
-  ["Seat", "Front row"],
-  ["Dress code", "Shiny"],
+  ["Price", "Free"],
+  ["Licence", "MIT"],
+  ["Works with", "React 18, 19"],
+  ["Setup", "3 lines"],
 ];
 
 export function GoldenTicket() {
@@ -19,11 +19,11 @@ export function GoldenTicket() {
           <Glint pose="shades" size={190} sticker />
         </div>
         <div className="t-main">
-          <span className="t-mono">Admit one · The Bragkit Gallery</span>
+          <span className="t-mono">Get started</span>
           <h2 className="t-h">
-            Go on.
+            Add it to
             <br />
-            <em>Brag a little.</em>
+            <em>your portfolio.</em>
           </h2>
           <dl className="t-meta">
             {meta.map(([k, v]) => (
@@ -36,13 +36,13 @@ export function GoldenTicket() {
         </div>
         <div className="t-stub">
           <div style={{ display: "grid", gap: 6 }}>
-            <span className="t-mono">Ticket</span>
-            <span className="t-no">No. 000001</span>
+            <span className="t-mono">Install</span>
+            <span className="t-no">One command</span>
           </div>
           <div style={{ display: "grid", gap: 10 }}>
             <CopyButton />
             <a className="btn btn-ghost btn-block" href="#collection">
-              Enter the gallery
+              Browse components
             </a>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { ExhibitRoom } from "@/components/exhibit-room";
 import { ArrowRight } from "@/components/icons";
 import { Footer } from "@/components/sections/footer";
 import { Nav } from "@/components/sections/nav";
-import { bySlug, defaultText, neighbours, registry, sharedProps, typeText } from "@/lib/exhibits";
+import { bySlug, defaultText, neighbours, registry, sharedProps, typeText, wingLabel } from "@/lib/exhibits";
 import "../exhibits.css";
 
 export function generateStaticParams() {
@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const meta = bySlug((await params).slug);
   if (!meta) return {};
-  return { title: `No. ${meta.number} ${meta.name} — Bragkit`, description: meta.summary };
+  return { title: `${meta.name} — Bragkit`, description: meta.summary };
 }
 
 export default async function ExhibitPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -29,10 +29,10 @@ export default async function ExhibitPage({ params }: { params: Promise<{ slug: 
       <main className="wrap xp">
         <header className="xp-head">
           <a className="mono xp-back" href="/exhibits">
-            The collection
+            All components
           </a>
           <span className="mono">
-            No. {meta.number} · {meta.wing} Wing
+            {wingLabel(meta.wing)}
           </span>
           <h1 className="h2">
             <em>{meta.name}</em>
@@ -46,11 +46,11 @@ export default async function ExhibitPage({ params }: { params: Promise<{ slug: 
           <div className="xp-how">
             <span className="mono">How it works</span>
             <dl>
-              <dt>The object</dt>
+              <dt>What it is</dt>
               <dd>{meta.object}</dd>
-              <dt>When touched</dt>
+              <dt>On hover or tap</dt>
               <dd>{meta.moment}</dd>
-              <dt>The data</dt>
+              <dt>Data</dt>
               <dd>{meta.how}</dd>
             </dl>
             <pre className="code-light">{`import { ${meta.component} } from "bragkit"\n// or only this exhibit:\nimport { ${meta.component} } from "bragkit/${meta.slug}"`}</pre>
@@ -94,13 +94,13 @@ export default async function ExhibitPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <nav className="xp-walk" aria-label="Other exhibits">
+        <nav className="xp-walk" aria-label="Other components">
           <a href={`/exhibits/${prev.slug}`}>
-            <span className="mono">Previous room · No. {prev.number}</span>
+            <span className="mono">Previous</span>
             <b>{prev.name}</b>
           </a>
           <a href={`/exhibits/${next.slug}`} className="xp-walk-next">
-            <span className="mono">Next room · No. {next.number}</span>
+            <span className="mono">Next</span>
             <b>
               {next.name} <ArrowRight />
             </b>

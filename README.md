@@ -47,12 +47,8 @@ To ship only one exhibit, import it by name: `import { NowPlaying } from "bragki
 | 005 | Tech Stack Keyboard | `TechStack` | A keyboard where every key is a tool, with its logo |
 | 006 | Open For Work | `OpenForWork` | A door sign that turns over |
 | 007 | Currently Reading | `CurrentlyReading` | A book that tilts out of the shelf to show its cover |
-| 008 | Coding Today | `CodingToday` | A fan deck of paint chips, one per language |
 | 009 | Contribution Almanac | `ContributionAlmanac` | Your year of GitHub contributions, month by month, with streaks |
-| 010 | Trophy Case | `TrophyCase` | Enamel pins on felt that tilt toward the pointer |
-| 011 | Ship Log | `ShipLog` | A timeline with brass pins |
 | 012 | Stats Plaque | `StatsPlaque` | An engraved brass plaque that counts up |
-| 013 | Pinned Repo | `PinnedRepo` | A project card in a frame |
 | 014 | Polaroid Stack | `PolaroidStack` | A pile of polaroids you can deal |
 | 015 | Calling Cards | `CallingCards` | A fan of cards, one per link |
 | 016 | Signature | `Signature` | A slip of paper that signs itself |
@@ -60,7 +56,6 @@ To ship only one exhibit, import it by name: `import { NowPlaying } from "bragki
 | 018 | Desk Setup | `DeskSetup` | Desk objects that light up when touched |
 | 019 | Visitors' Book | `VisitorsBook` | An open guest book people can sign |
 | 020 | Head Count | `HeadCount` | A mechanical counter with rolling wheels |
-| 021 | Days Since | `DaysSince` | A factory sign with flip numbers |
 
 Try each one, change its props and copy the code at [bragkit.vercel.app/exhibits](https://bragkit.vercel.app/exhibits).
 

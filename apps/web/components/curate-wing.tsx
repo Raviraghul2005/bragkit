@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ExhibitView } from "./exhibit-view";
 import { Glint } from "./glint";
 
-/** "Curate your own wing": the handle drives the sign on the door and the signature. */
+/** "Try it": the name drives the signature in a pretend portfolio page. */
 export function CurateWing() {
   const [handle, setHandle] = useState("ada");
   const name = handle || "your-name";
@@ -14,14 +14,14 @@ export function CurateWing() {
       <div className="stack-col" style={{ gap: 22 }}>
         <span className="mono">Try it</span>
         <h2 className="h2">
-          Curate <em>your own wing.</em>
+          See it on <em>your site.</em>
         </h2>
         <p className="lede">
-          Type your name and watch the sign on the door change. This is what visitors to your portfolio will see.
+          Type your name to see what a portfolio page looks like with Bragkit on it.
         </p>
         <div className="field">
           <label className="field-label">
-            <span className="mono">Your handle</span>
+            <span className="mono">Your name</span>
             <input
               type="text"
               value={handle}
@@ -32,10 +32,10 @@ export function CurateWing() {
             />
           </label>
           <a className="btn btn-l" href="/exhibits">
-            Pick exhibits
+            Choose components
           </a>
         </div>
-        <span className="small">The exhibits in the preview are real. The numbers are invented.</span>
+        <span className="small">The components in the preview are real. The numbers are made up.</span>
       </div>
 
       <div className="browser">
@@ -47,16 +47,16 @@ export function CurateWing() {
         </div>
         <div className="browser-body">
           <div style={{ display: "grid", gap: 8 }}>
-            <span className="mono">Now showing · 2 exhibits · Free entry</span>
-            <div className="serif browser-title">The {name} Collection</div>
+            <span className="mono">Portfolio</span>
+            <div className="serif browser-title">{name}</div>
           </div>
           <div className="wing-floor">
-            <ExhibitView slug="signature" size="sm" props={{ name: name, note: "Curator" }} />
+            <ExhibitView slug="signature" size="sm" props={{ name: name, note: "Developer" }} />
             <ExhibitView slug="head-count" size="sm" />
           </div>
           <div className="curated">
             <Glint pose="pearl" size={34} />
-            Curated with Bragkit
+            Made with Bragkit
           </div>
         </div>
       </div>

@@ -6,7 +6,7 @@ export const meta: ExhibitMeta = {
   name: "Tech Stack Keyboard",
   component: "TechStack",
   wing: "West",
-  summary: "Every tool you use, as a key on your own keyboard.",
+  summary: "The tools you use, as a keyboard.",
   object: "A mechanical keyboard with a small screen. Each keycap has a tool's logo printed on it.",
   moment: "Press a key and it goes down, and the tool's name types itself onto the keyboard's screen.",
   how: "Pass the names of your tools, or rows of them by group. About 175 tools get their real logo, in the brand's own colour, drawn inline with nothing to download; anything else gets letters, like a keyboard legend. Mark your main tools wide and they get a long key with their name. It works with no script and renders on the server.",

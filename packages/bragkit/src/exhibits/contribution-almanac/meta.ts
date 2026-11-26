@@ -7,7 +7,7 @@ export const meta: ExhibitMeta = {
   name: "Contribution Almanac",
   component: "ContributionAlmanac",
   wing: "West",
-  summary: "Your year of contributions, month by month, with the numbers that matter.",
+  summary: "Your GitHub contributions for the year, month by month.",
   object: "A printed almanac card pinned to the wall: twelve small calendar pages and a row of figures.",
   moment: "The days are stamped in, month by month, as the card comes into view. Point at any day or month and the readout line says what happened.",
   how: "Give it a GitHub username and it loads that user's public contributions for the last year from a free, keyless public service (github-contributions-api.jogruber.de), then shows the live dot. Or pass your own day counts from anywhere. Months wrap to fit, so it never scrolls sideways on a phone. Shades follow GitHub's rule: each is a quarter of your busy days.",

@@ -26,9 +26,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Bragkit — Show off, tastefully.",
+  title: "Bragkit — Interactive React components for your portfolio",
   description:
-    "Live React widgets for your portfolio: what you are playing, what you are shipping, what time it is where you are.",
+    "Free, open-source React components for your portfolio: what you are listening to, what you are building, your local time and more.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

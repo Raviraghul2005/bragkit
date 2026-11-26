@@ -52,7 +52,7 @@ function JsonControl({ value, onChange }: { value: unknown; onChange: (v: unknow
           }
         }}
       />
-      {bad ? <span className="xp-hint">Not valid JSON yet. The exhibit keeps the last good value.</span> : null}
+      {bad ? <span className="xp-hint">Not valid JSON yet. The component keeps the last good value.</span> : null}
     </>
   );
 }

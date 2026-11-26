@@ -18,16 +18,16 @@ export function GalleryWall() {
   return (
     <>
       <div className="gw-filter">
-        <div className="gw-seg" role="group" aria-label="Filter by wing">
+        <div className="gw-seg" role="group" aria-label="Filter by category">
           {(["All", ...wings.map((w) => w.name)] as Filter[]).map((name) => (
             <button key={name} type="button" aria-pressed={wing === name} onClick={() => setWing(name)}>
-              {name}
+              {name === "All" ? "All" : wings.find((w) => w.name === name)?.title}
               <span>{name === "All" ? registry.length : registry.filter((m) => m.wing === name).length}</span>
             </button>
           ))}
         </div>
         <span className="mono gw-about" aria-live="polite">
-          {about ? `${about.title} · ${about.about}` : "All four wings"}
+          {about ? about.about : "Every component"}
         </span>
         <div className="gw-glint" aria-hidden="true">
           <Glint pose="pearl" size={84} />
@@ -42,25 +42,23 @@ export function GalleryWall() {
             </div>
             <a className="gw-card" href={`/exhibits/${meta.slug}`}>
               <span className="mono">
-                No. {meta.number} · {meta.wing} Wing
+                {wings.find((w) => w.name === meta.wing)?.title}
               </span>
               <b>{meta.name}</b>
               <small>{meta.summary}</small>
               <span className="gw-go">
-                Open its room <ArrowRight />
+                Open <ArrowRight />
               </span>
             </a>
           </article>
         ))}
 
         <a className="gw-tile gw-open" href={site.suggestExhibit}>
-          <span className="mono">Open call</span>
-          <b>Suggest an exhibit</b>
-          <small>
-            Name the object and the one thing it does when touched. The good ones get a number and a place on this wall.
-          </small>
+          <span className="mono">Missing something?</span>
+          <b>Suggest a component</b>
+          <small>Tell us what you would like to show on your portfolio.</small>
           <span className="gw-go">
-            Pitch No. {String(Number(registry[registry.length - 1]?.number ?? 0) + 1).padStart(3, "0")} <ArrowRight />
+            Open an issue <ArrowRight />
           </span>
         </a>
       </div>

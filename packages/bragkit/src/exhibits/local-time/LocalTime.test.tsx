@@ -21,6 +21,17 @@ describe("LocalTime", () => {
     expect(out).toContain("Lisbon · asleep, probably");
   });
 
+  it("rolls each digit on its own, keeps the time readable, and stops the colon on a fixed clock", () => {
+    const out = html(LocalTime, { zone: "Europe/Lisbon", at: "2026-01-15T02:14:00Z" });
+    expect(out.match(/bk-lt-digit/g)).toHaveLength(4);
+    expect(out).toContain("bk-lt-colon");
+    expect(out).toContain('<span class="bk-sr">02:14</span>');
+    expect(out).toContain("data-still");
+    expect(out).toContain("bk-lt-cloud");
+    expect(out).toContain("bk-lt-shoot");
+    expect(html(LocalTime, { zone: "Europe/Lisbon" })).not.toContain("data-still");
+  });
+
   it("can show a 24-hour clock", () => {
     const out = html(LocalTime, { zone: "Europe/Lisbon", at: "2026-01-15T14:05:00Z", format: "24h" });
     expect(out).toContain("14:05");

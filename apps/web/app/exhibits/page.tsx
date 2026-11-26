@@ -7,8 +7,8 @@ import { registry } from "@/lib/exhibits";
 import "./exhibits.css";
 
 export const metadata: Metadata = {
-  title: "The collection — Bragkit",
-  description: "Every Bragkit exhibit, live. Touch it, open its room, change the props, copy the code.",
+  title: "All components — Bragkit",
+  description: "Every Bragkit component, live. Open one to change its props and copy the code.",
 };
 
 export default function Exhibits() {
@@ -17,13 +17,13 @@ export default function Exhibits() {
       <Nav home="/" />
       <main className="wrap gw">
         <header className="gw-head">
-          <span className="mono">The permanent collection · {registry.length} exhibits</span>
+          <span className="mono">{registry.length} components</span>
           <h1 className="h2">
-            Take one <em>home with you.</em>
+            All <em>components.</em>
           </h1>
           <p className="lede">
-            Everything on this wall is live. Touch it here, open its room to change the props, and copy the code when
-            it looks right. The data in the demos is invented.
+            Everything here is live. Open a component to change its props and copy the code. The data in the demos
+            is made up.
           </p>
           <div className="cta-row gw-cta">
             <CopyPlate />

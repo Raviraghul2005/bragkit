@@ -8,7 +8,7 @@ import { GoldenTicket } from "@/components/sections/ticket";
 import { BookAndPatrons, VisitorInformation } from "@/components/sections/visit";
 import { registry } from "@/lib/exhibits";
 
-const marquee = [...registry.slice(0, 10).map((m) => m.name), "Please touch the exhibits"];
+const marquee = registry.slice(0, 10).map((m) => m.name);
 
 export default function Home() {
   return (

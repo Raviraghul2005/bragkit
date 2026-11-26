@@ -5,6 +5,11 @@ export type { ExhibitMeta, PropSpec };
 
 export type Values = Record<string, unknown>;
 
+/** The plain name of a category ("East" is shown as "Right now"). */
+export function wingLabel(wing: string): string {
+  return wings.find((w) => w.name === wing)?.title ?? wing;
+}
+
 export function bySlug(slug: string): ExhibitMeta | undefined {
   return registry.find((m) => m.slug === slug);
 }

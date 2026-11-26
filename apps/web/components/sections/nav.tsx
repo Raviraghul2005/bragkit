@@ -10,9 +10,9 @@ export function Nav({ home = "" }: { home?: string }) {
           <Wordmark size={25} />
         </a>
         <nav className="nav-links" aria-label="Main">
-          <a href="/exhibits">Collection</a>
-          <a href={`${home}#developers`}>Developers</a>
-          <a href={`${home}#visit`}>Visit</a>
+          <a href="/exhibits">Components</a>
+          <a href={`${home}#developers`}>Install</a>
+          <a href={`${home}#faq`}>FAQ</a>
           <a href="/docs">Docs</a>
         </nav>
         <div className="nav-end">

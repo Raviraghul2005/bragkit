@@ -6,7 +6,7 @@ export const meta: ExhibitMeta = {
   name: "Signature",
   component: "Signature",
   wing: "North",
-  summary: "Sign your portfolio, like the work it is.",
+  summary: "Your signature, written out by hand.",
   object: "A signed slip of paper.",
   moment: "The signature writes itself, left to right, when the slip scrolls into view. Then the stroke under it.",
   how: "Give it your name and it is set in a script face that is already on the visitor's device, so the look varies a little between systems. For your real signature, pass one SVG path and it is drawn as a single pen stroke. The server renders the finished signature.",

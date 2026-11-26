@@ -1,41 +1,42 @@
 import { VisitorsBook } from "bragkit";
 import { site } from "@/lib/site";
 
-const info: [string, string, string][] = [
-  ["Opening hours", "Always.", "It is a website."],
-  ["Admission", "Free.", "MIT licence, no account."],
-  ["Getting here", `${site.install}.`, "pnpm, yarn and bun also know the way."],
-  ["What to bring", "React 18 or 19.", "Next.js, Vite and Astro are all welcome."],
-  ["Photography", "Encouraged.", "Post your gallery and tag Bragkit."],
-  ["After hours", "Dark theme included.", "The exhibits keep their colours."],
-  ["Accessibility", "Keyboard friendly.", "Calm for people who turn motion off."],
-  ["Lost property", "Found a bug?", "Hand it in on GitHub Issues."],
+// Short questions people ask before installing, with straight answers.
+const faq: [string, string, string][] = [
+  ["Is it free?", "Yes.", "MIT licence. No account, no sign-up."],
+  ["How do I install it?", `${site.install}.`, "pnpm, yarn and bun work too."],
+  ["What do I need?", "React 18 or 19.", "Works with Next.js, Vite and Astro."],
+  ["Can I change how it looks?", "Yes.", "Colours, fonts and sizes are CSS variables."],
+  ["Is there a dark mode?", "Yes.", "Every component has a light and a dark theme."],
+  ["Does it track anything?", "No.", "You pass the data in. The only request it makes is to load GitHub data, and only if you give it a username."],
+  ["Is it accessible?", "Yes.", "Keyboard friendly, and motion stops for people who turn it off."],
+  ["Found a bug?", "Tell us.", "Open an issue on GitHub."],
 ];
 
 export function VisitorInformation() {
   return (
-    <section className="wrap sec" id="visit">
+    <section className="wrap sec" id="faq">
       <div className="head">
         <div className="head-title">
-          <span className="mono">Front desk</span>
+          <span className="mono">FAQ</span>
           <h2 className="h2">
-            Visitor <em>information.</em>
+            Good <em>to know.</em>
           </h2>
         </div>
-        <p className="lede">Everything people usually ask before they walk in.</p>
+        <p className="lede">Quick answers before you install.</p>
       </div>
       <dl className="info">
-        {info.map(([term, main, aside]) => (
-          <div key={term}>
-            <dt>{term}</dt>
+        {faq.map(([question, answer, detail]) => (
+          <div key={question}>
+            <dt>{question}</dt>
             <dd>
-              {term === "Lost property" ? (
+              {question === "Found a bug?" ? (
                 <>
-                  {main} <a href={site.issues}>Hand it in on GitHub Issues.</a>
+                  {answer} <a href={site.issues}>{detail}</a>
                 </>
               ) : (
                 <>
-                  {main} <span>{aside}</span>
+                  {answer} <span>{detail}</span>
                 </>
               )}
             </dd>
@@ -52,29 +53,29 @@ export function BookAndPatrons() {
       <div className="g2">
         <div className="case c-pl case-split">
           <div className="case-body">
-            <span className="mono">Visitors&apos; book</span>
-            <h3>Opening night.</h3>
-            <p>Be the first to sign it with your name and your portfolio. It is the same book you can put on your own site.</p>
+            <span className="mono">Guestbook</span>
+            <h3>Sign the guestbook.</h3>
+            <p>Leave your name and a link to your portfolio. You can add the same guestbook to your own site.</p>
             <div className="book-floor">
-              <VisitorsBook entries={[]} size="sm" tone="plain" />
+              <VisitorsBook entries={[]} size="sm" tone="plain" caption="Guestbook" />
             </div>
           </div>
           <a className="btn btn-l case-cta" href={site.signBook}>
-            Sign the book
+            Sign it on GitHub
           </a>
         </div>
         <div className="case c-ro case-split" id="patrons">
           <div className="case-body">
-            <span className="mono">Patrons</span>
-            <h3>Your name on the wall.</h3>
-            <p>Bragkit is free and built in the open. Patrons get a brass plate in the lobby and Glint&apos;s lasting respect.</p>
+            <span className="mono">Sponsors</span>
+            <h3>Support Bragkit.</h3>
+            <p>Bragkit is free and open source. Sponsors will be listed here, with a link to their site.</p>
             <div className="plates">
               <span className="plate plate-sm">Your name here</span>
-              <span className="plate plate-sm">And here</span>
-              <span className="plate plate-sm">Room for one more</span>
+              <span className="plate plate-sm">Your company</span>
+              <span className="plate plate-sm">Your project</span>
             </div>
           </div>
-          <span className="mono case-cta">Patronage opens after the first release</span>
+          <span className="mono case-cta">Sponsorship opens after the first release</span>
         </div>
       </div>
     </section>

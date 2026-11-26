@@ -6,7 +6,7 @@ export const meta: ExhibitMeta = {
   name: "Polaroid Stack",
   component: "PolaroidStack",
   wing: "West",
-  summary: "Your projects, as a pile of snapshots.",
+  summary: "Your projects, as a stack of photos.",
   object: "A dropped pile of polaroids with handwritten captions.",
   moment: "Click and the top print travels round to the back of the pile. Hover and the pile fans out.",
   how: "Pass a picture and a caption for each photo, with a link if it has one. A photo with no picture gets a small abstract print drawn in CSS, which is what the demo shows. One real button deals the pile, so it works with a keyboard, and the link under the pile always belongs to the print on top.",

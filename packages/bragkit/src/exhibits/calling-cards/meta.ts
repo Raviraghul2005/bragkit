@@ -6,7 +6,7 @@ export const meta: ExhibitMeta = {
   name: "Calling Cards",
   component: "CallingCards",
   wing: "North",
-  summary: "Where to find you, as a fan of cards.",
+  summary: "Your social links, as a fan of cards.",
   object: "A fan of paper calling cards, held at the bottom.",
   moment: "The fan opens when you hover it, and the card under the pointer rises out of the hand.",
   how: "Each link is a real anchor, so it works with a keyboard and with no script: focus opens the fan too. The cards carry words, not logos. It is plain HTML and CSS and renders on the server.",

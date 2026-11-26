@@ -6,7 +6,7 @@ export const meta: ExhibitMeta = {
   name: "Now Playing",
   component: "NowPlaying",
   wing: "East",
-  summary: "The track you want on display.",
+  summary: "The song you are listening to.",
   object: "A record sleeve with the vinyl sliding out.",
   moment: "The record slides further out and spins faster when you hover it.",
   how: "You pass the track and the artist as props, so it works with no account and no keys. The sleeve is drawn in CSS from the tone, or pass a cover image URL to print your own on it. Set paused to stop the record.",

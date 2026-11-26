@@ -7,7 +7,7 @@
 Done:
 
 - The foundation: `--bk-` tokens, one stylesheet, `size` / `tone` / `theme` on every exhibit, seven primitives, the registry, subpath exports, render tests.
-- All 20 exhibits (see the table below). No. 002 was cut on 23 Nov.
+- All 15 exhibits (see the table below). No. 002 was cut on 23 Nov; 008, 010, 011, 013 and 021 on 27 Nov.
 - The site: landing page with six highlights, the gallery wall at `/exhibits`, a room per exhibit at `/exhibits/[slug]`, docs at `/docs`, a contact sheet per exhibit at `/sheet/[slug]` (not linked; for visual review).
 
 ## Next, in order
@@ -27,12 +27,8 @@ Done:
 | 005 | Tech Stack Keyboard | West | `TechStack`, `TechKeyboard` | server |
 | 006 | Open For Work | East | `OpenForWork` | client |
 | 007 | Currently Reading | East | `CurrentlyReading` | server |
-| 008 | Coding Today | East | `CodingToday` | server |
 | 009 | Contribution Almanac | West | `ContributionAlmanac` | client |
-| 010 | Trophy Case | West | `TrophyCase` | client |
-| 011 | Ship Log | West | `ShipLog` | client |
 | 012 | Stats Plaque | West | `StatsPlaque` | client |
-| 013 | Pinned Repo | West | `PinnedRepo` | client |
 | 014 | Polaroid Stack | West | `PolaroidStack` | client |
 | 015 | Calling Cards | North | `CallingCards` | server |
 | 016 | Signature | North | `Signature` | client |
@@ -40,7 +36,6 @@ Done:
 | 018 | Desk Setup | North | `DeskSetup` | server |
 | 019 | Visitors' Book | South | `VisitorsBook` | client |
 | 020 | Head Count | South | `HeadCount` | client |
-| 021 | Days Since | South | `DaysSince` | client |
 
 ## Promises the site makes
 

@@ -8,7 +8,7 @@ export const site = {
   issues: `${repo}/issues`,
   newIssue: `${repo}/issues/new`,
   suggestExhibit: `${repo}/issues/new?template=suggest-an-exhibit.yml`,
-  signBook: `${repo}/issues/new?title=${encodeURIComponent("Visitors' book: ")}`,
+  signBook: `${repo}/issues/new?title=${encodeURIComponent("Guestbook: ")}`,
   curator: "Ravi Raghul",
   install: "npm i bragkit",
 };

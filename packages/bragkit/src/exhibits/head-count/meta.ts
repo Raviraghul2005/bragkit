@@ -6,7 +6,7 @@ export const meta: ExhibitMeta = {
   name: "Head Count",
   component: "HeadCount",
   wing: "South",
-  summary: "How many people have been through.",
+  summary: "A visitor counter for your site.",
   object: "A mechanical counter with digit wheels behind a window.",
   moment: "The wheels roll like an odometer when the counter comes into view, and again every time the number changes.",
   how: "You pass the number; Bragkit does not count visitors for you. Feed it from your analytics or a small counter of your own, and it rolls to each new value. Set live only when the number really is updating.",

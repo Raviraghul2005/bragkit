@@ -1,13 +1,13 @@
 import { ExhibitView } from "../exhibit-view";
 import { ArrowRight } from "../icons";
-import { bySlug, registry } from "@/lib/exhibits";
+import { bySlug, registry, wingLabel } from "@/lib/exhibits";
 
 // Six highlights, in hanging order. The full collection is at /exhibits.
 const highlights: Array<{ slug: string; tone: string; span: string }> = [
   { slug: "now-playing", tone: "c-ap", span: "s2" },
   { slug: "status-card", tone: "c-li", span: "s2" },
   { slug: "open-for-work", tone: "c-pl", span: "s2" },
-  { slug: "trophy-case", tone: "c-ro", span: "s2" },
+  { slug: "currently-reading", tone: "c-ro", span: "s2" },
   { slug: "visitors-book", tone: "c-mi", span: "s2" },
   { slug: "head-count", tone: "c-pl", span: "s2" },
 ];
@@ -22,23 +22,23 @@ export function Collection() {
     <section className="wrap sec" id="collection">
       <div className="head">
         <div className="head-title">
-          <span className="mono">The permanent collection</span>
+          <span className="mono">Components</span>
           <h2 className="h2">
-            Please touch
+            Hover them,
             <br />
-            <em>the exhibits.</em>
+            <em>tap them.</em>
           </h2>
         </div>
         <p className="lede">
-          Each exhibit is a real object: it is lit from above, it stands on its own shadow, and it does one thing
-          when you touch it. Each is its own import, so you only ship what you hang.
+          Every component reacts when someone hovers or taps it. Each one is a separate import, so your site only
+          loads the ones you use.
         </p>
       </div>
 
       <div className="bento">
         {shown.map(({ slug, tone, span, meta }) => (
           <div className={`case ${tone} ${span} hl`} key={slug}>
-            <span className="mono">No. {meta.number}</span>
+            <span className="mono">{wingLabel(meta.wing)}</span>
             <h3>
               <a href={`/exhibits/${slug}`}>{meta.name}</a>
             </h3>
@@ -52,7 +52,7 @@ export function Collection() {
 
       <div className="browse">
         <a className="btn btn-p" href="/exhibits">
-          See the full collection ({registry.length} exhibits)
+          See all {registry.length} components
           <ArrowRight />
         </a>
       </div>

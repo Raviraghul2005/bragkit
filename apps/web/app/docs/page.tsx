@@ -7,7 +7,7 @@ import "../exhibits/exhibits.css";
 
 export const metadata: Metadata = {
   title: "Docs — Bragkit",
-  description: "Install Bragkit, add the stylesheet, hang an exhibit. Props for every exhibit and primitive.",
+  description: "Install Bragkit, add the stylesheet, add a component. Props for every component and building block.",
 };
 
 const setup = `${site.install}
@@ -27,7 +27,7 @@ const theming = `/* Every colour, font and curve is a --bk- variable. Change the
   --bk-lilac: #b9a2ff;
 }
 
-/* ...or on one exhibit. --bk-accent is its strong colour, --bk-scale its size. */
+/* ...or on one component. --bk-accent is its main colour, --bk-scale its size. */
 <NowPlaying style={{ "--bk-accent": "#ff6b00", "--bk-scale": 1.1 }} />
 
 /* Dark: put data-theme="dark" on any ancestor, or pass theme="dark" | "auto". */
@@ -37,7 +37,7 @@ const primitives = `import { Case, Placard, Plinth, Hang, BrassPlate, Medal, Liv
 
 <Hang drop={80} sway={2}>
   <Case tone="mint">
-    <Placard number="022" title="My own exhibit" medium="React, CSS" />
+    <Placard number="016" title="My own component" medium="React, CSS" />
   </Case>
 </Hang>
 
@@ -47,7 +47,7 @@ const primitives = `import { Case, Placard, Plinth, Hang, BrassPlate, Medal, Liv
 
 const primitiveRows: Array<[string, string]> = [
   ["Case", "The candy gradient card with a tinted shadow and a lit top edge. Takes tone."],
-  ["Placard", "The museum label. Takes number, title, medium and note."],
+  ["Placard", "A small label card. Takes number, title, medium and note."],
   ["Plinth", "Stands any child on a contact shadow. The child lifts when hovered."],
   ["Hang", "Hangs any child from a brass nail on a wire. Takes drop, sway and duration."],
   ["BrassPlate", "The engraved brass button. Give it copy and it copies that text when pressed."],
@@ -61,14 +61,14 @@ export default function Docs() {
       <Nav home="/" />
       <main className="wrap">
         <div className="docs-hero">
-          <span className="mono">Docs · The catalogue</span>
+          <span className="mono">Docs</span>
           <h1 className="h2">
-            How to hang <em>the exhibits.</em>
+            Getting <em>started.</em>
           </h1>
           <p className="lede">
-            Install the package, import the stylesheet once, and hang an exhibit. Everything works from props, with no
-            account and no keys, in React 18 and 19. To try the props by hand, visit{" "}
-            <a href="/exhibits">the collection</a>.
+            Install the package, import the stylesheet once, then add a component. Everything works from props, with no
+            account and no API keys, in React 18 and 19. To try the props live, open{" "}
+            <a href="/exhibits">any component</a>.
           </p>
           <pre className="code-light">{setup}</pre>
         </div>
@@ -83,7 +83,7 @@ export default function Docs() {
               follow the theme. Motion stops for visitors who turn it off.
             </p>
             <p>
-              Every exhibit takes size (sm, md, lg), theme, className and style, and most take a tone: apricot, lilac,
+              Every component takes size (sm, md, lg), theme, className and style, and most take a tone: apricot, lilac,
               mint, rose, cobalt or plain.
             </p>
           </div>
@@ -94,7 +94,7 @@ export default function Docs() {
           <div className="docs-copy">
             <span className="mono">Building blocks</span>
             <h2>Primitives</h2>
-            <p>The parts the exhibits are made of, for building your own in the same style.</p>
+            <p>The parts the components are made of, for building your own in the same style.</p>
             <table className="props">
               <tbody>
                 {primitiveRows.map(([name, note]) => (
@@ -123,7 +123,7 @@ export default function Docs() {
               </p>
               <pre className="code-light">{codeFor(meta, meta.example)}</pre>
               <a className="btn btn-p btn-s docs-open" href={`/exhibits/${meta.slug}`}>
-                Open its room
+                Open it
               </a>
             </div>
             <table className="props">
@@ -156,7 +156,7 @@ export default function Docs() {
 
         <section className="docs-widget" id="shared">
           <div className="docs-copy">
-            <span className="mono">On every exhibit</span>
+            <span className="mono">On every component</span>
             <h2>Shared props</h2>
           </div>
           <table className="props">

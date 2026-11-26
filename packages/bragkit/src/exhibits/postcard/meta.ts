@@ -6,7 +6,7 @@ export const meta: ExhibitMeta = {
   name: "Postcard",
   component: "Postcard",
   wing: "North",
-  summary: "Where you are, and how to write to you.",
+  summary: "Where you are, and how to contact you.",
   object: "A picture postcard with a message, a stamp and an address side.",
   moment: "Click it and it turns over in 3D to show the back.",
   how: "The picture on the front is drawn in CSS from the tone, so there is no image to host. The back carries your message and a line that opens the visitor's email app. The side that is turned away cannot be reached with the keyboard.",

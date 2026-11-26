@@ -6,7 +6,7 @@ export const meta: ExhibitMeta = {
   name: "Desk Setup",
   component: "DeskSetup",
   wing: "North",
-  summary: "What is on your desk.",
+  summary: "The gear on your desk.",
   object: "A row of desk objects drawn in line, standing on a desk.",
   moment: "Hover an object and it lights up, lifts a little and says what it is. The lamp throws light, the mug steams.",
   how: "Pick from ten drawings (monitor, laptop, keyboard, mouse, mug, plant, lamp, headphones, notebook, speaker) and give each a label. Anything else is drawn as a plain box. Give an object an href and it becomes a link, which also makes it reachable with a keyboard. It is plain HTML, SVG and CSS and renders on the server.",

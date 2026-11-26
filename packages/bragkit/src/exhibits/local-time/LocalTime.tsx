@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
 import { isValidZone, type DayInput } from "../../internal/days";
 import { devWarn } from "../../internal/dev";
+import { useReveal } from "../../internal/hooks";
 import { useNow } from "../../internal/use-now";
 import { guessActivity, placeFromZone, readClock } from "./logic";
 import { skyAt } from "./sky";
@@ -24,7 +25,9 @@ export interface LocalTimeProps extends BaseProps, ToneProps {
 }
 
 /**
- * No. 003 · Local Time. A small window with the sky behind it.
+ * No. 003 · Local Time. A small window with the sky behind it. Clouds drift past, the stars
+ * twinkle at night, and the sun or moon rises to its place when the window comes into view.
+ * Touch it and birds fly by (or, at night, a star falls).
  *
  * ```tsx
  * <LocalTime zone="Europe/Lisbon" />
@@ -41,6 +44,7 @@ export function LocalTime({
   ...base
 }: LocalTimeProps) {
   const ticking = useNow();
+  const [ref, phase] = useReveal<HTMLDivElement>(0.3);
   const fixed = useMemo(() => {
     if (at === undefined) return null;
     const date = at instanceof Date ? at : new Date(at);
@@ -70,12 +74,39 @@ export function LocalTime({
     : undefined;
 
   return (
-    <div {...root("local-time", { ...base, tone })} role="group" aria-label={caption}>
+    <div
+      {...root("local-time", { ...base, tone })}
+      ref={ref}
+      data-phase={phase}
+      data-still={fixed ? "" : undefined}
+      role="group"
+      aria-label={caption}
+    >
       <div className="bk-lt-window" aria-hidden="true">
-        <div className="bk-lt-sky" style={skyStyle} data-ready={sky ? "" : undefined}>
-          <span className="bk-lt-stars" />
+        <div className="bk-lt-sky" style={skyStyle} data-ready={sky ? "" : undefined} data-orb={sky?.orb.kind}>
+          <span className="bk-lt-stars">
+            <span className="bk-lt-twinkle" />
+          </span>
           {sky ? (
             <span className="bk-lt-orb" data-kind={sky.orb.kind} style={{ left: `${sky.orb.x}%`, top: `${sky.orb.y}%` }} />
+          ) : null}
+          {sky ? (
+            <>
+              {/* A falling star, shown only while the window is touched at night, behind the clouds. */}
+              <span className="bk-lt-shoot" />
+              <span className="bk-lt-cloud" data-n="1" />
+              <span className="bk-lt-cloud" data-n="2" />
+              <span className="bk-lt-cloud" data-n="3" />
+              {/* Birds, shown only while the window is touched by day, in front of the clouds. */}
+              <span className="bk-lt-birds">
+                <svg viewBox="0 0 12 5" className="bk-lt-bird">
+                  <path d="M0.6 4 Q3.3 0.6 6 3.4 Q8.7 0.6 11.4 4" />
+                </svg>
+                <svg viewBox="0 0 12 5" className="bk-lt-bird">
+                  <path d="M0.6 4 Q3.3 0.6 6 3.4 Q8.7 0.6 11.4 4" />
+                </svg>
+              </span>
+            </>
           ) : null}
           <span className="bk-lt-land" />
           <span className="bk-lt-glass" />
@@ -89,7 +120,21 @@ export function LocalTime({
         <div className="bk-lt-clock">
           {reading && now ? (
             <time dateTime={now.toISOString()}>
-              <span className="bk-lt-time">{reading.time}</span>
+              {/* Each digit has its own key, so only the digits that change roll up. */}
+              <span className="bk-lt-time" aria-hidden="true">
+                {Array.from(reading.time).map((ch, i) =>
+                  ch === ":" ? (
+                    <span className="bk-lt-colon" key="colon">
+                      :
+                    </span>
+                  ) : (
+                    <span className="bk-lt-digit" key={`${i}-${ch}`}>
+                      {ch}
+                    </span>
+                  ),
+                )}
+              </span>
+              <span className="bk-sr">{reading.time}</span>
               {reading.period ? <span className="bk-lt-period">{reading.period}</span> : null}
             </time>
           ) : (

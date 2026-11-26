@@ -6,7 +6,7 @@ export const meta: ExhibitMeta = {
   name: "Open For Work",
   component: "OpenForWork",
   wing: "East",
-  summary: "A door sign that says whether you are taking work.",
+  summary: "Shows whether you are open for work.",
   object: "A door sign hanging on a string from a brass nail.",
   moment: "Click it and it turns over in 3D, then swings on its string and settles.",
   how: "The open prop decides which side faces out. Visitors can turn it over to read the back, which changes nothing for the next visitor. With an href, a small link sits under the sign while it says open.",
