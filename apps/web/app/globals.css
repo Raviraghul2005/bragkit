@@ -2,12 +2,14 @@
 
 /* next/font serves the families under generated names; point the font tokens at them. */
 :root {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
   /* bragkit loads no fonts; give it the site's. */
   --bk-font-sans: var(--font-sans);
-  --bk-font-serif: var(--font-serif);
+  --bk-font-display: var(--font-display);
+  --bk-display-stretch: var(--display-stretch);
+  --bk-display-weight: var(--display-weight);
   --bk-font-mono: var(--font-mono);
   /* The after-hours room is always dark, whatever the theme. */
   --night: #09090b;
@@ -99,11 +101,11 @@ select:focus-visible {
 .h1 em,
 .h2 em,
 .t-h em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  font-size: 1.07em;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-style: normal;
+  font-weight: var(--display-weight);
+  letter-spacing: -0.055em;
 }
 
 .lede {
@@ -115,9 +117,9 @@ select:focus-visible {
 }
 
 .serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
 }
 
 .small {
@@ -754,8 +756,9 @@ select:focus-visible {
 }
 
 .mq-item span {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
   font-size: clamp(32px, 4vw, 52px);
   line-height: 1;
   white-space: nowrap;
@@ -881,9 +884,9 @@ select:focus-visible {
 
 .case h3 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
   font-size: clamp(36px, 3.4vw, 48px);
   line-height: 1;
   letter-spacing: -0.01em;
@@ -1037,9 +1040,9 @@ select:focus-visible {
 }
 
 .soon b {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
   font-size: 26px;
   line-height: 28px;
 }
@@ -1345,8 +1348,9 @@ select:focus-visible {
   align-items: flex-end;
   height: 46px;
   border-bottom: 1px solid #d4d4d8;
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
   font-size: 24px;
   color: #71717b;
 }
@@ -1710,9 +1714,9 @@ select:focus-visible {
 
 .docs-widget h2 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
   font-size: clamp(40px, 4vw, 56px);
   line-height: 1;
 }

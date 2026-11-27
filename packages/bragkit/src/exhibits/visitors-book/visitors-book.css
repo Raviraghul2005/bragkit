@@ -27,7 +27,7 @@
 .bk-vb-entry[data-fresh] > .bk-vb-date { animation-delay: 1200ms; animation-duration: 400ms; }
 @keyframes bk-vb-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-.bk-vb-empty { position: absolute; left: 0; width: 50%; top: 42%; padding: 0 0.8em; font-family: var(--bk-font-serif); font-size: 1.1em; font-style: italic; line-height: 1.15; text-align: center; color: var(--bk-on-case-soft); }
+.bk-vb-empty { position: absolute; left: 0; width: 50%; top: 42%; padding: 0 0.8em; font-family: var(--bk-font-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.1em; line-height: 1.15; text-align: center; color: var(--bk-on-case-soft); }
 .bk-vb-ribbon { position: absolute; z-index: 2; left: calc(50% + 0.28em); top: 0.1em; bottom: -0.75em; width: 0.42em; background: linear-gradient(90deg, var(--bk-a), color-mix(in srgb, var(--bk-a) 78%, #000)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.3em), 0 100%); box-shadow: 1px 0 1px rgba(0, 0, 0, 0.2); }
 .bk-visitors-book[data-tone="plain"] .bk-vb-ribbon { background: linear-gradient(90deg, var(--bk-rose-deep), #a82c5c); }
 

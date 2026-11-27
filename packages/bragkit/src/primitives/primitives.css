@@ -5,7 +5,7 @@
 
 /* Placard: the museum label. */
 .bk-placard { display: inline-grid; gap: 0.3em; min-width: 9em; max-width: 19em; padding: 0.8em 1em 0.9em; border: 1px solid var(--bk-hairline); border-radius: var(--bk-radius-placard); background: linear-gradient(var(--bk-plinth), var(--bk-plinth-shade)); box-shadow: var(--bk-shadow-placard); }
-.bk-placard-title { font-family: var(--bk-font-serif); font-size: 1.375em; font-style: italic; line-height: 1.1; color: var(--bk-ink); }
+.bk-placard-title { font-family: var(--bk-font-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.375em; line-height: 1.1; color: var(--bk-ink); }
 .bk-placard-medium { font-size: 0.75em; line-height: 1.35; color: var(--bk-ink-soft); }
 .bk-placard-note { margin-top: 0.25em; font-size: 0.8125em; line-height: 1.4; color: var(--bk-ink-soft); }
 

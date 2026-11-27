@@ -1,13 +1,15 @@
 /* Bragkit Vitrine — design tokens. Source of truth for colour, type, space, radius, shadow and motion. */
-/* Fonts: load Geist (300..700), Geist Mono (400..500) and Instrument Serif (italic) — next/font/google or a Google Fonts link. */
+/* Fonts: load Archivo (variable: weight 100..900 and width 62..125) and IBM Plex Mono (400, 500) — next/font/google or a Google Fonts link. */
 
 :root {
   color-scheme: light;
 
   /* type */
-  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif; /* italic only: exhibit titles and the one accent word in a headline */
-  --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif; /* set wide and upright: titles and the one accent word in a headline */
+  --display-stretch: 125%;
+  --display-weight: 500;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
   /* colour + shadow (light: "Gallery") */
   --wall: #ffffff; /* Page background: the bright gallery wall. Every page and room sits on wall. */

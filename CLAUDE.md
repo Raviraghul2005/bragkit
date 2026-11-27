@@ -63,15 +63,18 @@ Six signatures make a screen look like Bragkit. Use them; do not invent new ones
 1. **Picture rail and hanging frames.** In the hero a thin brass rail runs across the page and the widgets hang from it on wires, swaying a little (see `.rail`, `.hang`, `.wire`, `.frame`).
 2. **Candy cases.** Feature blocks are soft gradient cards (lighter at the top, richer at the bottom) with a shadow tinted in their own colour: apricot, lilac, mint, rose, and one cobalt case per page for the developer pitch.
 3. **Brass.** The install command sits on an engraved brass plate with two screws. Star counts are small brass medals. The final call to action is a golden ticket. Brass is used nowhere else.
-4. **Italic titles.** Component titles are set in italic serif, and component cards carry a small numbered label inside the package. The copy is plain and short (see Voice).
+4. **Wide titles.** Component titles and the accent word in a headline are set in Archivo's expanded cut, upright. Component cards carry a small numbered label inside the package. The copy is plain and short (see Voice).
 5. **Glint.** A magpie who collects shiny things. He appears a few times per page, always doing something that fits the spot (headphones by the music widget, sunglasses on the ticket, asleep in the footer).
 6. **Blue glow.** The footer is the only coloured page area: a blue glow rises out of the white page, with brand, links, the Glint stickers and a giant white wordmark. No big headline (the golden ticket is the call to action). No black. The nav Star button is brass with a dark medal for the count.
 
 ## Type
 
-- `--font-sans` (Geist): everything by default. Headlines are large, weight 450, tight tracking (-0.045em to -0.055em), normal width. Never bold a headline, never condense it.
-- `--font-serif` (Instrument Serif, italic only): exhibit titles, and exactly one accent word or phrase per headline ("Show off, *tastefully.*").
-- `--font-mono` (Geist Mono): numbers, code, the install command, and small uppercase labels with letter-spacing 0.06em.
+Fonts since 27 Nov 2026 (owner's choice): Archivo and IBM Plex Mono, both free (SIL Open Font License) on Google Fonts. No italics anywhere except the handwriting in Signature, Postcard, Polaroid Stack and the guestbook names (`--bk-font-script`).
+
+- `--font-sans` (Archivo, normal width): everything by default. Headlines are large, weight 450, tight tracking (-0.045em to -0.055em). Never bold a headline, never condense it.
+- `--font-display` (Archivo, expanded: `--display-stretch` 125%, `--display-weight` 500, upright): component titles, and exactly one accent word or phrase per headline ("Show off, **tastefully.**"), tracked to -0.055em. Long text in tight spots (handles, book spines) uses the display font at normal width instead.
+- `--font-mono` (IBM Plex Mono): numbers, code, the install command, and small uppercase labels with letter-spacing 0.06em.
+- In the package the same roles are `--bk-font-sans`, `--bk-font-display` (with `--bk-display-stretch` and `--bk-display-weight`) and `--bk-font-mono`.
 - Body text is `--ink-soft`, 17–21px, at most about 34em wide.
 
 ## Colour

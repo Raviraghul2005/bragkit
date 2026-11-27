@@ -33,7 +33,7 @@ import { NowPlaying, StatusCard } from "bragkit"
 <StatusCard title="A CLI that names your variables" note="Week 3 · on time" progress={62} />
 ```
 
-Every exhibit works from props alone and renders on the server. Bragkit loads no fonts: it looks best with Geist, Geist Mono and Instrument Serif, and falls back to system fonts.
+Every exhibit works from props alone and renders on the server. Bragkit loads no fonts: it looks best with Archivo (with its width axis) and IBM Plex Mono, and falls back to system fonts.
 
 To ship only one exhibit, import it by name: `import { NowPlaying } from "bragkit/now-playing"`. Its styles are at `bragkit/css/now-playing.css`, with the shared part in `bragkit/css/base.css`.
 

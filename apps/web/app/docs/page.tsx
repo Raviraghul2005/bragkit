@@ -23,7 +23,8 @@ import { NowPlaying } from "bragkit"
 const theming = `/* Every colour, font and curve is a --bk- variable. Change them for the whole page... */
 :root {
   --bk-font-sans: "Inter", sans-serif;
-  --bk-font-serif: "Playfair Display", serif;
+  --bk-font-display: "Space Grotesk", sans-serif;
+  --bk-display-stretch: 100%; /* titles at normal width */
   --bk-lilac: #b9a2ff;
 }
 

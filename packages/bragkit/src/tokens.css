@@ -83,10 +83,13 @@
 
 /* The objects: materials do not change with the room. */
 :root {
-  /* type: bragkit loads no fonts. Load Geist, Geist Mono and Instrument Serif, or point these at your own. */
-  --bk-font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --bk-font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --bk-font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* type: bragkit loads no fonts. Load Archivo (variable, with its width axis) and IBM Plex Mono,
+     or point these at your own. Titles use the display font, set wide: --bk-display-stretch. */
+  --bk-font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bk-font-display: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bk-display-stretch: 125%;
+  --bk-display-weight: 500;
+  --bk-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --bk-font-script: "Snell Roundhand", "Segoe Script", "Apple Chancery", "Lucida Handwriting", "Brush Script MT", cursive;
 
   /* brass: plates, medals, nails, trophies. Nowhere else. */
