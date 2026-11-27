@@ -16,20 +16,22 @@ export default function Exhibits() {
     <>
       <Nav home="/" />
       <main className="wrap gw">
-        <header className="gw-head">
-          <span className="mono">{registry.length} components</span>
+        <header className="ix-head">
+          <span className="mono">Components</span>
           <h1 className="h2">
             All <em>components.</em>
           </h1>
-          <p className="lede">
-            Everything here is live. Open a component to change its props and copy the code. The data in the demos
-            is made up.
-          </p>
-          <div className="cta-row gw-cta">
-            <CopyPlate />
-            <a className="btn btn-p" href="/docs">
-              Read the docs
-            </a>
+          <div className="ix-head-row">
+            <p className="lede">
+              Everything here is live: hover and click to try it. Open one to change its props and copy the code. The
+              data in the demos is made up.
+            </p>
+            <div className="cta-row ix-cta">
+              <CopyPlate />
+              <a className="btn btn-p" href="/docs">
+                Read the docs
+              </a>
+            </div>
           </div>
         </header>
         <GalleryWall />

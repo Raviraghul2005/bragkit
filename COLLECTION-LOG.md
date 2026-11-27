@@ -64,7 +64,7 @@ Scores are for the eight questions in the quality bar, in order (screenshot-wort
 | 014 | Polaroid Stack | done | 4.5 4.5 4 4.5 4 4.5 5 4.5 | 0.9 KB | 1.2 KB | Built in the second pass. Four abstract prints drawn in CSS stand in for photos, so the demo uses no real pictures. |
 | 015 | Calling Cards | done (one redesign round) | 4 4.5 4.5 4.5 4 5 5 4.5 | 0.5 KB | 0.8 KB | At rest the top card now sits straight. Words, not logos. Server component. |
 | 016 | Signature | done | 4 4.5 4.5 4.5 4 4.5 5 4.5 | 1.0 KB | 0.8 KB | Name mode uses a script face from the visitor's device, so it varies by system. `path` mode is exact. |
-| 017 | Postcard | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 | 0.8 KB | 1.3 KB | Picture and stamp drawn in CSS. The hidden side is out of the tab order. |
+| 017 | Postcard | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 | 0.8 KB | 1.3 KB | Picture and stamp drawn in CSS. The hidden side is out of the tab order. The message is set in the sans at 0.8125em (the wide display cut overflowed the card) and stops at five lines, clear of the turn button. |
 | 018 | Desk Setup | done | 4 4 4.5 4 4 5 5 4.5 | 1.4 KB | 0.8 KB | Built in the second pass. Ten line drawings. The plainest of the set: line art, not a lit object. Server component. |
 | 019 | Visitors' Book | done (one redesign round) | 4.5 4.5 4.5 4.5 4 4.5 4.5 4.5 | 1.6 KB | 1.8 KB | Stores nothing; `onSign` hands over each entry. On the site signing is a demo and nothing is saved. The page turn now lifts the written page itself, with the next page on its back, instead of a blank sheet over pages that had already changed. |
 | 020 | Head Count | done | 4.5 5 4.5 4.5 4.5 5 5 5 | 1.0 KB | 0.8 KB | Counts nothing itself; you pass the number. |

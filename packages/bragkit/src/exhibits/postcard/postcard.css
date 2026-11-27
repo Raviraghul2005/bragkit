@@ -24,7 +24,10 @@
 
 /* The back: the message on the left, the stamp and the address lines on the right. */
 .bk-pc-back { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0.9em; padding: 1em 1em 0.9em; transform: rotateY(180deg); }
-.bk-pc-msg { display: grid; align-content: start; gap: 0.6em; padding-right: 0.9em; border-right: 1px solid rgba(9, 9, 11, 0.16); font-family: var(--bk-font-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.02em; line-height: 1.22; }
+/* The message is written at normal width and a size that fits the left half. It stops above the
+   turn-over button, and a long message is cut at five lines rather than running off the card. */
+.bk-pc-msg { display: grid; align-content: start; gap: 0.6em; min-height: 0; padding: 0 0.9em 2em 0; border-right: 1px solid rgba(9, 9, 11, 0.16); font-family: var(--bk-font-sans); font-size: 0.8125em; font-weight: 450; line-height: 1.35; letter-spacing: -0.01em; }
+.bk-pc-msg > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
 .bk-pc-from { justify-self: end; font-family: var(--bk-font-script); font-size: 0.95em; color: var(--bk-cobalt-deep); }
 .bk-pc-side { position: relative; display: grid; align-content: end; gap: 0.2em; }
 /* The stamp: a dotted border in the paper's own colour makes the perforated edge. */

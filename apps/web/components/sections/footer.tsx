@@ -64,11 +64,22 @@ export function Footer() {
                 <Wordmark size={30} />
               </a>
               <p>Interactive React components for your portfolio. Free and open source.</p>
-              <a className="foot-icon" href={site.repo} aria-label="bragkit on GitHub">
-                <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor" aria-hidden="true">
-                  <path d={github.path} />
-                </svg>
-              </a>
+              <div className="foot-actions">
+                <a className="foot-icon" href={site.repo} aria-label="bragkit on GitHub">
+                  <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor" aria-hidden="true">
+                    <path d={github.path} />
+                  </svg>
+                </a>
+                <a className="to-top" href="#top">
+                  Back to top
+                  <Arrow up />
+                </a>
+              </div>
+              <p className="foot-fine">
+                © 2026 Bragkit · MIT licence
+                <br />
+                Made by {site.curator}
+              </p>
             </div>
 
             {columns.map((col) => (
@@ -110,19 +121,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="giant-wrap" aria-hidden="true">
-          <div className="floor">
-            <Wordmark className="giant" />
-          </div>
-        </div>
-
         <div className="wrap">
-          <div className="foot-base">
-            <span>© 2026 Bragkit · MIT licence · Made by {site.curator}</span>
-            <a className="to-top" href="#top">
-              Back to top
-              <Arrow up />
-            </a>
+          <div className="giant-wrap" aria-hidden="true">
+            <Wordmark className="giant" />
           </div>
         </div>
       </Torch>

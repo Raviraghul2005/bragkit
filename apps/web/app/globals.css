@@ -1121,6 +1121,18 @@ select:focus-visible {
   color: var(--ink);
 }
 
+/* The way on to all components: centred under the highlights, with room above it. */
+.browse {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+/* The button already closes the components section, so the next one starts closer. */
+#collection + .sec {
+  padding-top: clamp(56px, 6vw, 88px);
+}
+
 .browser {
   border-radius: 24px;
   background: var(--plinth);
@@ -1502,8 +1514,8 @@ select:focus-visible {
   isolation: isolate;
   color: #ffffff;
   /* Room above, so the golden ticket and its shadow finish before the glow begins. */
-  margin-top: clamp(72px, 9vw, 128px);
-  padding-top: clamp(104px, 12vw, 176px);
+  margin-top: clamp(64px, 8vw, 112px);
+  padding-top: clamp(80px, 9vw, 136px);
   background:
     radial-gradient(ellipse 90% 55% at 50% 112%, rgba(90, 200, 255, 0.8), transparent 70%),
     linear-gradient(180deg, var(--wall) 0%, #e6f0ff 8%, #8cb8ff 22%, #2d76ff 42%, #1259ff 68%, #1a7dff 100%);
@@ -1529,10 +1541,11 @@ select:focus-visible {
   outline-color: #ffffff;
 }
 
+/* Brand on the left, the link columns packed to the right of it. */
 .foot-top {
   display: grid;
-  grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr)) 1.3fr;
-  gap: var(--space-8) var(--space-12);
+  grid-template-columns: minmax(0, 1fr) repeat(3, auto) auto;
+  gap: var(--space-8) clamp(32px, 4.5vw, 72px);
   align-items: start;
 }
 
@@ -1555,6 +1568,18 @@ select:focus-visible {
   align-items: center;
   gap: var(--space-2);
   color: #ffffff;
+}
+
+.foot-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.foot-brand .foot-fine {
+  max-width: none;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .foot-icon {
@@ -1594,9 +1619,7 @@ select:focus-visible {
 }
 
 .foot-col a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   padding: 6px 0;
   font-size: 15px;
   line-height: 20px;
@@ -1604,7 +1627,10 @@ select:focus-visible {
   transition: transform var(--dur-lift) var(--ease-lift);
 }
 
+/* The arrow stays beside the last word when a long label wraps. */
 .foot-col a svg {
+  margin-left: 6px;
+  vertical-align: -1px;
   opacity: 0.7;
 }
 
@@ -1630,49 +1656,30 @@ select:focus-visible {
   gap: var(--space-1);
 }
 
-/* The wordmark, large and cropped at the floor. The pointer lights its letters. */
+/* The wordmark runs the full width of the page, whole: the pearl and the tail of the g both
+   show. 100cqi is the row's width; the word is about 2.78em wide. */
 .giant-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: clamp(20px, 3vw, 40px);
-  font-size: clamp(80px, 19vw, 280px);
-  line-height: 1;
-}
-
-.floor {
-  overflow: hidden;
-  margin-bottom: -0.1em;
+  container-type: inline-size;
+  margin-top: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(12px, 2vw, 28px);
 }
 
 .giant {
   --mx: -999px;
   --my: -999px;
-  font-size: 1em;
+  display: flex;
+  font-size: 36cqi;
   font-weight: 600;
   letter-spacing: -0.06em;
-  line-height: 0.86;
-  padding-bottom: 0.24em;
+  line-height: 1;
+  /* The text is painted with its background, so the box must reach below the g. */
+  padding-bottom: 0.04em;
   background:
     radial-gradient(circle 0.9em at var(--mx) var(--my), #ffffff 0%, #ffffff 35%, transparent 75%),
     linear-gradient(180deg, #f2f6ff 5%, #b7ccff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.foot-base {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-6);
-  padding: 20px 0 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
-  font-size: 14px;
-  line-height: 20px;
-  color: rgba(255, 255, 255, 0.88);
 }
 
 .to-top {
@@ -1886,10 +1893,23 @@ select:focus-visible {
     padding: var(--space-4);
   }
 
+}
 
-  .foot-base {
-    flex-direction: column;
-    align-items: flex-start;
+/* Narrow screens: brand and stickers across the top and bottom, links in three columns. */
+@media (max-width: 960px) {
+  .foot-top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+  .foot-brand,
+  .foot-gift {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .foot-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

@@ -406,54 +406,82 @@
   }
 }
 
-/* ---------- the gallery wall ---------- */
+/* ---------- all components: an even grid of live previews ---------- */
 .gw {
   padding-bottom: var(--space-24);
 }
 
-.gw-head {
+/* The title gets the full width, so the wide word never runs into anything; the description and
+   the install buttons share the row under it. */
+.ix-head {
   display: grid;
   justify-items: start;
-  gap: var(--space-6);
-  padding: clamp(56px, 7vw, 104px) 0 var(--space-12);
+  gap: var(--space-4);
+  padding: clamp(48px, 6vw, 88px) 0 clamp(32px, 4vw, 48px);
 }
 
-.gw-cta {
+.ix-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6) var(--space-12);
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.ix-head-row .lede {
+  max-width: 34em;
+  margin: 0;
+}
+
+.ix-cta {
   justify-content: flex-start;
 }
 
-.gw-filter {
+/* The filter bar: categories on the left, search on the right, in one frosted strip that stays
+   under the nav while you scroll. */
+.ix-bar {
+  position: sticky;
+  top: 90px;
+  z-index: 10;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-3) 0;
+  gap: var(--space-3);
+  padding: 6px;
+  border-radius: 18px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: var(--shadow-placard);
 }
 
 .gw-seg {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 2px;
-  padding: 4px;
-  border-radius: 14px;
-  border: 1px solid var(--hairline);
-  background: var(--glass);
-  backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-placard);
 }
 
 .gw-seg button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
+  height: 40px;
   padding: 0 14px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   background: none;
   font: 500 15px/1 var(--font-sans);
   color: var(--ink-soft);
+  white-space: nowrap;
   cursor: pointer;
+  transition: background var(--dur-press), color var(--dur-press);
+}
+
+.gw-seg button:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
 }
 
 .gw-seg button span {
@@ -476,113 +504,235 @@
   transform: translateY(1px);
 }
 
-.gw-about {
-  flex: 1;
-}
-
-/* Glint stands on the end of the filter row, looking along it. */
-.gw-glint {
-  margin: -30px 0 -14px;
-  transform: scaleX(-1);
-}
-
-/* Not a grid: columns of different heights, like a salon hang. */
-.gw-wall {
-  columns: 3;
-  column-gap: var(--space-8);
-  margin-top: var(--space-12);
-}
-
-.gw-tile {
-  break-inside: avoid;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  gap: var(--space-12);
-  margin: 0 0 var(--space-16);
-  padding: var(--space-12) var(--space-4) 0;
-}
-
-.gw-tile:nth-child(3n + 2) {
-  padding-top: var(--space-24);
-}
-
-.gw-tile:nth-child(4n + 3) {
-  padding-top: var(--space-16);
-}
-
-.gw-stand {
+.ix-search {
   position: relative;
   display: flex;
-  justify-content: center;
-  max-width: 100%;
-}
-
-.gw-stand::after {
-  content: "";
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: -30px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(9, 9, 11, 0.16), transparent);
-  pointer-events: none;
-}
-
-/* The placard under each exhibit. */
-.gw-card,
-.gw-open {
-  display: grid;
-  gap: 6px;
-  width: min(100%, 300px);
-  padding: 14px 16px 16px;
-  border-radius: var(--radius-placard);
+  align-items: center;
+  gap: 8px;
+  width: min(300px, 100%);
+  height: 40px;
+  margin-left: auto;
+  padding: 0 8px 0 12px;
+  border-radius: 12px;
   border: 1px solid var(--hairline);
-  background: linear-gradient(var(--plinth), var(--plinth-shade));
-  box-shadow: var(--shadow-placard);
-  transition: transform var(--dur-lift) var(--ease-lift);
+  background: var(--plinth);
+  color: var(--ink-soft);
+  cursor: text;
+  transition: border-color var(--dur-press), box-shadow var(--dur-press);
 }
 
-.gw-card:hover,
-.gw-open:hover {
-  transform: translateY(-6px);
+.ix-search:focus-within {
+  border-color: var(--ink-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
-.gw-card b,
-.gw-open b {
-  font-family: var(--font-display);
-  font-stretch: var(--display-stretch);
-  font-weight: var(--display-weight);
-  font-size: 28px;
-  line-height: 1.05;
+.ix-search svg {
+  flex: none;
 }
 
-.gw-card small,
-.gw-open small {
-  font-size: 15px;
-  line-height: 1.4;
+.ix-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  font: 400 15px/1 var(--font-sans);
+  color: var(--ink);
+  outline: none;
+}
+
+.ix-search input::placeholder {
   color: var(--ink-soft);
 }
 
-.gw-go {
+.ix-search kbd {
+  flex: none;
+  min-width: 22px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  font: 500 11px/1 var(--font-mono);
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.ix-search input:not(:placeholder-shown) + kbd {
+  display: none;
+}
+
+/* Room between the filter bar and the first row of tiles. */
+.ix-bar + .sr-only + .ix-grid,
+.ix-bar + .sr-only + .ix-empty {
+  margin-top: var(--space-8);
+}
+
+/* Three across, all the same height. Wide components take two columns. */
+.ix-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: var(--space-8) var(--space-6);
+}
+
+.ix-card {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ix-wide {
+  grid-column: span 2;
+}
+
+/* The preview: a pale plinth lit from above, the component in the middle of it. */
+.ix-stage {
+  position: relative;
+  display: grid;
+  /* One column no wider than the stage, so wide components shrink to it instead of spilling. */
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  height: 400px;
+  padding: 40px 28px;
+  overflow: hidden;
+  border-radius: var(--radius-widget);
+  border: 1px solid var(--hairline);
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 0%, var(--wall), transparent 72%),
+    var(--wall-alt);
+  transition: border-color var(--dur-lift) var(--ease-lift);
+}
+
+.ix-card:hover .ix-stage {
+  border-color: color-mix(in srgb, var(--ink) 18%, var(--hairline));
+}
+
+.ix-fit {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  /* A component that is too tall overflows the stage, which pins it to the top; scaled from the
+     top it then fills the stage exactly, so it still sits in the middle. */
+  transform: scale(var(--fit, 1));
+  transform-origin: 50% 0;
+}
+
+/* "Open" sits in the top corner of the preview and shows on hover. */
+.ix-open {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-placard);
   font-size: 14px;
   font-weight: 500;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--dur-press), transform var(--dur-lift) var(--ease-lift);
 }
 
-.gw-open {
-  justify-items: start;
-  margin-top: var(--space-16);
-  padding: var(--space-6);
+.ix-card:hover .ix-open,
+.ix-card:focus-within .ix-open {
+  opacity: 1;
+  transform: none;
+}
+
+/* The caption: a name and a category, one quiet line under the preview. */
+.ix-cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 4px;
+}
+
+.ix-cap h2 {
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.ix-cap h2 a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--dur-press);
+}
+
+.ix-card:hover .ix-cap h2 a,
+.ix-cap h2 a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.ix-cap .mono {
+  flex: none;
+}
+
+.ix-cap h2 svg {
+  margin-left: 6px;
+  vertical-align: -2px;
+  opacity: 0.45;
+  transition: opacity var(--dur-press), transform var(--dur-lift) var(--ease-lift);
+}
+
+.ix-card:hover .ix-cap h2 svg,
+.ix-cap h2 a:focus-visible svg {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+/* The last tile asks for the next component. */
+.ix-suggest .ix-stage {
+  gap: var(--space-4);
+  align-content: center;
   border-style: dashed;
   border-color: var(--ink-faint);
-  border-radius: var(--radius-widget);
   background: none;
-  box-shadow: none;
+}
+
+.ix-suggest .ix-stage p {
+  max-width: 16em;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.ix-suggest .ix-cap h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ix-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-24) 0;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.ix-empty p {
+  margin: 0;
+  font-size: 17px;
 }
 
 /* ---------- the contact sheet ---------- */
@@ -633,24 +783,62 @@
 }
 
 @media (max-width: 1100px) {
-  .gw-wall {
-    columns: 2;
+  .ix-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* Phones: one column, the bar scrolls with the page and its categories scroll sideways. */
 @media (max-width: 720px) {
-  .gw-wall {
-    columns: 1;
+  .ix-bar {
+    position: static;
+    flex-wrap: wrap;
   }
 
-  .gw-tile,
-  .gw-tile:nth-child(n) {
-    padding: var(--space-8) 0 0;
+  .gw-seg {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .gw-about,
-  .gw-glint {
+  .ix-search {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .ix-search kbd {
     display: none;
+  }
+
+  .ix-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ix-wide {
+    grid-column: auto;
+  }
+
+  .ix-stage {
+    height: 360px;
+    padding: 32px 16px;
+  }
+
+  /* Wide components stack up on a phone, so their tile is taller. */
+  .ix-wide .ix-stage {
+    height: 540px;
+  }
+}
+
+/* Touch screens have no hover: the floating Open button would sit on top of the component, so
+   the name below (with its arrow) is the way in. */
+@media (hover: none) {
+  .ix-open {
+    display: none;
+  }
+
+  .ix-cap h2 svg {
+    opacity: 0.8;
   }
 }
 
@@ -685,7 +873,7 @@
 
 /* On the narrowest phones the exhibits are drawn a little smaller, so each still fits its room. */
 @media (max-width: 400px) {
-  .gw-stand,
+  .ix-stage,
   .xp-object {
     --bk-scale: 0.86;
   }
@@ -697,8 +885,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gw-card:hover,
-  .gw-open:hover,
+  .ix-open,
   .xp-walk a:hover,
   .xp-tone:hover,
   .xp-back:hover {

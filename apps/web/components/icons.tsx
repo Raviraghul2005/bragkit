@@ -24,3 +24,12 @@ export function Check() {
     </svg>
   );
 }
+
+export function Search() {
+  return (
+    <svg width={16} height={16} {...base}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
