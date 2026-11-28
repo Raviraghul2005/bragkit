@@ -33,7 +33,7 @@ export function StarButton() {
       <svg className="gh-mark" viewBox="0 0 24 24" width={18} height={18} fill="currentColor" aria-hidden="true">
         <path d={github.path} />
       </svg>
-      Star
+      <span className="star-word">Star</span>
       {stars !== null ? (
         <span className="medal">
           <span className="sr-only">on GitHub, </span>

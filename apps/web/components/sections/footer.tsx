@@ -14,6 +14,7 @@ const columns: { title: string; links: FootLink[] }[] = [
       { label: "Local Time", href: "/exhibits#local-time" },
       { label: "Status Card", href: "/exhibits#status-card" },
       { label: "Tech Stack Keyboard", href: "/exhibits/tech-stack" },
+      { label: "All components", href: "/exhibits" },
     ],
   },
   {
@@ -59,10 +60,21 @@ export function Footer() {
         <div className="wrap">
           <div className="foot-top">
             <div className="foot-brand">
-              <a href="#top" className="foot-logo" aria-label="bragkit, back to the top">
-                <Glint pose="pearl" size={44} sticker />
-                <Wordmark size={30} />
-              </a>
+              <div className="foot-brand-top">
+                <a href="#top" className="foot-logo" aria-label="bragkit, back to the top">
+                  <Glint pose="pearl" size={44} sticker />
+                  <Wordmark size={30} />
+                </a>
+                {/* On phones the stickers sit beside the logo instead of in a row of their own. */}
+                <div className="stickers stickers-sm" aria-hidden="true">
+                  <div style={{ transform: "rotate(6deg) translateY(-4px)" }}>
+                    <Glint pose="headphones" size={44} sticker />
+                  </div>
+                  <div style={{ transform: "rotate(-4deg)" }}>
+                    <Glint pose="shades" size={44} sticker />
+                  </div>
+                </div>
+              </div>
               <p>Interactive React components for your portfolio. Free and open source.</p>
               <div className="foot-actions">
                 <a className="foot-icon" href={site.repo} aria-label="bragkit on GitHub">
@@ -72,7 +84,9 @@ export function Footer() {
                 </a>
                 <a className="to-top" href="#top">
                   Back to top
-                  <Arrow up />
+                  <span className="to-top-chip">
+                    <Arrow up />
+                  </span>
                 </a>
               </div>
               <p className="foot-fine">
@@ -83,19 +97,25 @@ export function Footer() {
             </div>
 
             {columns.map((col) => (
-              <nav key={col.title} className="foot-col" aria-label={col.title}>
+              <nav key={col.title} className="foot-col" data-col={col.title.toLowerCase()} aria-label={col.title}>
                 <span className="foot-label">{col.title}</span>
                 <ul>
                   {col.links.map((l) => (
                     <li key={l.label}>
                       <a href={l.href}>
-                        {l.label}
                         {l.external ? (
                           <>
-                            <Arrow />
+                            {/* The arrow stays with the last word when the label wraps. */}
+                            {l.label.split(" ").slice(0, -1).join(" ")}{" "}
+                            <span className="nowrap">
+                              {l.label.split(" ").slice(-1)[0]}
+                              <Arrow />
+                            </span>
                             <span className="sr-only"> (opens GitHub)</span>
                           </>
-                        ) : null}
+                        ) : (
+                          l.label
+                        )}
                       </a>
                     </li>
                   ))}
@@ -103,10 +123,9 @@ export function Footer() {
               </nav>
             ))}
 
-            <div className="foot-gift">
-              <span className="foot-label">Stickers</span>
-              <div className="serif foot-gift-title">Glint stickers, coming soon.</div>
-              <div className="stickers" aria-hidden="true">
+            {/* Glint in three poses, as stickers on the glow. Decoration only. */}
+            <div className="foot-gift" aria-hidden="true">
+              <div className="stickers">
                 <div style={{ transform: "rotate(-9deg)" }}>
                   <Glint pose="pearl" size={64} sticker />
                 </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/sections/footer";
 import { Nav } from "@/components/sections/nav";
-import { codeFor, defaultText, registry, sharedProps, typeText } from "@/lib/exhibits";
+import { codeFor, defaultText, registry, sharedProps, typeText, wingLabel } from "@/lib/exhibits";
 import { site } from "@/lib/site";
 import "../exhibits/exhibits.css";
 
@@ -15,7 +15,7 @@ const setup = `${site.install}
 // once, anywhere (your root layout is a good place)
 import "bragkit/styles.css"
 
-// then hang an exhibit
+// then add a component
 import { NowPlaying } from "bragkit"
 
 <NowPlaying track="Baby" artist="Justin Bieber" progress={0.62} />`;
@@ -74,6 +74,17 @@ export default function Docs() {
           <pre className="code-light">{setup}</pre>
         </div>
 
+        <nav className="docs-jump" aria-label="On this page">
+          <a href="#theming">Theming</a>
+          <a href="#primitives">Primitives</a>
+          {registry.map((meta) => (
+            <a key={meta.slug} href={`#${meta.slug}`}>
+              {meta.name}
+            </a>
+          ))}
+          <a href="#shared">Shared props</a>
+        </nav>
+
         <section className="docs-widget" id="theming">
           <div className="docs-copy">
             <span className="mono">Restyling</span>
@@ -116,7 +127,7 @@ export default function Docs() {
           <section className="docs-widget" key={meta.slug} id={meta.slug}>
             <div className="docs-copy">
               <span className="mono">
-                No. {meta.number} · {meta.wing} Wing
+                No. {meta.number} · {wingLabel(meta.wing)}
               </span>
               <h2>{meta.name}</h2>
               <p>

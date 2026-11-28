@@ -399,12 +399,7 @@
   justify-self: start;
 }
 
-@media (max-width: 720px) {
-  .props {
-    display: block;
-    overflow-x: auto;
-  }
-}
+
 
 /* ---------- all components: an even grid of live previews ---------- */
 .gw {
@@ -846,6 +841,15 @@
   .xp-room,
   .xp-notes {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .xp-notes {
+    margin-top: var(--space-12);
+    padding-top: var(--space-8);
+  }
+
+  .xp-walk {
+    margin-top: var(--space-12);
   }
 
   .xp-stage {

@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { CopyPlate } from "../copy-command";
 import { ExhibitView } from "../exhibit-view";
 import { Glint } from "../glint";
@@ -13,11 +13,13 @@ interface HangProps {
   to: number;
   dur: number;
   z: number;
+  /** The second copy that makes the phone rail loop: hidden from screen readers and the keyboard. */
+  copy?: boolean;
   children: ReactNode;
 }
 
 /** A frame hanging from the rail on a wire, swaying slowly. */
-function Hang({ side, inset, drop, from, to, dur, z, children }: HangProps) {
+function Hang({ side, inset, drop, from, to, dur, z, copy = false, children }: HangProps) {
   const style = {
     [side]: `max(${inset[0]}, calc(50% - ${inset[1]}px))`,
     zIndex: z,
@@ -27,7 +29,7 @@ function Hang({ side, inset, drop, from, to, dur, z, children }: HangProps) {
     "--dur": `${dur}s`,
   } as CSSProperties;
   return (
-    <div className="hang" style={style}>
+    <div className={copy ? "hang hang-copy" : "hang"} style={style} aria-hidden={copy || undefined} inert={copy}>
       <i className="wire" aria-hidden="true" />
       <i className="nail" aria-hidden="true" />
       {children}
@@ -61,23 +63,31 @@ export function Hero() {
       </div>
 
       <div className="hangs">
-        <Hang side="left" inset={["2%", 650]} drop={84} from={-2.4} to={1} dur={6.5} z={2}>
-          <ExhibitView slug="now-playing" size="sm" />
-        </Hang>
-        <Hang side="left" inset={["4.5%", 618]} drop={452} from={1.6} to={-1.2} dur={8} z={1}>
-          <ExhibitView slug="postcard" size="sm" />
-        </Hang>
-        <Hang side="right" inset={["2%", 650]} drop={196} from={2} to={-1.4} dur={7.4} z={2}>
-          <div className="perched">
-            <ExhibitView slug="local-time" size="sm" />
-            <div className="bird" aria-hidden="true">
-              <Glint pose="pearl" size={108} sticker />
-            </div>
-          </div>
-        </Hang>
-        <Hang side="right" inset={["4.5%", 618]} drop={478} from={-1.8} to={1.4} dur={9} z={1}>
-          <ExhibitView slug="status-card" size="sm" />
-        </Hang>
+        {/* On phones the frames slide along the rail without end: the set is drawn twice and the
+            track moves by exactly one set, so the loop has no seam. The copy only shows there. */}
+        <div className="hangs-track">
+          {[false, true].map((copy) => (
+            <Fragment key={String(copy)}>
+              <Hang side="left" inset={["2%", 650]} drop={84} from={-2.4} to={1} dur={6.5} z={2} copy={copy}>
+                <ExhibitView slug="now-playing" size="sm" />
+              </Hang>
+              <Hang side="left" inset={["4.5%", 618]} drop={452} from={1.6} to={-1.2} dur={8} z={1} copy={copy}>
+                <ExhibitView slug="postcard" size="sm" />
+              </Hang>
+              <Hang side="right" inset={["2%", 650]} drop={196} from={2} to={-1.4} dur={7.4} z={2} copy={copy}>
+                <div className="perched">
+                  <ExhibitView slug="local-time" size="sm" />
+                  <div className="bird" aria-hidden="true">
+                    <Glint pose="pearl" size={108} sticker />
+                  </div>
+                </div>
+              </Hang>
+              <Hang side="right" inset={["4.5%", 618]} drop={478} from={-1.8} to={1.4} dur={9} z={1} copy={copy}>
+                <ExhibitView slug="status-card" size="sm" />
+              </Hang>
+            </Fragment>
+          ))}
+        </div>
       </div>
     </section>
   );

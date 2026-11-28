@@ -1,7 +1,15 @@
 import { Glint, Wordmark } from "../glint";
+import { NavMenu } from "../nav-menu";
 import { StarButton } from "../star-button";
+import { VisitorPill } from "../visitor-count";
 
 export function Nav({ home = "" }: { home?: string }) {
+  const links = [
+    { label: "Components", href: "/exhibits" },
+    { label: "Install", href: `${home}#developers` },
+    { label: "FAQ", href: `${home}#faq` },
+    { label: "Docs", href: "/docs" },
+  ];
   return (
     <div className="wrap nav-wrap">
       <header className="nav">
@@ -10,13 +18,16 @@ export function Nav({ home = "" }: { home?: string }) {
           <Wordmark size={25} />
         </a>
         <nav className="nav-links" aria-label="Main">
-          <a href="/exhibits">Components</a>
-          <a href={`${home}#developers`}>Install</a>
-          <a href={`${home}#faq`}>FAQ</a>
-          <a href="/docs">Docs</a>
+          {links.map((l) => (
+            <a key={l.label} href={l.href}>
+              {l.label}
+            </a>
+          ))}
         </nav>
         <div className="nav-end">
+          <VisitorPill />
           <StarButton />
+          <NavMenu links={links} />
         </div>
       </header>
     </div>
