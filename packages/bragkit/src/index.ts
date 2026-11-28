@@ -44,6 +44,8 @@ export { DeskSetup } from "./exhibits/desk-setup/DeskSetup";
 export type { DeskSetupProps, DeskItem, DeskKind } from "./exhibits/desk-setup/DeskSetup";
 export { PunchCard } from "./exhibits/punch-card/PunchCard";
 export type { PunchCardProps, PunchCardLabels } from "./exhibits/punch-card/PunchCard";
+export { AdmissionTicket } from "./exhibits/admission-ticket/AdmissionTicket";
+export type { AdmissionTicketProps, AdmissionTicketLabels } from "./exhibits/admission-ticket/AdmissionTicket";
 // @exhibits-end
 
 

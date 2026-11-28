@@ -45,7 +45,9 @@ const clientNames = Object.values(entries)
   .map((src) => src.split("/").pop().replace(/\.tsx$/, ""));
 const definesClient = (code) => clientNames.some((name) => code.includes(`function ${name}(`));
 let chunksMarked = 0;
-for (const file of readdirSync("dist").filter((f) => /^chunk-.*\.c?js$/.test(f))) {
+// The index normally only re-exports. Under `tsup --watch`, a component added after the watcher
+// started is not an entry yet, so its code lands in the index: mark it too in that case.
+for (const file of readdirSync("dist").filter((f) => /^(chunk-.*|index)\.c?js$/.test(f))) {
   const code = readFileSync(`dist/${file}`, "utf8");
   if (definesClient(code) || CLIENT_HOOKS.test(code)) {
     mark(`dist/${file}`);

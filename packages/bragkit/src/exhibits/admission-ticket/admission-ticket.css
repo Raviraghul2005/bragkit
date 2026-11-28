@@ -1,0 +1,61 @@
+/* No. 027 Admission Ticket: a paper ticket. Pull the stub and it tears off along the perforation. */
+.bk-admission-ticket { --bk-tk-r: 0.55em; --bk-tk-paper-top: var(--bk-paper); --bk-tk-paper: var(--bk-paper-shade); display: inline-block; width: 18em; color: var(--bk-on-case); }
+.bk-admission-ticket[data-tone="plain"] { --bk-a: var(--bk-accent, var(--bk-on-case)); }
+.bk-admission-ticket:not([data-tone="plain"]) { --bk-tk-paper-top: var(--bk-t-top); --bk-tk-paper: var(--bk-t); }
+.bk-admission-ticket[data-tone="cobalt"] { color: var(--bk-on-cobalt); }
+
+/* Two pieces of one card. Each casts its own shadow, so the stub can leave on its own. */
+.bk-tk-ticket { display: grid; grid-template-columns: minmax(0, 1fr) 5em; filter: drop-shadow(0 1px 1px rgba(22, 22, 20, 0.12)) drop-shadow(0 0.6em 0.7em var(--bk-t-shade)); }
+.bk-admission-ticket[data-tone="plain"] .bk-tk-ticket { filter: drop-shadow(0 1px 1px rgba(22, 22, 20, 0.14)) drop-shadow(0 0.55em 0.65em var(--bk-shade)); }
+
+.bk-tk-main,
+.bk-tk-stub { position: relative; min-height: 9em; background: linear-gradient(var(--bk-tk-paper-top), var(--bk-tk-paper)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85); }
+
+/* The notches at each end of the perforation. */
+.bk-tk-main {
+  display: grid; align-content: start; gap: 0.45em; padding: 0.95em 1.05em 0.9em 1.15em; border-radius: calc(var(--bk-radius) * 0.55) 0 0 calc(var(--bk-radius) * 0.55);
+  -webkit-mask: radial-gradient(circle at 100% 0, transparent var(--bk-tk-r), #000 calc(var(--bk-tk-r) + 0.5px)) top / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--bk-tk-r), #000 calc(var(--bk-tk-r) + 0.5px)) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle at 100% 0, transparent var(--bk-tk-r), #000 calc(var(--bk-tk-r) + 0.5px)) top / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--bk-tk-r), #000 calc(var(--bk-tk-r) + 0.5px)) bottom / 100% 51% no-repeat;
+}
+.bk-tk-main .bk-label { color: currentColor; opacity: 0.66; }
+.bk-tk-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.3em; line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+
+.bk-tk-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.2em 1.1em; margin: 0.35em 0 0; padding-top: 0.6em; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.bk-tk-facts dt { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
+.bk-tk-facts dd { margin: 0.2em 0 0; font-size: 0.75em; font-weight: 500; white-space: nowrap; }
+
+/* The stub. Its left edge is the perforation: a row of small holes. */
+.bk-tk-stub {
+  display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; padding: 0.9em 0.4em 0.85em; border-radius: 0 calc(var(--bk-radius) * 0.55) calc(var(--bk-radius) * 0.55) 0; color: inherit; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 22%, transparent) 0.075em, transparent 0.1em) 0 50% / 0.34em 0.5em repeat-y, linear-gradient(var(--bk-tk-paper-top), var(--bk-tk-paper));
+  -webkit-mask: radial-gradient(circle at 0 0, transparent var(--bk-tk-r), #000 calc(var(--bk-tk-r) + 0.5px)) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent var(--bk-tk-r), #000 calc(var(--bk-tk-r) + 0.5px)) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle at 0 0, transparent var(--bk-tk-r), #000 calc(var(--bk-tk-r) + 0.5px)) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent var(--bk-tk-r), #000 calc(var(--bk-tk-r) + 0.5px)) bottom / 100% 51% no-repeat;
+  transform-origin: 0 100%; transform: rotate(calc(var(--bk-tk-pull, 0) * 16deg)) translateX(calc(var(--bk-tk-pull, 0) * 0.7em)); transition: transform var(--bk-dur-lift) var(--bk-ease-lift);
+}
+.bk-tk-stub[data-drag] { cursor: grabbing; transition: none; }
+/* A hint that it comes off: on hover the stub starts to give. */
+.bk-admission-ticket:not([data-torn]) .bk-tk-stub:hover:not([data-drag]) { transform: rotate(2.5deg) translateX(0.1em); }
+.bk-tk-stub:focus-visible { outline-offset: -4px; }
+
+.bk-tk-admit { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; opacity: 0.72; }
+.bk-tk-seat { display: grid; justify-items: center; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.25em; line-height: 1; letter-spacing: -0.02em; color: var(--bk-a); }
+.bk-admission-ticket:not([data-tone="plain"]) .bk-tk-seat { color: inherit; }
+.bk-tk-seat small { margin-bottom: 0.3em; font-family: var(--bk-font-mono); font-stretch: normal; font-size: 0.42em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bk-on-case); opacity: 0.6; }
+.bk-admission-ticket[data-tone="cobalt"] .bk-tk-seat small { color: inherit; }
+.bk-tk-no { grid-row: 2; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.08em; opacity: 0.6; }
+.bk-tk-stub:has(.bk-tk-seat) .bk-tk-no { grid-row: 3; writing-mode: horizontal-tb; transform: none; }
+
+/* Torn: the stub is gone and the main ticket keeps the torn half-holes on its edge. */
+.bk-admission-ticket[data-torn] .bk-tk-stub { opacity: 0; visibility: hidden; cursor: default; }
+.bk-admission-ticket[data-torn] .bk-tk-stub[data-fell] { animation: bk-tk-fall 900ms cubic-bezier(0.5, 0, 0.75, 0.5); }
+@keyframes bk-tk-fall {
+  0% { visibility: visible; opacity: 1; transform: rotate(calc(var(--bk-tk-pull, 0) * 16deg)) translateX(calc(var(--bk-tk-pull, 0) * 0.7em)); }
+  20% { visibility: visible; opacity: 1; transform: rotate(calc(var(--bk-tk-pull, 0) * 16deg + 10deg)) translate(1em, -0.2em); }
+  85% { visibility: visible; opacity: 1; }
+  100% { visibility: visible; opacity: 0; transform: rotate(48deg) translate(4.5em, 4em); }
+}
+.bk-admission-ticket[data-torn] .bk-tk-main { background: radial-gradient(circle at 100% 50%, color-mix(in srgb, currentColor 16%, transparent) 0.07em, transparent 0.1em) 100% 50% / 0.2em 0.5em repeat-y, linear-gradient(var(--bk-tk-paper-top), var(--bk-tk-paper)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-admission-ticket:not([data-torn]) .bk-tk-stub:hover:not([data-drag]) { transform: none; }
+}
