@@ -2,7 +2,7 @@
 .bk-now-playing { display: grid; gap: 1em; width: 17.5em; }
 .bk-np-stage { position: relative; height: 11em; }
 
-.bk-np-sleeve { position: absolute; z-index: 2; left: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; width: 11em; height: 11em; padding: 0.7em 0.8em; overflow: hidden; border-radius: 0.3em; color: var(--bk-fg-soft);
+.bk-np-sleeve { position: absolute; z-index: 2; left: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; width: 11em; height: 11em; padding: 0.7em 0.8em; overflow: hidden; border-radius: calc(var(--bk-radius) * 0.4); color: var(--bk-fg-soft);
   background:
     radial-gradient(circle at 0 100%, var(--bk-a) 0 34%, transparent 34.4%),
     radial-gradient(circle at 0 100%, color-mix(in srgb, var(--bk-a) 58%, var(--bk-t)) 0 57%, transparent 57.4%),
@@ -35,7 +35,7 @@
 .bk-np-artist { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .bk-np-track { margin-top: 0.1em; padding-bottom: 0.06em; }
 a.bk-np-track:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-.bk-np-bar { height: 0.25em; margin-top: 0.55em; overflow: hidden; border-radius: 1em; background: color-mix(in srgb, var(--bk-ink) 12%, transparent); }
+.bk-np-bar { height: 0.25em; margin-top: 0.55em; overflow: hidden; border-radius: calc(var(--bk-radius) * 1.333); background: color-mix(in srgb, var(--bk-ink) 12%, transparent); }
 .bk-np-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--bk-ink); }
 
 .bk-np-eq { display: inline-flex; align-items: flex-end; gap: 0.18em; height: 0.9em; }

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/sections/footer";
 import { Nav } from "@/components/sections/nav";
-import { codeFor, defaultText, registry, sharedProps, typeText, wingLabel } from "@/lib/exhibits";
+import { codeFor, defaultText, registry, sharedProps, typeText, categoryName } from "@/lib/exhibits";
 import { site } from "@/lib/site";
-import "../exhibits/exhibits.css";
+import "../components/exhibits.css";
 
 export const metadata: Metadata = {
   title: "Docs — Bragkit",
@@ -69,7 +69,7 @@ export default function Docs() {
           <p className="lede">
             Install the package, import the stylesheet once, then add a component. Everything works from props, with no
             account and no API keys, in React 18 and 19. To try the props live, open{" "}
-            <a href="/exhibits">any component</a>.
+            <a href="/components">any component</a>.
           </p>
           <pre className="code-light">{setup}</pre>
         </div>
@@ -127,14 +127,14 @@ export default function Docs() {
           <section className="docs-widget" key={meta.slug} id={meta.slug}>
             <div className="docs-copy">
               <span className="mono">
-                No. {meta.number} · {wingLabel(meta.wing)}
+                No. {meta.number} · {categoryName(meta.category)}
               </span>
               <h2>{meta.name}</h2>
               <p>
                 {meta.object} {meta.how}
               </p>
               <pre className="code-light">{codeFor(meta, meta.example)}</pre>
-              <a className="btn btn-p btn-s docs-open" href={`/exhibits/${meta.slug}`}>
+              <a className="btn btn-p btn-s docs-open" href={`/components/${meta.slug}`}>
                 Open it
               </a>
             </div>

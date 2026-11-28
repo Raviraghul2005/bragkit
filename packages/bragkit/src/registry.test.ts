@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as bragkit from "./index";
-import { registry } from "./registry";
+import { categories, registry } from "./registry";
 
 const dir = (path: string) => new URL(path, import.meta.url);
 const folders = readdirSync(dir("./exhibits/"), { withFileTypes: true })
@@ -41,6 +41,15 @@ describe("the registry", () => {
       for (const c of classes) expect(c === ".bk" || c.startsWith(".bk-"), `${file}: ${c}`).toBe(true);
       const vars = css.match(/--[a-zA-Z][\w-]*/g) ?? [];
       for (const v of vars) expect(v.startsWith("--bk-"), `${file}: ${v}`).toBe(true);
+    }
+  });
+
+  it("puts every component in a known category, and keeps category and component URLs apart", () => {
+    const slugs = categories.map((c) => c.slug);
+    for (const meta of registry) {
+      expect(slugs, meta.slug).toContain(meta.category);
+      expect(meta.useFor.length, meta.slug).toBeGreaterThanOrEqual(2);
+      expect(slugs, meta.slug).not.toContain(meta.slug);
     }
   });
 });

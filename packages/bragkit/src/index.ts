@@ -3,7 +3,7 @@
 // Styles: import "bragkit/styles.css" once.
 
 export type { BaseProps, BragStyle, Size, Theme, Tone, ToneProps } from "./internal/base";
-export type { ExhibitMeta, PropSpec, Wing } from "./internal/meta";
+export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
 
 // Primitives
 export { Case, Placard, Plinth, Hang, Medal, LiveDot } from "./primitives/index";

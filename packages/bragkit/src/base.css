@@ -9,8 +9,10 @@
   --bk-t-edge: var(--bk-hairline);
   --bk-fg: var(--bk-ink);
   --bk-fg-soft: var(--bk-ink-soft);
-  /* The strong colour of the exhibit. Set --bk-accent to change it. */
+  /* The strong colour of the component. Set --bk-accent to change it. */
   --bk-a: var(--bk-accent, var(--bk-t-deep));
+  /* The title font: --bk-font-display if you set one, otherwise your --bk-font-sans. */
+  --bk-display: var(--bk-font-display, var(--bk-font-sans));
   position: relative;
   box-sizing: border-box;
   display: block;
@@ -56,7 +58,7 @@
 
 /* Museum labelling. */
 .bk-label { display: flex; align-items: center; gap: 0.55em; margin: 0; font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; line-height: 1.3; letter-spacing: 0.07em; text-transform: uppercase; color: var(--bk-fg-soft); }
-.bk-title { margin: 0; font-family: var(--bk-font-display); font-stretch: var(--bk-display-stretch); font-size: 1.625em; font-weight: var(--bk-display-weight); line-height: 1.05; letter-spacing: -0.01em; color: var(--bk-fg); }
+.bk-title { margin: 0; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-size: 1.625em; font-weight: var(--bk-display-weight); line-height: 1.05; letter-spacing: -0.01em; color: var(--bk-fg); }
 .bk-text { margin: 0; font-size: 0.8125em; line-height: 1.4; color: var(--bk-fg-soft); }
 .bk-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 

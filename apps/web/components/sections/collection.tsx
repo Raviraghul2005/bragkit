@@ -1,8 +1,8 @@
 import { ExhibitView } from "../exhibit-view";
 import { ArrowRight } from "../icons";
-import { bySlug, registry, wingLabel } from "@/lib/exhibits";
+import { bySlug, registry, categoryName } from "@/lib/exhibits";
 
-// Six highlights, in hanging order. The full collection is at /exhibits.
+// Six highlights, in hanging order. The full list is at /components.
 const highlights: Array<{ slug: string; tone: string; span: string }> = [
   { slug: "now-playing", tone: "c-ap", span: "s2" },
   { slug: "status-card", tone: "c-li", span: "s2" },
@@ -38,9 +38,9 @@ export function Collection() {
       <div className="bento">
         {shown.map(({ slug, tone, span, meta }) => (
           <div className={`case ${tone} ${span} hl`} key={slug}>
-            <span className="mono">{wingLabel(meta.wing)}</span>
+            <span className="mono">{categoryName(meta.category)}</span>
             <h3>
-              <a href={`/exhibits/${slug}`}>{meta.name}</a>
+              <a href={`/components/${slug}`}>{meta.name}</a>
             </h3>
             <p>{meta.summary}</p>
             <div className="hl-floor">
@@ -51,7 +51,7 @@ export function Collection() {
       </div>
 
       <div className="browse">
-        <a className="btn btn-p" href="/exhibits">
+        <a className="btn btn-p" href="/components">
           See all {registry.length} components
           <ArrowRight />
         </a>

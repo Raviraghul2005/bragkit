@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { ExhibitView } from "./exhibit-view";
 import { Glint } from "./glint";
 import { ArrowRight, Search } from "./icons";
-import { registry, wingLabel, wings } from "@/lib/exhibits";
+import { categoryName, registry, shownCategories, type ExhibitMeta } from "@/lib/exhibits";
 import { site } from "@/lib/site";
 
-type Filter = "All" | (typeof wings)[number]["name"];
+type Filter = string; // "all" or a category slug
 
 // Components that need more room across. They take two columns on wide screens.
 const wide = new Set(["tech-stack", "contribution-almanac"]);
@@ -50,21 +50,45 @@ function matches(slug: string, needle: string) {
   if (!needle) return true;
   const m = registry.find((r) => r.slug === slug);
   if (!m) return false;
-  return [m.name, m.slug, m.summary, wingLabel(m.wing), m.object, m.moment, m.how].join(" ").toLowerCase().includes(needle);
+  return [m.name, m.slug, m.summary, categoryName(m.category), m.category, m.object, ...m.useFor].join(" ").toLowerCase().includes(needle);
 }
 
-/** Every component in the registry, live, in an even grid. Filter by category or search by name. */
-export function GalleryWall() {
-  const [wing, setWing] = useState<Filter>("All");
+/** One component in the grid: the live preview and its name. */
+function Card({ meta }: { meta: ExhibitMeta }) {
+  return (
+    <article className={wide.has(meta.slug) ? "ix-card ix-wide" : "ix-card"}>
+      <Stage slug={meta.slug} />
+      <a className="ix-open" href={`/components/${meta.slug}`} tabIndex={-1} aria-hidden="true">
+        Open <ArrowRight />
+      </a>
+      <div className="ix-cap">
+        <h3>
+          <a href={`/components/${meta.slug}`}>
+            {meta.name}
+            <ArrowRight />
+          </a>
+        </h3>
+        <span className="mono">{categoryName(meta.category)}</span>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * Every component in the registry, live, grouped by category. Filter by category or search by name,
+ * category or use. `only` shows one category and hides the filter row (the category pages).
+ */
+export function GalleryWall({ only }: { only?: string } = {}) {
+  const [wing, setWing] = useState<Filter>(only ?? "all");
   const [query, setQuery] = useState("");
   const [ready, setReady] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
-  // A shared link keeps its category and search: /exhibits?c=East&q=clock
+  // A shared link keeps its category and search: /components?c=shop&q=ticket
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const c = p.get("c");
-    if (c && wings.some((w) => w.name === c)) setWing(c as Filter);
+    if (!only && c && shownCategories().some((g) => g.slug === c)) setWing(c);
     setQuery(p.get("q") ?? "");
     setReady(true);
   }, []);
@@ -73,7 +97,7 @@ export function GalleryWall() {
   useEffect(() => {
     if (!ready) return;
     const p = new URLSearchParams();
-    if (wing !== "All") p.set("c", wing);
+    if (wing !== "all" && !only) p.set("c", wing);
     if (query.trim()) p.set("q", query.trim());
     const next = `${window.location.pathname}${p.size ? `?${p}` : ""}`;
     window.history.replaceState(null, "", next);
@@ -95,19 +119,30 @@ export function GalleryWall() {
 
   const needle = query.trim().toLowerCase();
   const found = registry.filter((m) => matches(m.slug, needle));
-  const shown = found.filter((m) => wing === "All" || m.wing === wing);
+  const groups = shownCategories();
+  // Categories with fewer than four components are not shown on their own yet: they sit under "More".
+  const groupOf = (m: ExhibitMeta) => (groups.some((g) => g.slug === m.category) ? m.category : "more");
+  const shown = found.filter((m) => wing === "all" || groupOf(m) === wing);
+  const sections =
+    wing === "all" && !needle
+      ? [...groups.map((g) => ({ slug: g.slug, name: g.name, line: g.line })), { slug: "more", name: "More components", line: "Newer components, in categories that are still filling up." }]
+          .map((g) => ({ ...g, items: shown.filter((m) => groupOf(m) === g.slug) }))
+          .filter((g) => g.items.length)
+      : [{ slug: "", name: "", line: "", items: shown }];
 
   return (
     <>
       <div className="ix-bar">
-        <div className="gw-seg" role="group" aria-label="Filter by category">
-          {(["All", ...wings.map((w) => w.name)] as Filter[]).map((name) => (
-            <button key={name} type="button" aria-pressed={wing === name} onClick={() => setWing(name)}>
-              {name === "All" ? "All" : wingLabel(name)}
-              <span>{name === "All" ? found.length : found.filter((m) => m.wing === name).length}</span>
-            </button>
-          ))}
-        </div>
+        {only ? null : (
+          <div className="gw-seg" role="group" aria-label="Filter by category">
+            {[{ slug: "all", name: "All" }, ...groups, ...(registry.some((m) => groupOf(m) === "more") ? [{ slug: "more", name: "More" }] : [])].map((g) => (
+              <button key={g.slug} type="button" aria-pressed={wing === g.slug} onClick={() => setWing(g.slug)}>
+                {g.name}
+                <span>{g.slug === "all" ? found.length : found.filter((m) => groupOf(m) === g.slug).length}</span>
+              </button>
+            ))}
+          </div>
+        )}
         <label className="ix-search">
           <Search />
           <input
@@ -131,41 +166,43 @@ export function GalleryWall() {
       </p>
 
       {shown.length ? (
-        <div className="ix-grid">
-          {shown.map((meta) => (
-            <article className={wide.has(meta.slug) ? "ix-card ix-wide" : "ix-card"} key={meta.slug}>
-              <Stage slug={meta.slug} />
-              <a className="ix-open" href={`/exhibits/${meta.slug}`} tabIndex={-1} aria-hidden="true">
-                Open <ArrowRight />
-              </a>
-              <div className="ix-cap">
-                <h2>
-                  <a href={`/exhibits/${meta.slug}`}>
-                    {meta.name}
-                    <ArrowRight />
-                  </a>
-                </h2>
-                <span className="mono">{wingLabel(meta.wing)}</span>
+        <>
+          {sections.map((sec) => (
+            <section className="ix-sec" key={sec.slug || "found"} aria-labelledby={sec.slug ? `sec-${sec.slug}` : undefined}>
+              {sec.name ? (
+                <header className="ix-sec-head">
+                  <h2 id={`sec-${sec.slug}`}>
+                    {sec.slug === "more" ? sec.name : <a href={`/components/${sec.slug}`}>{sec.name}</a>}
+                    <span className="mono">{sec.items.length}</span>
+                  </h2>
+                  <p>{sec.line}</p>
+                </header>
+              ) : null}
+              <div className="ix-grid">
+                {sec.items.map((meta) => (
+                  <Card meta={meta} key={meta.slug} />
+                ))}
               </div>
-            </article>
+            </section>
           ))}
-
+        <div className="ix-grid ix-grid-end">
           <article className="ix-card ix-suggest">
             <div className="ix-stage">
               <Glint pose="pearl" size={88} />
               <p>Tell us what you would like to show on your site.</p>
             </div>
             <div className="ix-cap">
-              <h2>
+              <h3>
                 <a href={site.suggestExhibit}>
                   Suggest a component
                   <span className="sr-only"> (opens GitHub)</span>
                 </a>
-              </h2>
+              </h3>
               <span className="mono">GitHub</span>
             </div>
           </article>
         </div>
+        </>
       ) : (
         <div className="ix-empty">
           <Glint pose="asleep" size={96} />
@@ -175,7 +212,7 @@ export function GalleryWall() {
             className="btn btn-p btn-s"
             onClick={() => {
               setQuery("");
-              setWing("All");
+              setWing(only ?? "all");
               input.current?.focus();
             }}
           >

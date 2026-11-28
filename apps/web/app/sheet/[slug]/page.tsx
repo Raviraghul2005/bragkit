@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExhibitView } from "@/components/exhibit-view";
 import { bySlug, registry } from "@/lib/exhibits";
-import "../../exhibits/exhibits.css";
+import "../../components/exhibits.css";
 
 // The contact sheet: one exhibit at every size, in light and dark, and in a 320px column.
 // A review page for the quality bar. It is not linked from the site.

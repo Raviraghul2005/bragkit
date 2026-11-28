@@ -9,12 +9,12 @@ const columns: { title: string; links: FootLink[] }[] = [
   {
     title: "Components",
     links: [
-      { label: "Now Playing", href: "/exhibits#now-playing" },
-      { label: "Currently Reading", href: "/exhibits/currently-reading" },
-      { label: "Local Time", href: "/exhibits#local-time" },
-      { label: "Status Card", href: "/exhibits#status-card" },
-      { label: "Tech Stack Keyboard", href: "/exhibits/tech-stack" },
-      { label: "All components", href: "/exhibits" },
+      { label: "Now Playing", href: "/components/now-playing" },
+      { label: "Currently Reading", href: "/components/currently-reading" },
+      { label: "Local Time", href: "/components/local-time" },
+      { label: "Status Card", href: "/components/status-card" },
+      { label: "Tech Stack Keyboard", href: "/components/tech-stack" },
+      { label: "All components", href: "/components" },
     ],
   },
   {

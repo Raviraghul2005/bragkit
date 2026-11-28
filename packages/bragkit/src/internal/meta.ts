@@ -1,6 +1,7 @@
 import type { Tone } from "./base";
 
-export type Wing = "East" | "West" | "North" | "South";
+/** The category slugs. Each is also a URL on the website: /components/<slug>. */
+export type Category = "personal" | "progress" | "events" | "shop" | "travel" | "messages" | "status" | "media" | "data";
 
 /** One prop of an exhibit, described well enough for the website to build a control for it. */
 export type PropSpec =
@@ -23,7 +24,9 @@ export interface ExhibitMeta {
   name: string;
   /** The named export, "VisitorsBook". */
   component: string;
-  wing: Wing;
+  category: Category;
+  /** Real uses, for the "Use it for" line: "Loyalty cards", "Habit streaks". Two to four. */
+  useFor: string[];
   /** One line for the placard. */
   summary: string;
   /** The real-world object it is. */
@@ -41,8 +44,16 @@ export interface ExhibitMeta {
   client: boolean;
 }
 
-export const toneProp = (def: Tone, what = "the exhibit"): PropSpec => ({
+export const toneProp = (def: Tone, what = "the component"): PropSpec => ({
   type: "tone",
   default: def,
   description: `Colour of ${what}.`,
+});
+
+/** Words a component shows that are not data, as one prop. Every key has an English default. */
+export const labelsProp = (shape: string, defaults: Record<string, string>): PropSpec => ({
+  type: "json",
+  shape,
+  default: defaults,
+  description: "The words it shows, so you can translate them. Any key you leave out keeps its default.",
 });

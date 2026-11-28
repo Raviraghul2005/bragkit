@@ -1,11 +1,11 @@
 /* bragkit primitives: the gallery building blocks. */
 
 /* Case: the candy gradient card with a tinted shadow and a lit top edge. */
-.bk-case { padding: 1.75em; border-radius: 1.75em; border: 1px solid var(--bk-t-edge); color: var(--bk-fg); background: linear-gradient(var(--bk-t-top), var(--bk-t)); box-shadow: inset 0 1px 0 var(--bk-t-rim), inset 0 -2px 8px rgba(0, 0, 0, 0.05), 0 2px 4px -1px var(--bk-t-shade), 0 1.9em 3.1em -1.4em var(--bk-t-shade); }
+.bk-case { padding: 1.75em; border-radius: calc(var(--bk-radius) * 2.333); border: 1px solid var(--bk-t-edge); color: var(--bk-fg); background: linear-gradient(var(--bk-t-top), var(--bk-t)); box-shadow: inset 0 1px 0 var(--bk-t-rim), inset 0 -2px 8px rgba(0, 0, 0, 0.05), 0 2px 4px -1px var(--bk-t-shade), 0 1.9em 3.1em -1.4em var(--bk-t-shade); }
 
 /* Placard: the museum label. */
 .bk-placard { display: inline-grid; gap: 0.3em; min-width: 9em; max-width: 19em; padding: 0.8em 1em 0.9em; border: 1px solid var(--bk-hairline); border-radius: var(--bk-radius-placard); background: linear-gradient(var(--bk-plinth), var(--bk-plinth-shade)); box-shadow: var(--bk-shadow-placard); }
-.bk-placard-title { font-family: var(--bk-font-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.375em; line-height: 1.1; color: var(--bk-ink); }
+.bk-placard-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.375em; line-height: 1.1; color: var(--bk-ink); }
 .bk-placard-medium { font-size: 0.75em; line-height: 1.35; color: var(--bk-ink-soft); }
 .bk-placard-note { margin-top: 0.25em; font-size: 0.8125em; line-height: 1.4; color: var(--bk-ink-soft); }
 

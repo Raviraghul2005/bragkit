@@ -562,6 +562,57 @@
 }
 
 /* Three across, all the same height. Wide components take two columns. */
+/* One category: its name, count and who it is for, then its components. */
+.ix-sec + .ix-sec,
+.ix-sec + .ix-grid-end {
+  margin-top: var(--space-16);
+}
+
+.ix-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ix-sec-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.ix-sec-head h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.ix-sec-head h2 .mono {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.ix-sec-head p {
+  margin: 0;
+  max-width: 34em;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
 .ix-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -652,7 +703,7 @@
   padding: 0 4px;
 }
 
-.ix-cap h2 {
+.ix-cap h3 {
   min-width: 0;
   margin: 0;
   font-size: 16px;
@@ -662,7 +713,7 @@
   color: var(--ink);
 }
 
-.ix-cap h2 a {
+.ix-cap h3 a {
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 1px;
@@ -670,8 +721,8 @@
   transition: text-decoration-color var(--dur-press);
 }
 
-.ix-card:hover .ix-cap h2 a,
-.ix-cap h2 a:focus-visible {
+.ix-card:hover .ix-cap h3 a,
+.ix-cap h3 a:focus-visible {
   text-decoration-color: currentColor;
 }
 
@@ -679,15 +730,15 @@
   flex: none;
 }
 
-.ix-cap h2 svg {
+.ix-cap h3 svg {
   margin-left: 6px;
   vertical-align: -2px;
   opacity: 0.45;
   transition: opacity var(--dur-press), transform var(--dur-lift) var(--ease-lift);
 }
 
-.ix-card:hover .ix-cap h2 svg,
-.ix-cap h2 a:focus-visible svg {
+.ix-card:hover .ix-cap h3 svg,
+.ix-cap h3 a:focus-visible svg {
   opacity: 1;
   transform: translateX(3px);
 }
@@ -710,7 +761,7 @@
   color: var(--ink-soft);
 }
 
-.ix-suggest .ix-cap h2 a::after {
+.ix-suggest .ix-cap h3 a::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -832,7 +883,7 @@
     display: none;
   }
 
-  .ix-cap h2 svg {
+  .ix-cap h3 svg {
     opacity: 0.8;
   }
 }
@@ -893,6 +944,110 @@
   .xp-walk a:hover,
   .xp-tone:hover,
   .xp-back:hover {
+    transform: none;
+  }
+}
+
+/* ---------- component page: use cases, the category link, related components ---------- */
+.xp-cat {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 0.3em;
+}
+
+.xp-cat:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.xp-use {
+  margin: 0;
+  max-width: 40em;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.xp-use .mono {
+  margin-right: 8px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.xp-related {
+  margin-top: var(--space-24);
+}
+
+.xp-related h2 {
+  margin: 0 0 var(--space-6);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.xp-related-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.xp-related-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.xp-related-stage {
+  display: grid;
+  place-items: center;
+  height: 220px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--hairline);
+  background: linear-gradient(var(--plinth), var(--plinth-shade));
+  box-shadow: var(--shadow-placard);
+  pointer-events: none;
+  transition: transform var(--dur-lift) var(--ease-lift);
+}
+
+.xp-related-stage > * {
+  max-width: 90%;
+}
+
+.xp-related-card:hover .xp-related-stage {
+  transform: translateY(-6px);
+}
+
+.xp-related-card b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.xp-related-card > span:last-child {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .xp-related-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-related-card:hover .xp-related-stage {
     transform: none;
   }
 }

@@ -31,7 +31,7 @@ export function CurateWing() {
               onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20))}
             />
           </label>
-          <a className="btn btn-l" href="/exhibits">
+          <a className="btn btn-l" href="/components">
             Choose components
           </a>
         </div>

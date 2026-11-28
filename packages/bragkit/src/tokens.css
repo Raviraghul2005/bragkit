@@ -84,9 +84,10 @@
 /* The objects: materials do not change with the room. */
 :root {
   /* type: bragkit loads no fonts. Load Archivo (variable, with its width axis) and IBM Plex Mono,
-     or point these at your own. Titles use the display font, set wide: --bk-display-stretch. */
+     or point these at your own. Titles use --bk-font-display, which falls back to --bk-font-sans,
+     so setting --bk-font-sans alone changes every word. Titles are set wide (--bk-display-stretch)
+     when the font has a width axis; other fonts simply ignore it. */
   --bk-font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --bk-font-display: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --bk-display-stretch: 125%;
   --bk-display-weight: 500;
   --bk-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -130,7 +131,9 @@
   --bk-night-top: #2b2b30;
   --bk-on-night: #f4f1e8;
 
-  /* radius */
+  /* radius: the base corner. Every object rounds its corners by a share of it, so 0 makes
+     everything square and a larger value makes everything softer. */
+  --bk-radius: 0.75em;
   --bk-radius-placard: 3px;
   --bk-radius-plate: 6px;
   --bk-radius-control: 10px;

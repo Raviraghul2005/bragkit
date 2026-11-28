@@ -6,7 +6,7 @@ import { VisitorPill } from "../visitor-count";
 
 export function Nav({ home = "" }: { home?: string }) {
   const links = [
-    { label: "Components", href: "/exhibits" },
+    { label: "Components", href: "/components" },
     { label: "Install", href: `${home}#developers` },
     { label: "FAQ", href: `${home}#faq` },
     { label: "Docs", href: "/docs" },

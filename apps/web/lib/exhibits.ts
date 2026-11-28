@@ -1,13 +1,25 @@
-import { registry, wings, type ExhibitMeta, type PropSpec } from "bragkit/registry";
+import { categories, inCategory, registry, type CategoryInfo, type ExhibitMeta, type PropSpec } from "bragkit/registry";
 
-export { registry, wings };
-export type { ExhibitMeta, PropSpec };
+export { categories, inCategory, registry };
+export type { CategoryInfo, ExhibitMeta, PropSpec };
 
 export type Values = Record<string, unknown>;
 
-/** The plain name of a category ("East" is shown as "Right now"). */
-export function wingLabel(wing: string): string {
-  return wings.find((w) => w.name === wing)?.title ?? wing;
+/** The plain name of a category: "shop" is "Shop and pay". */
+export function categoryName(slug: string): string {
+  return categories.find((c) => c.slug === slug)?.name ?? slug;
+}
+
+/** A category gets its own filter, section and page once it holds this many components. */
+export const MIN_IN_CATEGORY = 4;
+
+/** The categories the site shows on their own, in order. */
+export function shownCategories(): CategoryInfo[] {
+  return categories.filter((c) => inCategory(c.slug).length >= MIN_IN_CATEGORY);
+}
+
+export function categoryBySlug(slug: string): CategoryInfo | undefined {
+  return categories.find((c) => c.slug === slug);
 }
 
 export function bySlug(slug: string): ExhibitMeta | undefined {

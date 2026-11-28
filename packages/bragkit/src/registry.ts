@@ -1,6 +1,6 @@
 // Every exhibit in the collection, in catalogue order. The website builds /exhibits from this list:
 // add an exhibit here (and to index.ts and styles.css) and it appears on the site.
-import type { ExhibitMeta } from "./internal/meta";
+import type { Category, ExhibitMeta } from "./internal/meta";
 import { meta as nowPlaying } from "./exhibits/now-playing/meta";
 import { meta as localTime } from "./exhibits/local-time/meta";
 import { meta as statusCard } from "./exhibits/status-card/meta";
@@ -18,7 +18,7 @@ import { meta as polaroidStack } from "./exhibits/polaroid-stack/meta";
 import { meta as deskSetup } from "./exhibits/desk-setup/meta";
 // @imports-end
 
-export type { ExhibitMeta, PropSpec, Wing } from "./internal/meta";
+export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
 
 const all: ExhibitMeta[] = [
   nowPlaying,
@@ -41,9 +41,28 @@ const all: ExhibitMeta[] = [
 
 export const registry: readonly ExhibitMeta[] = all.sort((a, b) => a.number.localeCompare(b.number));
 
-export const wings = [
-  { name: "East", title: "Right now", about: "What you are doing" },
-  { name: "West", title: "Your work", about: "What you have done" },
-  { name: "North", title: "About you", about: "Who you are" },
-  { name: "South", title: "Visitors", about: "People who visit your site" },
-] as const;
+/** The categories, in the order the website shows them. */
+export const categories: readonly CategoryInfo[] = [
+  { slug: "personal", name: "Personal", line: "For portfolios, personal sites and link-in-bio pages." },
+  { slug: "progress", name: "Progress and rewards", line: "For learning apps, habit trackers, games and communities." },
+  { slug: "events", name: "Events and tickets", line: "For conferences, meetups, launches and waitlists." },
+  { slug: "shop", name: "Shop and pay", line: "For online shops, product pages, pricing pages and checkouts." },
+  { slug: "travel", name: "Travel and places", line: "For booking sites, travel blogs and location pages." },
+  { slug: "messages", name: "Messages and feedback", line: "For notifications, contact forms, ratings, and AI and chat apps." },
+  { slug: "status", name: "Status and empty states", line: "For any app: 404 pages, loading, maintenance, onboarding and empty lists." },
+  { slug: "media", name: "Music and media", line: "For players, podcasts, playlists and galleries." },
+  { slug: "data", name: "Data and counters", line: "For dashboards and the numbers on a landing page." },
+];
+
+export interface CategoryInfo {
+  slug: Category;
+  /** "Shop and pay". */
+  name: string;
+  /** Who it is for, one line. */
+  line: string;
+}
+
+/** The components of one category, in catalogue order. */
+export function inCategory(slug: string): ExhibitMeta[] {
+  return registry.filter((m) => m.category === slug);
+}

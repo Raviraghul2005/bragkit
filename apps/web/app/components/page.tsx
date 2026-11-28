@@ -8,7 +8,7 @@ import "./exhibits.css";
 
 export const metadata: Metadata = {
   title: "All components — Bragkit",
-  description: "Every Bragkit component, live. Open one to change its props and copy the code.",
+  description: "Every Bragkit component, live and grouped by category: tickets, receipts, gauges, door signs and more. Open one to change its props and copy the code.",
 };
 
 export default function Exhibits() {
@@ -23,8 +23,8 @@ export default function Exhibits() {
           </h1>
           <div className="ix-head-row">
             <p className="lede">
-              Everything here is live: hover and click to try it. Open one to change its props and copy the code. The
-              data in the demos is made up.
+              React components that feel like real objects. Everything here is live: hover and click to try it.
+              Open one to change its props and copy the code. The data in the demos is made up.
             </p>
             <div className="cta-row ix-cta">
               <CopyPlate />

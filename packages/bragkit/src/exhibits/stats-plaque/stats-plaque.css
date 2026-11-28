@@ -1,7 +1,7 @@
 /* No. 012 Stats Plaque: an engraved brass plaque with a screw in each corner. */
 .bk-stats-plaque { display: inline-block; width: 18em; }
 
-.bk-sp-plate { position: relative; overflow: hidden; display: grid; gap: 1.1em; padding: 1.5em 1.7em 1.6em; border-radius: 0.5em; color: var(--bk-on-brass);
+.bk-sp-plate { position: relative; overflow: hidden; display: grid; gap: 1.1em; padding: 1.5em 1.7em 1.6em; border-radius: calc(var(--bk-radius) * 0.667); color: var(--bk-on-brass);
   background:
     radial-gradient(circle at 0.75em 0.75em, var(--bk-brass-hi) 0, var(--bk-brass-lo) 0.24em, transparent 0.27em),
     radial-gradient(circle at calc(100% - 0.75em) 0.75em, var(--bk-brass-hi) 0, var(--bk-brass-lo) 0.24em, transparent 0.27em),
