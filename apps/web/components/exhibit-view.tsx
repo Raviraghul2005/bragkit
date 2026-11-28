@@ -25,10 +25,11 @@ export function ExhibitView({
   const Exhibit = (bragkit as unknown as Record<string, Any>)[meta.component];
   if (!Exhibit) return null;
   // Callbacks cannot live in the registry. On the site they do nothing, which is enough to show
-  // the parts that need them (the signing form in the Visitors' Book). Nothing is saved.
+  // the parts that need them (the signing form in the Visitors' Book). Nothing is saved. Only event
+  // callbacks (onSign, onChange) get one: a helper such as Receipt's format must stay unset.
   const handlers = Object.fromEntries(
     Object.entries(meta.props)
-      .filter(([, spec]) => spec.type === "function")
+      .filter(([name, spec]) => spec.type === "function" && /^on[A-Z]/.test(name))
       .map(([name]) => [name, noop]),
   );
   return <Exhibit {...handlers} {...(props ?? demoProps(meta))} size={size} theme={theme} />;
