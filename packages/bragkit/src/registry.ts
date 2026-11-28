@@ -30,6 +30,8 @@ import { meta as gauge } from "./exhibits/gauge/meta";
 import { meta as tallyCounter } from "./exhibits/tally-counter/meta";
 import { meta as typewriter } from "./exhibits/typewriter/meta";
 import { meta as recordPlayer } from "./exhibits/record-player/meta";
+import { meta as coupon } from "./exhibits/coupon/meta";
+import { meta as bankCard } from "./exhibits/bank-card/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -64,6 +66,8 @@ const all: ExhibitMeta[] = [
   tallyCounter,
   typewriter,
   recordPlayer,
+  coupon,
+  bankCard,
   // @list-end
 ];
 

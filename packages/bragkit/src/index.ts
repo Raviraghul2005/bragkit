@@ -70,6 +70,10 @@ export { Typewriter } from "./exhibits/typewriter/Typewriter";
 export type { TypewriterProps } from "./exhibits/typewriter/Typewriter";
 export { RecordPlayer } from "./exhibits/record-player/RecordPlayer";
 export type { RecordPlayerProps, RecordPlayerLabels } from "./exhibits/record-player/RecordPlayer";
+export { Coupon } from "./exhibits/coupon/Coupon";
+export type { CouponProps, CouponLabels } from "./exhibits/coupon/Coupon";
+export { BankCard } from "./exhibits/bank-card/BankCard";
+export type { BankCardProps, BankCardLabels } from "./exhibits/bank-card/BankCard";
 // @exhibits-end
 
 
