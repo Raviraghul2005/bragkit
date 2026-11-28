@@ -1,0 +1,47 @@
+/* No. 054 Record Player: a turntable. Started, the tonearm swings onto the record and the platter spins. */
+.bk-record-player { --bk-rp-top: #3a3a40; --bk-rp-bot: #222226; display: inline-grid; gap: 0.95em; width: 18em; }
+.bk-record-player[data-tone="plain"] { --bk-a: var(--bk-accent, #e8e2d2); }
+.bk-record-player:not([data-tone="plain"]) { --bk-rp-top: var(--bk-t-top); --bk-rp-bot: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The plinth. Lengths below are measured from its top-left corner. */
+.bk-rp-deck { position: relative; width: 18em; height: 13em; border-radius: calc(var(--bk-radius) * 0.9); background: linear-gradient(var(--bk-rp-top), var(--bk-rp-bot)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 3px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1.1em 1.7em -0.9em var(--bk-shade), 0 2.4em 3.2em -1.9em var(--bk-shade); }
+.bk-record-player:not([data-tone="plain"]) .bk-rp-deck { box-shadow: inset 0 1px 0 var(--bk-t-rim), inset 0 -2px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.18), 0 1.1em 1.7em -0.9em var(--bk-t-shade), 0 2.4em 3.2em -1.9em var(--bk-t-shade); }
+
+/* The platter, centred at 6.6em × 6.5em, with the record on it. */
+.bk-rp-platter { position: absolute; left: 1em; top: 0.9em; width: 11.2em; height: 11.2em; border-radius: 50%; background: radial-gradient(circle, #2b2b2f 68%, #9a9aa2 69% 71%, #4b4b52 72%); box-shadow: 0 0.3em 0.6em rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.bk-rp-record { position: absolute; inset: 0.5em; display: grid; place-items: center; border-radius: 50%; background: repeating-radial-gradient(circle, #121214 0 0.06em, #1c1c1f 0.06em 0.12em), #141416; box-shadow: inset 0 0 0 0.25em #0c0c0d, inset 0 0 0 1.7em transparent; }
+.bk-record-player[data-playing] .bk-rp-record { animation: bk-rp-spin 1.8s linear infinite; }
+@keyframes bk-rp-spin { to { transform: rotate(360deg); } }
+.bk-rp-label { position: relative; display: grid; place-items: center; width: 3.4em; height: 3.4em; padding: 0.4em; border-radius: 50%; background: var(--bk-a) center / cover no-repeat; color: #1c1c1f; text-align: center; }
+/* A mark on the label, so you can see it turn. */
+.bk-rp-label::after { content: ""; position: absolute; top: 0.25em; left: 50%; width: 0.18em; height: 0.5em; margin-left: -0.09em; border-radius: 0.1em; background: rgba(0, 0, 0, 0.35); }
+.bk-rp-label-title { max-width: 100%; overflow: hidden; font-family: var(--bk-font-mono); font-size: 0.4375em; font-weight: 500; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; }
+/* The light stays still while the record turns under it. */
+.bk-rp-sheen { position: absolute; inset: 0.5em; border-radius: 50%; background: conic-gradient(from 30deg, transparent 0deg, rgba(255, 255, 255, 0.1) 30deg, transparent 70deg, transparent 180deg, rgba(255, 255, 255, 0.07) 210deg, transparent 250deg); pointer-events: none; }
+.bk-rp-spindle { position: absolute; left: 50%; top: 50%; width: 0.36em; height: 0.36em; margin: -0.18em 0 0 -0.18em; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #8b8b93); }
+
+/* The tonearm, pivoting at 15.2em × 2.4em. Stopped, it rests on its post; playing, it lies on the groove. */
+.bk-rp-arm-base { position: absolute; left: 14.1em; top: 1.3em; width: 2.2em; height: 2.2em; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f4f4f5, #a1a1aa 60%, #71717a); box-shadow: 0 0.2em 0.4em rgba(0, 0, 0, 0.45); }
+.bk-rp-arm { position: absolute; z-index: 2; left: 15.04em; top: 2.4em; width: 0.32em; height: 9.2em; border-radius: 0.16em; background: linear-gradient(90deg, #8b8b93, #f4f4f5 45%, #a1a1aa); box-shadow: 0.25em 0.3em 0.35em rgba(0, 0, 0, 0.35); transform-origin: 50% 0; transform: rotate(4deg); transition: transform 1100ms var(--bk-ease-settle); }
+.bk-record-player[data-playing] .bk-rp-arm { transform: rotate(calc(34deg + 16deg * var(--bk-rp-p, 0.25))); }
+.bk-rp-weight { position: absolute; left: 50%; top: -1.6em; width: 0.9em; height: 1.3em; margin-left: -0.45em; border-radius: 0.25em; background: linear-gradient(90deg, #52525b, #a1a1aa 45%, #3f3f46); }
+.bk-rp-head { position: absolute; left: 50%; bottom: -0.9em; width: 0.75em; height: 1.2em; margin-left: -0.45em; border-radius: 0.15em 0.15em 0.25em 0.25em; background: linear-gradient(90deg, #27272a, #52525b); transform: rotate(-18deg); transform-origin: 50% 0; }
+.bk-rp-rest { position: absolute; z-index: 1; left: 15.25em; top: 10.3em; width: 0.9em; height: 0.9em; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #71717a, #27272a); box-shadow: 0 0.15em 0.25em rgba(0, 0, 0, 0.4); }
+
+/* Start and stop, with its lamp. */
+.bk-rp-start { position: absolute; left: 14.15em; top: 11.2em; width: 2.6em; height: 1.1em; border-radius: 0.3em; background: linear-gradient(#e4e4e7, #a1a1aa); box-shadow: inset 0 1px 0 #fff, 0 0.15em 0 #52525b, 0 0.25em 0.35em rgba(0, 0, 0, 0.4); transition: transform var(--bk-dur-press), box-shadow var(--bk-dur-press); }
+.bk-rp-start::after { content: ""; position: absolute; right: 0.35em; top: 50%; width: 0.32em; height: 0.32em; margin-top: -0.16em; border-radius: 50%; background: #52525b; transition: background-color 200ms, box-shadow 200ms; }
+.bk-record-player[data-playing] .bk-rp-start { transform: translateY(0.1em); box-shadow: inset 0 1px 0 #fff, 0 0.05em 0 #52525b, 0 0.1em 0.2em rgba(0, 0, 0, 0.4); }
+.bk-record-player[data-playing] .bk-rp-start::after { background: #f59e0b; box-shadow: 0 0 0.25em rgba(245, 158, 11, 0.8); }
+.bk-rp-start:active { transform: translateY(0.15em); }
+.bk-rp-speed { position: absolute; left: 12.7em; top: 11.32em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.55); }
+.bk-rp-speed { left: calc(12.6em / 0.625); top: calc(11.35em / 0.625); }
+.bk-record-player:not([data-tone="plain"]) .bk-rp-speed { color: var(--bk-on-case); opacity: 0.6; }
+
+.bk-rp-caption { display: grid; gap: 0.15em; }
+.bk-rp-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; line-height: 1.1; letter-spacing: -0.015em; color: var(--bk-ink); }
+.bk-rp-artist { font-size: 0.8125em; color: var(--bk-ink-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-rp-start:active { transform: none; }
+}

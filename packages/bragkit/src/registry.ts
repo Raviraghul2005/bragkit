@@ -29,6 +29,7 @@ import { meta as cassette } from "./exhibits/cassette/meta";
 import { meta as gauge } from "./exhibits/gauge/meta";
 import { meta as tallyCounter } from "./exhibits/tally-counter/meta";
 import { meta as typewriter } from "./exhibits/typewriter/meta";
+import { meta as recordPlayer } from "./exhibits/record-player/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -62,6 +63,7 @@ const all: ExhibitMeta[] = [
   gauge,
   tallyCounter,
   typewriter,
+  recordPlayer,
   // @list-end
 ];
 

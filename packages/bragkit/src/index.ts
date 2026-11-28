@@ -68,6 +68,8 @@ export { TallyCounter } from "./exhibits/tally-counter/TallyCounter";
 export type { TallyCounterProps, TallyCounterLabels } from "./exhibits/tally-counter/TallyCounter";
 export { Typewriter } from "./exhibits/typewriter/Typewriter";
 export type { TypewriterProps } from "./exhibits/typewriter/Typewriter";
+export { RecordPlayer } from "./exhibits/record-player/RecordPlayer";
+export type { RecordPlayerProps, RecordPlayerLabels } from "./exhibits/record-player/RecordPlayer";
 // @exhibits-end
 
 
