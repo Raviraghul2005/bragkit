@@ -1,0 +1,32 @@
+import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+
+export const meta: ExhibitMeta = {
+  number: "039",
+  slug: "boarding-pass",
+  name: "Boarding Pass",
+  component: "BoardingPass",
+  category: "travel",
+  useFor: ["Booking confirmations", "Trip pages on a travel blog", "Event travel details", "Itineraries"],
+  summary: "A boarding pass with the route drawn as an arc.",
+  object: "A paper boarding pass with a tear-off stub and a barcode.",
+  moment: "Point at it and a plane flies along the dotted arc from one airport to the other, then comes back round to the middle.",
+  how: "Pass the two airport codes and cities, and any of passenger, date, boarding time, gate and seat; the facts you leave out are not printed. The flight number sits in the coloured band, which takes your accent colour. It is plain HTML and CSS and renders on the server.",
+  props: {
+    from: { type: "string", default: "LIS", description: "The airport code you leave from." },
+    fromCity: { type: "string", default: "Lisbon", description: "The city you leave from." },
+    to: { type: "string", default: "NRT", description: "The airport code you fly to." },
+    toCity: { type: "string", default: "Tokyo", description: "The city you fly to." },
+    flight: { type: "string", default: "BK 1027", description: "The flight number, in the band at the top." },
+    passenger: { type: "string", default: "A. Traveller", description: "The passenger's name." },
+    date: { type: "string", default: "12 Apr", description: "The date." },
+    boards: { type: "string", placeholder: "07:40", description: "When boarding starts." },
+    gate: { type: "string", placeholder: "B12", description: "The gate." },
+    seat: { type: "string", default: "14A", description: "The seat." },
+    href: { type: "string", placeholder: "https://", description: "Makes the pass a link." },
+    tone: toneProp("plain", "the pass"),
+    labels: labelsProp("Partial<BoardingPassLabels>", { caption: "Boarding pass", passenger: "Passenger", date: "Date", boards: "Boards", gate: "Gate", seat: "Seat", route: "{from} to {to}" }),
+  },
+  example: { from: "LIS", fromCity: "Lisbon", to: "NRT", toCity: "Tokyo", flight: "BK 1027", passenger: "A. Traveller", date: "12 Apr", gate: "B12", seat: "14A" },
+  live: false,
+  client: false,
+};

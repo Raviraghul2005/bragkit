@@ -50,6 +50,8 @@ export { Receipt } from "./exhibits/receipt/Receipt";
 export type { ReceiptProps, ReceiptItem, ReceiptLabels } from "./exhibits/receipt/Receipt";
 export { PriceTag } from "./exhibits/price-tag/PriceTag";
 export type { PriceTagProps, PriceTagLabels } from "./exhibits/price-tag/PriceTag";
+export { BoardingPass } from "./exhibits/boarding-pass/BoardingPass";
+export type { BoardingPassProps, BoardingPassLabels } from "./exhibits/boarding-pass/BoardingPass";
 // @exhibits-end
 
 

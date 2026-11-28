@@ -20,6 +20,7 @@ import { meta as punchCard } from "./exhibits/punch-card/meta";
 import { meta as admissionTicket } from "./exhibits/admission-ticket/meta";
 import { meta as receipt } from "./exhibits/receipt/meta";
 import { meta as priceTag } from "./exhibits/price-tag/meta";
+import { meta as boardingPass } from "./exhibits/boarding-pass/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -44,6 +45,7 @@ const all: ExhibitMeta[] = [
   admissionTicket,
   receipt,
   priceTag,
+  boardingPass,
   // @list-end
 ];
 
