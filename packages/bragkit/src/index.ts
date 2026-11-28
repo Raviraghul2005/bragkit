@@ -66,6 +66,8 @@ export { Gauge } from "./exhibits/gauge/Gauge";
 export type { GaugeProps } from "./exhibits/gauge/Gauge";
 export { TallyCounter } from "./exhibits/tally-counter/TallyCounter";
 export type { TallyCounterProps, TallyCounterLabels } from "./exhibits/tally-counter/TallyCounter";
+export { Typewriter } from "./exhibits/typewriter/Typewriter";
+export type { TypewriterProps } from "./exhibits/typewriter/Typewriter";
 // @exhibits-end
 
 

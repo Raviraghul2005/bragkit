@@ -1,0 +1,28 @@
+/* No. 045 Typewriter: a sheet in a typewriter. The text types out, the carriage moving as it goes. */
+.bk-typewriter { --bk-tw-body: var(--bk-night); --bk-tw-body-top: var(--bk-night-top); display: inline-grid; width: 19em; }
+.bk-typewriter:not([data-tone="plain"]) { --bk-tw-body: var(--bk-t); --bk-tw-body-top: var(--bk-t-top); }
+
+/* The paper stands up out of the machine. Its bottom is hidden behind the roller. */
+.bk-tw-stage { position: relative; z-index: 0; display: grid; justify-items: center; padding: 0 1.5em; margin-bottom: -1.3em; overflow: hidden; clip-path: inset(-2em -2em 0 -2em); }
+.bk-tw-paper { position: relative; width: 100%; padding: 1.2em 1.25em 2.2em; color: #232326; background: linear-gradient(#ffffff, #f6f5f1); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 -0.3em 1em -0.5em var(--bk-shade); transform: translate(var(--bk-tw-x, 0px), var(--bk-tw-y, 0px)); transition: transform 120ms var(--bk-ease-settle); }
+/* A carriage return: the paper slides back and feeds up a line, a little slower. */
+.bk-typewriter[data-typing] .bk-tw-paper { transition: transform 90ms linear; }
+.bk-tw-ghost,
+.bk-tw-typed { font-family: var(--bk-font-mono); font-size: 0.875em; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bk-tw-ghost { visibility: hidden; }
+.bk-tw-typed { position: absolute; left: 1.25em; right: 1.25em; top: 1.2em; }
+.bk-tw-typed { left: calc(1.25em / 0.875); right: calc(1.25em / 0.875); top: calc(1.2em / 0.875); }
+.bk-tw-caret { display: inline-block; width: 0; }
+.bk-typewriter[data-typing] .bk-tw-caret::after { content: ""; display: inline-block; width: 0.55em; height: 0.12em; margin-left: 0.05em; background: currentColor; opacity: 0.35; vertical-align: -0.2em; }
+
+/* The machine: a paper bail, the black roller with its knobs, the type guide, and the body. */
+.bk-tw-machine { position: relative; z-index: 1; display: grid; justify-items: center; height: 5.6em; }
+.bk-tw-bail { position: absolute; top: -0.15em; left: 1em; right: 1em; height: 0.3em; border-radius: 0.2em; background: linear-gradient(#fafafa, #a1a1aa); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3); }
+.bk-tw-platen { position: absolute; top: 0.2em; left: 0.1em; right: 0.1em; height: 1.7em; border-radius: 0.85em; background: repeating-linear-gradient(90deg, transparent 0 0.5em, rgba(255, 255, 255, 0.025) 0.5em 0.52em), linear-gradient(#55555c, #18181b 40%, #0b0b0c 60%, #3f3f46); box-shadow: 0 0.25em 0.4em -0.1em rgba(0, 0, 0, 0.5); }
+.bk-tw-platen::before,
+.bk-tw-platen::after { content: ""; position: absolute; top: -0.15em; width: 1em; height: 2em; border-radius: 0.35em; background: linear-gradient(90deg, #3f3f46, #71717a 45%, #27272a); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+.bk-tw-platen::before { left: -0.6em; }
+.bk-tw-platen::after { right: -0.6em; }
+.bk-tw-guide { position: absolute; top: 1.55em; left: 50%; width: 1.3em; height: 0.75em; margin-left: -0.65em; background: linear-gradient(#f4f4f5, #a1a1aa); clip-path: polygon(0 0, 100% 0, 60% 100%, 40% 100%); }
+.bk-tw-body { position: absolute; z-index: -1; top: 1.3em; left: 0.9em; right: 0.9em; bottom: 0; border-radius: 0.5em 0.5em calc(var(--bk-radius) * 0.9) calc(var(--bk-radius) * 0.9); background: radial-gradient(circle, #5b5b63 0 0.3em, #1f1f23 0.32em 0.4em, transparent 0.42em) 0.75em calc(100% - 0.45em) / 1.02em 1.02em repeat-x, radial-gradient(circle, #5b5b63 0 0.3em, #1f1f23 0.32em 0.4em, transparent 0.42em) 1.26em calc(100% - 1.4em) / 1.02em 1.02em repeat-x, linear-gradient(var(--bk-tw-body-top), var(--bk-tw-body)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.4em -0.7em var(--bk-shade), 0 2em 2.6em -1.6em var(--bk-shade); }
+.bk-typewriter:not([data-tone="plain"]) .bk-tw-body { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 2px rgba(0, 0, 0, 0.2), 0 1em 1.4em -0.7em var(--bk-t-shade), 0 2em 2.6em -1.6em var(--bk-t-shade); }

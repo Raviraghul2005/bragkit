@@ -28,6 +28,7 @@ import { meta as missingPoster } from "./exhibits/missing-poster/meta";
 import { meta as cassette } from "./exhibits/cassette/meta";
 import { meta as gauge } from "./exhibits/gauge/meta";
 import { meta as tallyCounter } from "./exhibits/tally-counter/meta";
+import { meta as typewriter } from "./exhibits/typewriter/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -60,6 +61,7 @@ const all: ExhibitMeta[] = [
   cassette,
   gauge,
   tallyCounter,
+  typewriter,
   // @list-end
 ];
 

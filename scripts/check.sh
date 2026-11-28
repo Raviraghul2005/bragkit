@@ -5,5 +5,6 @@ set -e
 cd "$(dirname "$0")/.."
 npm run typecheck -w bragkit --silent
 npm test -w bragkit --silent 2>&1 | grep -E "Tests|FAIL" || true
-npm run build:pkg --silent > /dev/null
+# A running `npm run dev` keeps dist fresh; rebuilding under its watcher would crash it.
+if curl -s -o /dev/null --max-time 2 http://localhost:3000/; then sleep 3; else npm run build:pkg --silent > /dev/null; fi
 cd apps/web && BK_DIST_DIR=.next-build npx next build 2>&1 | grep -E "rror|✓ Generating|Failed" || true
