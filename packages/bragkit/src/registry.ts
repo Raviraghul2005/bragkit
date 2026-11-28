@@ -18,6 +18,8 @@ import { meta as polaroidStack } from "./exhibits/polaroid-stack/meta";
 import { meta as deskSetup } from "./exhibits/desk-setup/meta";
 import { meta as punchCard } from "./exhibits/punch-card/meta";
 import { meta as admissionTicket } from "./exhibits/admission-ticket/meta";
+import { meta as receipt } from "./exhibits/receipt/meta";
+import { meta as priceTag } from "./exhibits/price-tag/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -40,6 +42,8 @@ const all: ExhibitMeta[] = [
   deskSetup,
   punchCard,
   admissionTicket,
+  receipt,
+  priceTag,
   // @list-end
 ];
 

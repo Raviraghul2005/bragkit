@@ -46,6 +46,10 @@ export { PunchCard } from "./exhibits/punch-card/PunchCard";
 export type { PunchCardProps, PunchCardLabels } from "./exhibits/punch-card/PunchCard";
 export { AdmissionTicket } from "./exhibits/admission-ticket/AdmissionTicket";
 export type { AdmissionTicketProps, AdmissionTicketLabels } from "./exhibits/admission-ticket/AdmissionTicket";
+export { Receipt } from "./exhibits/receipt/Receipt";
+export type { ReceiptProps, ReceiptItem, ReceiptLabels } from "./exhibits/receipt/Receipt";
+export { PriceTag } from "./exhibits/price-tag/PriceTag";
+export type { PriceTagProps, PriceTagLabels } from "./exhibits/price-tag/PriceTag";
 // @exhibits-end
 
 
