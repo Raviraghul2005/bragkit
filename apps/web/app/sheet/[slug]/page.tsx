@@ -36,6 +36,23 @@ export default async function Sheet({ params }: { params: Promise<{ slug: string
           ))}
         </section>
       ))}
+      {/* Question 9: on a stranger's site. Another font, their accent, smaller corners, a grey page. */}
+      {(["light", "dark"] as const).map((theme) => (
+        <section key={`s-${theme}`} className="sheet-row sheet-stranger" data-theme={theme} id={`stranger-${theme}`}>
+          <div className="sheet-cell">
+            <span className="mono">{theme} · another site: accent #0f766e, system font, radius 4px</span>
+            <div style={{ "--bk-accent": "#0f766e", "--bk-font-sans": "Georgia, 'Times New Roman', serif", "--bk-radius": "4px" } as React.CSSProperties}>
+              <ExhibitView slug={slug} />
+            </div>
+          </div>
+          <div className="sheet-cell">
+            <span className="mono">{theme} · accent #7c3aed, Segoe UI, radius 1.4em</span>
+            <div style={{ "--bk-accent": "#7c3aed", "--bk-font-sans": "'Segoe UI', system-ui, sans-serif", "--bk-radius": "1.4em" } as React.CSSProperties}>
+              <ExhibitView slug={slug} />
+            </div>
+          </div>
+        </section>
+      ))}
       <section className="sheet-row sheet-narrow" data-theme="light" id="narrow">
         <div className="sheet-cell sheet-320">
           <span className="mono">320px wide</span>

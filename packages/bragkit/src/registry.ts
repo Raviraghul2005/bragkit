@@ -16,6 +16,7 @@ import { meta as postcard } from "./exhibits/postcard/meta";
 import { meta as currentlyReading } from "./exhibits/currently-reading/meta";
 import { meta as polaroidStack } from "./exhibits/polaroid-stack/meta";
 import { meta as deskSetup } from "./exhibits/desk-setup/meta";
+import { meta as punchCard } from "./exhibits/punch-card/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -36,6 +37,7 @@ const all: ExhibitMeta[] = [
   currentlyReading,
   polaroidStack,
   deskSetup,
+  punchCard,
   // @list-end
 ];
 

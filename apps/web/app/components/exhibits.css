@@ -817,6 +817,14 @@
   min-width: 0;
 }
 
+.sheet-stranger[data-theme="light"] {
+  background: #f3f4f6;
+}
+
+.sheet-stranger[data-theme="dark"] {
+  background: #1f2937;
+}
+
 .sheet-narrow {
   justify-content: flex-start;
 }

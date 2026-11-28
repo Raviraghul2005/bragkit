@@ -7,7 +7,6 @@
   --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
   /* bragkit loads no fonts; give it the site's. */
   --bk-font-sans: var(--font-sans);
-  --bk-font-display: var(--font-display);
   --bk-display-stretch: var(--display-stretch);
   --bk-display-weight: var(--display-weight);
   --bk-font-mono: var(--font-mono);

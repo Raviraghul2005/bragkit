@@ -42,6 +42,8 @@ export { PolaroidStack } from "./exhibits/polaroid-stack/PolaroidStack";
 export type { PolaroidStackProps, Polaroid } from "./exhibits/polaroid-stack/PolaroidStack";
 export { DeskSetup } from "./exhibits/desk-setup/DeskSetup";
 export type { DeskSetupProps, DeskItem, DeskKind } from "./exhibits/desk-setup/DeskSetup";
+export { PunchCard } from "./exhibits/punch-card/PunchCard";
+export type { PunchCardProps, PunchCardLabels } from "./exhibits/punch-card/PunchCard";
 // @exhibits-end
 
 

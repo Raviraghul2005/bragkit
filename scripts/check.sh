@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+# Before a commit: package type check and tests, then a full site build in its own folder
+# (so a running `npm run dev` is not disturbed).
+set -e
+cd "$(dirname "$0")/.."
+npm run typecheck -w bragkit --silent
+npm test -w bragkit --silent 2>&1 | grep -E "Tests|FAIL" || true
+npm run build:pkg --silent > /dev/null
+cd apps/web && BK_DIST_DIR=.next-build npx next build 2>&1 | grep -E "rror|✓ Generating|Failed" || true
