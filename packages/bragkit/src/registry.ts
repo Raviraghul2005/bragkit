@@ -21,6 +21,8 @@ import { meta as admissionTicket } from "./exhibits/admission-ticket/meta";
 import { meta as receipt } from "./exhibits/receipt/meta";
 import { meta as priceTag } from "./exhibits/price-tag/meta";
 import { meta as boardingPass } from "./exhibits/boarding-pass/meta";
+import { meta as stickyNote } from "./exhibits/sticky-note/meta";
+import { meta as envelope } from "./exhibits/envelope/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -46,6 +48,8 @@ const all: ExhibitMeta[] = [
   receipt,
   priceTag,
   boardingPass,
+  stickyNote,
+  envelope,
   // @list-end
 ];
 

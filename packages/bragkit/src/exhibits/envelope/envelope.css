@@ -1,0 +1,44 @@
+/* No. 044 Envelope: a send button. The letter slides in, the flap folds shut, a postmark lands. */
+.bk-envelope { --bk-ev-top: #fdfcf9; --bk-ev-bot: #efece4; --bk-ev-in: #dedad0; --bk-ev-shade: var(--bk-shade); display: inline-block; width: 15em; color: var(--bk-on-case); }
+.bk-envelope[data-tone="plain"] { --bk-a: var(--bk-accent, #2f3a5c); }
+.bk-envelope:not([data-tone="plain"]) { --bk-ev-top: var(--bk-t-top); --bk-ev-bot: var(--bk-t); --bk-ev-in: color-mix(in srgb, var(--bk-t) 75%, #000); --bk-ev-shade: var(--bk-t-shade); }
+
+.bk-ev-button { position: relative; display: block; width: 100%; height: 13em; perspective: 40em; color: inherit; filter: drop-shadow(0 1px 1px rgba(22, 22, 20, 0.12)) drop-shadow(0 0.7em 0.8em var(--bk-ev-shade)); }
+.bk-ev-button:disabled { cursor: not-allowed; opacity: 0.6; }
+.bk-envelope[data-sealed] .bk-ev-button { cursor: default; }
+.bk-ev-button:focus-visible { outline: none; }
+.bk-ev-button:focus-visible .bk-ev-front { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 4px; }
+
+/* The inside of the envelope, seen behind the letter. */
+.bk-ev-back,
+.bk-ev-front { position: absolute; left: 0; right: 0; top: 4.6em; bottom: 0; border-radius: calc(var(--bk-radius) * 0.4); }
+.bk-ev-back { z-index: 0; background: linear-gradient(var(--bk-ev-in), color-mix(in srgb, var(--bk-ev-in) 70%, var(--bk-ev-bot))); }
+
+/* The letter: a card with a few printed lines and the button's words. */
+.bk-ev-letter { position: absolute; z-index: 1; left: 1em; right: 1em; top: 1.4em; height: 7.9em; display: grid; align-content: start; gap: 0.55em; padding: 0.85em 1em; border-radius: calc(var(--bk-radius) * 0.25); background: linear-gradient(#ffffff, #f7f7f5); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); transition: transform 460ms var(--bk-ease-settle); }
+.bk-ev-lines { display: block; height: 1.3em; background: repeating-linear-gradient(transparent 0 0.35em, color-mix(in srgb, currentColor 13%, transparent) 0.35em calc(0.35em + 1px)); }
+.bk-ev-label { justify-self: center; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.0625em; line-height: 1.1; letter-spacing: -0.015em; color: var(--bk-on-case); text-align: center; }
+.bk-envelope:not([data-sealed]) .bk-ev-button:not(:disabled):hover .bk-ev-letter { transform: translateY(-0.45em); }
+.bk-envelope:not([data-sealed]) .bk-ev-button:not(:disabled):active .bk-ev-letter { transform: translateY(0.3em); }
+
+/* The pocket: the front of the envelope with its V. */
+.bk-ev-front { z-index: 2; background: linear-gradient(var(--bk-ev-top), var(--bk-ev-bot)); clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.05); }
+.bk-ev-front::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(0, 0, 0, 0.07) 50%, transparent calc(50% + 0.5px)) left / 50% 100% no-repeat, linear-gradient(to top left, transparent calc(50% - 0.5px), rgba(0, 0, 0, 0.07) 50%, transparent calc(50% + 0.5px)) right / 50% 100% no-repeat; }
+
+/* The flap. Open, it stands up behind the letter; sealed, it folds down over the pocket. */
+.bk-ev-flap { position: absolute; z-index: 0; left: 0; right: 0; top: 4.6em; height: 4.4em; background: linear-gradient(color-mix(in srgb, var(--bk-ev-top) 60%, var(--bk-ev-bot)), var(--bk-ev-top)); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; transform: rotateX(180deg); transition: transform 420ms var(--bk-ease-settle), z-index 0s linear 210ms; }
+
+/* The postmark: two rings, the word, and three wavy cancel lines. */
+.bk-ev-mark { position: absolute; z-index: 4; right: 0.9em; top: 6.2em; display: grid; place-content: center; justify-items: center; width: 4.3em; height: 4.3em; border-radius: 50%; border: 2px solid var(--bk-a); box-shadow: inset 0 0 0 0.25em transparent, inset 0 0 0 calc(0.25em + 1px) var(--bk-a); color: var(--bk-a); font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transform: rotate(-14deg) scale(1.5); transition: opacity 160ms, transform 360ms var(--bk-ease-lift); pointer-events: none; mix-blend-mode: multiply; }
+.bk-envelope:not([data-tone="plain"]) .bk-ev-mark { --bk-a: var(--bk-accent, var(--bk-on-case)); }
+.bk-ev-mark small { font-size: 0.62em; letter-spacing: 0.14em; opacity: 0.8; }
+.bk-ev-mark::after { content: ""; position: absolute; right: 100%; top: 50%; width: 3.6em; height: 1.6em; margin-top: -0.8em; background: radial-gradient(ellipse 0.55em 0.3em at 50% 0, transparent 0.38em, var(--bk-a) 0.39em 0.5em, transparent 0.51em) 0 0 / 1.1em 0.55em repeat; opacity: 0.8; }
+
+.bk-envelope[data-sealed] .bk-ev-letter { transform: translateY(3.4em); }
+.bk-envelope[data-sealed] .bk-ev-flap { z-index: 3; transform: rotateX(0deg); transition: transform 420ms var(--bk-ease-settle) 300ms, z-index 0s linear 510ms; }
+.bk-envelope[data-sealed] .bk-ev-mark { opacity: 0.9; transform: rotate(-14deg) scale(1); transition: opacity 120ms 760ms, transform 380ms var(--bk-ease-lift) 760ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-envelope:not([data-sealed]) .bk-ev-button:not(:disabled):hover .bk-ev-letter,
+  .bk-envelope:not([data-sealed]) .bk-ev-button:not(:disabled):active .bk-ev-letter { transform: none; }
+}

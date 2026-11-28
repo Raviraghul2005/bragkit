@@ -52,6 +52,10 @@ export { PriceTag } from "./exhibits/price-tag/PriceTag";
 export type { PriceTagProps, PriceTagLabels } from "./exhibits/price-tag/PriceTag";
 export { BoardingPass } from "./exhibits/boarding-pass/BoardingPass";
 export type { BoardingPassProps, BoardingPassLabels } from "./exhibits/boarding-pass/BoardingPass";
+export { StickyNote } from "./exhibits/sticky-note/StickyNote";
+export type { StickyNoteProps, StickyNoteLabels, StickyNoteAction } from "./exhibits/sticky-note/StickyNote";
+export { Envelope } from "./exhibits/envelope/Envelope";
+export type { EnvelopeProps, EnvelopeLabels } from "./exhibits/envelope/Envelope";
 // @exhibits-end
 
 

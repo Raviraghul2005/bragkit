@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExhibitView } from "@/components/exhibit-view";
-import { bySlug, registry } from "@/lib/exhibits";
+import { bySlug, demoProps, registry } from "@/lib/exhibits";
 import "../../components/exhibits.css";
 
 // The contact sheet: one exhibit at every size, in light and dark, and in a 320px column.
@@ -14,10 +14,23 @@ export function generateStaticParams() {
 
 const sizes = ["sm", "md", "lg"] as const;
 
-export default async function Sheet({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Sheet({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ p?: string }>;
+}) {
   const { slug } = await params;
   const meta = bySlug(slug);
   if (!meta) notFound();
+  // ?p={"sent":true} shows another state of the component, for review.
+  const { p } = await searchParams;
+  let extra: Record<string, unknown> = {};
+  try {
+    extra = p ? JSON.parse(p) : {};
+  } catch {}
+  const props = { ...demoProps(meta), ...extra };
 
   return (
     <main className="sheet">
@@ -31,7 +44,7 @@ export default async function Sheet({ params }: { params: Promise<{ slug: string
               <span className="mono">
                 {theme} · {size}
               </span>
-              <ExhibitView slug={slug} size={size} />
+              <ExhibitView slug={slug} size={size} props={props} />
             </div>
           ))}
         </section>
@@ -42,13 +55,13 @@ export default async function Sheet({ params }: { params: Promise<{ slug: string
           <div className="sheet-cell">
             <span className="mono">{theme} · another site: accent #0f766e, system font, radius 4px</span>
             <div style={{ "--bk-accent": "#0f766e", "--bk-font-sans": "Georgia, 'Times New Roman', serif", "--bk-radius": "4px" } as React.CSSProperties}>
-              <ExhibitView slug={slug} />
+              <ExhibitView slug={slug} props={props} />
             </div>
           </div>
           <div className="sheet-cell">
             <span className="mono">{theme} · accent #7c3aed, Segoe UI, radius 1.4em</span>
             <div style={{ "--bk-accent": "#7c3aed", "--bk-font-sans": "'Segoe UI', system-ui, sans-serif", "--bk-radius": "1.4em" } as React.CSSProperties}>
-              <ExhibitView slug={slug} />
+              <ExhibitView slug={slug} props={props} />
             </div>
           </div>
         </section>
@@ -56,7 +69,7 @@ export default async function Sheet({ params }: { params: Promise<{ slug: string
       <section className="sheet-row sheet-narrow" data-theme="light" id="narrow">
         <div className="sheet-cell sheet-320">
           <span className="mono">320px wide</span>
-          <ExhibitView slug={slug} />
+          <ExhibitView slug={slug} props={props} />
         </div>
       </section>
     </main>

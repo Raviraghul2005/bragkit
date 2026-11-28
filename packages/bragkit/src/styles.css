@@ -23,3 +23,5 @@
 @import "./exhibits/receipt/receipt.css";
 @import "./exhibits/price-tag/price-tag.css";
 @import "./exhibits/boarding-pass/boarding-pass.css";
+@import "./exhibits/sticky-note/sticky-note.css";
+@import "./exhibits/envelope/envelope.css";
