@@ -30,10 +30,9 @@ export function wheelDigits(count: number, wheels: number): number[] {
  * ```
  */
 export function HeadCount({ count = 0, label = "visitors", digits = 5, live = false, tone = "plain", ...base }: HeadCountProps) {
-  const [ref, phase] = useReveal<HTMLDivElement>(0.6);
-  const target = wheelDigits(count, digits);
-  // Off screen the wheels rest at zero, so they roll up to the number as the counter comes into view.
-  const shown = phase === "wait" ? target.map(() => 0) : target;
+  const [ref, phase] = useReveal<HTMLDivElement>();
+  // The wheels always rest on the real number. Coming into view, they roll up to it from zero.
+  const shown = wheelDigits(count, digits);
   const whole = Math.max(0, Math.floor(Number.isFinite(count) ? count : 0));
 
   return (

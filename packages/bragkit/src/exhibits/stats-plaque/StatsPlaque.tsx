@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { root, type BaseProps } from "../../internal/base";
-import { useReveal } from "../../internal/hooks";
+import { useIsoLayoutEffect, useReveal } from "../../internal/hooks";
 import { countAt, parseStat } from "./count";
 
 export interface Stat {
@@ -37,8 +37,9 @@ export function StatsPlaque({ stats = DEFAULT_STATS, title = "By the numbers", .
   // How far the count has run, 0 to 1. The server and reduced motion render the finished numbers.
   const [t, setT] = useState(1);
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     if (phase !== "run") return;
+    setT(0);
     let frame = 0;
     const start = performance.now();
     const step = (now: number) => {
@@ -50,7 +51,7 @@ export function StatsPlaque({ stats = DEFAULT_STATS, title = "By the numbers", .
     return () => cancelAnimationFrame(frame);
   }, [phase]);
 
-  const progress = phase === "wait" ? 0 : phase === "run" ? t : 1;
+  const progress = phase === "run" ? t : 1;
 
   return (
     <div {...root("stats-plaque", base)} ref={ref} data-phase={phase}>

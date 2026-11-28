@@ -1,6 +1,7 @@
 import { Glint, Wordmark } from "../glint";
 import { NavMenu } from "../nav-menu";
 import { StarButton } from "../star-button";
+import { ThemeSwitch } from "../theme-switch";
 import { VisitorPill } from "../visitor-count";
 
 export function Nav({ home = "" }: { home?: string }) {
@@ -26,6 +27,7 @@ export function Nav({ home = "" }: { home?: string }) {
         </nav>
         <div className="nav-end">
           <VisitorPill />
+          <ThemeSwitch />
           <StarButton />
           <NavMenu links={links} />
         </div>

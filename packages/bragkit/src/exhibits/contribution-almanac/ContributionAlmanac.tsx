@@ -81,7 +81,7 @@ export function ContributionAlmanac({
 }: ContributionAlmanacProps) {
   const [load, setLoad] = useState<Load>({ state: "idle" });
   const [focus, setFocus] = useState<Focus>(null);
-  const [ref, phase] = useReveal<HTMLDivElement>(0.2);
+  const [ref, phase] = useReveal<HTMLDivElement>();
   const now = useNow();
 
   useEffect(() => {

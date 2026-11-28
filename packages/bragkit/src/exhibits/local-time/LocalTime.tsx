@@ -44,7 +44,7 @@ export function LocalTime({
   ...base
 }: LocalTimeProps) {
   const ticking = useNow();
-  const [ref, phase] = useReveal<HTMLDivElement>(0.3);
+  const [ref, phase] = useReveal<HTMLDivElement>();
   const fixed = useMemo(() => {
     if (at === undefined) return null;
     const date = at instanceof Date ? at : new Date(at);

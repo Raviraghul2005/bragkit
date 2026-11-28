@@ -81,7 +81,6 @@
 .bk-ca-stats b { font-size: 1.75em; font-weight: 450; letter-spacing: -0.04em; color: var(--bk-ca-ink); font-variant-numeric: tabular-nums; }
 
 /* The signature moment: the days are stamped in, month by month, as the card comes into view. */
-.bk-contribution-almanac[data-phase="wait"] .bk-ca-days > .bk-ca-d[data-l] { opacity: 0; }
 .bk-contribution-almanac[data-phase="run"] .bk-ca-days > .bk-ca-d[data-l] { animation: bk-ca-stamp 520ms var(--bk-ease-lift) backwards; animation-delay: calc(var(--bk-m, 0) * 75ms); }
 @keyframes bk-ca-stamp { from { opacity: 0; transform: scale(1.8); } 40% { opacity: 1; } }
 

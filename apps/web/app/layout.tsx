@@ -3,6 +3,7 @@ import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "bragkit/styles.css";
 import "./globals.css";
+import { themeScript } from "../components/theme-switch";
 
 // Archivo does everything but code: normal width for headlines and text, its expanded cut
 // (font-stretch 125%) for titles and the accent word in a headline. One variable file.
@@ -31,7 +32,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       className={`${archivo.variable} ${plexMono.variable}`}
+      // The theme is set on <html> by the script below, before React loads.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         {children}
         <Analytics />

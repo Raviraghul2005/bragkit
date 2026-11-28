@@ -40,7 +40,7 @@ export function Signature({
   tone = "cobalt",
   ...base
 }: SignatureProps) {
-  const [ref, phase] = useReveal<HTMLDivElement>(0.6);
+  const [ref, phase] = useReveal<HTMLDivElement>();
 
   return (
     <div {...root("signature", { ...base, tone })} ref={ref} data-phase={phase}>

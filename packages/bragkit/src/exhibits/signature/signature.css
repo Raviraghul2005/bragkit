@@ -14,8 +14,6 @@
 .bk-sg-under .bk-sg-stroke { stroke-width: 1.3; }
 
 /* Waiting off screen: no ink yet. On screen: the name is written left to right, then the stroke under it. */
-.bk-signature[data-phase="wait"] .bk-sg-write,
-.bk-signature[data-phase="wait"] .bk-sg-stroke { opacity: 0; }
 .bk-signature[data-phase="run"] .bk-sg-write { animation: bk-sg-wipe 1700ms var(--bk-ease-unveil) both; }
 .bk-signature[data-phase="run"] .bk-sg-name { animation: bk-sg-outline 2000ms var(--bk-ease-unveil) both; }
 .bk-signature[data-phase="run"] .bk-sg-stroke { animation: bk-sg-draw 2200ms var(--bk-ease-unveil) both; }

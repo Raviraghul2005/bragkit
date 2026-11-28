@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { clamp, root, type BaseProps, type ToneProps } from "../../internal/base";
 import { Flap } from "../../internal/Flap";
-import { useReveal } from "../../internal/hooks";
+import { useIsoLayoutEffect, useReveal } from "../../internal/hooks";
 import { boardLines, flapChar, settleTick } from "./board";
 
 export interface StatusCardProps extends BaseProps, ToneProps {
@@ -47,7 +47,7 @@ export function StatusCard({
   // null: every cell shows its own character. A number: the board is still flipping.
   const [tick, setTick] = useState<number | null>(null);
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     if (phase !== "run") return;
     const end = settleTick(cells - 1);
     let t = 0;
@@ -63,7 +63,6 @@ export function StatusCard({
   }, [phase, cells, title]);
 
   const pct = progress === undefined ? null : Math.round(clamp(progress, 0, 100));
-  const blank = phase === "wait";
 
   return (
     <div {...root("status-card", { ...base, tone })} ref={ref} role="group" aria-label={`${caption}: ${title}`}>
@@ -77,7 +76,7 @@ export function StatusCard({
             <div className="bk-sc-line" key={row}>
               {Array.from(line, (char, col) => {
                 const index = row * cols + col;
-                const shown = blank ? " " : tick === null ? char : flapChar(char, index, tick);
+                const shown = tick === null ? char : flapChar(char, index, tick);
                 return <Flap key={col} char={shown} />;
               })}
             </div>

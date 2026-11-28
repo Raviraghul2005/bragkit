@@ -51,15 +51,14 @@ export const sharedProps: Array<[name: string, type: string, note: string]> = [
 ];
 
 /**
- * Website-only extras for the demos, on top of each exhibit's example. The owner asked for two real
- * covers: "My World 2.0" on Now Playing, and Theodor von Holst's 1831 Frankenstein frontispiece
- * (public domain) on Currently Reading. The images live in `apps/web/public`, never in the package,
+ * Website-only extras for the demos, on top of each exhibit's example. The owner asked for one real
+ * cover: Theodor von Holst's 1831 Frankenstein frontispiece (public domain) on Currently Reading.
+ * Now Playing uses its drawn sleeve: no real album art on the site (owner's call, 28 Nov 2026). The image lives in `apps/web/public`, never in the package,
  * and the package examples stay free of them. They are ordinary values: the room's props panel
  * shows them and can clear them. Only add props here, never a value that overrides another
  * control (a fixed `color` would leave the tone swatches doing nothing).
  */
 const demoExtras: Record<string, Values> = {
-  "now-playing": { cover: "/assets/now-playing-cover.png" },
   "currently-reading": { cover: "/assets/currently-reading-cover.jpg" },
 };
 

@@ -20,6 +20,8 @@
 .bk-hc-window::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.72), transparent 30%, rgba(255, 255, 255, 0.07) 48%, transparent 66%, rgba(0, 0, 0, 0.78)); }
 .bk-hc-wheel { width: 1.5em; height: 2.3em; overflow: hidden; border-radius: 0.14em; background: linear-gradient(#f6f2e7, #e2dccb); }
 .bk-hc-strip { display: block; transform: translateY(calc(var(--bk-d) * -10%)); transition: transform 1300ms var(--bk-ease-settle); transition-delay: calc(var(--bk-w) * 90ms); }
+.bk-head-count[data-phase="run"] .bk-hc-strip { animation: bk-hc-roll 1300ms var(--bk-ease-settle) backwards; animation-delay: calc(var(--bk-w) * 90ms); }
+@keyframes bk-hc-roll { from { transform: translateY(0); } }
 .bk-hc-strip > span { display: flex; align-items: center; justify-content: center; height: 2.3em; }
 .bk-hc-strip > span { font-family: var(--bk-font-mono); font-size: 1em; font-weight: 500; color: #18181b; }
 .bk-hc-wheel { font-size: 1.25em; }

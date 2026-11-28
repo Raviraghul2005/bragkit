@@ -8,32 +8,45 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
- * `static`: the finished state. It is what the server renders and what reduced motion keeps.
- * `wait`: mounted, not on screen yet. `run`: on screen, play the entrance.
+ * `static`: the finished state. It is what the server renders, what reduced motion keeps, and what
+ * an exhibit shows whenever its entrance cannot play. `run`: play the entrance, from an earlier state
+ * (CSS animations with `backwards` fill, so the finished state is never hidden beforehand).
  */
-export type Phase = "static" | "wait" | "run";
+export type Phase = "static" | "run";
 
-/** Plays an entrance once, when the element scrolls into view. */
-export function useReveal<T extends Element>(threshold = 0.4): [RefObject<T | null>, Phase] {
+/**
+ * Plays an entrance once: when the element is on screen at mount, or when it starts to scroll into
+ * view. If it is already mostly on screen when it is first seen (a fast scroll or a jump to an
+ * anchor), the entrance is skipped and the finished state stays, so nobody sees zeros or blanks.
+ * `maxSeen` is how much of the element may already be visible for the entrance to still play.
+ */
+export function useReveal<T extends Element>(maxSeen = 0.5): [RefObject<T | null>, Phase] {
   const ref = useRef<T | null>(null);
   const [phase, setPhase] = useState<Phase>("static");
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
     if (!el || prefersReducedMotion() || typeof IntersectionObserver === "undefined") return;
-    setPhase("wait");
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    if (r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) {
+      setPhase("run");
+      return;
+    }
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setPhase("run");
-          io.disconnect();
-        }
+        const e = entries.find((x) => x.isIntersecting);
+        if (!e) return;
+        io.disconnect();
+        const view = e.rootBounds?.height ?? innerHeight;
+        const seen = e.intersectionRect.height / Math.max(1, Math.min(e.boundingClientRect.height, view));
+        if (seen <= maxSeen) setPhase("run");
       },
-      { threshold },
+      { threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [threshold]);
+  }, [maxSeen]);
 
   return [ref, phase];
 }
