@@ -1,12 +1,23 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { clamp, root, type BaseProps, type ToneProps } from "../../internal/base";
+import { clamp, root, type BaseProps, type ToneProps, words } from "../../internal/base";
 import { Flap } from "../../internal/Flap";
 import { useIsoLayoutEffect, useReveal } from "../../internal/hooks";
 import { boardLines, flapChar, settleTick } from "./board";
 
+/** The words it shows. Every one has an English default; pass your own to translate. */
+export interface StatusCardLabels {
+  progress: string;
+}
+
+const LABELS: StatusCardLabels = {
+  progress: "Progress",
+};
+
 export interface StatusCardProps extends BaseProps, ToneProps {
+  /** The words it shows, to translate them. Any key left out keeps its English default. */
+  labels?: Partial<StatusCardLabels>;
   /** What you are working on. It is set in capitals on the board. Default "Something new". */
   title?: string;
   /** A short line under the board text: "Week 3 · on time". */
@@ -38,8 +49,10 @@ export function StatusCard({
   columns = 12,
   rows = 2,
   tone = "apricot",
+  labels,
   ...base
 }: StatusCardProps) {
+  const say = words(LABELS, labels);
   const cols = Math.round(clamp(columns, 6, 24));
   const lines = useMemo(() => boardLines(title, cols, Math.round(clamp(rows, 1, 4))), [title, cols, rows]);
   const cells = lines.length * cols;
@@ -93,7 +106,7 @@ export function StatusCard({
           <div
             className="bk-sc-bar"
             role="progressbar"
-            aria-label="Progress"
+            aria-label={say.progress}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={pct}

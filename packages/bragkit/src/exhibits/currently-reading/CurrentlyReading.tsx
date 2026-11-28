@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { clamp, root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, root, type BaseProps, type BragStyle, type ToneProps, words } from "../../internal/base";
 
 /** A book that stands beside the one you are reading. */
 export interface ShelfBook {
@@ -9,7 +9,22 @@ export interface ShelfBook {
   color?: string;
 }
 
+/** The words it shows. Every one has an English default; pass your own to translate. */
+export interface CurrentlyReadingLabels {
+  progress: string;
+  by: string;
+  read: string;
+}
+
+const LABELS: CurrentlyReadingLabels = {
+  progress: "Reading progress",
+  by: "by",
+  read: "read",
+};
+
 export interface CurrentlyReadingProps extends BaseProps, ToneProps {
+  /** The words it shows, to translate them. Any key left out keeps its English default. */
+  labels?: Partial<CurrentlyReadingLabels>;
   /** The book's title. Default "Untitled". */
   title?: string;
   /** Who wrote it. */
@@ -64,8 +79,10 @@ export function CurrentlyReading({
   caption = "Currently reading",
   tone = "plain",
   style,
+  labels,
   ...base
 }: CurrentlyReadingProps) {
+  const say = words(LABELS, labels);
   const pct = Math.round(clamp(progress, 0, 1) * 100);
   const others = shelf.filter((b) => b && b.title).slice(0, SHELF_MAX);
   const book: ReactNode = (
@@ -93,13 +110,13 @@ export function CurrentlyReading({
       {...root("currently-reading", { ...base, tone })}
       style={(color ? { "--bk-accent": color, ...style } : style) as BragStyle | undefined}
       role="group"
-      aria-label={`${caption}: ${title}${author ? ` by ${author}` : ""}, ${pct}% read`}
+      aria-label={`${caption}: ${title}${author ? ` ${say.by} ${author}` : ""}, ${pct}% ${say.read}`}
     >
       <div className="bk-cr-row" aria-hidden={href ? undefined : true}>
         <Neighbour n="1" book={others[0]} />
         <Neighbour n="2" book={others[1]} />
         {href ? (
-          <a className="bk-cr-book" href={href} aria-label={`${title}${author ? ` by ${author}` : ""}`}>
+          <a className="bk-cr-book" href={href} aria-label={`${title}${author ? ` ${say.by} ${author}` : ""}`}>
             {book}
           </a>
         ) : (
@@ -125,7 +142,7 @@ export function CurrentlyReading({
           <div
             className="bk-cr-bar"
             role="progressbar"
-            aria-label="Reading progress"
+            aria-label={say.progress}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={pct}

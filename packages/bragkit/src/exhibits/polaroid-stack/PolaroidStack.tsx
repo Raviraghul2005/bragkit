@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type BragStyle, type ToneProps, words } from "../../internal/base";
 
 export interface Polaroid {
   /** Written under the picture. */
@@ -14,7 +14,20 @@ export interface Polaroid {
   href?: string;
 }
 
+/** The words it shows. Every one has an English default; pass your own to translate. */
+export interface PolaroidStackLabels {
+  next: string;
+  empty: string;
+}
+
+const LABELS: PolaroidStackLabels = {
+  next: "Next photo: put the top one at the back",
+  empty: "No photos yet.",
+};
+
 export interface PolaroidStackProps extends BaseProps, ToneProps {
+  /** The words it shows, to translate them. Any key left out keeps its English default. */
+  labels?: Partial<PolaroidStackLabels>;
   /** The photos, top one first. Three to six stack best. */
   photos?: readonly Polaroid[];
   /** Small heading. Default "Polaroids". */
@@ -32,7 +45,8 @@ const TILTS = [-3, 4, -6, 2, 6, -2];
  * <PolaroidStack photos={[{ src: "/shots/app.png", caption: "The app", href: "/projects/app" }]} />
  * ```
  */
-export function PolaroidStack({ photos = DEFAULT_PHOTOS, caption = "Polaroids", tone = "apricot", style, ...base }: PolaroidStackProps) {
+export function PolaroidStack({ photos = DEFAULT_PHOTOS, caption = "Polaroids", tone = "apricot", style, labels, ...base }: PolaroidStackProps) {
+  const say = words(LABELS, labels);
   // Which photo is on top, and which one was just dealt (so it can travel round to the back).
   const [top, setTop] = useState(0);
   const [dealt, setDealt] = useState<{ index: number; n: number } | null>(null);
@@ -76,7 +90,7 @@ export function PolaroidStack({ photos = DEFAULT_PHOTOS, caption = "Polaroids", 
           );
         })}
         {count > 1 ? (
-          <button type="button" className="bk-ps-deal" onClick={deal} aria-label="Next photo: put the top one at the back" />
+          <button type="button" className="bk-ps-deal" onClick={deal} aria-label={say.next} />
         ) : null}
       </div>
       <div className="bk-ps-meta">
@@ -87,7 +101,7 @@ export function PolaroidStack({ photos = DEFAULT_PHOTOS, caption = "Polaroids", 
             {(top % count) + 1} / {count}
           </span>
         ) : (
-          <span className="bk-text">No photos yet.</span>
+          <span className="bk-text">{say.empty}</span>
         )}
         {current?.href ? (
           <a className="bk-ps-open" href={current.href}>

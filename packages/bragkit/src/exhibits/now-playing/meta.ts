@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "001",
@@ -20,6 +20,7 @@ export const meta: ExhibitMeta = {
     caption: { type: "string", placeholder: "Now playing", description: "Small heading above the title." },
     cover: { type: "string", placeholder: "https://", description: "Image URL for the sleeve. Without it the sleeve is drawn from the tone." },
     tone: toneProp("lilac", "the sleeve"),
+    labels: labelsProp("Partial<NowPlayingLabels>", {"side": "Side A", "speed": "33 RPM", "progress": "Track progress"}),
   },
   example: { track: "Baby", artist: "Justin Bieber", progress: 0.62 },
   live: false,

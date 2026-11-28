@@ -1,9 +1,22 @@
 "use client";
 
-import { clamp, root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, root, type BaseProps, type BragStyle, type ToneProps, words } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
+/** The words it shows. Every one has an English default; pass your own to translate. */
+export interface HeadCountLabels {
+  plate: string;
+  live: string;
+}
+
+const LABELS: HeadCountLabels = {
+  plate: "Count",
+  live: "Live",
+};
+
 export interface HeadCountProps extends BaseProps, ToneProps {
+  /** The words it shows, to translate them. Any key left out keeps its English default. */
+  labels?: Partial<HeadCountLabels>;
   /** The number on the counter. Default 0. */
   count?: number;
   /** What is being counted. Default "visitors". */
@@ -29,7 +42,8 @@ export function wheelDigits(count: number, wheels: number): number[] {
  * <HeadCount count={1284} label="visitors" />
  * ```
  */
-export function HeadCount({ count = 0, label = "visitors", digits = 5, live = false, tone = "plain", ...base }: HeadCountProps) {
+export function HeadCount({ count = 0, label = "visitors", digits = 5, live = false, tone = "plain", labels, ...base }: HeadCountProps) {
+  const say = words(LABELS, labels);
   const [ref, phase] = useReveal<HTMLDivElement>();
   // The wheels always rest on the real number. Coming into view, they roll up to it from zero.
   const shown = wheelDigits(count, digits);
@@ -39,7 +53,7 @@ export function HeadCount({ count = 0, label = "visitors", digits = 5, live = fa
     <div {...root("head-count", { ...base, tone })} ref={ref} data-phase={phase}>
       <div className="bk-hc-body">
         <span className="bk-hc-plate" aria-hidden="true">
-          Count
+          {say.plate}
         </span>
         <div className="bk-hc-window" role="img" aria-label={`${whole.toLocaleString("en-US")} ${label}`}>
           {shown.map((digit, i) => (
@@ -61,7 +75,7 @@ export function HeadCount({ count = 0, label = "visitors", digits = 5, live = fa
         {live ? (
           <span className="bk-hc-live">
             <span className="bk-live-dot" aria-hidden="true" />
-            Live
+            {say.live}
           </span>
         ) : null}
       </span>

@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "014",
@@ -15,6 +15,7 @@ export const meta: ExhibitMeta = {
     photos: { type: "json", shape: "{ caption: string; src?: string; alt?: string; href?: string }[]", description: "The photos, top one first. Three to six stack best." },
     caption: { type: "string", default: "Polaroids", description: "Small heading." },
     tone: toneProp("apricot", "the prints that have no picture"),
+    labels: labelsProp("Partial<PolaroidStackLabels>", {"next": "Next photo: put the top one at the back", "empty": "No photos yet."}),
   },
   example: {
     photos: [

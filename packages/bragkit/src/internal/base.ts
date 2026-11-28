@@ -43,3 +43,16 @@ export function root(name: string, props: BaseProps & ToneProps, extra?: string)
 export function clamp(value: number, min: number, max: number): number {
   return Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : min;
 }
+
+/** The words a component shows: its English defaults, with any the caller passed on top. */
+export function words<T extends { [K in keyof T]: string }>(defaults: T, given?: Partial<T>): T {
+  if (!given) return defaults;
+  const out = { ...defaults };
+  for (const key in given) if (typeof given[key] === "string") out[key] = given[key] as T[typeof key];
+  return out;
+}
+
+/** Fills `{name}` holes in a label: fill("Postcard from {place}", { place: "Lisbon" }). */
+export function fill(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (hole, key: string) => (key in values ? String(values[key]) : hole));
+}

@@ -1,9 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { root, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type ToneProps, words, fill } from "../../internal/base";
+
+/** The words it shows. Every one has an English default; pass your own to translate. */
+export interface PostcardLabels {
+  greeting: string;
+  writeTo: string;
+  front: string;
+  turn: string;
+}
+
+const LABELS: PostcardLabels = {
+  greeting: "Greetings from",
+  writeTo: "Write to me",
+  front: "Postcard from {place}. Turn it over.",
+  turn: "Turn the postcard over",
+};
 
 export interface PostcardProps extends BaseProps, ToneProps {
+  /** The words it shows, to translate them. Any key left out keeps its English default. */
+  labels?: Partial<PostcardLabels>;
   /** Where you are, printed on the front. Default "Somewhere nice". */
   place?: string;
   /** What you wrote on the back. */
@@ -30,8 +47,10 @@ export function Postcard({
   from,
   flipped = false,
   tone = "apricot",
+  labels,
   ...base
 }: PostcardProps) {
+  const say = words(LABELS, labels);
   const [back, setBack] = useState(flipped);
   const flip = () => setBack((b) => !b);
 
@@ -44,13 +63,13 @@ export function Postcard({
           onClick={flip}
           tabIndex={back ? -1 : 0}
           aria-hidden={back}
-          aria-label={`Postcard from ${place}. Turn it over.`}
+          aria-label={fill(say.front, { place })}
         >
           <span className="bk-pc-art" aria-hidden="true">
             <span className="bk-pc-sun" />
           </span>
           <span className="bk-pc-words" aria-hidden="true">
-            <span className="bk-pc-greet">Greetings from</span>
+            <span className="bk-pc-greet">{say.greeting}</span>
             <span className="bk-pc-place">{place}</span>
           </span>
         </button>
@@ -65,7 +84,7 @@ export function Postcard({
               <span className="bk-pc-sun" />
             </span>
             <span className="bk-pc-mark" aria-hidden="true" />
-            <span className="bk-pc-to">Write to me</span>
+            <span className="bk-pc-to">{say.writeTo}</span>
             {email ? (
               <a className="bk-pc-line" href={`mailto:${email}`} tabIndex={back ? 0 : -1}>
                 {email}
@@ -76,7 +95,7 @@ export function Postcard({
             <span className="bk-pc-line" />
             <span className="bk-pc-line" />
           </div>
-          <button type="button" className="bk-pc-turn" onClick={flip} tabIndex={back ? 0 : -1} aria-label="Turn the postcard over">
+          <button type="button" className="bk-pc-turn" onClick={flip} tabIndex={back ? 0 : -1} aria-label={say.turn}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 12a8 8 0 0113.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.6L4 15.5M4 20v-4.5h4.5" />
             </svg>

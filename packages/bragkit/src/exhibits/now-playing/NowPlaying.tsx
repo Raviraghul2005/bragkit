@@ -1,6 +1,21 @@
-import { clamp, root, type BaseProps, type ToneProps } from "../../internal/base";
+import { clamp, root, type BaseProps, type ToneProps, words } from "../../internal/base";
+
+/** The words it shows. Every one has an English default; pass your own to translate. */
+export interface NowPlayingLabels {
+  side: string;
+  speed: string;
+  progress: string;
+}
+
+const LABELS: NowPlayingLabels = {
+  side: "Side A",
+  speed: "33 RPM",
+  progress: "Track progress",
+};
 
 export interface NowPlayingProps extends BaseProps, ToneProps {
+  /** The words it shows, to translate them. Any key left out keeps its English default. */
+  labels?: Partial<NowPlayingLabels>;
   /** The song title. Default "Untitled". */
   track?: string;
   /** Who it is by. Default "Unknown artist". */
@@ -33,8 +48,10 @@ export function NowPlaying({
   caption,
   cover,
   tone = "lilac",
+  labels,
   ...base
 }: NowPlayingProps) {
+  const say = words(LABELS, labels);
   const pct = Math.round(clamp(progress, 0, 1) * 100);
   const heading = caption || (paused ? "Paused" : "Now playing");
 
@@ -57,8 +74,8 @@ export function NowPlaying({
             <img className="bk-np-cover" src={cover} alt="" draggable={false} />
           ) : (
             <>
-              <span className="bk-np-print">Side A</span>
-              <span className="bk-np-print">33 RPM</span>
+              <span className="bk-np-print">{say.side}</span>
+              <span className="bk-np-print">{say.speed}</span>
             </>
           )}
         </div>
@@ -84,7 +101,7 @@ export function NowPlaying({
         <div
           className="bk-np-bar"
           role="progressbar"
-          aria-label="Track progress"
+          aria-label={say.progress}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={pct}

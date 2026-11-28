@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "004",
@@ -19,6 +19,7 @@ export const meta: ExhibitMeta = {
     columns: { type: "number", default: 12, min: 8, max: 20, step: 1, description: "Characters per line." },
     rows: { type: "number", default: 2, min: 1, max: 4, step: 1, description: "Lines on the board." },
     tone: toneProp("apricot", "the lamp and the progress bar"),
+    labels: labelsProp("Partial<StatusCardLabels>", {"progress": "Progress"}),
   },
   example: { title: "A CLI that names your variables", note: "Week 3 · on time", progress: 62, rows: 3 },
   live: false,

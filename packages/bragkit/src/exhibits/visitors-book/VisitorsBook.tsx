@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { root, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type ToneProps, words } from "../../internal/base";
 
 export interface BookEntry {
   name: string;
@@ -11,7 +11,36 @@ export interface BookEntry {
   date?: string;
 }
 
+/** The words it shows. Every one has an English default; pass your own to translate. */
+export interface VisitorsBookLabels {
+  empty: string;
+  newer: string;
+  older: string;
+  name: string;
+  note: string;
+  notePlaceholder: string;
+  sign: string;
+  justNow: string;
+  signature: string;
+  signatures: string;
+}
+
+const LABELS: VisitorsBookLabels = {
+  empty: "The book is still empty.",
+  newer: "Newer signatures",
+  older: "Older signatures",
+  name: "Your name",
+  note: "A note",
+  notePlaceholder: "A note (optional)",
+  sign: "Sign",
+  justNow: "Just now",
+  signature: "signature",
+  signatures: "signatures",
+};
+
 export interface VisitorsBookProps extends BaseProps, ToneProps {
+  /** The words it shows, to translate them. Any key left out keeps its English default. */
+  labels?: Partial<VisitorsBookLabels>;
   /** The signatures, newest first. */
   entries?: readonly BookEntry[];
   /**
@@ -66,7 +95,8 @@ function Page({ entries, fresh, side }: { entries: readonly BookEntry[]; fresh: 
  * <VisitorsBook entries={entries} onSign={(entry) => save(entry)} />
  * ```
  */
-export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book", tone = "rose", ...base }: VisitorsBookProps) {
+export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book", tone = "rose", labels, ...base }: VisitorsBookProps) {
+  const say = words(LABELS, labels);
   // Signatures added in this visit, shown before the saved ones.
   const [added, setAdded] = useState<BookEntry[]>([]);
   const [spread, setSpread] = useState(0);
@@ -101,7 +131,7 @@ export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book",
     e.preventDefault();
     const entry = { name: name.trim(), note: note.trim() };
     if (!entry.name) return;
-    setAdded((list) => [{ ...entry, date: "Just now" }, ...list]);
+    setAdded((list) => [{ ...entry, date: say.justNow }, ...list]);
     setSpread(0);
     setTurn(null);
     setName("");
@@ -114,7 +144,7 @@ export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book",
       <div className="bk-vb-book">
         <Page side="left" entries={leftEntries} fresh={fresh} key={`l${added.length}`} />
         <Page side="right" entries={rightEntries} fresh={false} />
-        {all.length === 0 ? <span className="bk-vb-empty">The book is still empty.</span> : null}
+        {all.length === 0 ? <span className="bk-vb-empty">{say.empty}</span> : null}
         <span className="bk-vb-ribbon" aria-hidden="true" />
         {turning ? (
           <span
@@ -142,18 +172,18 @@ export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book",
           <span className="bk-vb-count">{all.length}</span>
         </span>
         <span className="bk-sr" aria-live="polite">
-          {all.length} {all.length === 1 ? "signature" : "signatures"}
+          {all.length} {all.length === 1 ? say.signature : say.signatures}
           {spreads > 1 ? ` · ${at + 1} of ${spreads}` : ""}
         </span>
         {spreads > 1 ? (
           <span className="bk-vb-pager">
-            <button type="button" onClick={() => go("prev")} disabled={at === 0} aria-label="Newer signatures">
+            <button type="button" onClick={() => go("prev")} disabled={at === 0} aria-label={say.newer}>
               ←
             </button>
             <span aria-hidden="true">
               {at + 1} / {spreads}
             </span>
-            <button type="button" onClick={() => go("next")} disabled={at >= spreads - 1} aria-label="Older signatures">
+            <button type="button" onClick={() => go("next")} disabled={at >= spreads - 1} aria-label={say.older}>
               →
             </button>
           </span>
@@ -163,15 +193,15 @@ export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book",
       {onSign ? (
         <form className="bk-vb-form" onSubmit={sign}>
           <label>
-            <span className="bk-sr">Your name</span>
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" maxLength={32} autoComplete="name" required />
+            <span className="bk-sr">{say.name}</span>
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder={say.name} maxLength={32} autoComplete="name" required />
           </label>
           <label>
-            <span className="bk-sr">A note</span>
-            <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="A note (optional)" maxLength={60} autoComplete="off" />
+            <span className="bk-sr">{say.note}</span>
+            <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={say.notePlaceholder} maxLength={60} autoComplete="off" />
           </label>
           <button type="submit" className="bk-vb-sign">
-            Sign
+            {say.sign}
           </button>
         </form>
       ) : null}

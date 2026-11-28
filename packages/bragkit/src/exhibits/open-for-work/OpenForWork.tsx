@@ -1,9 +1,36 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { root, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type ToneProps, words } from "../../internal/base";
+
+/** The words it shows. Every one has an English default; pass your own to translate. */
+export interface OpenForWorkLabels {
+  openSmall: string;
+  open: string;
+  openSub: string;
+  closedSmall: string;
+  closed: string;
+  closedSub: string;
+  openSays: string;
+  closedSays: string;
+  turn: string;
+}
+
+const LABELS: OpenForWorkLabels = {
+  openSmall: "Come in",
+  open: "Open",
+  openSub: "for work",
+  closedSmall: "Sorry",
+  closed: "Closed",
+  closedSub: "for now",
+  openSays: "Open for work",
+  closedSays: "Closed for now",
+  turn: "Turn the sign over.",
+};
 
 export interface OpenForWorkProps extends BaseProps, ToneProps {
+  /** The words it shows, to translate them. Any key left out keeps its English default. */
+  labels?: Partial<OpenForWorkLabels>;
   /** Which side faces out: `true` shows OPEN, `false` shows CLOSED. Default `true`. */
   open?: boolean;
   /** A short line on the open side: "Freelance, from January". */
@@ -30,8 +57,10 @@ export function OpenForWork({
   linkLabel = "Say hello",
   onFlip,
   tone = "mint",
+  labels,
   ...base
 }: OpenForWorkProps) {
+  const say = words(LABELS, labels);
   const [showing, setShowing] = useState(open);
   // Counts the turns. Each one restarts the swing.
   const [turns, setTurns] = useState(0);
@@ -44,7 +73,7 @@ export function OpenForWork({
     onFlip?.(next);
   };
 
-  const says = showing ? "Open for work" : "Closed for now";
+  const says = showing ? say.openSays : say.closedSays;
 
   return (
     <div {...root("open-for-work", { ...base, tone })} data-side={showing ? "open" : "closed"}>
@@ -57,18 +86,18 @@ export function OpenForWork({
           type="button"
           className="bk-ofw-sign"
           onClick={flip}
-          aria-label={`${says}${showing && note ? `. ${note}` : ""}. Turn the sign over.`}
+          aria-label={`${says}${showing && note ? `. ${note}` : ""}. ${say.turn}`}
         >
           <span className="bk-ofw-face bk-ofw-open" aria-hidden="true">
-            <span className="bk-ofw-small">Come in</span>
-            <span className="bk-ofw-word">Open</span>
-            <span className="bk-ofw-sub">for work</span>
+            <span className="bk-ofw-small">{say.openSmall}</span>
+            <span className="bk-ofw-word">{say.open}</span>
+            <span className="bk-ofw-sub">{say.openSub}</span>
             {note ? <span className="bk-ofw-note">{note}</span> : null}
           </span>
           <span className="bk-ofw-face bk-ofw-closed" aria-hidden="true">
-            <span className="bk-ofw-small">Sorry</span>
-            <span className="bk-ofw-word">Closed</span>
-            <span className="bk-ofw-sub">for now</span>
+            <span className="bk-ofw-small">{say.closedSmall}</span>
+            <span className="bk-ofw-word">{say.closed}</span>
+            <span className="bk-ofw-sub">{say.closedSub}</span>
           </span>
         </button>
       </div>

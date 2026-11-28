@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FocusEvent, type PointerEvent } from "react";
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type BragStyle, type ToneProps, words } from "../../internal/base";
 import { toDayKey, type DayInput } from "../../internal/days";
 import { useReveal } from "../../internal/hooks";
 import { useNow } from "../../internal/use-now";
@@ -10,7 +10,32 @@ import { WEEKDAYS, buildAlmanac, fetchGitHubContributions, type Almanac, type Co
 export type { Contribution } from "./almanac";
 export { fetchGitHubContributions } from "./almanac";
 
+/** The words it shows. Every one has an English default; pass your own to translate. */
+export interface ContributionAlmanacLabels {
+  less: string;
+  more: string;
+  longest: string;
+  current: string;
+  busiest: string;
+  best: string;
+  day: string;
+  days: string;
+}
+
+const LABELS: ContributionAlmanacLabels = {
+  less: "Less",
+  more: "More",
+  longest: "Longest streak",
+  current: "Current streak",
+  busiest: "Busiest day",
+  best: "Best month",
+  day: "day",
+  days: "days",
+};
+
 export interface ContributionAlmanacProps extends BaseProps, ToneProps {
+  /** The words it shows, to translate them. Any key left out keeps its English default. */
+  labels?: Partial<ContributionAlmanacLabels>;
   /** Your activity: one `{ date, count }` per day. Days that are missing count as zero. */
   data?: readonly Contribution[];
   /**
@@ -77,8 +102,10 @@ export function ContributionAlmanac({
   caption = "Contributions",
   tone = "mint",
   style,
+  labels,
   ...base
 }: ContributionAlmanacProps) {
+  const say = words(LABELS, labels);
   const [load, setLoad] = useState<Load>({ state: "idle" });
   const [focus, setFocus] = useState<Focus>(null);
   const [ref, phase] = useReveal<HTMLDivElement>();
@@ -231,36 +258,36 @@ export function ContributionAlmanac({
             {said}
           </span>
           <span className="bk-ca-legend" aria-hidden="true">
-            Less
+            {say.less}
             {[0, 1, 2, 3, 4].map((l) => (
               <span className="bk-ca-d" data-l={l} key={l} />
             ))}
-            More
+            {say.more}
           </span>
         </div>
 
         <dl className="bk-ca-stats">
           <div>
-            <dt>Longest streak</dt>
+            <dt>{say.longest}</dt>
             <dd>
-              <b>{almanac ? almanac.longestStreak : "–"}</b> {almanac?.longestStreak === 1 ? "day" : "days"}
+              <b>{almanac ? almanac.longestStreak : "–"}</b> {almanac?.longestStreak === 1 ? say.day : say.days}
             </dd>
           </div>
           <div>
-            <dt>Current streak</dt>
+            <dt>{say.current}</dt>
             <dd>
-              <b>{almanac ? almanac.currentStreak : "–"}</b> {almanac?.currentStreak === 1 ? "day" : "days"}
+              <b>{almanac ? almanac.currentStreak : "–"}</b> {almanac?.currentStreak === 1 ? say.day : say.days}
             </dd>
           </div>
           <div>
-            <dt>Busiest day</dt>
+            <dt>{say.busiest}</dt>
             <dd>
               <b>{almanac?.busiestDay ? fmt(almanac.busiestDay.count) : "–"}</b>
               {almanac?.busiestDay ? ` on ${shortDay.format(asDate(almanac.busiestDay.key))}` : ""}
             </dd>
           </div>
           <div>
-            <dt>Best month</dt>
+            <dt>{say.best}</dt>
             <dd>
               <b>{almanac?.bestMonth ? almanac.bestMonth.short : "–"}</b>
               {almanac?.bestMonth ? ` with ${fmt(almanac.bestMonth.total)}` : ""}

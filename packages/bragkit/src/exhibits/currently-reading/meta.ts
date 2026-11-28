@@ -1,4 +1,4 @@
-import type { ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "007",
@@ -19,6 +19,7 @@ export const meta: ExhibitMeta = {
     shelf: { type: "json", shape: "{ title: string; author?: string; color?: string }[]", description: "Books that stand beside it, such as ones you have finished. Up to four." },
     href: { type: "string", placeholder: "https://", description: "Makes the book a link." },
     caption: { type: "string", default: "Currently reading", description: "Small heading." },
+    labels: labelsProp("Partial<CurrentlyReadingLabels>", { progress: "Reading progress", by: "by", read: "read" }),
   },
   example: {
     title: "Frankenstein",
