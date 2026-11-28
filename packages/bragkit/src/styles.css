@@ -27,3 +27,6 @@
 @import "./exhibits/envelope/envelope.css";
 @import "./exhibits/clipboard/clipboard.css";
 @import "./exhibits/missing-poster/missing-poster.css";
+@import "./exhibits/cassette/cassette.css";
+@import "./exhibits/gauge/gauge.css";
+@import "./exhibits/tally-counter/tally-counter.css";

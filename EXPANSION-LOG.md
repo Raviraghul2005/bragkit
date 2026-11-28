@@ -28,7 +28,19 @@ The running record of Bragkit 2.0 (brief: `EXPANSION.md`, plan: `EXPANSION-PLAN.
 
 ## Decisions
 
-(Added as the work goes.)
+- **Nine categories** (see `EXPANSION-PLAN.md`): Commerce and Payments are merged into Shop and pay, because they serve the same sites. Six of the first fifteen moved out of Personal to where a stranger would look for them.
+- **`meta.wing` became `meta.category`**, plus `meta.useFor` (two to four real uses). `categories` and `inCategory()` come from `bragkit/registry`. A test keeps category slugs and component slugs apart, because both live under `/components/`.
+- **One URL space.** `/components/<slug>` is a category page when the slug is a category, otherwise a component page. `/exhibits` and `/exhibits/<slug>` redirect there (permanent).
+- **A category shows on its own once it has four components.** Until then its components sit in a "More components" section on `/components`.
+- **Match my brand.** `--bk-radius` (default `0.75em`) is the base corner: every corner in every component is now a share of it (27 rules in the first fifteen were rewritten mechanically, same look by default). The display font falls back to `--bk-font-sans` (`--bk-display` in `base.css`), so one font setting changes titles too; the site no longer pins `--bk-font-display`. `--bk-accent` was already there.
+- **Paper objects keep their own ink.** On paper, card and envelope objects the `plain` accent falls back to the paper's ink (`--bk-on-case`), not the room's ink, so nothing turns white-on-cream in the dark theme.
+- **Replaceable words.** Every fixed word is a prop with an English default. Components with several take `labels` (helpers `words()` and `fill()` in `internal/base.ts`; `{name}` holes are filled in). The first fifteen were retrofitted. Partial: the Almanac's readout sentence ("Busiest on Tuesdays · active on 210 days") is still composed in English, and dates there are formatted `en-GB`.
+- **Defaults are neutral.** Every new component defaults to `tone="plain"`.
+- **Headings.** A component that has a heading takes `level` (Missing Poster), instead of forcing an `h2`.
+- **The site's demo handlers.** The site used to pass a do-nothing function for every function prop. Now only for event callbacks (`on…`), so helpers such as Receipt's `format` stay unset.
+- **Review sheet.** `/sheet/<slug>` gained two rows for question 9 (another font, another accent and corner radius, on a grey and a dark-blue page) and takes `?p={...}` to show another state.
+- **Tooling.** `scripts/check.sh` runs the package checks and a full site build in its own folder (`.next-build`), so a running dev server is not disturbed. The package watcher now watches `src` (it missed CSS-only changes), and `finish-build.mjs` marks the index as a client module when, under the watcher, a new component's code lands in it.
+- **Lost Tag became Missing Poster** (No. 049). Price Tag already swings and Luggage Tag will flip, so a third tag would repeat a moment. A "missing" poster with tear-off strips gives a 404 page real links to tear.
 
 ## Components
 
@@ -36,6 +48,15 @@ Scores: the 8 questions in `COLLECTION.md`, then question 9, "Would this look ri
 
 | No. | Component | Category | Status | Scores (1–9) | JS gzip | CSS gzip | Notes |
 |---|---|---|---|---|---|---|---|
+| 022 | Punch Card | Progress | done | 4 4.5 4.5 4.5 4 5 5 4.5 4.5 | | | The punched hole shows a slightly darkened page colour, so it reads as a hole on any background. |
+| 027 | Admission Ticket | Events | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 4.5 | | | Drag past 45% of the stub's width tears it; a shorter drag springs back. Press works too (keyboard). |
+| 032 | Price Tag | Shop | done | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Default sale colour is a red; it follows `--bk-accent`. |
+| 033 | Receipt | Shop | done | 4.5 4.5 4 4.5 4 5 4.5 4.5 4.5 | | | Feeds out in steps, one per printed line. `format` for real currency rules. |
+| 039 | Boarding Pass | Travel | done | 5 5 4.5 4.5 4.5 5 5 4.5 5 | | | Server component. The plane rides an arm from the arc's centre, so it scales with the size. |
+| 043 | Sticky Note | Messages | done | 4.5 4.5 4.5 4.5 4.5 5 4.5 4.5 4.5 | | | Plain is sticky-note yellow: the object's own colour. |
+| 044 | Envelope | Messages | done (one redesign round) | 4.5 5 4.5 4.5 4 5 5 4.5 4.5 | | | The open flap first stuck out above the component's box; the envelope now leaves room for it. |
+| 049 | Missing Poster | Status | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 4.5 | | | Replaced the planned Lost Tag. Strips are real links. |
+| 051 | Clipboard | Status | done | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Real checkboxes. The line through the words wraps with the text. |
 
 ## The name
 

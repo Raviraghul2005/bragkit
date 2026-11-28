@@ -25,6 +25,9 @@ import { meta as stickyNote } from "./exhibits/sticky-note/meta";
 import { meta as envelope } from "./exhibits/envelope/meta";
 import { meta as clipboard } from "./exhibits/clipboard/meta";
 import { meta as missingPoster } from "./exhibits/missing-poster/meta";
+import { meta as cassette } from "./exhibits/cassette/meta";
+import { meta as gauge } from "./exhibits/gauge/meta";
+import { meta as tallyCounter } from "./exhibits/tally-counter/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -54,6 +57,9 @@ const all: ExhibitMeta[] = [
   envelope,
   clipboard,
   missingPoster,
+  cassette,
+  gauge,
+  tallyCounter,
   // @list-end
 ];
 

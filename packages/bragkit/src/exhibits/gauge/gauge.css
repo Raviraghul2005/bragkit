@@ -1,0 +1,34 @@
+/* No. 057 Gauge: an analogue dial. The needle swings to the value with a small overshoot. */
+.bk-gauge { --bk-gg-face: #fbfaf6; --bk-gg-face-lo: #ecebe5; display: inline-block; width: 14em; color: var(--bk-on-case); }
+.bk-gauge[data-tone="plain"] { --bk-a: var(--bk-accent, #c2362f); }
+.bk-gauge:not([data-tone="plain"]) { --bk-gg-face: var(--bk-t-top); --bk-gg-face-lo: var(--bk-t); }
+.bk-gauge[data-tone="cobalt"] { color: var(--bk-on-cobalt); --bk-a: var(--bk-accent, #ffffff); }
+
+/* A steel bezel round a slightly domed face. */
+.bk-gg-bezel { position: relative; width: 100%; aspect-ratio: 1; padding: 0.7em; border-radius: 50%; background: linear-gradient(160deg, #fafafa, #b9b9bf 45%, #e4e4e7 70%, #8b8b93); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.5em -0.8em var(--bk-shade), 0 2.2em 3em -1.8em var(--bk-shade); }
+.bk-gauge:not([data-tone="plain"]) .bk-gg-bezel { box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2), 0 1em 1.5em -0.8em var(--bk-t-shade), 0 2.2em 3em -1.8em var(--bk-t-shade); }
+.bk-gg-face { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 50% 30%, var(--bk-gg-face), var(--bk-gg-face-lo)); box-shadow: inset 0 0.25em 0.6em rgba(0, 0, 0, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.6); }
+/* Light on the glass. */
+.bk-gg-bezel::after { content: ""; position: absolute; inset: 0.7em; border-radius: 50%; background: linear-gradient(165deg, rgba(255, 255, 255, 0.4), transparent 40%); pointer-events: none; }
+
+.bk-gg-rim { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: 0.5; }
+.bk-gg-zone { fill: none; stroke: var(--bk-a); stroke-width: 8; opacity: 0.85; }
+.bk-gg-minor { stroke: currentColor; stroke-width: 1; opacity: 0.45; }
+.bk-gg-major { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.bk-gg-num { fill: currentColor; font-family: var(--bk-font-mono); font-size: 11px; font-weight: 500; text-anchor: middle; opacity: 0.8; }
+.bk-gg-label { fill: currentColor; font-family: var(--bk-font-mono); font-size: 9px; font-weight: 500; letter-spacing: 0.12em; text-anchor: middle; text-transform: uppercase; opacity: 0.6; }
+
+/* The needle springs to its angle: on view from the start of the scale, and to every new value. */
+.bk-gg-needle { fill: var(--bk-a); transform-origin: 100px 100px; transform: rotate(var(--bk-gg-a)); transition: transform 1100ms var(--bk-ease-lift); filter: drop-shadow(0 1.5px 1.2px rgba(0, 0, 0, 0.3)); }
+.bk-gauge[data-phase="run"] .bk-gg-needle { animation: bk-gg-swing 1600ms backwards; }
+@keyframes bk-gg-swing {
+  0% { transform: rotate(-120deg); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+  55% { transform: rotate(calc(var(--bk-gg-a) + 9deg)); animation-timing-function: ease-in-out; }
+  75% { transform: rotate(calc(var(--bk-gg-a) - 3deg)); animation-timing-function: ease-in-out; }
+  90% { transform: rotate(calc(var(--bk-gg-a) + 1deg)); }
+}
+.bk-gg-cap { fill: #2a2a2e; }
+.bk-gg-pin { fill: #9a9aa2; }
+
+.bk-gg-readout { position: absolute; left: 0; right: 0; bottom: 22%; display: flex; align-items: baseline; justify-content: center; gap: 0.2em; font-family: var(--bk-font-mono); font-size: 1.05em; font-weight: 500; letter-spacing: -0.02em; pointer-events: none; }
+.bk-gg-readout small { font-size: 0.62em; letter-spacing: 0.04em; opacity: 0.66; }

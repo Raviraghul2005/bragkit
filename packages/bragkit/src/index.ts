@@ -60,6 +60,12 @@ export { Clipboard } from "./exhibits/clipboard/Clipboard";
 export type { ClipboardProps, ClipboardItem, ClipboardLabels } from "./exhibits/clipboard/Clipboard";
 export { MissingPoster } from "./exhibits/missing-poster/MissingPoster";
 export type { MissingPosterProps, PosterLink, MissingPosterLabels } from "./exhibits/missing-poster/MissingPoster";
+export { Cassette } from "./exhibits/cassette/Cassette";
+export type { CassetteProps, CassetteLabels } from "./exhibits/cassette/Cassette";
+export { Gauge } from "./exhibits/gauge/Gauge";
+export type { GaugeProps } from "./exhibits/gauge/Gauge";
+export { TallyCounter } from "./exhibits/tally-counter/TallyCounter";
+export type { TallyCounterProps, TallyCounterLabels } from "./exhibits/tally-counter/TallyCounter";
 // @exhibits-end
 
 
