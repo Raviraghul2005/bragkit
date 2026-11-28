@@ -1,0 +1,41 @@
+/* No. 049 Missing Poster: a 404 page as a poster. The strips at the bottom tear off and are links. */
+.bk-missing-poster { --bk-mp-top: #fefefc; --bk-mp-bot: #f4f2ec; display: inline-block; width: 17em; color: var(--bk-on-case); }
+.bk-missing-poster[data-tone="plain"] { --bk-a: var(--bk-accent, var(--bk-on-case)); }
+.bk-missing-poster:not([data-tone="plain"]) { --bk-mp-top: var(--bk-t-top); --bk-mp-bot: var(--bk-t); }
+.bk-missing-poster[data-tone="cobalt"] { color: var(--bk-on-cobalt); }
+
+.bk-mp-paper { position: relative; display: grid; justify-items: center; gap: 0.55em; padding: 1.8em 1.3em 0; text-align: center; border-radius: calc(var(--bk-radius) * 0.1); background: linear-gradient(var(--bk-mp-top), var(--bk-mp-bot)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(0, 0, 0, 0.1), 0 0.8em 1.2em -0.7em var(--bk-shade); transform: rotate(0.8deg); }
+.bk-missing-poster:not([data-tone="plain"]) .bk-mp-paper { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.8em 1.2em -0.7em var(--bk-t-shade); }
+
+/* Two strips of tape at the top corners. */
+.bk-mp-tape { position: absolute; top: -0.55em; width: 3.4em; height: 1.2em; background: rgba(236, 226, 196, 0.72); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08); }
+.bk-mp-tape-l { left: -0.6em; transform: rotate(-32deg); }
+.bk-mp-tape-r { right: -0.6em; transform: rotate(28deg); }
+
+.bk-mp-caption { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.9em; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bk-a); }
+.bk-missing-poster:not([data-tone="plain"]) .bk-mp-caption { color: inherit; }
+.bk-mp-title { margin: 0.2em 0 0; font-family: var(--bk-font-sans); font-size: 1.125em; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: inherit; }
+.bk-mp-message { margin: 0; max-width: 13em; font-size: 0.8125em; line-height: 1.45; opacity: 0.8; }
+.bk-mp-path { display: grid; gap: 0.3em; justify-items: center; margin: 0.35em 0 0; padding: 0.55em 0.8em; max-width: 100%; border: 1px dashed color-mix(in srgb, currentColor 30%, transparent); border-radius: 0.3em; }
+.bk-mp-path span { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
+.bk-mp-path code { max-width: 13em; overflow: hidden; font-family: var(--bk-font-mono); font-size: 0.75em; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The fringe: strips cut up from the bottom edge, each with the link written sideways. */
+.bk-mp-strips { display: grid; align-self: stretch; width: calc(100% + 2.6em); margin: 1em -1.3em 0; border-top: 1.5px dashed color-mix(in srgb, currentColor 26%, transparent); }
+.bk-mp-strip { position: relative; display: grid; place-items: center; height: 6.2em; padding: 0.4em 0; border-left: 1px solid color-mix(in srgb, currentColor 9%, transparent); color: inherit; background: linear-gradient(var(--bk-mp-bot), color-mix(in srgb, var(--bk-mp-bot) 92%, #000)); transform-origin: 50% 0; transition: transform var(--bk-dur-lift) var(--bk-ease-lift), box-shadow var(--bk-dur-lift); }
+.bk-mp-strip:first-child { border-left: 0; }
+.bk-mp-strip span { writing-mode: vertical-rl; font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; max-height: 100%; }
+/* Pointed at, a strip bends forward off the poster, ready to be pulled. */
+.bk-mp-strip:hover,
+.bk-mp-strip:focus-visible { z-index: 1; transform: perspective(14em) rotateX(-24deg) translateY(0.1em); box-shadow: 0 0.6em 0.6em -0.4em rgba(0, 0, 0, 0.3); }
+.bk-mp-strip:focus-visible { outline-offset: -3px; }
+.bk-mp-strip[data-torn] { visibility: hidden; animation: bk-mp-tear 420ms cubic-bezier(0.5, 0, 0.8, 0.4); }
+@keyframes bk-mp-tear {
+  0% { visibility: visible; transform: perspective(14em) rotateX(-24deg); }
+  30% { visibility: visible; transform: perspective(14em) rotateX(-30deg) translateY(0.6em) rotate(-4deg); }
+  100% { visibility: visible; opacity: 0; transform: translate(0.4em, 6em) rotate(-24deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-mp-strip:hover, .bk-mp-strip:focus-visible { transform: none; }
+}

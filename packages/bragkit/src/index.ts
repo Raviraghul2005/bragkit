@@ -56,6 +56,10 @@ export { StickyNote } from "./exhibits/sticky-note/StickyNote";
 export type { StickyNoteProps, StickyNoteLabels, StickyNoteAction } from "./exhibits/sticky-note/StickyNote";
 export { Envelope } from "./exhibits/envelope/Envelope";
 export type { EnvelopeProps, EnvelopeLabels } from "./exhibits/envelope/Envelope";
+export { Clipboard } from "./exhibits/clipboard/Clipboard";
+export type { ClipboardProps, ClipboardItem, ClipboardLabels } from "./exhibits/clipboard/Clipboard";
+export { MissingPoster } from "./exhibits/missing-poster/MissingPoster";
+export type { MissingPosterProps, PosterLink, MissingPosterLabels } from "./exhibits/missing-poster/MissingPoster";
 // @exhibits-end
 
 
