@@ -2450,3 +2450,18 @@ select:focus-visible {
     font-size: 44px;
   }
 }
+
+/* Dark: the glow rises out of the dark page through deep navy, with no pale band at the seam. */
+:root[data-theme="dark"] .foot {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 112%, rgba(70, 170, 255, 0.55), transparent 70%),
+    linear-gradient(180deg, var(--wall) 0%, #0a0f22 7%, #0e1d4d 18%, #15338f 32%, #1a48cf 52%, #1452f0 72%, #1a6dff 100%);
+}
+
+@media (max-width: 400px) {
+  :root[data-theme="dark"] .foot {
+    background:
+      radial-gradient(ellipse 120% 40% at 50% 104%, rgba(70, 170, 255, 0.5), transparent 70%),
+      linear-gradient(180deg, var(--wall) 0, #0a0f22 24px, #10235c 64px, #1a48cf 130px, #1452f0 60%, #1a6dff 100%);
+  }
+}
