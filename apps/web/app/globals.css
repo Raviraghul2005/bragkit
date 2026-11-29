@@ -2305,144 +2305,94 @@ select:focus-visible {
   }
 }
 
-/* ---------- landing: the categories, as tabs with three live components each ---------- */
-.cats-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: var(--space-6);
+/* ---------- landing: the categories, as a short list of links ---------- */
+.cats-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.cats-tabs button {
-  display: inline-flex;
-  align-items: center;
+.cats-list a {
+  display: grid;
+  align-content: start;
   gap: 8px;
-  height: 40px;
-  padding: 0 14px;
+  height: 100%;
+  padding: 22px 24px;
+  border-radius: 20px;
   border: 1px solid var(--hairline);
-  border-radius: 12px;
-  background: none;
-  font: 500 15px/1 var(--font-sans);
-  color: var(--ink-soft);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background var(--dur-press), color var(--dur-press), border-color var(--dur-press);
-}
-
-.cats-tabs button:hover {
-  color: var(--ink);
-  border-color: var(--ink-faint);
-}
-
-.cats-tabs button span {
-  font: 500 11px/1 var(--font-mono);
-  color: inherit;
-  opacity: 0.7;
-}
-
-.cats-tabs button[aria-selected="true"] {
-  background: var(--lacquer);
-  border-color: var(--lacquer);
-  color: var(--on-lacquer);
-  box-shadow: var(--shadow-lacquer);
-}
-
-.cats-panel {
-  padding: var(--space-8);
-  border-radius: var(--radius-case);
-  border: 1px solid var(--hairline);
-  background: linear-gradient(var(--plinth), var(--plinth-shade));
+  background: var(--plinth);
   box-shadow: var(--shadow-placard);
+  transition: transform var(--dur-lift) var(--ease-lift), box-shadow var(--dur-lift) var(--ease-lift);
+}
+
+.cats-list a:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-object);
+}
+
+.cats-list a:active {
+  transform: translateY(1px);
+}
+
+.cats-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cats-name {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.cats-count {
+  font: 500 12px/1 var(--font-mono);
+  color: var(--ink-soft);
+}
+
+.cats-top svg {
+  margin-left: auto;
+  color: var(--ink-soft);
+  transition: transform var(--dur-lift) var(--ease-lift);
+}
+
+.cats-list a:hover .cats-top svg {
+  transform: translateX(3px);
 }
 
 .cats-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-6);
-  margin-bottom: var(--space-8);
-}
-
-.cats-line p {
-  margin: 0;
-  max-width: 34em;
-  font-size: 18px;
+  font-size: 15px;
   line-height: 1.45;
   color: var(--ink-soft);
 }
 
-.cats-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-6);
+@media (max-width: 1000px) {
+  .cats-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.cats-item {
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  min-width: 0;
-}
-
-.cats-stage {
-  display: grid;
-  place-items: center;
-  min-height: 300px;
-  margin-bottom: 10px;
-  padding: 28px 12px;
-  border-radius: 20px;
-  background: var(--wall);
-  box-shadow: inset 0 0 0 1px var(--hairline);
-}
-
-.cats-stage > * {
-  max-width: 100%;
-}
-
-.cats-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  justify-self: start;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.cats-name:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-.cats-sum {
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--ink-soft);
-}
-
-@media (max-width: 900px) {
-  .cats-row {
+@media (max-width: 640px) {
+  .cats-list {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .cats-panel {
-    padding: var(--space-6) var(--space-4);
+  .cats-list a {
+    padding: 18px 20px;
   }
+}
 
-  .cats-stage {
-    min-height: 0;
-  }
-
-  /* On phones the tabs scroll sideways in one row rather than taking half the screen. */
-  .cats-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-left: calc(-1 * var(--space-4));
-    margin-right: calc(-1 * var(--space-4));
-    padding: 2px var(--space-4) 6px;
-    scrollbar-width: none;
+@media (prefers-reduced-motion: reduce) {
+  .cats-list a,
+  .cats-list a:hover,
+  .cats-top svg,
+  .cats-list a:hover .cats-top svg {
+    transform: none;
   }
 }
 
