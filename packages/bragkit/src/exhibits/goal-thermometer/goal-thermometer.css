@@ -1,0 +1,29 @@
+/* No. 061 Goal Thermometer: the fundraising thermometer on a board. The red line rises to the amount. */
+.bk-goal-thermometer { --bk-gt-top: #fdfcf8; --bk-gt-bot: #f1eee6; display: inline-block; width: 13em; color: var(--bk-on-case); }
+.bk-goal-thermometer[data-tone="plain"] { --bk-a: var(--bk-accent, #d63a3a); }
+.bk-goal-thermometer:not([data-tone="plain"]) { --bk-gt-top: var(--bk-t-top); --bk-gt-bot: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-goal-thermometer[data-tone="cobalt"] { color: var(--bk-on-cobalt); --bk-a: var(--bk-accent, #ff6b6b); }
+
+/* A painted board, with a thin frame line. */
+.bk-gt-board { position: relative; display: grid; justify-items: center; gap: 0.9em; padding: 1.1em 1em 1.1em; border-radius: calc(var(--bk-radius) * 0.6); background: linear-gradient(var(--bk-gt-top), var(--bk-gt-bot)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(0, 0, 0, 0.14), 0 0.9em 1.3em -0.7em var(--bk-shade), 0 2em 2.6em -1.6em var(--bk-shade); }
+.bk-goal-thermometer:not([data-tone="plain"]) .bk-gt-board { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 2px rgba(0, 0, 0, 0.1), 0 0.9em 1.3em -0.7em var(--bk-t-shade), 0 2em 2.6em -1.6em var(--bk-t-shade); }
+.bk-gt-board::before { content: ""; position: absolute; inset: 0.4em; border: 1px solid currentColor; border-radius: calc(var(--bk-radius) * 0.4); opacity: 0.12; pointer-events: none; }
+.bk-gt-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; letter-spacing: -0.015em; text-align: center; }
+
+/* The thermometer: amounts on the left, the glass on the right. The tube is 12em from bulb to top. */
+.bk-gt-body { display: grid; grid-template-columns: auto auto; align-items: end; gap: 0.6em; }
+.bk-gt-scale { position: relative; width: 5.4em; height: 12em; margin-bottom: 2.25em; }
+.bk-gt-mark { position: absolute; right: 0; bottom: calc(var(--bk-gt-m) * 100%); transform: translateY(50%); padding-right: 0.7em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; white-space: nowrap; opacity: 0.75; }
+.bk-gt-mark { padding-right: calc(0.7em / 0.625); }
+.bk-gt-mark::after { content: ""; position: absolute; right: 0; top: 50%; width: calc(0.45em / 0.625); height: 1px; background: currentColor; }
+.bk-gt-mark:first-child { font-weight: 600; opacity: 1; }
+
+.bk-gt-glass { position: relative; display: grid; justify-items: center; width: 2.6em; }
+.bk-gt-tube { position: relative; width: 1.15em; height: 12.6em; margin-bottom: -0.4em; overflow: hidden; border-radius: 0.6em 0.6em 0 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4) 40%, rgba(220, 224, 230, 0.6)); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.14); }
+/* The red line, from the bulb up to its share of 12em. */
+.bk-gt-red { position: absolute; left: 0.28em; right: 0.28em; bottom: 0; height: calc(0.6em + 12em * var(--bk-gt-p)); border-radius: 0.3em 0.3em 0 0; background: linear-gradient(90deg, color-mix(in srgb, var(--bk-a) 70%, #fff), var(--bk-a) 45%, color-mix(in srgb, var(--bk-a) 75%, #000)); }
+.bk-goal-thermometer[data-phase="run"] .bk-gt-red { animation: bk-gt-rise 1600ms var(--bk-ease-settle) 200ms backwards; }
+@keyframes bk-gt-rise { from { height: 0.6em; } }
+.bk-gt-bulb { position: relative; width: 2.6em; height: 2.6em; border-radius: 50%; background: radial-gradient(circle at 35% 32%, rgba(255, 255, 255, 0.7), transparent 30%), radial-gradient(circle, var(--bk-a) 55%, color-mix(in srgb, var(--bk-a) 70%, #000)); box-shadow: 0 0 0 0.22em rgba(255, 255, 255, 0.85), 0 0 0 calc(0.22em + 1.5px) rgba(0, 0, 0, 0.14), 0 0.3em 0.5em rgba(0, 0, 0, 0.2); }
+
+.bk-gt-raised { font-family: var(--bk-font-mono); font-size: 0.8125em; font-weight: 500; letter-spacing: 0.02em; }

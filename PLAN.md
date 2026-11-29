@@ -8,7 +8,7 @@ Done:
 
 - **The direction.** "Components that feel real." Nine categories; the first fifteen portfolio components are now one category (Personal) and six of them moved to where a stranger would look for them.
 - **The foundation.** Categories and use cases in the registry; `--bk-accent`, `--bk-font-sans` and `--bk-radius` carry across every component; every fixed word is a prop (`labels`); new components default to a neutral `plain` tone; size is one CSS variable (`--bk-scale`), and `variant="compact"` exists where the layout changes (Now Playing, Admission Ticket, Boarding Pass).
-- **41 components** (15 from the first collection, 26 new). Every category has at least four.
+- **44 components** (15 from the first collection, 29 new). Every category has at least four.
 - **The site.** New landing message and hero, a categories section with live examples, `/components` grouped and searchable, a page per category, component pages with "Use it for", related components, Light / Dark / On a page / Replay; `/theming` ("Make it match your site"); docs by category; a site-wide dark switch. `/exhibits` redirects.
 - **Fixes.** Counters always show the real number; the real album cover is gone; old CSS removed.
 - **Licensing.** Code MIT (Copyright (c) 2026 Ravi Raghul); the name, wordmark and Glint are the owner's (`TRADEMARKS.md`); Glint's artwork is CC BY-NC-ND 4.0.
@@ -17,8 +17,8 @@ Done:
 ## Next, in order
 
 1. **First npm publish**, by the owner: `npm publish` from `packages/bragkit` (the `prepublishOnly` script runs the checks). Until then the install line on the site does not work for strangers.
-2. **The rest of `EXPANSION-PLAN.md`**: Scratch Card, RSVP Card, Piggy Bank, Shopping Bag, Menu Board, Passport Stamps, Rating Knob, Walkie-Talkie, Back Soon Sign, Radio Dial, Film Strip, Flap Stats, Balance Scale, Goal Thermometer.
-3. **Sizes.** Run `npm run sizes -w bragkit` and fill the size columns in `EXPANSION-LOG.md`.
+2. **The rest of `EXPANSION-PLAN.md`**: Scratch Card, RSVP Card, Piggy Bank, Menu Board, Passport Stamps, Walkie-Talkie, Back Soon Sign, Radio Dial, Film Strip, Flap Stats, Balance Scale.
+3. **Sizes** for the three newest components (Shopping Bag, Rating Knob, Goal Thermometer): run `npm run sizes -w bragkit` and fill the columns in `EXPANSION-LOG.md`.
 4. **A screen reader pass** and a check in Safari and Firefox (only Chromium has been used).
 5. **Server adapters** for live data that needs a secret (Spotify for Now Playing, analytics for Head Count). Examples, not package code.
 
@@ -26,14 +26,14 @@ Done:
 
 | Slug | Name | Components |
 |---|---|---|
-| `shop` | Shop and pay | Price Tag, Receipt, Coupon, Bank Card |
+| `shop` | Shop and pay | Price Tag, Receipt, Coupon, Bank Card, Shopping Bag |
 | `events` | Events and tickets | Admission Ticket, Name Badge, Countdown Clock, Schedule Board |
-| `messages` | Messages and feedback | Visitors' Book, Sticky Note, Envelope, Typewriter |
+| `messages` | Messages and feedback | Visitors' Book, Sticky Note, Envelope, Typewriter, Rating Knob |
 | `status` | Status and empty states | Missing Poster, Kettle, Clipboard, Empty Box |
 | `progress` | Progress and rewards | Punch Card, Badge Board, Achievement Medal, Progress Jar |
 | `travel` | Travel and places | Local Time, Boarding Pass, Luggage Tag, Map Pin |
 | `media` | Music and media | Now Playing, Polaroid Stack, Cassette, Record Player |
-| `data` | Data and counters | Stats Plaque, Head Count, Gauge, Tally Counter |
+| `data` | Data and counters | Stats Plaque, Head Count, Gauge, Tally Counter, Goal Thermometer |
 | `personal` | Personal | Status Card, Tech Stack Keyboard, Open For Work, Currently Reading, Contribution Almanac, Calling Cards, Signature, Postcard, Desk Setup |
 
 Retired numbers, never reused: 002, 008, 010, 011, 013, 021.

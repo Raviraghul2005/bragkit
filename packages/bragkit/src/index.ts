@@ -98,6 +98,8 @@ export { ShoppingBag } from "./exhibits/shopping-bag/ShoppingBag";
 export type { ShoppingBagProps, ShoppingBagLabels } from "./exhibits/shopping-bag/ShoppingBag";
 export { RatingKnob } from "./exhibits/rating-knob/RatingKnob";
 export type { RatingKnobProps } from "./exhibits/rating-knob/RatingKnob";
+export { GoalThermometer } from "./exhibits/goal-thermometer/GoalThermometer";
+export type { GoalThermometerProps, GoalThermometerLabels } from "./exhibits/goal-thermometer/GoalThermometer";
 // @exhibits-end
 
 

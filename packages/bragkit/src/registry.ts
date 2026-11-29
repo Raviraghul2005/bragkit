@@ -44,6 +44,7 @@ import { meta as achievementMedal } from "./exhibits/achievement-medal/meta";
 import { meta as progressJar } from "./exhibits/progress-jar/meta";
 import { meta as shoppingBag } from "./exhibits/shopping-bag/meta";
 import { meta as ratingKnob } from "./exhibits/rating-knob/meta";
+import { meta as goalThermometer } from "./exhibits/goal-thermometer/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -92,6 +93,7 @@ const all: ExhibitMeta[] = [
   progressJar,
   shoppingBag,
   ratingKnob,
+  goalThermometer,
   // @list-end
 ];
 

@@ -108,6 +108,7 @@ Scores: the 8 questions in `COLLECTION.md`, then question 9, "Would this look ri
 | 054 | Record Player | Media | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 0.83 KB | 1.55 KB | The arm's angle follows progress across the record. |
 | 057 | Gauge | Data | done | 5 5 4.5 4.5 4.5 5 5 5 4.5 | 1.50 KB | 0.99 KB | A meter for screen readers. |
 | 058 | Tally Counter | Data | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 0.93 KB | 1.25 KB | Wraps after the last number the wheels show. |
+| 061 | Goal Thermometer | Data | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | A meter for screen readers. The red line grows in height (a small element, so it stays smooth). |
 
 ## The name
 
@@ -129,7 +130,7 @@ Next, in order:
 1. ~~Review Coupon and Bank Card~~ done 29 Nov.
 2. ~~Round two~~ done 29 Nov: every category has at least four.
 3. ~~Website~~ done 29 Nov.
-4. The rest of `EXPANSION-PLAN.md` (14 components; see PLAN.md). ~~Sizes~~ done 29 Nov.
+4. The rest of `EXPANSION-PLAN.md` (11 components left; see PLAN.md). Shopping Bag, Rating Knob and Goal Thermometer were added on 29 Nov. ~~Sizes~~ done 29 Nov.
 5. ~~CLAUDE.md, PLAN.md, README, the note on the name~~ done 29 Nov.
 
 ## Skipped and ideas for later
