@@ -57,10 +57,11 @@ export function defaultText(spec: PropSpec): string {
 
 /** Props every component takes, for the bottom of each props table. */
 export const sharedProps: Array<[name: string, type: string, note: string]> = [
+  ["theme", '"light" | "dark" | "auto"', "Default: follows the page (dark under data-theme=\"dark\"). auto follows the system."],
+  ["className, style, id", "", "Passed to the outer element. style takes bragkit variables such as --bk-accent and --bk-scale."],
   ["--bk-scale", "CSS variable", "The size: 1 is normal, 0.8 smaller, 1.25 bigger. Set it in style or your CSS; the whole object scales."],
-  ["theme", '"light" | "dark" | "auto"', "Default: follows the page. auto follows the system."],
-  ["className, style, id", "", "Passed to the outer element. style takes bragkit variables such as --bk-accent."],
 ];
+
 
 /**
  * Website-only extras for the demos, on top of each exhibit's example. The owner asked for one real
