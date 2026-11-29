@@ -13,8 +13,8 @@ type Filter = string; // "all" or a category slug
 const wide = new Set(["tech-stack", "contribution-almanac"]);
 
 /**
- * The live preview. Every tile is the same height; a component taller than the tile is drawn a
- * little smaller so it fits, rather than being cut off or stretching the row.
+ * The live preview. Every tile is the same height; a component taller or wider than the tile is
+ * drawn a little smaller so it fits, rather than being cut off or stretching the row.
  */
 function Stage({ slug }: { slug: string }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -28,7 +28,13 @@ function Stage({ slug }: { slug: string }) {
       const cs = getComputedStyle(s);
       const room = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       const h = f.offsetHeight; // the layout height, before the scale
-      f.style.setProperty("--fit", String(h > room ? Math.max(0.5, room / h) : 1));
+      // The component keeps its natural width inside the tile; too wide, it is drawn smaller too.
+      const child = f.firstElementChild as HTMLElement | null;
+      const w = child ? Math.max(child.offsetWidth, child.scrollWidth) : 0;
+      const roomW = f.clientWidth;
+      const byH = h > room ? room / h : 1;
+      const byW = w > roomW ? roomW / w : 1;
+      f.style.setProperty("--fit", String(Math.max(0.5, Math.min(byH, byW))));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -54,7 +60,7 @@ function matches(slug: string, needle: string) {
 }
 
 /** One component in the grid: the live preview and its name. */
-function Card({ meta }: { meta: ExhibitMeta }) {
+function Card({ meta, showCategory = false }: { meta: ExhibitMeta; showCategory?: boolean }) {
   return (
     <article className={wide.has(meta.slug) ? "ix-card ix-wide" : "ix-card"}>
       <Stage slug={meta.slug} />
@@ -68,7 +74,7 @@ function Card({ meta }: { meta: ExhibitMeta }) {
             <ArrowRight />
           </a>
         </h3>
-        <span className="mono">{categoryName(meta.category)}</span>
+        {showCategory ? <span className="mono">{categoryName(meta.category)}</span> : null}
       </div>
     </article>
   );
@@ -130,19 +136,19 @@ export function GalleryWall({ only }: { only?: string } = {}) {
           .filter((g) => g.items.length)
       : [{ slug: "", name: "", line: "", items: shown }];
 
+  const moreCount = registry.filter((m) => groupOf(m) === "more").length;
+  const nav = [{ slug: "all", name: "All components" }, ...groups, ...(moreCount ? [{ slug: "more", name: "More" }] : [])];
+  const countOf = (slug: string) => (slug === "all" ? found.length : found.filter((m) => groupOf(m) === slug).length);
+  const pick = (slug: string) => {
+    setWing(slug);
+    // Back to the top of the list, so a new category starts at its first row.
+    const top = (input.current?.closest(".ix-shell") as HTMLElement | null)?.getBoundingClientRect().top;
+    if (top !== undefined && top < 0) window.scrollBy({ top: top - 96, behavior: "smooth" });
+  };
+
   return (
-    <>
-      <div className="ix-bar">
-        {only ? null : (
-          <div className="gw-seg" role="group" aria-label="Filter by category">
-            {[{ slug: "all", name: "All" }, ...groups, ...(registry.some((m) => groupOf(m) === "more") ? [{ slug: "more", name: "More" }] : [])].map((g) => (
-              <button key={g.slug} type="button" aria-pressed={wing === g.slug} onClick={() => setWing(g.slug)}>
-                {g.name}
-                <span>{g.slug === "all" ? found.length : found.filter((m) => groupOf(m) === g.slug).length}</span>
-              </button>
-            ))}
-          </div>
-        )}
+    <div className="ix-shell">
+      <aside className="ix-side">
         <label className="ix-search">
           <Search />
           <input
@@ -158,9 +164,29 @@ export function GalleryWall({ only }: { only?: string } = {}) {
           />
           <kbd aria-hidden="true">/</kbd>
         </label>
-      </div>
+        <nav className="ix-cats" aria-label="Categories">
+          {nav.map((g) =>
+            only ? (
+              <a
+                key={g.slug}
+                href={g.slug === "all" ? "/components" : `/components/${g.slug}`}
+                aria-current={g.slug === only ? "page" : undefined}
+              >
+                {g.name}
+                <span>{g.slug === "all" ? registry.length : registry.filter((m) => groupOf(m) === g.slug).length}</span>
+              </a>
+            ) : (
+              <button key={g.slug} type="button" aria-pressed={wing === g.slug} onClick={() => pick(g.slug)}>
+                {g.name}
+                <span>{countOf(g.slug)}</span>
+              </button>
+            ),
+          )}
+        </nav>
+      </aside>
 
-      {/* The counts are on the category buttons; this line is for screen readers. */}
+      <div className="ix-main">
+      {/* The counts are on the category list; this line is for screen readers. */}
       <p className="sr-only" aria-live="polite">
         {shown.length} {shown.length === 1 ? "component" : "components"} shown
       </p>
@@ -180,7 +206,7 @@ export function GalleryWall({ only }: { only?: string } = {}) {
               ) : null}
               <div className="ix-grid">
                 {sec.items.map((meta) => (
-                  <Card meta={meta} key={meta.slug} />
+                  <Card meta={meta} key={meta.slug} showCategory={!sec.name} />
                 ))}
               </div>
             </section>
@@ -220,6 +246,7 @@ export function GalleryWall({ only }: { only?: string } = {}) {
           </button>
         </div>
       )}
-    </>
+      </div>
+    </div>
   );
 }
