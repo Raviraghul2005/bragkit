@@ -504,7 +504,7 @@ select:focus-visible {
   font-size: 14px;
 }
 
-/* The Star button: brass, the same metal as the picture rail under it. The count is a dark medal. */
+/* The Star button: brass, the same metal as the picture rail under it. No star count for now (owner's call). */
 .btn-star {
   color: var(--on-brass);
   border-color: rgba(143, 108, 36, 0.55);
@@ -515,12 +515,6 @@ select:focus-visible {
     inset 0 -1px 0 rgba(90, 62, 10, 0.35),
     0 1px 2px rgba(60, 40, 0, 0.3),
     0 10px 24px -8px rgba(143, 108, 36, 0.55);
-}
-
-.btn-star .medal {
-  color: var(--brass-hi);
-  background: linear-gradient(180deg, #3f3f46, #18181b 80%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 1px rgba(60, 40, 0, 0.3);
 }
 
 /* The GitHub mark on the Star button, in the button's own text colour. */
@@ -2075,15 +2069,6 @@ select:focus-visible {
     display: inline;
   }
 
-  /* The Star button keeps its GitHub mark and count; the word stays for screen readers. */
-  .star-word {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
 }
 
 @media (max-width: 400px) {
@@ -2425,4 +2410,14 @@ select:focus-visible {
       radial-gradient(ellipse 120% 40% at 50% 104%, rgba(70, 170, 255, 0.5), transparent 70%),
       linear-gradient(180deg, var(--wall) 0, #0a0f22 24px, #10235c 64px, #1a48cf 130px, #1452f0 60%, #1a6dff 100%);
   }
+}
+
+/* The theme switch: both icons are in the markup; the page's theme picks one, so it is right before React loads. */
+.theme-switch .ts-sun,
+:root[data-theme="dark"] .theme-switch .ts-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-switch .ts-sun {
+  display: block;
 }

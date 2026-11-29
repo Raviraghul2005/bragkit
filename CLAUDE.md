@@ -76,10 +76,10 @@ Six signatures make a screen look like Bragkit. Use them; do not invent new ones
 
 1. **Picture rail and hanging frames.** In the hero a thin brass rail runs across the page and the widgets hang from it on wires, swaying a little (see `.rail`, `.hang`, `.wire`, `.frame`).
 2. **Candy cases.** Feature blocks are soft gradient cards (lighter at the top, richer at the bottom) with a shadow tinted in their own colour: apricot, lilac, mint, rose, and one cobalt case per page for the developer pitch.
-3. **Brass.** The install command sits on an engraved brass plate with two screws. Star counts are small brass medals. The final call to action is a golden ticket. Brass is used nowhere else.
+3. **Brass.** The install command sits on an engraved brass plate with two screws. The nav Star button is brass. The final call to action is a golden ticket. Brass is used nowhere else.
 4. **Wide titles.** Component titles and the accent word in a headline are set in Archivo's expanded cut, upright. Component cards carry a small numbered label inside the package. The copy is plain and short (see Voice).
 5. **Glint.** A magpie who collects shiny things. He appears a few times per page, always doing something that fits the spot (headphones by the music components, sunglasses on the ticket, asleep in the footer).
-6. **Blue glow.** The footer is the only coloured page area: a blue glow rises out of the white page, with brand, links, the Glint stickers and a giant white wordmark. No big headline (the golden ticket is the call to action). No black. The nav Star button is brass with a dark medal for the count.
+6. **Blue glow.** The footer is the only coloured page area: a blue glow rises out of the white page, with brand, links, the Glint stickers and a giant white wordmark. No big headline (the golden ticket is the call to action). No black. The nav Star button is brass: the GitHub mark and the word Star, no count (owner's call, 29 Nov 2026).
 
 ## Type
 
@@ -127,6 +127,7 @@ Plain and direct (the owner's rule since 27 Nov 2026). Say what a thing is and w
 
 ## Component pages
 
+- The theme is set by the inline script in `<head>` (`themeScript` in `theme-switch.tsx`): it sets `data-theme` and the page colour on `<html>` before the first paint and handles clicks on the switch, so the switch works before React loads. Do not move that logic into React.
 - The preview follows the site's theme: the switch in the nav is the only light/dark control on the site (the `/theming` preview follows it too). The preview has **On a page** (the component in a card on a plain sample site) and Replay. No size toggle: the props panel and the table carry `variant` where a component has one, and the shared props list `--bk-scale`.
 - The stage hugs the component (no fixed height).
 - Each page shows "Use it for" (from `meta.useFor`) and related components from the same category.

@@ -54,7 +54,7 @@ Each one must stay true, or the line gets removed.
 
 ## Demo data
 
-Everything shown on the site is each component's `example` in its `meta.ts`: invented, plausible, and not presented as the maintainer's. The only real numbers on the site are the star count in the nav (from the GitHub API), the visitor count and the clocks.
+Everything shown on the site is each component's `example` in its `meta.ts`: invented, plausible, and not presented as the maintainer's. The only real numbers on the site are the visitor count and the clocks. The Star button shows no count for now (owner's call).
 
 ## Open items
 
