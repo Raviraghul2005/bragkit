@@ -365,7 +365,7 @@ select:focus-visible {
   white-space: nowrap;
 }
 
-/* ---------- visitor count: a live dot, the number, and the word ---------- */
+/* ---------- visitor count: the watching eye, the number, and the word ---------- */
 .vc {
   display: inline-flex;
   align-items: center;
@@ -383,11 +383,93 @@ select:focus-visible {
   cursor: default;
 }
 
-/* Until the number is in, the dot is grey: nothing live is being shown yet. */
-.vc:not([data-ready]) .dot {
-  background: var(--ink-faint);
-  box-shadow: none;
-  animation: none;
+/* The watching eye. Closed and grey while the count loads; open, with a live-green iris, once it is in. */
+.vc-eye {
+  flex: none;
+  overflow: visible;
+  --eye-x: 0px;
+  --eye-y: 0px;
+}
+
+.vc-eye-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.vc-eye-iris {
+  fill: var(--live);
+}
+
+.vc-eye-pupil {
+  fill: #09090b;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 260ms var(--ease-lift);
+}
+
+.vc-eye-glint {
+  fill: #ffffff;
+}
+
+/* The lid: the whole eye closes from the top and bottom toward its middle line. */
+.vc-eye-lid {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The iris follows the pointer (the script sets --eye-x and --eye-y). */
+.vc-eye-look {
+  transform: translate(var(--eye-x), var(--eye-y));
+  transition: transform 220ms ease-out;
+}
+
+/* Asleep while loading: a closed lid, a thin grey line. */
+.vc-eye:not([data-awake]) .vc-eye-lid {
+  transform: scaleY(0.12);
+}
+
+.vc-eye:not([data-awake]) .vc-eye-line {
+  stroke: var(--ink-faint);
+}
+
+/* Waking: it opens when the number arrives, with a little overshoot. */
+.vc-eye[data-awake] .vc-eye-lid {
+  animation: vc-eye-open 520ms var(--ease-lift) backwards;
+}
+
+@keyframes vc-eye-open {
+  from {
+    transform: scaleY(0.12);
+  }
+}
+
+.vc-eye.is-blink .vc-eye-lid {
+  animation: vc-eye-blink 180ms ease-in-out;
+}
+
+@keyframes vc-eye-blink {
+  50% {
+    transform: scaleY(0.08);
+  }
+}
+
+/* Point at the pill and the pupil widens. */
+.vc:hover .vc-eye-pupil {
+  transform: scale(1.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-eye-look,
+  .vc-eye-pupil {
+    transition: none;
+  }
+
+  .vc-eye .vc-eye-lid,
+  .vc-eye.is-blink .vc-eye-lid {
+    animation: none;
+  }
 }
 
 .vc-num {
@@ -621,23 +703,6 @@ select:focus-visible {
 }
 
 /* ---------- live dot and equaliser ---------- */
-.dot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: var(--radius-pill);
-  background: var(--live);
-  box-shadow: 0 0 0 3px var(--live-halo);
-  animation: breathe 2.4s ease-in-out infinite;
-}
-
-@keyframes breathe {
-  50% {
-    box-shadow: 0 0 0 6px var(--live-halo);
-    opacity: 0.75;
-  }
-}
-
 .eq {
   display: inline-flex;
   align-items: flex-end;

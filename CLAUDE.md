@@ -96,14 +96,14 @@ Fonts since 27 Nov 2026 (owner's choice): Archivo and IBM Plex Mono, both free (
 - Page is `--wall` (white). Text is `--ink` for headings and `--ink-soft` for everything else. `--ink-faint` is decoration only, never text.
 - Colour lives inside cases, frames and widgets. Never colour running text, never tint the page background.
 - Text on apricot, lilac, mint and rose is `--on-case` / `--on-case-soft`. Text on cobalt is white.
-- `--live` green means live data only: the small pulsing dot, always beside a word.
+- `--live` green means live data only, always beside a word: the small pulsing dot in components, and the iris of the watching eye in the nav's visitor count.
 - Primary button is `--lacquer` (near black) with `--on-lacquer` text. One per view.
 
 ## Depth and motion
 
 - One light source from above. Raised things get a 1px light top edge and layered soft shadows (the `--shadow-*` tokens). Objects in a case cast shadows in the case's `-shade` colour.
 - Hover lifts an object about 10px on `--ease-lift` (a small spring). Presses go down 1px. Brass gets one shine sweep on hover.
-- Hanging frames sway slowly and forever; the record in Now Playing spins; the marquee scrolls; in Local Time the clouds drift, the stars twinkle and the colon blinks (the owner asked for a lively window). Everything else is still until touched.
+- Hanging frames sway slowly and forever; the record in Now Playing spins; the marquee scrolls; in Local Time the clouds drift, the stars twinkle and the colon blinks (the owner asked for a lively window); the visitor count's eye opens when the number arrives, follows the pointer, blinks at uneven times and glances around when the pointer rests (the owner asked for it, 29 Nov 2026). Everything else is still until touched.
 - Honour `prefers-reduced-motion`: no sway, spin, marquee, drift or lift.
 
 ## Voice
