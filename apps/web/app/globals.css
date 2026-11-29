@@ -140,8 +140,7 @@ select:focus-visible {
 
 .g2,
 .g3,
-.g4,
-.bento {
+.g4 {
   display: grid;
   gap: var(--space-6);
 }
@@ -158,16 +157,8 @@ select:focus-visible {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.bento {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
 .s4 {
   grid-column: span 4;
-}
-
-.s2 {
-  grid-column: span 2;
 }
 
 .head {
@@ -1053,20 +1044,6 @@ select:focus-visible {
 }
 
 /* The six highlights: the exhibit stands in the lower part of its case. */
-.hl h3 a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.12em;
-}
-
-.hl-floor {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 300px;
-  padding: var(--space-6) 0 var(--space-2);
-}
 
 .wing-floor,
 .book-floor {
@@ -1884,7 +1861,6 @@ select:focus-visible {
   .info,
   .foot-top,
   .head,
-  .bento,
   .ticket,
   .docs-widget,
   .ex-grid {
@@ -1895,8 +1871,7 @@ select:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .s4,
-  .s2 {
+  .s4 {
     grid-column: auto;
   }
 
@@ -2009,7 +1984,6 @@ select:focus-visible {
 
 @media (max-width: 400px) {
   .hangs,
-  .hl-floor,
   .wing-floor,
   .book-floor {
     --bk-scale: 0.86;
@@ -2018,9 +1992,6 @@ select:focus-visible {
 
 /* Tablets: the highlight cases two by two rather than one long column. */
 @media (min-width: 721px) and (max-width: 960px) {
-  .bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
   .case h3 {
     font-size: 32px;
@@ -2194,11 +2165,6 @@ select:focus-visible {
     font-size: 32px;
   }
 
-  .hl-floor {
-    min-height: 0;
-    padding: var(--space-8) 0 var(--space-2);
-  }
-
   .code-light,
   .code {
     font-size: 12px;
@@ -2284,5 +2250,162 @@ select:focus-visible {
   .foot-icon:hover,
   .foot-col a:hover {
     transform: none;
+  }
+}
+
+/* ---------- landing: the categories, as tabs with three live components each ---------- */
+.cats-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: var(--space-6);
+}
+
+.cats-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: none;
+  font: 500 15px/1 var(--font-sans);
+  color: var(--ink-soft);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--dur-press), color var(--dur-press), border-color var(--dur-press);
+}
+
+.cats-tabs button:hover {
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+
+.cats-tabs button span {
+  font: 500 11px/1 var(--font-mono);
+  color: inherit;
+  opacity: 0.7;
+}
+
+.cats-tabs button[aria-selected="true"] {
+  background: var(--lacquer);
+  border-color: var(--lacquer);
+  color: var(--on-lacquer);
+  box-shadow: var(--shadow-lacquer);
+}
+
+.cats-panel {
+  padding: var(--space-8);
+  border-radius: var(--radius-case);
+  border: 1px solid var(--hairline);
+  background: linear-gradient(var(--plinth), var(--plinth-shade));
+  box-shadow: var(--shadow-placard);
+}
+
+.cats-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.cats-line p {
+  margin: 0;
+  max-width: 34em;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.cats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.cats-item {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cats-stage {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  margin-bottom: 10px;
+  padding: 28px 12px;
+  border-radius: 20px;
+  background: var(--wall);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.cats-stage > * {
+  max-width: 100%;
+}
+
+.cats-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cats-name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.cats-sum {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .cats-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cats-panel {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .cats-stage {
+    min-height: 0;
+  }
+
+  /* On phones the tabs scroll sideways in one row rather than taking half the screen. */
+  .cats-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-left: calc(-1 * var(--space-4));
+    margin-right: calc(-1 * var(--space-4));
+    padding: 2px var(--space-4) 6px;
+    scrollbar-width: none;
+  }
+}
+
+/* The hero headline: sized so "that feel real." stays on one line between the hanging frames. */
+.hero-h1 {
+  font-size: clamp(48px, 7.4vw, 108px);
+  white-space: nowrap;
+}
+
+.hero-copy {
+  max-width: 820px;
+}
+
+@media (max-width: 400px) {
+  .hero-h1 {
+    font-size: 44px;
   }
 }

@@ -22,9 +22,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Bragkit — Interactive React components for your portfolio",
+  title: "Bragkit — React components that feel like real objects",
   description:
-    "Free, open-source React components for your portfolio: what you are listening to, what you are building, your local time and more.",
+    "Free, open-source React components that look and move like real objects: tickets, receipts, price tags, gauges, door signs and more. For shops, events, apps and portfolios.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

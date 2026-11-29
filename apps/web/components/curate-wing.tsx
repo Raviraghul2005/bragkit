@@ -4,10 +4,10 @@ import { useState } from "react";
 import { ExhibitView } from "./exhibit-view";
 import { Glint } from "./glint";
 
-/** "Try it": the name drives the signature in a pretend portfolio page. */
+/** "Try it": the name you type becomes a pretend shop, with real components on its page. */
 export function CurateWing() {
-  const [handle, setHandle] = useState("ada");
-  const name = handle || "your-name";
+  const [handle, setHandle] = useState("corner-shop");
+  const name = handle || "your-shop";
 
   return (
     <div className="g2 room-grid">
@@ -17,18 +17,18 @@ export function CurateWing() {
           See it on <em>your site.</em>
         </h2>
         <p className="lede">
-          Type your name to see what a portfolio page looks like with Bragkit on it.
+          Type a shop name to see a product page with Bragkit on it.
         </p>
         <div className="field">
           <label className="field-label">
-            <span className="mono">Your name</span>
+            <span className="mono">Shop name</span>
             <input
               type="text"
               value={handle}
-              maxLength={20}
+              maxLength={24}
               autoComplete="off"
               spellCheck={false}
-              onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20))}
+              onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24))}
             />
           </label>
           <a className="btn btn-l" href="/components">
@@ -43,16 +43,16 @@ export function CurateWing() {
           <i />
           <i />
           <i />
-          <span className="url">{name}.dev</span>
+          <span className="url">{name}.shop</span>
         </div>
         <div className="browser-body">
           <div style={{ display: "grid", gap: 8 }}>
-            <span className="mono">Portfolio</span>
-            <div className="serif browser-title">{name}</div>
+            <span className="mono">Product</span>
+            <div className="serif browser-title">Linen shirt</div>
           </div>
           <div className="wing-floor">
-            <ExhibitView slug="signature" size="sm" props={{ name: name, note: "Developer" }} />
-            <ExhibitView slug="head-count" size="sm" />
+            <ExhibitView slug="price-tag" size="sm" props={{ label: name.replace(/-/g, " "), price: 48, was: 64, note: "Free returns" }} />
+            <ExhibitView slug="coupon" size="sm" props={{ offer: "10% off", note: "Your first order", code: "WELCOME10" }} />
           </div>
           <div className="curated">
             <Glint pose="pearl" size={34} />

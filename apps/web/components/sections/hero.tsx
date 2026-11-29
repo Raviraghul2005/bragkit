@@ -43,14 +43,14 @@ export function Hero() {
       <div className="rail" aria-hidden="true" />
 
       <div className="hero-copy">
-        <h1 className="h1">
-          Show off,
+        <h1 className="h1 hero-h1">
+          Components
           <br />
-          <em>tastefully.</em>
+          that feel <em>real.</em>
         </h1>
         <p className="lede" style={{ maxWidth: "27em" }}>
-          Interactive React components for your portfolio. Show what you are listening to, what you are building
-          and what time it is where you are. One import each.
+          React components that look and move like real objects: tickets you tear, receipts that print, gauges,
+          door signs and record players. For shops, events, apps and portfolios. One import each.
         </p>
         <div className="cta-row">
           <CopyPlate />
@@ -69,10 +69,10 @@ export function Hero() {
           {[false, true].map((copy) => (
             <Fragment key={String(copy)}>
               <Hang side="left" inset={["2%", 650]} drop={84} from={-2.4} to={1} dur={6.5} z={2} copy={copy}>
-                <ExhibitView slug="now-playing" size="sm" />
+                <ExhibitView slug="boarding-pass" size="sm" />
               </Hang>
               <Hang side="left" inset={["4.5%", 618]} drop={452} from={1.6} to={-1.2} dur={8} z={1} copy={copy}>
-                <ExhibitView slug="postcard" size="sm" />
+                <ExhibitView slug="price-tag" size="sm" />
               </Hang>
               <Hang side="right" inset={["2%", 650]} drop={196} from={2} to={-1.4} dur={7.4} z={2} copy={copy}>
                 <div className="perched">
@@ -83,7 +83,7 @@ export function Hero() {
                 </div>
               </Hang>
               <Hang side="right" inset={["4.5%", 618]} drop={478} from={-1.8} to={1.4} dur={9} z={1} copy={copy}>
-                <ExhibitView slug="status-card" size="sm" />
+                <ExhibitView slug="admission-ticket" size="sm" />
               </Hang>
             </Fragment>
           ))}

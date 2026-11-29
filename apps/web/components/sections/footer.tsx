@@ -9,11 +9,11 @@ const columns: { title: string; links: FootLink[] }[] = [
   {
     title: "Components",
     links: [
-      { label: "Now Playing", href: "/components/now-playing" },
-      { label: "Currently Reading", href: "/components/currently-reading" },
-      { label: "Local Time", href: "/components/local-time" },
-      { label: "Status Card", href: "/components/status-card" },
-      { label: "Tech Stack Keyboard", href: "/components/tech-stack" },
+      { label: "Shop and pay", href: "/components/shop" },
+      { label: "Events and tickets", href: "/components/events" },
+      { label: "Messages and feedback", href: "/components/messages" },
+      { label: "Status and empty states", href: "/components/status" },
+      { label: "Personal", href: "/components/personal" },
       { label: "All components", href: "/components" },
     ],
   },
@@ -75,7 +75,7 @@ export function Footer() {
                   </div>
                 </div>
               </div>
-              <p>Interactive React components for your portfolio. Free and open source.</p>
+              <p>React components that feel like real objects. Free and open source.</p>
               <div className="foot-actions">
                 <a className="foot-icon" href={site.repo} aria-label="bragkit on GitHub">
                   <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor" aria-hidden="true">

@@ -1,5 +1,5 @@
 import { CurateWing } from "@/components/curate-wing";
-import { Collection } from "@/components/sections/collection";
+import { Categories } from "@/components/sections/categories";
 import { Developers } from "@/components/sections/developers";
 import { Footer } from "@/components/sections/footer";
 import { Hero } from "@/components/sections/hero";
@@ -8,7 +8,10 @@ import { GoldenTicket } from "@/components/sections/ticket";
 import { BookAndPatrons, VisitorInformation } from "@/components/sections/visit";
 import { registry } from "@/lib/exhibits";
 
-const marquee = registry.slice(0, 10).map((m) => m.name);
+// A few from every category, so the strip shows the range.
+const marquee = ["price-tag", "boarding-pass", "gauge", "admission-ticket", "typewriter", "cassette", "punch-card", "missing-poster", "receipt", "open-for-work", "record-player", "coupon"]
+  .map((slug) => registry.find((m) => m.slug === slug)?.name)
+  .filter((n): n is string => Boolean(n));
 
 export default function Home() {
   return (
@@ -28,7 +31,7 @@ export default function Home() {
           </div>
         </div>
 
-        <Collection />
+        <Categories />
 
         <section className="wrap sec">
           <div className="room">

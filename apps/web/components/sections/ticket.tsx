@@ -23,7 +23,7 @@ export function GoldenTicket() {
           <h2 className="t-h">
             Add it to
             <br />
-            <em>your portfolio.</em>
+            <em>your site.</em>
           </h2>
           <dl className="t-meta">
             {meta.map(([k, v]) => (

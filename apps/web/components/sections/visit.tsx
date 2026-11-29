@@ -55,7 +55,7 @@ export function BookAndPatrons() {
           <div className="case-body">
             <span className="mono">Guestbook</span>
             <h3>Sign the guestbook.</h3>
-            <p>Leave your name and a link to your portfolio. You can add the same guestbook to your own site.</p>
+            <p>Leave your name and a link to your site. You can add the same guestbook to your own.</p>
             <div className="book-floor">
               <VisitorsBook entries={[]} size="sm" tone="plain" caption="Guestbook" />
             </div>
