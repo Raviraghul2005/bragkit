@@ -16,3 +16,6 @@ npm-debug.log*
 
 # original handoff folder, kept locally for reference; its contents live in design/
 bragkit-handoff/
+
+# Claude Code settings: kept on this computer only
+.claude/
