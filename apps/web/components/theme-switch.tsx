@@ -16,12 +16,13 @@ const icon = {
 
 /**
  * Runs in <head> before the page paints, so the theme never waits for React:
+ * - marks <html> with data-js, so CSS knows scripts run;
  * - picks the saved choice, or the system setting on a first visit;
  * - sets it on <html>, with the page colour inline, so the very first paint is already the right colour;
  * - handles clicks on the switch itself, so it works from the first moment, even while the page is still loading.
  * Kept as a string so it can go in a plain <script> tag.
  */
-export const themeScript = `(function(){var d=document.documentElement;function set(t){d.dataset.theme=t;d.style.colorScheme=t;d.style.backgroundColor=t==="dark"?"#09090b":"#ffffff"}try{var t=localStorage.getItem("bk-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";set(t)}catch(e){}document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-theme-switch]");if(!b)return;var n=d.dataset.theme==="dark"?"light":"dark";set(n);try{localStorage.setItem("bk-theme",n)}catch(e){}})})()`;
+export const themeScript = `(function(){var d=document.documentElement;d.dataset.js="";function set(t){d.dataset.theme=t;d.style.colorScheme=t;d.style.backgroundColor=t==="dark"?"#09090b":"#ffffff"}try{var t=localStorage.getItem("bk-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";set(t)}catch(e){}document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-theme-switch]");if(!b)return;var n=d.dataset.theme==="dark"?"light":"dark";set(n);try{localStorage.setItem("bk-theme",n)}catch(e){}})})()`;
 
 /**
  * The light/dark switch in the nav. The script in <head> does the switching; this button only shows the

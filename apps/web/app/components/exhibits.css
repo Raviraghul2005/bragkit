@@ -665,6 +665,18 @@
      top it then fills the stage exactly, so it still sits in the middle. */
   transform: scale(var(--fit, 1));
   transform-origin: 50% 0;
+  /* Hidden until the script has measured it (see Stage), then faded in at its fitted size. */
+  opacity: 0;
+}
+
+.ix-fit[data-fit] {
+  opacity: 1;
+  transition: opacity 240ms ease-out;
+}
+
+/* Without scripts nothing is measured (the head script marks <html> with data-js): show them as they are. */
+:root:not([data-js]) .ix-fit {
+  opacity: 1;
 }
 
 /* Inside a tile a component keeps its natural width (centred, even if wider); the scale fits it. */

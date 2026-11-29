@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ExhibitView } from "./exhibit-view";
 import { Glint } from "./glint";
 import { ArrowRight, Search } from "./icons";
@@ -20,7 +20,8 @@ function Stage({ slug }: { slug: string }) {
   const stage = useRef<HTMLDivElement>(null);
   const fit = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  // Before the browser paints, so the first frame already has the right size.
+  useLayoutEffect(() => {
     const s = stage.current;
     const f = fit.current;
     if (!s || !f) return;
@@ -35,6 +36,8 @@ function Stage({ slug }: { slug: string }) {
       const byH = h > room ? room / h : 1;
       const byW = w > roomW ? roomW / w : 1;
       f.style.setProperty("--fit", String(Math.max(0.5, Math.min(byH, byW))));
+      // Shown only once it has its size, so it never flashes in big first.
+      f.dataset.fit = "";
     };
     measure();
     const ro = new ResizeObserver(measure);
