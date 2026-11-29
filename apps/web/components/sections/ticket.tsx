@@ -12,6 +12,10 @@ export function GoldenTicket() {
   return (
     <section className="wrap sec sec-ticket">
       <div className="ticket">
+        {/* The brass, notches and all; its shadow follows the notches. */}
+        <span className="t-paper" aria-hidden="true">
+          <span />
+        </span>
         <div className="t-clip" aria-hidden="true">
           <span className="shine" />
         </div>

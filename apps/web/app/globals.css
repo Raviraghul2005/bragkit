@@ -1343,29 +1343,26 @@ select:focus-visible {
     radial-gradient(circle at var(--t-cut) 100%, transparent var(--t-notch), #000 calc(var(--t-notch) + 0.5px)) bottom / 100% 51% no-repeat;
 }
 
-/* The brass, with the notches cut right through it: the page shows in them, whatever its colour.
-   It is its own layer so the cut does not clip Glint, who perches over the top edge. */
-.ticket::before,
-.ticket::after {
-  content: "";
+/* The brass is its own layer, so the notches can be cut through it without clipping Glint, who
+   perches over the top edge. The shadow is a drop shadow on its wrapper, so it follows the notches:
+   inside a notch you see the page with the same shadow as around it. */
+.t-paper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(60, 40, 0, 0.18)) drop-shadow(0 30px 34px rgba(120, 84, 10, 0.34));
+}
+
+.t-paper > span {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  pointer-events: none;
-}
-
-.ticket::before {
-  z-index: -1;
   background: linear-gradient(160deg, var(--brass-hi) 0%, #e6c97f 34%, var(--brass-mid) 62%, #b88f3e 100%);
   box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.95), inset 0 -2px 0 rgba(80, 56, 10, 0.35);
   -webkit-mask: var(--t-holes);
   mask: var(--t-holes);
-}
-
-/* The shadow, under the brass. */
-.ticket::after {
-  z-index: -2;
-  box-shadow: 0 2px 3px rgba(60, 40, 0, 0.2), 0 50px 80px -36px rgba(120, 84, 10, 0.6);
 }
 
 .ticket :focus-visible {
@@ -1944,7 +1941,7 @@ select:focus-visible {
   }
 
   /* The stub sits under the ticket here, so there are no side notches to cut. */
-  .ticket::before,
+  .t-paper > span,
   .t-clip {
     -webkit-mask: none;
     mask: none;
