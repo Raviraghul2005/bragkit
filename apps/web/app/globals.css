@@ -1414,25 +1414,6 @@ select:focus-visible {
   text-shadow: none;
 }
 
-.t-stub::before,
-.t-stub::after {
-  content: "";
-  position: absolute;
-  left: -17px;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-pill);
-  background: var(--wall);
-}
-
-.t-stub::before {
-  top: -16px;
-}
-
-.t-stub::after {
-  bottom: -16px;
-}
-
 .t-no {
   font-family: var(--font-mono);
   font-size: 26px;
@@ -1929,11 +1910,6 @@ select:focus-visible {
   .t-stub {
     border-left: 0;
     border-top: 2px dashed rgba(51, 37, 10, 0.5);
-  }
-
-  .t-stub::before,
-  .t-stub::after {
-    display: none;
   }
 
   .browser,
