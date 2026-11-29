@@ -90,7 +90,7 @@ Numbers continue after the highest used number. 021 is retired, so new ones star
 | No. | Name | Object | Signature moment | Key props |
 |---|---|---|---|---|
 | 048 | Back Soon Sign | A "back at" clock sign hanging on a door | The hands sweep round to the return time | `at`, `message` |
-| 049 | Lost Tag | A paper lost-property tag (a 404) | Swings when touched; the string is tied to a real link home | `title`, `note`, `href`, `action` |
+| 049 | Missing Poster (was Lost Tag) | A "missing" poster with tear-off strips (a 404) | A strip bends forward when pointed at; clicked, it tears off and its link opens | `title`, `message`, `path`, `links` |
 | 050 | Kettle | A kettle on a ring (loading) | Steam rises while loading; when done it whistles: the spout cap flips up | `done`, `label`, `doneLabel` |
 | 051 | Clipboard | An onboarding checklist on a clipboard | Ticking an item draws a pen check and strikes the line | `items: {label, done}[]`, `onChange`, `title` |
 | 052 | Empty Box | An open cardboard box (an empty state) | On hover the flaps lift and settle | `title`, `note`, `action` |
@@ -138,6 +138,12 @@ Held back (ideas for later, see the log): Stock Shelf ("only 3 left"), Gift Card
 - Redirects: `/exhibits` to `/components`, `/exhibits/<slug>` to `/components/<slug>`.
 - Landing page: the new message, a hero with objects from several categories, a categories section with two or three live examples each.
 - Docs, nav, footer, README, meta tags and page titles updated.
+
+## Status (29 Nov)
+
+Built and reviewed (26): 022–025, 027–030, 032–035, 039, 041–045, 049–054, 057, 058. Every category has at least four.
+Not built yet (14): 026 Scratch Card, 031 RSVP Card, 036 Piggy Bank, 037 Shopping Bag, 038 Menu Board, 040 Passport Stamps, 046 Rating Knob, 047 Walkie-Talkie, 048 Back Soon Sign, 055 Radio Dial, 056 Film Strip, 059 Flap Stats, 060 Balance Scale, 061 Goal Thermometer.
+Size is now `--bk-scale` plus `variant` where the layout changes (see the log).
 
 ## Build order
 

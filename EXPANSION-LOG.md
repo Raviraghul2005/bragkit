@@ -56,53 +56,79 @@ The owner asked to drop the S / M / L preview toggle and to keep a size option o
 
 The component pages changed with it: no S / M / L, the stage hugs the component (no fixed 560px height), and an **On a page** toggle beside Light / Dark shows the component in a card on a plain sample site (a bar, a heading, grey text lines and the card, titled with the component's first use). Replay stays. The review sheet (`/sheet/<slug>`) shows scales 0.8, 1 and 1.25.
 
+## The website (29 Nov)
+
+- **Landing page.** Headline "Components that feel **real.**", with a line that names the objects and the kinds of site. The hanging frames now show a Boarding Pass, a Price Tag, Local Time (with Glint) and an Admission Ticket. The marquee names components from every category. The six portfolio highlights became a **categories section**: a tab per category (with its count) showing its line and three live components, and a link to the category page. "See it on your site" is now a shop page: type a shop name and the Price Tag and a Coupon show on a product page. The golden ticket says "Add it to your site". FAQ: "Is it only for portfolios?" and "Can I use the name or Glint?".
+- **`/components`**: grouped by category with a filter row (counts) and a search box that matches names, categories and uses. A category shows on its own once it has four components.
+- **`/components/<category>`**: the line on who it is for and every component in it.
+- **Component pages**: "Use it for", related components, and the preview rework (see Size above).
+- **`/theming`** ("Make it match your site"): pick an accent (six swatches or any colour), a font (Archivo, system, serif, rounded, mono) and a corner radius, on a light or dark page; six components restyle live and the CSS to copy updates. Notes underneath on where to put it and what each variable does.
+- **Docs**: setup with a Price Tag, then Theming, Size and layout, Words (translation), Your data (props in, callbacks out), Shared props, Primitives, and every component grouped by category.
+- **Nav, footer, meta**: a Theming link in the nav; the footer lists categories and says the code is MIT and the name and Glint are not; page title and description carry the new message.
+- **Redirects**: `/exhibits` and `/exhibits/<slug>` go to `/components`.
+
+## Licensing (29 Nov, owner's request)
+
+- `LICENSE` (root and package): MIT, "Copyright (c) 2026 Ravi Raghul".
+- `TRADEMARKS.md`: the name Bragkit, the wordmark and Glint are the owner's brand and not covered by MIT; a fork needs a different name and logo. What is fine (using the package, saying you use it, writing about it) is listed too.
+- `design/assets/LICENSE` and `apps/web/public/assets/LICENSE`: Glint's artwork (`glint-*.svg`, and `favicon.svg` drawn from him) is CC BY-NC-ND 4.0, with a link to the legal code. The public-domain Frankenstein cover in the same folder is named as not covered.
+- README "License" section in plain words; the site footer and FAQ say the same.
+
 ## Components
 
-Scores: the 8 questions in `COLLECTION.md`, then question 9, "Would this look right on a stranger's website that is not in our style?". Sizes are the component imported alone, minified and gzipped, without React.
+Scores: the 8 questions in `COLLECTION.md`, then question 9, "Would this look right on a stranger's website that is not in our style?". Sizes are the component imported alone, minified and gzipped, without React (measured 29 Nov). Every new component is under 2 KB of JavaScript; all the CSS together (`bragkit/styles.css`) is 31.3 KB gzipped, the shared base 3.6 KB. The first fifteen keep their sizes in `COLLECTION-LOG.md`.
 
 | No. | Component | Category | Status | Scores (1–9) | JS gzip | CSS gzip | Notes |
 |---|---|---|---|---|---|---|---|
-| 023 | Badge Board | Progress | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Server component. Twelve built-in line icons (`internal/glyphs.ts`), shared with the medal. |
-| 024 | Achievement Medal | Progress | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Brass, because it is a medal. The state word was navy and too faint on a black page; now ink. |
-| 025 | Progress Jar | Progress | done | 5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | One marble per unit up to 36, in three shades of the accent. A meter for screen readers. |
-| 028 | Name Badge | Events | done (one fix) | 4.5 5 4.5 4 4.5 5 5 4.5 4.5 | | | The lanyard straps first crossed into an X; now a V. The clear sleeve looks grey on black. |
-| 029 | Countdown Clock | Events | done (one fix) | 4.5 5 4.5 4.5 4 5 5 4.5 4.5 | | | Was 22em wide at md, too wide for a phone; now 17em. Dashes until mounted. |
-| 030 | Schedule Board | Events | done | 4.5 4.5 4.5 4.5 4 5 5 5 4.5 | | | A real table. Rows flip down on view. |
-| 041 | Luggage Tag | Travel | done (one fix) | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | | | The pressed-in word was too dark to read; lightened. The card behind the window is described to screen readers. |
-| 042 | Map Pin | Travel | done | 5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | A drawn town, not a real map. Label sits on the side with more room. |
-| 050 | Kettle | Status | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | The whistle only plays when it finishes on screen, not on a page that loads finished. |
-| 052 | Empty Box | Status | done | 4 4.5 4 4.5 4.5 5 5 4.5 4.5 | | | Server component. The plainest of round two. |
-| 022 | Punch Card | Progress | done | 4 4.5 4.5 4.5 4 5 5 4.5 4.5 | | | The punched hole shows a slightly darkened page colour, so it reads as a hole on any background. |
-| 027 | Admission Ticket | Events | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 4.5 | | | Drag past 45% of the stub's width tears it; a shorter drag springs back. Press works too (keyboard). |
-| 032 | Price Tag | Shop | done | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Default sale colour is a red; it follows `--bk-accent`. |
-| 033 | Receipt | Shop | done | 4.5 4.5 4 4.5 4 5 4.5 4.5 4.5 | | | Feeds out in steps, one per printed line. `format` for real currency rules. |
-| 039 | Boarding Pass | Travel | done | 5 5 4.5 4.5 4.5 5 5 4.5 5 | | | Server component. The plane rides an arm from the arc's centre, so it scales with the size. |
-| 043 | Sticky Note | Messages | done | 4.5 4.5 4.5 4.5 4.5 5 4.5 4.5 4.5 | | | Plain is sticky-note yellow: the object's own colour. |
-| 044 | Envelope | Messages | done (one redesign round) | 4.5 5 4.5 4.5 4 5 5 4.5 4.5 | | | The open flap first stuck out above the component's box; the envelope now leaves room for it. |
-| 049 | Missing Poster | Status | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 4.5 | | | Replaced the planned Lost Tag. Strips are real links. |
-| 053 | Cassette | Media | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Plays nothing itself; wire onToggle to your audio. |
-| 054 | Record Player | Media | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | The arm's angle follows progress across the record. |
-| 045 | Typewriter | Messages | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 4.5 | | | Carriage moves 30% of the real distance so the paper stays in view. No bell. |
-| 057 | Gauge | Data | done | 5 5 4.5 4.5 4.5 5 5 5 4.5 | | | A meter for screen readers. |
-| 058 | Tally Counter | Data | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Wraps after the last number the wheels show. |
-| 034 | Coupon | Shop | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | The scissors run round the line on a CSS offset-path; browsers without it skip the run and still cut. |
-| 035 | Bank Card | Shop | done | 4.5 5 4.5 4 4.5 5 5 4.5 5 | | | Never shows more than the last four digits. Plain takes the accent as the card colour. The graphite card is quiet on a black page (dark score 4). |
-| 051 | Clipboard | Status | done | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Real checkboxes. The line through the words wraps with the text. |
+| 022 | Punch Card | Progress | done | 4 4.5 4.5 4.5 4 5 5 4.5 4.5 | 1.16 KB | 1.19 KB | The punched hole shows a slightly darkened page colour, so it reads as a hole on any background. |
+| 023 | Badge Board | Progress | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 1.40 KB | 1.09 KB | Server component. Twelve built-in line icons (`internal/glyphs.ts`), shared with the medal. |
+| 024 | Achievement Medal | Progress | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 1.67 KB | 1.16 KB | Brass, because it is a medal. The state word was navy and too faint on a black page; now ink. |
+| 025 | Progress Jar | Progress | done | 5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 1.26 KB | 1.05 KB | One marble per unit up to 36, in three shades of the accent. A meter for screen readers. |
+| 027 | Admission Ticket | Events | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 4.5 | 1.31 KB | 1.45 KB | Drag past 45% of the stub's width tears it; a shorter drag springs back. Press works too (keyboard). |
+| 028 | Name Badge | Events | done (one fix) | 4.5 5 4.5 4 4.5 5 5 4.5 4.5 | 0.90 KB | 1.24 KB | The lanyard straps first crossed into an X; now a V. The clear sleeve looks grey on black. |
+| 029 | Countdown Clock | Events | done (one fix) | 4.5 5 4.5 4.5 4 5 5 4.5 4.5 | 1.06 KB | 0.73 KB | Was 22em wide at md, too wide for a phone; now 17em. Dashes until mounted. |
+| 030 | Schedule Board | Events | done | 4.5 4.5 4.5 4.5 4 5 5 5 4.5 | 1.16 KB | 1.03 KB | A real table. Rows flip down on view. |
+| 032 | Price Tag | Shop | done | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | 0.87 KB | 1.25 KB | Default sale colour is a red; it follows `--bk-accent`. |
+| 033 | Receipt | Shop | done | 4.5 4.5 4 4.5 4 5 4.5 4.5 4.5 | 1.29 KB | 1.11 KB | Feeds out in steps, one per printed line. `format` for real currency rules. |
+| 034 | Coupon | Shop | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 1.01 KB | 1.19 KB | The scissors run round the line on a CSS offset-path; browsers without it skip the run and still cut. |
+| 035 | Bank Card | Shop | done | 4.5 5 4.5 4 4.5 5 5 4.5 5 | 1.39 KB | 1.43 KB | Never shows more than the last four digits. Plain takes the accent as the card colour. The graphite card is quiet on a black page (dark score 4). |
+| 039 | Boarding Pass | Travel | done | 5 5 4.5 4.5 4.5 5 5 4.5 5 | 1.01 KB | 1.48 KB | Server component. The plane rides an arm from the arc's centre, so it scales with the size. |
+| 041 | Luggage Tag | Travel | done (one fix) | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | 0.83 KB | 1.35 KB | The pressed-in word was too dark to read; lightened. The card behind the window is described to screen readers. |
+| 042 | Map Pin | Travel | done | 5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 1.44 KB | 1.51 KB | A drawn town, not a real map. Label sits on the side with more room. |
+| 043 | Sticky Note | Messages | done | 4.5 4.5 4.5 4.5 4.5 5 4.5 4.5 4.5 | 0.90 KB | 1.13 KB | Plain is sticky-note yellow: the object's own colour. |
+| 044 | Envelope | Messages | done (one redesign round) | 4.5 5 4.5 4.5 4 5 5 4.5 4.5 | 0.63 KB | 1.43 KB | The open flap first stuck out above the component's box; the envelope now leaves room for it. |
+| 045 | Typewriter | Messages | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 4.5 | 1.29 KB | 1.10 KB | Carriage moves 30% of the real distance so the paper stays in view. No bell. |
+| 049 | Missing Poster | Status | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 4.5 | 0.98 KB | 1.17 KB | Replaced the planned Lost Tag. Strips are real links. |
+| 050 | Kettle | Status | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 0.94 KB | 0.80 KB | The whistle only plays when it finishes on screen, not on a page that loads finished. |
+| 051 | Clipboard | Status | done | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | 0.99 KB | 1.18 KB | Real checkboxes. The line through the words wraps with the text. |
+| 052 | Empty Box | Status | done | 4 4.5 4 4.5 4.5 5 5 4.5 4.5 | 0.64 KB | 0.80 KB | Server component. The plainest of round two. |
+| 053 | Cassette | Media | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 0.83 KB | 1.66 KB | Plays nothing itself; wire onToggle to your audio. |
+| 054 | Record Player | Media | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 0.83 KB | 1.55 KB | The arm's angle follows progress across the record. |
+| 057 | Gauge | Data | done | 5 5 4.5 4.5 4.5 5 5 5 4.5 | 1.50 KB | 0.99 KB | A meter for screen readers. |
+| 058 | Tally Counter | Data | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 0.93 KB | 1.25 KB | Wraps after the last number the wheels show. |
 
 ## The name
 
-(Written at the end.)
+An honest note, as asked. "Bragkit" was a good name for portfolio widgets: they exist to show off. It fits less well now. A receipt on a checkout page, a kettle on a loading screen or a 404 poster is not bragging, and a shop owner looking for a coupon component may not guess that a "brag kit" has one. Against that: the name is short, free on npm, already has a mascot (a magpie who collects shiny things, which suits a collection of objects), and "show off your site" still works as a reading.
+
+My view: keep it for the first publish, because the name is not what stops someone installing it, and renaming later is cheap while nobody depends on it. If you want a name that says what it is now, these are free of the "brag" meaning (none checked on npm, domains or trademarks yet):
+
+1. **Curio**: a small, curious object worth collecting. Fits the museum look and Glint best.
+2. **Realia**: the word teachers use for real objects brought into a lesson. Says "real objects" exactly; less known.
+3. **Knickknack**: friendly and plain; a little long to type.
+4. **Tactile UI**: says what it does; generic and hard to own.
+5. **Objekt**: short and distinct; the spelling may confuse.
 
 ## Where it stopped (28 Nov, usage limit)
 
-Done: phase 1 fixes, the foundation, 17 new components (two of them not yet screenshot-reviewed: Coupon and Bank Card), the /components pages by category with search, category pages, redirects, review sheet.
+Done by 28 Nov: phase 1 fixes, the foundation, 17 new components, the /components pages by category with search, category pages, redirects, review sheet. Done 29 Nov: the review of Coupon and Bank Card, round two (every category has four), the website (landing, theming, docs), the size and preview rework, licensing, CLAUDE.md / PLAN.md / README.
 
 Next, in order:
 1. ~~Review Coupon and Bank Card~~ done 29 Nov.
 2. ~~Round two~~ done 29 Nov: every category has at least four.
-3. Website: landing page message and hero from several categories, categories section, `/theming` ("Make it match your site"), docs for categories, theming and shared props, nav/footer/README/meta.
-4. The rest of `EXPANSION-PLAN.md`, then sizes (`npm run sizes -w bragkit`) into this table.
-5. Update CLAUDE.md, PLAN.md, README; the note on the name.
+3. ~~Website~~ done 29 Nov.
+4. The rest of `EXPANSION-PLAN.md` (14 components; see PLAN.md). ~~Sizes~~ done 29 Nov.
+5. ~~CLAUDE.md, PLAN.md, README, the note on the name~~ done 29 Nov.
 
 ## Skipped and ideas for later
 

@@ -1,41 +1,42 @@
 # Bragkit plan
 
-`COLLECTION.md` is the brief for the collection. `COLLECTION-LOG.md` is the running record: decisions, scores, sizes and what was cut. Start a session with: "Read CLAUDE.md, PLAN.md and COLLECTION-LOG.md, then do the next item."
+`EXPANSION.md` is the brief for Bragkit 2.0, `EXPANSION-PLAN.md` the plan and `EXPANSION-LOG.md` the running record (decisions, scores, sizes, what was cut). Start a session with: "Read EXPANSION.md and EXPANSION-LOG.md, then continue where you stopped."
 
-## Where things stand
+## Where things stand (29 Nov 2026)
 
 Done:
 
-- The foundation: `--bk-` tokens, one stylesheet, `size` / `tone` / `theme` on every exhibit, seven primitives, the registry, subpath exports, render tests.
-- All 15 exhibits (see the table below). No. 002 was cut on 23 Nov; 008, 010, 011, 013 and 021 on 27 Nov.
-- The site: landing page with six highlights, the gallery wall at `/exhibits`, a room per exhibit at `/exhibits/[slug]`, docs at `/docs`, a contact sheet per exhibit at `/sheet/[slug]` (not linked; for visual review).
+- **The direction.** "Components that feel real." Nine categories; the first fifteen portfolio components are now one category (Personal) and six of them moved to where a stranger would look for them.
+- **The foundation.** Categories and use cases in the registry; `--bk-accent`, `--bk-font-sans` and `--bk-radius` carry across every component; every fixed word is a prop (`labels`); new components default to a neutral `plain` tone; size is one CSS variable (`--bk-scale`), and `variant="compact"` exists where the layout changes (Now Playing, Admission Ticket, Boarding Pass).
+- **41 components** (15 from the first collection, 26 new). Every category has at least four.
+- **The site.** New landing message and hero, a categories section with live examples, `/components` grouped and searchable, a page per category, component pages with "Use it for", related components, Light / Dark / On a page / Replay; `/theming` ("Make it match your site"); docs by category; a site-wide dark switch. `/exhibits` redirects.
+- **Fixes.** Counters always show the real number; the real album cover is gone; old CSS removed.
+- **Licensing.** Code MIT (Copyright (c) 2026 Ravi Raghul); the name, wordmark and Glint are the owner's (`TRADEMARKS.md`); Glint's artwork is CC BY-NC-ND 4.0.
+- **Ready to publish.** `bragkit` 0.3.0; the name is free on npm (checked 28 Nov); `npm pack` works. Not published.
 
 ## Next, in order
 
-1. **First npm publish.** Check the name is still free, then `npm publish` from `packages/bragkit` (the `prepublishOnly` script runs the checks). Until then the install line on the site does not work for strangers.
-2. **A site-wide dark switch.** The exhibits and their rooms have dark; the landing page has dark tokens but no switch.
-3. **Server adapters** for live data that needs a secret (Spotify for Now Playing, analytics for Head Count). Examples, not package code.
-4. **Clean out old CSS** in `apps/web/app/globals.css` left from the first five widgets (`.floor-*`, `.np-*`, `.deck`, `.mini`, `.soon`).
+1. **First npm publish**, by the owner: `npm publish` from `packages/bragkit` (the `prepublishOnly` script runs the checks). Until then the install line on the site does not work for strangers.
+2. **The rest of `EXPANSION-PLAN.md`**: Scratch Card, RSVP Card, Piggy Bank, Shopping Bag, Menu Board, Passport Stamps, Rating Knob, Walkie-Talkie, Back Soon Sign, Radio Dial, Film Strip, Flap Stats, Balance Scale, Goal Thermometer.
+3. **Sizes.** Run `npm run sizes -w bragkit` and fill the size columns in `EXPANSION-LOG.md`.
+4. **A screen reader pass** and a check in Safari and Firefox (only Chromium has been used).
+5. **Server adapters** for live data that needs a secret (Spotify for Now Playing, analytics for Head Count). Examples, not package code.
 
-## The collection
+## Categories
 
-| No. | Exhibit | Wing | Component | Client or server |
-|---|---|---|---|---|
-| 001 | Now Playing | East | `NowPlaying` | server |
-| 003 | Local Time | East | `LocalTime` | client |
-| 004 | Status Card | East | `StatusCard` | client |
-| 005 | Tech Stack Keyboard | West | `TechStack`, `TechKeyboard` | server |
-| 006 | Open For Work | East | `OpenForWork` | client |
-| 007 | Currently Reading | East | `CurrentlyReading` | server |
-| 009 | Contribution Almanac | West | `ContributionAlmanac` | client |
-| 012 | Stats Plaque | West | `StatsPlaque` | client |
-| 014 | Polaroid Stack | West | `PolaroidStack` | client |
-| 015 | Calling Cards | North | `CallingCards` | server |
-| 016 | Signature | North | `Signature` | client |
-| 017 | Postcard | North | `Postcard` | client |
-| 018 | Desk Setup | North | `DeskSetup` | server |
-| 019 | Visitors' Book | South | `VisitorsBook` | client |
-| 020 | Head Count | South | `HeadCount` | client |
+| Slug | Name | Components |
+|---|---|---|
+| `shop` | Shop and pay | Price Tag, Receipt, Coupon, Bank Card |
+| `events` | Events and tickets | Admission Ticket, Name Badge, Countdown Clock, Schedule Board |
+| `messages` | Messages and feedback | Visitors' Book, Sticky Note, Envelope, Typewriter |
+| `status` | Status and empty states | Missing Poster, Kettle, Clipboard, Empty Box |
+| `progress` | Progress and rewards | Punch Card, Badge Board, Achievement Medal, Progress Jar |
+| `travel` | Travel and places | Local Time, Boarding Pass, Luggage Tag, Map Pin |
+| `media` | Music and media | Now Playing, Polaroid Stack, Cassette, Record Player |
+| `data` | Data and counters | Stats Plaque, Head Count, Gauge, Tally Counter |
+| `personal` | Personal | Status Card, Tech Stack Keyboard, Open For Work, Currently Reading, Contribution Almanac, Calling Cards, Signature, Postcard, Desk Setup |
+
+Retired numbers, never reused: 002, 008, 010, 011, 013, 021.
 
 ## Promises the site makes
 
@@ -44,19 +45,19 @@ Each one must stay true, or the line gets removed.
 - React 18 and 19 supported (peer dependencies; tested on 19).
 - Works in Next.js, Vite and Astro.
 - Typed props with autocomplete.
-- You only ship the exhibits you import (one entry per exhibit; split output).
-- Restyle everything with CSS variables (`--bk-*`).
-- Dark theme included (exhibits; the landing page has no switch yet).
+- You only ship the components you import (one entry per component; split output).
+- Restyle everything with CSS variables (`--bk-*`); three of them carry your brand.
+- Dark theme included, and a switch on the site.
 - Keyboard friendly, calm with reduced motion.
-- MIT licence, no account needed.
+- MIT licence for the code, no account needed.
 - Installs with npm, pnpm, yarn and bun. **Not true until the first publish.**
 
 ## Demo data
 
-Everything shown on the site is each exhibit's `example` in its `meta.ts`: invented, plausible, and not presented as the maintainer's. The only real numbers on the site are the star count in the nav (from the GitHub API) and the clock in Local Time.
+Everything shown on the site is each component's `example` in its `meta.ts`: invented, plausible, and not presented as the maintainer's. The only real numbers on the site are the star count in the nav (from the GitHub API), the visitor count and the clocks.
 
 ## Open items
 
-- Check that the npm name, the domain and the X handle for "bragkit" are still free before the first publish.
+- Check that the domain and the X handle for "bragkit" are still free, and decide on the name (see the note in `EXPANSION-LOG.md`).
 - The Signature uses a script face from the visitor's device, so it looks a little different on Windows, macOS and Android. A bundled path font would fix that.
 - Glint has no head-only logo yet; the full bird is used as the icon.
