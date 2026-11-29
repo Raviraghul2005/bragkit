@@ -4,6 +4,22 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // `scripts/dev-alt.mjs` sets this so a second dev server can run beside the first.
   distDir: process.env.BK_DIST_DIR || ".next",
+  // Plain safety headers for every page: no guessing file types, no framing by other sites, the
+  // address sent to other sites only as the bare domain, and no camera, microphone or location.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+        ],
+      },
+    ];
+  },
   // The components lived at /exhibits until Bragkit 2.0. Old links keep working.
   async redirects() {
     return [

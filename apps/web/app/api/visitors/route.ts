@@ -6,7 +6,9 @@ import { createHash } from "node:crypto";
  *
  * GET  returns the count.
  * POST counts this visitor once, ever, then returns the count. A visitor is a hash of their
- *      address and browser; the raw address is never stored. Bots are not counted.
+ *      address and browser; the raw address is never stored. Bots are not counted, nor are posts
+ *      from other sites, and one address can add at most a few visitors a day, so the number
+ *      cannot be pushed up by changing the browser name over and over.
  *
  * With no store connected (local development before setup) both return { count: null } and the
  * site shows nothing, rather than a made-up number.
@@ -38,6 +40,18 @@ function reply(count: number | null, maxAge = 0) {
 
 const BOT = /bot|crawl|spider|slurp|preview|fetch|monitor|lighthouse|headless|curl|wget|python|axios|node/i;
 
+/** New visitors one address may add per day (a family or an office shares one address). */
+const PER_ADDRESS_PER_DAY = 5;
+
+/** True when the post comes from a page on this site: browsers send these headers and pages cannot fake them. */
+function fromThisSite(req: Request) {
+  const site = req.headers.get("sec-fetch-site");
+  if (site) return site === "same-origin";
+  const origin = req.headers.get("origin");
+  const host = req.headers.get("host");
+  return Boolean(origin && host && new URL(origin).host === host);
+}
+
 export async function GET() {
   if (!url || !token) return reply(null);
   try {
@@ -53,12 +67,24 @@ export async function POST(req: Request) {
     // Only the live site counts. Local development and preview builds share the same store, so
     // they only read the number; otherwise every test would add a visitor.
     const ua = req.headers.get("user-agent") ?? "";
-    if (process.env.VERCEL_ENV !== "production" || !ua || BOT.test(ua)) {
+    if (process.env.VERCEL_ENV !== "production" || !ua || BOT.test(ua) || !fromThisSite(req)) {
       return reply(Number((await redis(["GET", KEY])) ?? 0));
     }
 
-    const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
-    const id = createHash("sha256").update(`${ip}|${ua}`).digest("hex").slice(0, 32);
+    // Vercel sets these itself; a client cannot choose them.
+    const ip =
+      req.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim() ||
+      req.headers.get("x-real-ip") ||
+      (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
+    if (!ip) return reply(Number((await redis(["GET", KEY])) ?? 0));
+    const hash = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 32);
+    const id = hash(`${ip}|${ua}`);
+
+    // A cap per address per day: past it, this address only reads the number.
+    const daily = `${KEY}:day:${new Date().toISOString().slice(0, 10)}:${hash(ip)}`;
+    const posts = Number(await redis(["INCR", daily]));
+    if (posts === 1) await redis(["EXPIRE", daily, 86400]);
+    if (posts > PER_ADDRESS_PER_DAY) return reply(Number((await redis(["GET", KEY])) ?? 0));
 
     // SET NX succeeds only the first time this visitor is seen; only then does the count go up.
     const first = await redis(["SET", `${KEY}:seen:${id}`, 1, "NX"]);

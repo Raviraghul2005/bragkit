@@ -27,9 +27,16 @@ export default async function Sheet({
   if (!meta) notFound();
   // ?p={"sent":true} shows another state of the component, for review.
   const { p } = await searchParams;
+  // Only the component's own data props are taken from the link: no style, class or id, and nothing
+  // the component does not list. So a crafted link can change the words, never the page.
   let extra: Record<string, unknown> = {};
   try {
-    extra = p ? JSON.parse(p) : {};
+    const given = p && p.length < 4000 ? (JSON.parse(p) as unknown) : {};
+    if (given && typeof given === "object" && !Array.isArray(given)) {
+      extra = Object.fromEntries(
+        Object.entries(given).filter(([key]) => key in meta.props && meta.props[key].type !== "function" && !["style", "className", "id"].includes(key)),
+      );
+    }
   } catch {}
   const props = { ...demoProps(meta), ...extra };
 

@@ -84,13 +84,13 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "@types/react": "^19.2.0",
-    "esbuild": "^0.27.7",
+    "esbuild": "^0.28.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "simple-icons": "^16.37.0",
     "tsup": "^8.5.0",
     "typescript": "~5.9.3",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   },
   "publishConfig": {
     "access": "public"
