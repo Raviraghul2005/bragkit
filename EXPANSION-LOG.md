@@ -92,6 +92,8 @@ Scores: the 8 questions in `COLLECTION.md`, then question 9, "Would this look ri
 | 033 | Receipt | Shop | done | 4.5 4.5 4 4.5 4 5 4.5 4.5 4.5 | 1.29 KB | 1.11 KB | Feeds out in steps, one per printed line. `format` for real currency rules. |
 | 034 | Coupon | Shop | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 1.01 KB | 1.19 KB | The scissors run round the line on a CSS offset-path; browsers without it skip the run and still cut. |
 | 035 | Bank Card | Shop | done | 4.5 5 4.5 4 4.5 5 5 4.5 5 | 1.39 KB | 1.43 KB | Never shows more than the last four digits. Plain takes the accent as the card colour. The graphite card is quiet on a black page (dark score 4). |
+| 037 | Shopping Bag | Shop | done | 4 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | | | A link or a button whose name says the count. The drop plays when count goes up. The plainest of the shop set. |
+| 046 | Rating Knob | Messages | done | 5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | A slider for keyboards and screen readers; drag, tap a number or use the arrows. |
 | 039 | Boarding Pass | Travel | done | 5 5 4.5 4.5 4.5 5 5 4.5 5 | 1.01 KB | 1.48 KB | Server component. The plane rides an arm from the arc's centre, so it scales with the size. |
 | 041 | Luggage Tag | Travel | done (one fix) | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | 0.83 KB | 1.35 KB | The pressed-in word was too dark to read; lightened. The card behind the window is described to screen readers. |
 | 042 | Map Pin | Travel | done | 5 5 4.5 4.5 4.5 5 5 4.5 4.5 | 1.44 KB | 1.51 KB | A drawn town, not a real map. Label sits on the side with more room. |

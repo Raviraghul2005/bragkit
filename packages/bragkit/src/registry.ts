@@ -42,6 +42,8 @@ import { meta as emptyBox } from "./exhibits/empty-box/meta";
 import { meta as badgeBoard } from "./exhibits/badge-board/meta";
 import { meta as achievementMedal } from "./exhibits/achievement-medal/meta";
 import { meta as progressJar } from "./exhibits/progress-jar/meta";
+import { meta as shoppingBag } from "./exhibits/shopping-bag/meta";
+import { meta as ratingKnob } from "./exhibits/rating-knob/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -88,6 +90,8 @@ const all: ExhibitMeta[] = [
   badgeBoard,
   achievementMedal,
   progressJar,
+  shoppingBag,
+  ratingKnob,
   // @list-end
 ];
 

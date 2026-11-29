@@ -94,6 +94,10 @@ export { AchievementMedal } from "./exhibits/achievement-medal/AchievementMedal"
 export type { AchievementMedalProps, AchievementMedalLabels } from "./exhibits/achievement-medal/AchievementMedal";
 export { ProgressJar } from "./exhibits/progress-jar/ProgressJar";
 export type { ProgressJarProps, ProgressJarLabels } from "./exhibits/progress-jar/ProgressJar";
+export { ShoppingBag } from "./exhibits/shopping-bag/ShoppingBag";
+export type { ShoppingBagProps, ShoppingBagLabels } from "./exhibits/shopping-bag/ShoppingBag";
+export { RatingKnob } from "./exhibits/rating-knob/RatingKnob";
+export type { RatingKnobProps } from "./exhibits/rating-knob/RatingKnob";
 // @exhibits-end
 
 

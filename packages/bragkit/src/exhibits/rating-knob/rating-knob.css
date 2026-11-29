@@ -1,0 +1,27 @@
+/* No. 046 Rating Knob: a rotary knob with numbered steps. It clicks into each step as it turns. */
+.bk-rating-knob { --bk-rk-plate: #f4f4f2; --bk-rk-plate-lo: #e4e4e1; display: inline-grid; justify-items: center; gap: 0.8em; width: 13em; text-align: center; }
+.bk-rating-knob[data-tone="plain"] { --bk-a: var(--bk-accent, #e0752d); }
+.bk-rating-knob:not([data-tone="plain"]) { --bk-rk-plate: var(--bk-t-top); --bk-rk-plate-lo: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+.bk-rk-caption { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.0625em; letter-spacing: -0.01em; color: var(--bk-ink); }
+
+/* The face plate the knob is mounted on, with the numbers round it. */
+.bk-rk-plate { position: relative; display: grid; place-items: center; width: 12em; height: 12em; border-radius: calc(var(--bk-radius) * 2); background: linear-gradient(var(--bk-rk-plate), var(--bk-rk-plate-lo)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0, 0, 0, 0.15), 0 0.9em 1.3em -0.7em var(--bk-shade), 0 2em 2.6em -1.6em var(--bk-shade); color: var(--bk-on-case); }
+.bk-rating-knob:not([data-tone="plain"]) .bk-rk-plate { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 2px rgba(0, 0, 0, 0.1), 0 0.9em 1.3em -0.7em var(--bk-t-shade), 0 2em 2.6em -1.6em var(--bk-t-shade); }
+.bk-rk-scale { position: absolute; inset: 0; }
+.bk-rk-scale li { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--bk-rk-a)) translateY(-4.85em) rotate(calc(-1 * var(--bk-rk-a))); }
+.bk-rk-scale button { position: absolute; left: -0.8em; top: -0.8em; width: 1.6em; height: 1.6em; display: grid; place-items: center; border-radius: 50%; font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 500; color: inherit; opacity: 0.55; transition: opacity 160ms, color 160ms; }
+.bk-rk-scale button { left: calc(-0.8em / 0.75); top: calc(-0.8em / 0.75); }
+.bk-rk-scale li[data-on] button { opacity: 1; color: var(--bk-a); }
+/* A small lamp dot under each lit number. */
+.bk-rk-scale li::after { content: ""; position: absolute; left: -0.14em; top: 0.75em; width: 0.28em; height: 0.28em; border-radius: 50%; background: currentColor; opacity: 0.2; }
+.bk-rk-scale li[data-on]::after { background: var(--bk-a); opacity: 1; }
+
+/* The knob: brushed aluminium with a knurled edge and a line that points at the step. */
+.bk-rk-knob { position: relative; width: 6.2em; height: 6.2em; border-radius: 50%; cursor: grab; touch-action: none; background: repeating-conic-gradient(#d4d4d8 0 4deg, #a1a1aa 4deg 8deg); box-shadow: 0 0.25em 0.4em rgba(0, 0, 0, 0.35), 0 0.9em 1.2em -0.5em rgba(0, 0, 0, 0.3); transform: rotate(var(--bk-rk-turn)); transition: transform 320ms var(--bk-ease-lift); }
+.bk-rk-knob:active { cursor: grabbing; }
+.bk-rk-knob:focus-visible { outline-offset: 4px; }
+.bk-rk-cap { position: absolute; inset: 0.45em; border-radius: 50%; background: radial-gradient(circle at 50% 50%, transparent 0 20%, rgba(255, 255, 255, 0.08) 21% 22%, transparent 23% 40%, rgba(255, 255, 255, 0.06) 41% 42%, transparent 43%), conic-gradient(from 210deg, #c4c4ca, #f4f4f5 15%, #a1a1aa 35%, #e4e4e7 55%, #9a9aa2 75%, #d4d4d8 90%, #c4c4ca); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), inset 0 -1px 2px rgba(0, 0, 0, 0.25); }
+.bk-rk-mark { position: absolute; left: 50%; top: 0.75em; width: 0.32em; height: 1.4em; margin-left: -0.16em; border-radius: 0.16em; background: var(--bk-a); box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25); }
+
+.bk-rk-word { font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bk-ink); }
