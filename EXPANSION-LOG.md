@@ -42,6 +42,20 @@ The running record of Bragkit 2.0 (brief: `EXPANSION.md`, plan: `EXPANSION-PLAN.
 - **Tooling.** `scripts/check.sh` runs the package checks and a full site build in its own folder (`.next-build`), so a running dev server is not disturbed. The package watcher now watches `src` (it missed CSS-only changes), and `finish-build.mjs` marks the index as a client module when, under the watcher, a new component's code lands in it.
 - **Lost Tag became Missing Poster** (No. 049). Price Tag already swings and Luggage Tag will flip, so a third tag would repeat a moment. A "missing" poster with tear-off strips gives a 404 page real links to tear.
 
+## Size: one CSS variable, and a variant where the layout changes (29 Nov)
+
+The owner asked to drop the S / M / L preview toggle and to keep a size option only where it changes the layout. I checked every component: in all of them `size` did nothing but set `--bk-scale` (0.8, 1, 1.25), so S, M and L were the same object zoomed. Decision:
+
+- **`size` is gone** from every component and from `BaseProps` (the package is not published, so nobody depends on it). To make a component smaller or bigger, set `--bk-scale` (1 is normal) through `style` or your own CSS. Every length inside is in em, so the whole object scales together. The props table lists `--bk-scale` under the shared props.
+- **`variant` exists only where the layout changes**, named by what it does: `"full" | "compact"`.
+  - 001 Now Playing, `compact`: one row, a small sleeve with the record peeking out beside the song. For a sidebar or a footer.
+  - 027 Admission Ticket, `compact`: the stub alone. For a wallet or a list of tickets. It still tears.
+  - 039 Boarding Pass, `compact`: the band and the route only, no facts or barcode. For a list of trips.
+- **Zoom only, no variant** (scale with `--bk-scale`): 003 Local Time, 004 Status Card, 005 Tech Stack Keyboard, 006 Open For Work, 007 Currently Reading, 009 Contribution Almanac, 012 Stats Plaque, 014 Polaroid Stack, 015 Calling Cards, 016 Signature, 017 Postcard, 018 Desk Setup, 019 Visitors' Book, 020 Head Count, 022 Punch Card, 023 Badge Board, 024 Achievement Medal, 025 Progress Jar, 028 Name Badge, 029 Countdown Clock, 030 Schedule Board, 032 Price Tag, 033 Receipt, 034 Coupon, 035 Bank Card, 041 Luggage Tag, 042 Map Pin, 043 Sticky Note, 044 Envelope, 045 Typewriter, 049 Missing Poster, 050 Kettle, 051 Clipboard, 052 Empty Box, 053 Cassette, 054 Record Player, 057 Gauge, 058 Tally Counter.
+- Variants considered and not made yet, because the full object already works small: a one-line Status Card, a time-only Local Time, a totals-only Receipt. Ideas for later.
+
+The component pages changed with it: no S / M / L, the stage hugs the component (no fixed 560px height), and an **On a page** toggle beside Light / Dark shows the component in a card on a plain sample site (a bar, a heading, grey text lines and the card, titled with the component's first use). Replay stays. The review sheet (`/sheet/<slug>`) shows scales 0.8, 1 and 1.25.
+
 ## Components
 
 Scores: the 8 questions in `COLLECTION.md`, then question 9, "Would this look right on a stranger's website that is not in our style?". Sizes are the component imported alone, minified and gzipped, without React.

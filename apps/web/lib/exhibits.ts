@@ -55,9 +55,9 @@ export function defaultText(spec: PropSpec): string {
   return spec.type === "json" ? "" : JSON.stringify(spec.default);
 }
 
-/** Props every exhibit takes, for the bottom of each props table. */
+/** Props every component takes, for the bottom of each props table. */
 export const sharedProps: Array<[name: string, type: string, note: string]> = [
-  ["size", '"sm" | "md" | "lg"', "Default md. Set --bk-scale in CSS for anything in between."],
+  ["--bk-scale", "CSS variable", "The size: 1 is normal, 0.8 smaller, 1.25 bigger. Set it in style or your CSS; the whole object scales."],
   ["theme", '"light" | "dark" | "auto"', "Default: follows the page. auto follows the system."],
   ["className, style, id", "", "Passed to the outer element. style takes bragkit variables such as --bk-accent."],
 ];
@@ -104,7 +104,7 @@ ${indent}]`;
 }
 
 /** The JSX for the current values. Props that still have their default are left out. */
-export function codeFor(meta: ExhibitMeta, values: Values, extra: { size?: string; theme?: string } = {}): string {
+export function codeFor(meta: ExhibitMeta, values: Values, extra: { theme?: string } = {}): string {
   const parts: string[] = [];
   for (const [name, spec] of Object.entries(meta.props)) {
     if (spec.type === "function") continue;
@@ -116,7 +116,6 @@ export function codeFor(meta: ExhibitMeta, values: Values, extra: { size?: strin
     else if (typeof value === "number" || value === false) parts.push(`${name}={${value}}`);
     else parts.push(`${name}={${literal(value, "  ")}}`);
   }
-  if (extra.size && extra.size !== "md") parts.push(`size="${extra.size}"`);
   if (extra.theme) parts.push(`theme="${extra.theme}"`);
 
   const oneLine = parts.length ? `<${meta.component} ${parts.join(" ")} />` : `<${meta.component} />`;

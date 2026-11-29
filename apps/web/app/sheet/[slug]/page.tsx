@@ -4,7 +4,7 @@ import { ExhibitView } from "@/components/exhibit-view";
 import { bySlug, demoProps, registry } from "@/lib/exhibits";
 import "../../components/exhibits.css";
 
-// The contact sheet: one exhibit at every size, in light and dark, and in a 320px column.
+// The contact sheet: one component at three scales, in light and dark, and in a 320px column.
 // A review page for the quality bar. It is not linked from the site.
 export const metadata: Metadata = { title: "Contact sheet — Bragkit", robots: { index: false } };
 
@@ -12,7 +12,8 @@ export function generateStaticParams() {
   return registry.map((m) => ({ slug: m.slug }));
 }
 
-const sizes = ["sm", "md", "lg"] as const;
+// Three values of --bk-scale: smaller, normal, bigger.
+const sizes = [0.8, 1, 1.25] as const;
 
 export default async function Sheet({
   params,
@@ -42,9 +43,9 @@ export default async function Sheet({
           {sizes.map((size) => (
             <div className="sheet-cell" key={size}>
               <span className="mono">
-                {theme} · {size}
+                {theme} · scale {size}
               </span>
-              <ExhibitView slug={slug} size={size} props={props} />
+              <ExhibitView slug={slug} scale={size} props={props} />
             </div>
           ))}
         </section>

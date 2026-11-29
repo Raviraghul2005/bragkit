@@ -69,21 +69,21 @@ export function Hero() {
           {[false, true].map((copy) => (
             <Fragment key={String(copy)}>
               <Hang side="left" inset={["2%", 650]} drop={84} from={-2.4} to={1} dur={6.5} z={2} copy={copy}>
-                <ExhibitView slug="boarding-pass" size="sm" />
+                <ExhibitView slug="boarding-pass" scale={0.8} />
               </Hang>
               <Hang side="left" inset={["4.5%", 618]} drop={452} from={1.6} to={-1.2} dur={8} z={1} copy={copy}>
-                <ExhibitView slug="price-tag" size="sm" />
+                <ExhibitView slug="price-tag" scale={0.8} />
               </Hang>
               <Hang side="right" inset={["2%", 650]} drop={196} from={2} to={-1.4} dur={7.4} z={2} copy={copy}>
                 <div className="perched">
-                  <ExhibitView slug="local-time" size="sm" />
+                  <ExhibitView slug="local-time" scale={0.8} />
                   <div className="bird" aria-hidden="true">
                     <Glint pose="pearl" size={108} sticker />
                   </div>
                 </div>
               </Hang>
               <Hang side="right" inset={["4.5%", 618]} drop={478} from={-1.8} to={1.4} dur={9} z={1} copy={copy}>
-                <ExhibitView slug="admission-ticket" size="sm" />
+                <ExhibitView slug="admission-ticket" scale={0.8} />
               </Hang>
             </Fragment>
           ))}

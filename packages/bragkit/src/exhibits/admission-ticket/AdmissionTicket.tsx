@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { clamp, fill, root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { clamp, fill, root, words, type Variant, type BaseProps, type ToneProps } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -46,6 +46,8 @@ export interface AdmissionTicketProps extends BaseProps, ToneProps {
   torn?: boolean;
   /** Called when a visitor tears the stub off. */
   onTear?: () => void;
+  /** `full` (default): the ticket and its stub. `compact`: the stub alone, for a wallet or a list of tickets. */
+  variant?: Variant;
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<AdmissionTicketLabels>;
 }
@@ -71,6 +73,7 @@ export function AdmissionTicket({
   torn = false,
   onTear,
   tone = "plain",
+  variant = "full",
   labels,
   ...base
 }: AdmissionTicketProps) {
@@ -118,7 +121,7 @@ export function AdmissionTicket({
   };
 
   return (
-    <div {...root("admission-ticket", { ...base, tone })} data-torn={isTorn || undefined}>
+    <div {...root("admission-ticket", { ...base, tone })} data-torn={isTorn || undefined} data-variant={variant}>
       <div className="bk-tk-ticket">
         <div className="bk-tk-main">
           <span className="bk-label">{say.caption}</span>

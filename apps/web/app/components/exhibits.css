@@ -46,7 +46,6 @@
   top: 104px;
   display: flex;
   flex-direction: column;
-  min-height: 560px;
   border-radius: var(--radius-room);
   border: 1px solid var(--hairline);
   background: radial-gradient(ellipse 70% 60% at 50% 0%, #ffffff, transparent 72%), var(--wall-alt);
@@ -105,17 +104,38 @@
   box-shadow: var(--shadow-placard);
 }
 
+.xp-toggle {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-control);
+  background: var(--plinth);
+  box-shadow: var(--shadow-placard);
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.xp-toggle[aria-pressed="true"] {
+  border-color: var(--lacquer);
+  background: var(--lacquer);
+  color: var(--on-lacquer);
+}
+
 .xp-replay:active,
+.xp-toggle:active,
 .xp-seg button:active {
   transform: translateY(1px);
 }
 
+/* The stage hugs the component: a little room above, a little more below for its shadow. */
 .xp-floor {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-12) var(--space-6) var(--space-16);
+  padding: 28px var(--space-6) 52px;
 }
 
 .xp-object {
@@ -1263,5 +1283,125 @@
   .lab-stage {
     grid-template-columns: minmax(0, 1fr);
     padding: var(--space-6) var(--space-4);
+  }
+}
+
+/* ---------- "On a page": the component in a plain sample site ---------- */
+.xp-site-wrap {
+  padding: 4px var(--space-4) var(--space-4);
+}
+
+.xp-site {
+  --site-bg: #f6f6f4;
+  --site-bar: #ffffff;
+  --site-line: #e4e4e2;
+  --site-card: #ffffff;
+  --site-ink: #18181b;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--site-bg);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 10px 30px -18px rgba(0, 0, 0, 0.3);
+}
+
+.xp-stage[data-theme="dark"] .xp-site {
+  --site-bg: #101012;
+  --site-bar: #17171a;
+  --site-line: #26262b;
+  --site-card: #17171a;
+  --site-ink: #f4f4f5;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.xp-site-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--site-bar);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.xp-site-logo {
+  width: 64px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--site-ink);
+  opacity: 0.85;
+}
+
+.xp-site-nav {
+  display: flex;
+  gap: 12px;
+}
+
+.xp-site-nav i,
+.xp-site-text i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--site-line);
+}
+
+.xp-site-nav i {
+  width: 34px;
+}
+
+.xp-site-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 22px;
+  align-items: start;
+  padding: 26px 22px 30px;
+}
+
+.xp-site-text {
+  display: grid;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.xp-site-h {
+  width: 78%;
+  height: 18px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  background: var(--site-ink);
+  opacity: 0.85;
+}
+
+.xp-site-short {
+  width: 60%;
+}
+
+.xp-site-card {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px 16px 22px;
+  border-radius: 14px;
+  background: var(--site-card);
+  box-shadow: 0 0 0 1px var(--site-line), 0 6px 16px -10px rgba(0, 0, 0, 0.2);
+}
+
+.xp-site-card-h {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--site-ink);
+}
+
+.xp-site-object {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.xp-site-object > * {
+  max-width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .xp-site-body {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -126,7 +126,7 @@ export function ThemingLab() {
       <div className="lab-stage" data-theme={dark ? "dark" : "light"} style={{ ...(vars as CSSProperties), fontFamily: fontCss || undefined }}>
         {preview.map((slug) => (
           <div className="lab-cell" key={slug}>
-            <ExhibitView slug={slug} size="sm" />
+            <ExhibitView slug={slug} scale={0.8} />
           </div>
         ))}
       </div>

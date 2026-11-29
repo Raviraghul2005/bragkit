@@ -21,3 +21,10 @@ describe("AdmissionTicket", () => {
     expect(out).toContain("Main stage");
   });
 });
+
+describe("AdmissionTicket variant", () => {
+  it("marks the compact layout on its root", () => {
+    expect(html(AdmissionTicket, {})).toContain('data-variant="full"');
+    expect(html(AdmissionTicket, { variant: "compact" })).toContain('data-variant="compact"');
+  });
+});

@@ -51,8 +51,8 @@ export function CurateWing() {
             <div className="serif browser-title">Linen shirt</div>
           </div>
           <div className="wing-floor">
-            <ExhibitView slug="price-tag" size="sm" props={{ label: name.replace(/-/g, " "), price: 48, was: 64, note: "Free returns" }} />
-            <ExhibitView slug="coupon" size="sm" props={{ offer: "10% off", note: "Your first order", code: "WELCOME10" }} />
+            <ExhibitView slug="price-tag" scale={0.8} props={{ label: name.replace(/-/g, " "), price: 48, was: 64, note: "Free returns" }} />
+            <ExhibitView slug="coupon" scale={0.8} props={{ offer: "10% off", note: "Your first order", code: "WELCOME10" }} />
           </div>
           <div className="curated">
             <Glint pose="pearl" size={34} />

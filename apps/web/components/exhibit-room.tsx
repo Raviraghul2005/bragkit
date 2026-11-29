@@ -7,7 +7,6 @@ import { codeFor, startValues, type ExhibitMeta, type PropSpec, type Values } fr
 import { site } from "@/lib/site";
 
 const TONES = ["apricot", "lilac", "mint", "rose", "cobalt", "plain"] as const;
-type Size = "sm" | "md" | "lg";
 
 function Segment<T extends string>({
   label,
@@ -144,12 +143,13 @@ function Control({
 export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
   const [values, setValues] = useState<Values>(() => startValues(meta));
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [size, setSize] = useState<Size>("md");
+  // "On a page": the component inside a plain sample site, to see it among other things.
+  const [onPage, setOnPage] = useState(false);
   const [copied, setCopied] = useState(false);
   // Remounting replays entrances (flips, count-ups, signatures).
   const [run, setRun] = useState(0);
 
-  const code = codeFor(meta, values, { size });
+  const code = codeFor(meta, values);
   const props = Object.fromEntries(Object.entries(values).filter(([, v]) => v !== "" && v !== undefined));
 
   const copy = () => {
@@ -175,25 +175,48 @@ export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
               ["dark", "Dark"],
             ]}
           />
-          <Segment
-            label="Size"
-            value={size}
-            onChange={setSize}
-            options={[
-              ["sm", "S"],
-              ["md", "M"],
-              ["lg", "L"],
-            ]}
-          />
+          <button type="button" className="xp-toggle" aria-pressed={onPage} onClick={() => setOnPage((p) => !p)}>
+            On a page
+          </button>
           <button type="button" className="xp-replay" onClick={() => setRun((n) => n + 1)}>
             Replay
           </button>
         </div>
-        <div className="xp-floor">
-          <div className="xp-object" key={run}>
-            <ExhibitView slug={meta.slug} props={props} size={size} />
+        {onPage ? (
+          <div className="xp-site-wrap">
+            <div className="xp-site" aria-label="Sample page">
+              <div className="xp-site-bar" aria-hidden="true">
+                <span className="xp-site-logo" />
+                <span className="xp-site-nav">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </div>
+              <div className="xp-site-body">
+                <div className="xp-site-text" aria-hidden="true">
+                  <span className="xp-site-h" />
+                  <i />
+                  <i />
+                  <i />
+                  <i className="xp-site-short" />
+                </div>
+                <div className="xp-site-card">
+                  <span className="xp-site-card-h">{meta.useFor[0]}</span>
+                  <div className="xp-site-object" key={run}>
+                    <ExhibitView slug={meta.slug} props={props} />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="xp-floor">
+            <div className="xp-object" key={run}>
+              <ExhibitView slug={meta.slug} props={props} />
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="xp-panel">

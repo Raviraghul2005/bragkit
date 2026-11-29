@@ -2,16 +2,19 @@ import type { CSSProperties } from "react";
 
 /** Colour of an exhibit. Tones keep their colours in the dark theme; `plain` follows it. */
 export type Tone = "apricot" | "lilac" | "mint" | "rose" | "cobalt" | "plain";
-export type Size = "sm" | "md" | "lg";
 export type Theme = "light" | "dark" | "auto";
+/** A different layout of the same object. Only some components have one; their docs say what it changes. */
+export type Variant = "full" | "compact";
 
 /** Inline styles, plus any CSS variable such as `--bk-accent`. */
 export type BragStyle = CSSProperties & { [variable: `--${string}`]: string | number | undefined };
 
-/** Props every exhibit and primitive takes. */
+/**
+ * Props every component and primitive takes. To make one bigger or smaller, set the CSS variable
+ * `--bk-scale` (1 is the normal size): `style={{ "--bk-scale": 0.8 }}`, or in your own CSS. Every
+ * length inside a component is in em, so the whole object scales together.
+ */
 export interface BaseProps {
-  /** `sm`, `md` or `lg`. Default `md`. Set `--bk-scale` for anything in between. */
-  size?: Size;
   /** `light`, `dark` or `auto` (follows the system). Default: follows the page, which is dark under `[data-theme="dark"]`. */
   theme?: Theme;
   className?: string;
@@ -34,7 +37,6 @@ export function root(name: string, props: BaseProps & ToneProps, extra?: string)
     id: props.id,
     className: cx("bk", `bk-${name}`, extra, props.className),
     style: props.style,
-    "data-size": props.size ?? "md",
     "data-tone": props.tone,
     "data-bk-theme": props.theme,
   };

@@ -91,7 +91,7 @@ export function Categories() {
           {items.map((meta) => (
             <div className="cats-item" key={meta.slug}>
               <div className="cats-stage">
-                <ExhibitView slug={meta.slug} size="sm" />
+                <ExhibitView slug={meta.slug} scale={0.8} />
               </div>
               <a className="cats-name" href={`/components/${meta.slug}`}>
                 {meta.name}

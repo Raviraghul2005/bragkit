@@ -12,6 +12,7 @@ export const meta: ExhibitMeta = {
   moment: "Point at it and a plane flies along the dotted arc from one airport to the other, then comes back round to the middle.",
   how: "Pass the two airport codes and cities, and any of passenger, date, boarding time, gate and seat; the facts you leave out are not printed. The flight number sits in the coloured band, which takes your accent colour. It is plain HTML and CSS and renders on the server.",
   props: {
+    variant: { type: "enum", options: ["full", "compact"], default: "full", description: "compact: the band and the route only." },
     from: { type: "string", default: "LIS", description: "The airport code you leave from." },
     fromCity: { type: "string", default: "Lisbon", description: "The city you leave from." },
     to: { type: "string", default: "NRT", description: "The airport code you fly to." },

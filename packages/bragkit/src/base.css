@@ -31,8 +31,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.bk[data-size="sm"] { --bk-scale: 0.8; }
-.bk[data-size="lg"] { --bk-scale: 1.25; }
+/* Size: one variable. --bk-scale: 0.8 is smaller, 1.25 bigger. Every length inside is in em. */
 
 .bk[data-tone="apricot"] { --bk-t-top: var(--bk-apricot-top); --bk-t: var(--bk-apricot); --bk-t-shade: var(--bk-apricot-shade); --bk-t-deep: var(--bk-apricot-deep); }
 .bk[data-tone="lilac"] { --bk-t-top: var(--bk-lilac-top); --bk-t: var(--bk-lilac); --bk-t-shade: var(--bk-lilac-shade); --bk-t-deep: var(--bk-lilac-deep); }

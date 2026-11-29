@@ -12,6 +12,7 @@ export const meta: ExhibitMeta = {
   moment: "Drag the stub sideways, or press it, and it tears off along the perforation and falls away.",
   how: "Pass the event, date, doors time, place, seat and ticket number; leave any of them out and the space closes up. onTear tells you when a visitor tears the stub, which you can use as a check-in. Set torn to show a ticket that has already been used.",
   props: {
+    variant: { type: "enum", options: ["full", "compact"], default: "full", description: "compact: the stub alone." },
     title: { type: "string", default: "Spring Meetup", description: "The event." },
     date: { type: "string", default: "12 April 2027", description: "Printed as you write it." },
     time: { type: "string", default: "18:30", description: "When the doors open." },

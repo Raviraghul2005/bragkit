@@ -12,6 +12,7 @@ export const meta: ExhibitMeta = {
   moment: "The record slides further out and spins faster when you hover it.",
   how: "You pass the track and the artist as props, so it works with no account and no keys. The sleeve is drawn in CSS from the tone, or pass a cover image URL to print your own on it. Set paused to stop the record.",
   props: {
+    variant: { type: "enum", options: ["full", "compact"], default: "full", description: "compact: one row, a small sleeve beside the song." },
     track: { type: "string", default: "Untitled", description: "The song title." },
     artist: { type: "string", default: "Unknown artist", description: "Who it is by." },
     progress: { type: "number", default: 0.4, min: 0, max: 1, step: 0.01, description: "How far through the track, 0 to 1." },

@@ -57,3 +57,11 @@ a.bk-bp-pass:focus-visible .bk-bp-band { box-shadow: inset 0 0 0 2px #fff; }
   background-blend-mode: normal; }
 .bk-bp-code { -webkit-mask: repeating-linear-gradient(90deg, #000 0 1.7em, transparent 1.7em 1.85em, #000 1.85em 2.6em, transparent 2.6em 2.68em); mask: repeating-linear-gradient(90deg, #000 0 1.7em, transparent 1.7em 1.85em, #000 1.85em 2.6em, transparent 2.6em 2.68em); }
 .bk-bp-pass::after { content: ""; position: absolute; left: 0.7em; right: 0.7em; bottom: var(--bk-bp-stub); border-top: 1.5px dashed color-mix(in srgb, currentColor 22%, transparent); }
+
+/* variant="compact": the band and the route only. */
+.bk-boarding-pass[data-variant="compact"] { --bk-bp-stub: 0em; }
+.bk-boarding-pass[data-variant="compact"] .bk-bp-facts,
+.bk-boarding-pass[data-variant="compact"] .bk-bp-code,
+.bk-boarding-pass[data-variant="compact"] .bk-bp-pass::after { display: none; }
+.bk-boarding-pass[data-variant="compact"] .bk-bp-route { padding-bottom: 0.55em; }
+.bk-boarding-pass[data-variant="compact"] .bk-bp-pass { -webkit-mask: none; mask: none; }

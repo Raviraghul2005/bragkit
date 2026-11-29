@@ -159,7 +159,7 @@ export default async function ExhibitPage({ params }: { params: Promise<{ slug: 
               {related.map((m) => (
                 <a key={m.slug} href={`/components/${m.slug}`} className="xp-related-card">
                   <span className="xp-related-stage" aria-hidden="true" inert>
-                    <ExhibitView slug={m.slug} size="sm" />
+                    <ExhibitView slug={m.slug} scale={0.8} />
                   </span>
                   <b>
                     {m.name} <ArrowRight />

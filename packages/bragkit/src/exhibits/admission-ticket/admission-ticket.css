@@ -59,3 +59,9 @@
 @media (prefers-reduced-motion: reduce) {
   .bk-admission-ticket:not([data-torn]) .bk-tk-stub:hover:not([data-drag]) { transform: none; }
 }
+
+/* variant="compact": the stub alone. */
+.bk-admission-ticket[data-variant="compact"] { width: 5.6em; }
+.bk-admission-ticket[data-variant="compact"] .bk-tk-ticket { grid-template-columns: minmax(0, 1fr); }
+.bk-admission-ticket[data-variant="compact"] .bk-tk-main { display: none; }
+.bk-admission-ticket[data-variant="compact"] .bk-tk-stub { border-radius: calc(var(--bk-radius) * 0.55); }

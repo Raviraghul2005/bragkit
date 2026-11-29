@@ -11,13 +11,14 @@ const noop = () => {};
 export function ExhibitView({
   slug,
   props,
-  size,
+  scale,
   theme,
 }: {
   slug: string;
   /** Replaces the example props. */
   props?: Values;
-  size?: "sm" | "md" | "lg";
+  /** Sets --bk-scale: 0.8 is smaller, 1.25 bigger. */
+  scale?: number;
   theme?: "light" | "dark" | "auto";
 }) {
   const meta = bySlug(slug);
@@ -32,5 +33,7 @@ export function ExhibitView({
       .filter(([name, spec]) => spec.type === "function" && /^on[A-Z]/.test(name))
       .map(([name]) => [name, noop]),
   );
-  return <Exhibit {...handlers} {...(props ?? demoProps(meta))} size={size} theme={theme} />;
+  const shown = props ?? demoProps(meta);
+  const style = scale ? { ...(shown.style as object | undefined), "--bk-scale": scale } : (shown.style as object | undefined);
+  return <Exhibit {...handlers} {...shown} style={style} theme={theme} />;
 }

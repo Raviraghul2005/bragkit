@@ -31,3 +31,10 @@ describe("NowPlaying", () => {
     expect(html(NowPlaying, { href: "https://example.com/track" })).toContain('href="https://example.com/track"');
   });
 });
+
+describe("NowPlaying variant", () => {
+  it("marks the compact layout on its root", () => {
+    expect(html(NowPlaying, {})).toContain('data-variant="full"');
+    expect(html(NowPlaying, { variant: "compact" })).toContain('data-variant="compact"');
+  });
+});

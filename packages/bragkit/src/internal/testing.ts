@@ -30,7 +30,7 @@ export function describeExhibit(
     it("renders with no props", () => {
       const out = html(Component);
       expect(out).toContain(`bk bk-${meta.slug}`);
-      expect(out).toContain('data-size="md"');
+      expect(out).not.toContain("data-size");
     });
 
     it("renders with its example props", () => {
@@ -39,17 +39,16 @@ export function describeExhibit(
       for (const text of shows) expect(out).toContain(escapeHtml(text));
     });
 
-    it("passes className, style, size and theme to its root", () => {
+    it("passes className, style (with --bk-scale) and theme to its root", () => {
       const out = html(Component, {
         ...meta.example,
         className: "mine",
-        size: "lg",
         theme: "dark",
-        style: { "--bk-accent": "#ff6b00" },
+        style: { "--bk-accent": "#ff6b00", "--bk-scale": 1.25 },
       });
       expect(out).toMatch(new RegExp(`class="bk bk-${meta.slug}[^"]* mine"`));
       expect(out).toContain("--bk-accent:#ff6b00");
-      expect(out).toContain('data-size="lg"');
+      expect(out).toContain("--bk-scale:1.25");
       expect(out).toContain('data-bk-theme="dark"');
     });
 

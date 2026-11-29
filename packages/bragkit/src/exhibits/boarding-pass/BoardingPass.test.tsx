@@ -17,3 +17,10 @@ describe("BoardingPass", () => {
     expect(html(BoardingPass, { href: "/trip" })).toContain('href="/trip"');
   });
 });
+
+describe("BoardingPass variant", () => {
+  it("marks the compact layout on its root", () => {
+    expect(html(BoardingPass, {})).toContain('data-variant="full"');
+    expect(html(BoardingPass, { variant: "compact" })).toContain('data-variant="compact"');
+  });
+});

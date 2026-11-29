@@ -49,3 +49,15 @@ a.bk-np-track:hover { text-decoration: underline; text-decoration-thickness: 1px
 @media (prefers-reduced-motion: reduce) {
   .bk-now-playing:hover .bk-np-slide { transform: none; }
 }
+
+/* variant="compact": one row. A small sleeve with the record peeking out, the song beside it. */
+.bk-now-playing[data-variant="compact"] { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.9em; width: 19em; }
+.bk-now-playing[data-variant="compact"] .bk-np-stage { width: 5.4em; height: 3.6em; }
+.bk-now-playing[data-variant="compact"] .bk-np-sleeve { width: 3.6em; height: 3.6em; padding: 0; }
+.bk-now-playing[data-variant="compact"] .bk-np-print { display: none; }
+.bk-now-playing[data-variant="compact"] .bk-np-slide { left: 1.75em; top: 0.15em; width: 3.3em; height: 3.3em; }
+.bk-now-playing[data-variant="compact"]:hover .bk-np-slide { transform: translateX(0.45em); }
+.bk-now-playing[data-variant="compact"] .bk-np-meta { gap: 0.2em; }
+.bk-now-playing[data-variant="compact"] .bk-np-track { overflow: hidden; font-size: 1.0625em; text-overflow: ellipsis; white-space: nowrap; }
+.bk-now-playing[data-variant="compact"] .bk-np-artist { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-now-playing[data-variant="compact"] .bk-label { font-size: 0.5625em; }

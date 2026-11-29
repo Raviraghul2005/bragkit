@@ -1,4 +1,4 @@
-import { fill, root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { fill, root, words, type Variant, type BaseProps, type ToneProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface BoardingPassLabels {
@@ -39,6 +39,8 @@ export interface BoardingPassProps extends BaseProps, ToneProps {
   seat?: string;
   /** Makes the pass a link, for example to the booking. */
   href?: string;
+  /** `full` (default): the whole pass. `compact`: the band and the route only, for a list of trips. */
+  variant?: Variant;
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<BoardingPassLabels>;
 }
@@ -64,6 +66,7 @@ export function BoardingPass({
   seat = "14A",
   href,
   tone = "plain",
+  variant = "full",
   labels,
   ...base
 }: BoardingPassProps) {
@@ -116,7 +119,7 @@ export function BoardingPass({
   );
 
   return (
-    <div {...root("boarding-pass", { ...base, tone })}>
+    <div {...root("boarding-pass", { ...base, tone })} data-variant={variant}>
       {href ? (
         <a className="bk-bp-pass" href={href}>
           {pass}

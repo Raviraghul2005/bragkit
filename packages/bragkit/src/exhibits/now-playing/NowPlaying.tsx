@@ -1,4 +1,4 @@
-import { clamp, root, type BaseProps, type ToneProps, words } from "../../internal/base";
+import { clamp, root, type Variant, type BaseProps, type ToneProps, words } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface NowPlayingLabels {
@@ -30,6 +30,8 @@ export interface NowPlayingProps extends BaseProps, ToneProps {
   caption?: string;
   /** Image URL for the sleeve. Without it the sleeve is drawn in CSS from the tone. */
   cover?: string;
+  /** `full` (default): the sleeve with the record. `compact`: one row, a small sleeve beside the song, for a sidebar or a footer. */
+  variant?: Variant;
 }
 
 /**
@@ -48,6 +50,7 @@ export function NowPlaying({
   caption,
   cover,
   tone = "lilac",
+  variant = "full",
   labels,
   ...base
 }: NowPlayingProps) {
@@ -59,6 +62,7 @@ export function NowPlaying({
     <div
       {...root("now-playing", { ...base, tone })}
       data-paused={paused ? "" : undefined}
+      data-variant={variant}
       role="group"
       aria-label={`${heading}: ${track} by ${artist}`}
     >
