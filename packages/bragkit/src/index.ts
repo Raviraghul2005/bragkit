@@ -74,6 +74,10 @@ export { Coupon } from "./exhibits/coupon/Coupon";
 export type { CouponProps, CouponLabels } from "./exhibits/coupon/Coupon";
 export { BankCard } from "./exhibits/bank-card/BankCard";
 export type { BankCardProps, BankCardLabels } from "./exhibits/bank-card/BankCard";
+export { CountdownClock } from "./exhibits/countdown-clock/CountdownClock";
+export type { CountdownClockProps, CountdownClockLabels } from "./exhibits/countdown-clock/CountdownClock";
+export { NameBadge } from "./exhibits/name-badge/NameBadge";
+export type { NameBadgeProps } from "./exhibits/name-badge/NameBadge";
 // @exhibits-end
 
 

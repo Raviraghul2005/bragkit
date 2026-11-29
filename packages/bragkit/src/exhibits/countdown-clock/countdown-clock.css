@@ -1,0 +1,19 @@
+/* No. 029 Countdown Clock: a split-flap clock counting down. The digits flip every second. */
+.bk-countdown-clock { --bk-cd-top: var(--bk-night-top); --bk-cd: var(--bk-night); display: inline-block; width: max-content; max-width: 100%; color: var(--bk-on-night); }
+.bk-countdown-clock[data-tone="plain"] { --bk-a: var(--bk-accent, #f5b544); }
+.bk-countdown-clock:not([data-tone="plain"]) { --bk-cd-top: color-mix(in srgb, var(--bk-t-deep) 70%, #000); --bk-cd: color-mix(in srgb, var(--bk-t-deep) 45%, #000); --bk-a: var(--bk-accent, var(--bk-t)); }
+
+.bk-cd-board { display: grid; gap: 0.8em; padding: 0.85em 1em 0.8em; border-radius: calc(var(--bk-radius) * 1); background: linear-gradient(var(--bk-cd-top), var(--bk-cd)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.6em -0.8em var(--bk-shade), 0 2.2em 3em -1.8em var(--bk-shade); }
+.bk-cd-head { display: flex; align-items: center; gap: 0.6em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; }
+.bk-cd-lamp { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--bk-a); box-shadow: 0 0 0.5em color-mix(in srgb, var(--bk-a) 60%, transparent); }
+.bk-countdown-clock[data-done] .bk-cd-lamp { animation: bk-cd-blink 1.2s steps(2, jump-none) 3; }
+@keyframes bk-cd-blink { 50% { opacity: 0.2; } }
+
+.bk-cd-groups { display: flex; align-items: flex-start; }
+.bk-cd-group { position: relative; display: grid; justify-items: center; gap: 0.45em; }
+.bk-cd-group + .bk-cd-group { margin-left: 0.85em; }
+.bk-cd-digits { display: flex; gap: 0.1em; font-size: 1.35em; }
+.bk-cd-digits .bk-flap { width: 0.98em; height: 1.45em; }
+.bk-cd-unit { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; }
+/* The colon between groups: two small studs. */
+.bk-cd-sep { position: absolute; left: -0.6em; top: 0.55em; width: 0.32em; height: 1.2em; background: radial-gradient(circle, var(--bk-on-night) 0.1em, transparent 0.12em) 50% 0 / 100% 50% no-repeat, radial-gradient(circle, var(--bk-on-night) 0.1em, transparent 0.12em) 50% 100% / 100% 50% no-repeat; opacity: 0.55; }

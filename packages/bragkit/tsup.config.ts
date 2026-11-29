@@ -17,10 +17,11 @@ for (const dir of readdirSync("src/exhibits", { withFileTypes: true })) {
   if (file) entry[dir.name] = `src/exhibits/${dir.name}/${file}`;
 }
 
-export default defineConfig({
+export default defineConfig((options) => ({
   entry,
   format: ["esm", "cjs"],
-  dts: true,
+  // Type files are slow and memory-hungry with one entry per component; the watcher skips them.
+  dts: !options.watch,
   sourcemap: true,
   clean: true,
   splitting: true,
@@ -28,4 +29,4 @@ export default defineConfig({
   external: ["react", "react-dom", "react/jsx-runtime"],
   // "use client" is written in the source files that need it. scripts/finish-build.mjs puts it
   // back on the matching output files, because bundling drops it.
-});
+}));

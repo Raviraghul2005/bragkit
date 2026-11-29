@@ -32,6 +32,8 @@ import { meta as typewriter } from "./exhibits/typewriter/meta";
 import { meta as recordPlayer } from "./exhibits/record-player/meta";
 import { meta as coupon } from "./exhibits/coupon/meta";
 import { meta as bankCard } from "./exhibits/bank-card/meta";
+import { meta as countdownClock } from "./exhibits/countdown-clock/meta";
+import { meta as nameBadge } from "./exhibits/name-badge/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -68,6 +70,8 @@ const all: ExhibitMeta[] = [
   recordPlayer,
   coupon,
   bankCard,
+  countdownClock,
+  nameBadge,
   // @list-end
 ];
 
