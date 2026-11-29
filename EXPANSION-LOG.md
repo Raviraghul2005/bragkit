@@ -61,8 +61,8 @@ Scores: the 8 questions in `COLLECTION.md`, then question 9, "Would this look ri
 | 045 | Typewriter | Messages | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 4.5 | | | Carriage moves 30% of the real distance so the paper stays in view. No bell. |
 | 057 | Gauge | Data | done | 5 5 4.5 4.5 4.5 5 5 5 4.5 | | | A meter for screen readers. |
 | 058 | Tally Counter | Data | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Wraps after the last number the wheels show. |
-| 034 | Coupon | Shop | built, not yet reviewed | – | | | Scissors use CSS offset-path; needs a visual check. |
-| 035 | Bank Card | Shop | built, not yet reviewed | – | | | Never shows more than the last four digits. Needs a visual check. |
+| 034 | Coupon | Shop | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | The scissors run round the line on a CSS offset-path; browsers without it skip the run and still cut. |
+| 035 | Bank Card | Shop | done | 4.5 5 4.5 4 4.5 5 5 4.5 5 | | | Never shows more than the last four digits. Plain takes the accent as the card colour. The graphite card is quiet on a black page (dark score 4). |
 | 051 | Clipboard | Status | done | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Real checkboxes. The line through the words wraps with the text. |
 
 ## The name

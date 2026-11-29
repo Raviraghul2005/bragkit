@@ -34,7 +34,7 @@
 .bk-bc-sign-strip { flex: 1; height: 2em; border-radius: 0.2em; background: repeating-linear-gradient(-30deg, #f4f1e8 0 0.35em, #e6e1d2 0.35em 0.7em); }
 .bk-bc-cvv { display: grid; font-family: var(--bk-font-mono); font-size: 0.875em; font-weight: 500; letter-spacing: 0.1em; }
 .bk-bc-cvv small { font-size: 0.6em; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65; }
-.bk-bc-small { padding: 0 1.15em; font-size: 0.5625em; line-height: 1.4; opacity: 0.65; }
+.bk-bc-small { padding: 0 calc(1.15em / 0.5625); font-size: 0.5625em; line-height: 1.4; opacity: 0.65; }
 
 @media (prefers-reduced-motion: reduce) {
   .bk-bc-turn { transform: none; }
