@@ -34,6 +34,9 @@ import { meta as coupon } from "./exhibits/coupon/meta";
 import { meta as bankCard } from "./exhibits/bank-card/meta";
 import { meta as countdownClock } from "./exhibits/countdown-clock/meta";
 import { meta as nameBadge } from "./exhibits/name-badge/meta";
+import { meta as scheduleBoard } from "./exhibits/schedule-board/meta";
+import { meta as luggageTag } from "./exhibits/luggage-tag/meta";
+import { meta as mapPin } from "./exhibits/map-pin/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -72,6 +75,9 @@ const all: ExhibitMeta[] = [
   bankCard,
   countdownClock,
   nameBadge,
+  scheduleBoard,
+  luggageTag,
+  mapPin,
   // @list-end
 ];
 

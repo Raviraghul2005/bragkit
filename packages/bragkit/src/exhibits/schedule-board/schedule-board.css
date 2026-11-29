@@ -1,0 +1,31 @@
+/* No. 030 Schedule Board: a programme as a departures board. The rows flip in one after another. */
+.bk-schedule-board { --bk-sb-top: var(--bk-night-top); --bk-sb: var(--bk-night); display: inline-block; width: 18em; color: var(--bk-on-night); }
+.bk-schedule-board[data-tone="plain"] { --bk-a: var(--bk-accent, #f5b544); }
+.bk-schedule-board:not([data-tone="plain"]) { --bk-sb-top: color-mix(in srgb, var(--bk-t-deep) 70%, #000); --bk-sb: color-mix(in srgb, var(--bk-t-deep) 45%, #000); --bk-a: var(--bk-accent, var(--bk-t)); }
+
+.bk-sb-board { padding: 0.85em 0.9em 0.6em; border-radius: calc(var(--bk-radius) * 1); background: linear-gradient(var(--bk-sb-top), var(--bk-sb)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.6em -0.8em var(--bk-shade), 0 2.2em 3em -1.8em var(--bk-shade); }
+.bk-sb-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6em; }
+.bk-sb-caption { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.0625em; letter-spacing: -0.01em; }
+
+.bk-sb-table { width: 100%; border-collapse: separate; border-spacing: 0 0.25em; table-layout: fixed; }
+.bk-sb-table th { padding: 0 0.45em 0.15em; font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.14em; text-align: left; text-transform: uppercase; opacity: 0.55; }
+.bk-sb-table th:first-child { width: calc(4.2em / 0.5625); }
+.bk-sb-table th:last-child { width: calc(4.6em / 0.5625); }
+/* Each row is a strip of flaps: dark cells with a seam across the middle. */
+.bk-sb-table td { padding: 0.5em 0.45em; vertical-align: middle; background: linear-gradient(#2e2e34 0%, #26262b 49%, #1e1e22 51%, #19191d 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.bk-sb-table td:first-child { border-radius: 0.3em 0 0 0.3em; }
+.bk-sb-table td:last-child { border-radius: 0 0.3em 0.3em 0; }
+.bk-sb-table tbody tr { transform-origin: 50% 0; }
+.bk-schedule-board[data-phase="run"] tbody tr { animation: bk-sb-flip 520ms var(--bk-ease-settle) backwards; animation-delay: calc(var(--bk-sb-i) * 140ms + 150ms); }
+@keyframes bk-sb-flip { from { transform: perspective(20em) rotateX(-88deg); opacity: 0.2; } }
+
+.bk-sb-time { font-family: var(--bk-font-mono); font-size: 0.875em; font-weight: 500; letter-spacing: 0.04em; color: var(--bk-a); }
+.bk-schedule-board:not([data-tone="plain"]) .bk-sb-time { color: inherit; }
+.bk-sb-what { min-width: 0; }
+.bk-sb-title { display: block; overflow: hidden; font-size: 0.8125em; font-weight: 500; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.bk-sb-place { display: block; margin-top: 0.15em; font-family: var(--bk-font-mono); font-size: 0.5625em; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+.bk-sb-chip { display: inline-flex; align-items: center; gap: 0.5em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; opacity: 0.8; }
+.bk-sb-lamp { width: 0.7em; height: 0.7em; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.bk-schedule-board tr[data-status="now"] .bk-sb-chip { opacity: 1; color: var(--bk-a); }
+.bk-schedule-board tr[data-status="now"] .bk-sb-lamp { background: var(--bk-a); box-shadow: 0 0 0.5em color-mix(in srgb, var(--bk-a) 60%, transparent); }
+.bk-schedule-board tr[data-status="done"] td { opacity: 0.5; }

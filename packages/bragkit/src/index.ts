@@ -78,6 +78,12 @@ export { CountdownClock } from "./exhibits/countdown-clock/CountdownClock";
 export type { CountdownClockProps, CountdownClockLabels } from "./exhibits/countdown-clock/CountdownClock";
 export { NameBadge } from "./exhibits/name-badge/NameBadge";
 export type { NameBadgeProps } from "./exhibits/name-badge/NameBadge";
+export { ScheduleBoard } from "./exhibits/schedule-board/ScheduleBoard";
+export type { ScheduleBoardProps, ScheduleItem, ScheduleBoardLabels } from "./exhibits/schedule-board/ScheduleBoard";
+export { LuggageTag } from "./exhibits/luggage-tag/LuggageTag";
+export type { LuggageTagProps, LuggageTagLabels } from "./exhibits/luggage-tag/LuggageTag";
+export { MapPin } from "./exhibits/map-pin/MapPin";
+export type { MapPinProps, MapPinLabels } from "./exhibits/map-pin/MapPin";
 // @exhibits-end
 
 
