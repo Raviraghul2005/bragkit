@@ -157,15 +157,17 @@ export default async function ExhibitPage({ params }: { params: Promise<{ slug: 
             </h2>
             <div className="xp-related-row">
               {related.map((m) => (
-                <a key={m.slug} href={`/components/${m.slug}`} className="xp-related-card">
-                  <span className="xp-related-stage" aria-hidden="true" inert>
+                <div key={m.slug} className="xp-related-card">
+                  {/* The preview is a picture here: some components hold links of their own, and a
+                      link cannot sit inside a link. The name below is the link, stretched over the card. */}
+                  <div className="xp-related-stage" aria-hidden="true" inert>
                     <ExhibitView slug={m.slug} scale={0.8} />
-                  </span>
-                  <b>
+                  </div>
+                  <a className="xp-related-link" href={`/components/${m.slug}`}>
                     {m.name} <ArrowRight />
-                  </b>
+                  </a>
                   <span>{m.summary}</span>
-                </a>
+                </div>
               ))}
             </div>
           </section>

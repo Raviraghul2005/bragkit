@@ -32,10 +32,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       className={`${archivo.variable} ${plexMono.variable}`}
-      // The theme is set on <html> by the script below, before React loads.
+      // The theme is set on <html> by the script in <head>, before React loads.
       suppressHydrationWarning
     >
       <head>
+        {/* Sets light or dark on <html> before the page paints: the saved choice, or the system's.
+            A plain inline script, so it runs at once (next/script would run it after the first paint). */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>

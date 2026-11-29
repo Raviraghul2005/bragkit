@@ -8,28 +8,6 @@ import { site } from "@/lib/site";
 
 const TONES = ["apricot", "lilac", "mint", "rose", "cobalt", "plain"] as const;
 
-function Segment<T extends string>({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: ReadonlyArray<[T, string]>;
-  value: T;
-  onChange: (v: T) => void;
-}) {
-  return (
-    <div className="xp-seg" role="group" aria-label={label}>
-      {options.map(([v, text]) => (
-        <button key={v} type="button" aria-pressed={v === value} onClick={() => onChange(v)}>
-          {text}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function JsonControl({ value, onChange }: { value: unknown; onChange: (v: unknown) => void }) {
   const [text, setText] = useState(() => JSON.stringify(value ?? [], null, 2));
   const [bad, setBad] = useState(false);
@@ -142,7 +120,6 @@ function Control({
 /** The room for one exhibit: a live preview, a props panel built from its meta, and the code. */
 export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
   const [values, setValues] = useState<Values>(() => startValues(meta));
-  const [theme, setTheme] = useState<"light" | "dark">("light");
   // "On a page": the component inside a plain sample site, to see it among other things.
   const [onPage, setOnPage] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -164,17 +141,9 @@ export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
 
   return (
     <div className="xp-room">
-      <div className="xp-stage" data-theme={theme}>
+      {/* The stage follows the site's theme: the switch in the nav is the only one. */}
+      <div className="xp-stage">
         <div className="xp-tools">
-          <Segment
-            label="Theme"
-            value={theme}
-            onChange={setTheme}
-            options={[
-              ["light", "Light"],
-              ["dark", "Dark"],
-            ]}
-          />
           <button type="button" className="xp-toggle" aria-pressed={onPage} onClick={() => setOnPage((p) => !p)}>
             On a page
           </button>

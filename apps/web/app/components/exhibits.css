@@ -53,9 +53,9 @@
   transition: background-color 300ms;
 }
 
-.xp-stage[data-theme="dark"] {
-  border-color: #27272a;
-  background: radial-gradient(ellipse 62% 56% at 50% 0%, rgba(255, 236, 200, 0.13), transparent 72%), #09090b;
+/* Dark site: a dark room with a faint warm light from above, like a lit object at night. */
+:root[data-theme="dark"] .xp-stage {
+  background: radial-gradient(ellipse 62% 56% at 50% 0%, rgba(255, 236, 200, 0.1), transparent 72%), var(--wall-alt);
 }
 
 .xp-tools {
@@ -67,16 +67,6 @@
   padding: var(--space-4);
 }
 
-.xp-seg {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--hairline);
-  background: var(--plinth);
-  box-shadow: var(--shadow-placard);
-}
-
-.xp-seg button,
 .xp-replay {
   min-width: 34px;
   height: 28px;
@@ -88,11 +78,6 @@
   letter-spacing: 0.04em;
   color: var(--ink-soft);
   cursor: pointer;
-}
-
-.xp-seg button[aria-pressed="true"] {
-  background: var(--lacquer);
-  color: var(--on-lacquer);
 }
 
 .xp-replay {
@@ -124,8 +109,7 @@
 }
 
 .xp-replay:active,
-.xp-toggle:active,
-.xp-seg button:active {
+.xp-toggle:active {
   transform: translateY(1px);
 }
 
@@ -158,7 +142,7 @@
   pointer-events: none;
 }
 
-.xp-stage[data-theme="dark"] .xp-object::after {
+:root[data-theme="dark"] .xp-object::after {
   background: radial-gradient(closest-side, rgba(0, 0, 0, 0.9), transparent);
 }
 
@@ -940,7 +924,6 @@
   .xp-stage {
     position: relative;
     top: 0;
-    min-height: 440px;
   }
 }
 
@@ -1031,11 +1014,29 @@
 }
 
 .xp-related-card {
+  position: relative;
   display: grid;
   align-content: start;
   gap: 6px;
   min-width: 0;
   color: var(--ink);
+}
+
+/* The name is the link; its hit area covers the whole card. */
+.xp-related-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.xp-related-link:focus-visible {
+  outline: none;
+}
+
+.xp-related-link:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 
 .xp-related-stage {
@@ -1060,7 +1061,7 @@
   transform: translateY(-6px);
 }
 
-.xp-related-card b {
+.xp-related-link {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1230,8 +1231,10 @@
   transition: background-color 200ms;
 }
 
-.lab-stage[data-theme="dark"] {
+/* Dark site: the preview is a dark page. */
+:root[data-theme="dark"] .lab-stage {
   background: #111214;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .lab-cell {
@@ -1309,7 +1312,7 @@
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 10px 30px -18px rgba(0, 0, 0, 0.3);
 }
 
-.xp-stage[data-theme="dark"] .xp-site {
+:root[data-theme="dark"] .xp-site {
   --site-bg: #101012;
   --site-bar: #17171a;
   --site-line: #26262b;

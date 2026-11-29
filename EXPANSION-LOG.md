@@ -54,7 +54,7 @@ The owner asked to drop the S / M / L preview toggle and to keep a size option o
 - **Zoom only, no variant** (scale with `--bk-scale`): 003 Local Time, 004 Status Card, 005 Tech Stack Keyboard, 006 Open For Work, 007 Currently Reading, 009 Contribution Almanac, 012 Stats Plaque, 014 Polaroid Stack, 015 Calling Cards, 016 Signature, 017 Postcard, 018 Desk Setup, 019 Visitors' Book, 020 Head Count, 022 Punch Card, 023 Badge Board, 024 Achievement Medal, 025 Progress Jar, 028 Name Badge, 029 Countdown Clock, 030 Schedule Board, 032 Price Tag, 033 Receipt, 034 Coupon, 035 Bank Card, 041 Luggage Tag, 042 Map Pin, 043 Sticky Note, 044 Envelope, 045 Typewriter, 049 Missing Poster, 050 Kettle, 051 Clipboard, 052 Empty Box, 053 Cassette, 054 Record Player, 057 Gauge, 058 Tally Counter.
 - Variants considered and not made yet, because the full object already works small: a one-line Status Card, a time-only Local Time, a totals-only Receipt. Ideas for later.
 
-The component pages changed with it: no S / M / L, the stage hugs the component (no fixed 560px height), and an **On a page** toggle beside Light / Dark shows the component in a card on a plain sample site (a bar, a heading, grey text lines and the card, titled with the component's first use). Replay stays. The review sheet (`/sheet/<slug>`) shows scales 0.8, 1 and 1.25.
+The component pages changed with it: no S / M / L, the stage hugs the component (no fixed 560px height), and an **On a page** toggle shows the component in a card on a plain sample site (a bar, a heading, grey text lines and the card, titled with the component's first use). Replay stays. The review sheet (`/sheet/<slug>`) shows scales 0.8, 1 and 1.25.
 
 ## The website (29 Nov)
 
@@ -62,7 +62,8 @@ The component pages changed with it: no S / M / L, the stage hugs the component 
 - **`/components`**: grouped by category with a filter row (counts) and a search box that matches names, categories and uses. A category shows on its own once it has four components.
 - **`/components/<category>`**: the line on who it is for and every component in it.
 - **Component pages**: "Use it for", related components, and the preview rework (see Size above).
-- **`/theming`** ("Make it match your site"): pick an accent (six swatches or any colour), a font (Archivo, system, serif, rounded, mono) and a corner radius, on a light or dark page; six components restyle live and the CSS to copy updates. Notes underneath on where to put it and what each variable does.
+- **One light/dark switch** (29 Nov, owner's call). The previews on component pages and on `/theming` had their own Light / Dark, which made no sense next to the switch in the nav. Both toggles are gone: the previews follow the site's theme. While checking this, related components that hold their own link (Sticky Note) nested an `<a>` inside the card's `<a>`, which broke hydration; the card is now a `div` and only its name is the link, stretched over the card.
+- **`/theming`** ("Make it match your site"): pick an accent (six swatches or any colour), a font (Archivo, system, serif, rounded, mono) and a corner radius (the preview follows the site's theme); six components restyle live and the CSS to copy updates. Notes underneath on where to put it and what each variable does.
 - **Docs**: setup with a Price Tag, then Theming, Size and layout, Words (translation), Your data (props in, callbacks out), Shared props, Primitives, and every component grouped by category.
 - **Nav, footer, meta**: a Theming link in the nav; the footer lists categories and says the code is MIT and the name and Glint are not; page title and description carry the new message.
 - **Redirects**: `/exhibits` and `/exhibits/<slug>` go to `/components`.

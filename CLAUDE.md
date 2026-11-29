@@ -127,7 +127,7 @@ Plain and direct (the owner's rule since 27 Nov 2026). Say what a thing is and w
 
 ## Component pages
 
-- The preview has Light / Dark, **On a page** (the component in a card on a plain sample site) and Replay. No size toggle: the props panel and the table carry `variant` where a component has one, and the shared props list `--bk-scale`.
+- The preview follows the site's theme: the switch in the nav is the only light/dark control on the site (the `/theming` preview follows it too). The preview has **On a page** (the component in a card on a plain sample site) and Replay. No size toggle: the props panel and the table carry `variant` where a component has one, and the shared props list `--bk-scale`.
 - The stage hugs the component (no fixed height).
 - Each page shows "Use it for" (from `meta.useFor`) and related components from the same category.
 

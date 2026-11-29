@@ -29,7 +29,6 @@ export function ThemingLab() {
   const [accent, setAccent] = useState("#e11d48");
   const [font, setFont] = useState("serif");
   const [radius, setRadius] = useState(0.35);
-  const [dark, setDark] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const fontCss = fonts.find((f) => f.value === font)?.css ?? "";
@@ -103,18 +102,6 @@ export function ThemingLab() {
           </div>
         </fieldset>
 
-        <fieldset className="lab-field">
-          <legend className="mono">Page</legend>
-          <div className="lab-seg">
-            <button type="button" aria-pressed={!dark} onClick={() => setDark(false)}>
-              Light
-            </button>
-            <button type="button" aria-pressed={dark} onClick={() => setDark(true)}>
-              Dark
-            </button>
-          </div>
-        </fieldset>
-
         <div className="lab-code">
           <pre>{css}</pre>
           <button type="button" className="btn btn-l btn-s" onClick={copy}>
@@ -123,7 +110,8 @@ export function ThemingLab() {
         </div>
       </div>
 
-      <div className="lab-stage" data-theme={dark ? "dark" : "light"} style={{ ...(vars as CSSProperties), fontFamily: fontCss || undefined }}>
+      {/* Light or dark with the rest of the site: use the switch in the nav to see both. */}
+      <div className="lab-stage" style={{ ...(vars as CSSProperties), fontFamily: fontCss || undefined }}>
         {preview.map((slug) => (
           <div className="lab-cell" key={slug}>
             <ExhibitView slug={slug} scale={0.8} />

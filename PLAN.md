@@ -9,8 +9,8 @@ Done:
 - **The direction.** "Components that feel real." Nine categories; the first fifteen portfolio components are now one category (Personal) and six of them moved to where a stranger would look for them.
 - **The foundation.** Categories and use cases in the registry; `--bk-accent`, `--bk-font-sans` and `--bk-radius` carry across every component; every fixed word is a prop (`labels`); new components default to a neutral `plain` tone; size is one CSS variable (`--bk-scale`), and `variant="compact"` exists where the layout changes (Now Playing, Admission Ticket, Boarding Pass).
 - **44 components** (15 from the first collection, 29 new). Every category has at least four.
-- **The site.** New landing message and hero, a categories section with live examples, `/components` grouped and searchable, a page per category, component pages with "Use it for", related components, Light / Dark / On a page / Replay; `/theming` ("Make it match your site"); docs by category; a site-wide dark switch. `/exhibits` redirects.
-- **Fixes.** Counters always show the real number; the real album cover is gone; old CSS removed.
+- **The site.** New landing message and hero, a categories section with live examples, `/components` grouped and searchable, a page per category, component pages with "Use it for", related components, On a page / Replay (the preview follows the site's light/dark switch); `/theming` ("Make it match your site"); docs by category; a site-wide dark switch. `/exhibits` redirects.
+- **Fixes.** Counters always show the real number; the real album cover was removed, then restored on the site demo at the owner's request (the package never ships it); old CSS removed.
 - **Licensing.** Code MIT (Copyright (c) 2026 Ravi Raghul); the name, wordmark and Glint are the owner's (`TRADEMARKS.md`); Glint's artwork is CC BY-NC-ND 4.0.
 - **Ready to publish.** `bragkit` 0.3.0; the name is free on npm (checked 28 Nov); `npm pack` works. Not published.
 
