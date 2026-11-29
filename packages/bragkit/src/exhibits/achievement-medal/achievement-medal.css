@@ -1,0 +1,37 @@
+/* No. 024 Achievement Medal: a medal on a ribbon. Unlocked, it spins round and lands brass, face up. */
+.bk-achievement-medal { display: inline-grid; justify-items: center; gap: 1em; width: 13em; text-align: center; }
+.bk-achievement-medal[data-tone="plain"] { --bk-a: var(--bk-accent, #2b3f8f); }
+.bk-achievement-medal:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+.bk-am-hang { display: grid; justify-items: center; transform-origin: 50% 0; perspective: 30em; }
+.bk-am-hang[data-spin="a"] { animation: bk-am-sway-a 1700ms var(--bk-ease-settle); }
+.bk-am-hang[data-spin="b"] { animation: bk-am-sway-b 1700ms var(--bk-ease-settle); }
+@keyframes bk-am-sway-a { 25% { transform: rotate(4deg); } 50% { transform: rotate(-2.5deg); } 75% { transform: rotate(1deg); } }
+@keyframes bk-am-sway-b { 25% { transform: rotate(4deg); } 50% { transform: rotate(-2.5deg); } 75% { transform: rotate(1deg); } }
+
+/* The ribbon: two tails in the accent colour with a thin stripe, meeting at the ring. */
+.bk-am-ribbon { position: relative; width: 4.4em; height: 4em; }
+.bk-am-tail { position: absolute; top: 0; width: 2.1em; height: 4.2em; background: linear-gradient(90deg, transparent 38%, rgba(255, 255, 255, 0.85) 38% 46%, transparent 46% 54%, rgba(255, 255, 255, 0.85) 54% 62%, transparent 62%), var(--bk-a); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), inset 0 -0.6em 0.8em -0.4em rgba(0, 0, 0, 0.25); }
+.bk-am-tail-l { left: 0.1em; transform: skewX(14deg); transform-origin: 100% 100%; }
+.bk-am-tail-r { right: 0.1em; transform: skewX(-14deg); transform-origin: 0 100%; }
+.bk-achievement-medal:not([data-unlocked]) .bk-am-tail { filter: grayscale(1) brightness(1.1); opacity: 0.65; }
+.bk-am-ring { width: 1.2em; height: 1.2em; margin-top: -0.6em; border-radius: 50%; border: 0.22em solid var(--bk-brass-mid); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3); }
+
+/* The medal: brass (pewter when locked), with a raised rim and the icon struck in the middle. */
+.bk-am-medal { display: grid; place-items: center; width: 6.4em; height: 6.4em; margin-top: -0.3em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--bk-brass-hi), var(--bk-brass-mid) 50%, var(--bk-brass-lo)); box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.9), inset 0 -2px 3px rgba(80, 56, 10, 0.5), 0 1px 2px rgba(60, 40, 0, 0.35), 0 0.9em 1.2em -0.6em var(--bk-shade); transform-style: preserve-3d; }
+.bk-am-face { display: grid; place-items: center; width: 74%; height: 74%; border-radius: 50%; background: radial-gradient(circle at 60% 70%, var(--bk-brass-hi), var(--bk-brass-mid) 70%); box-shadow: inset 0 2px 3px rgba(80, 56, 10, 0.45), 0 1px 0 rgba(255, 250, 230, 0.7); }
+.bk-am-face svg { width: 52%; height: 52%; fill: none; stroke: var(--bk-on-brass); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 0 rgba(255, 246, 214, 0.7)); }
+.bk-achievement-medal:not([data-unlocked]) .bk-am-medal { background: radial-gradient(circle at 35% 30%, #e4e4e7, #a1a1aa 55%, #71717a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.3), 0 0.9em 1.2em -0.6em var(--bk-shade); }
+.bk-achievement-medal:not([data-unlocked]) .bk-am-face { background: radial-gradient(circle at 60% 70%, #d4d4d8, #9a9aa2 70%); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.3); }
+.bk-achievement-medal:not([data-unlocked]) .bk-am-face svg { stroke: #52525b; opacity: 0.6; filter: none; }
+.bk-achievement-medal:not([data-unlocked]) .bk-am-ring { border-color: #a1a1aa; }
+.bk-am-hang[data-spin="a"] .bk-am-medal { animation: bk-am-spin-a 1500ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+.bk-am-hang[data-spin="b"] .bk-am-medal { animation: bk-am-spin-b 1500ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+@keyframes bk-am-spin-a { from { transform: rotateY(-720deg) scale(0.85); } 70% { transform: rotateY(12deg) scale(1.04); } }
+@keyframes bk-am-spin-b { from { transform: rotateY(-720deg) scale(0.85); } 70% { transform: rotateY(12deg) scale(1.04); } }
+
+.bk-am-text { display: grid; gap: 0.25em; }
+.bk-am-state { font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bk-ink-soft); }
+.bk-achievement-medal[data-unlocked] .bk-am-state { color: var(--bk-ink); }
+.bk-am-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; line-height: 1.15; letter-spacing: -0.015em; color: var(--bk-ink); }
+.bk-am-note { font-size: 0.8125em; line-height: 1.4; color: var(--bk-ink-soft); }

@@ -48,6 +48,16 @@ Scores: the 8 questions in `COLLECTION.md`, then question 9, "Would this look ri
 
 | No. | Component | Category | Status | Scores (1–9) | JS gzip | CSS gzip | Notes |
 |---|---|---|---|---|---|---|---|
+| 023 | Badge Board | Progress | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Server component. Twelve built-in line icons (`internal/glyphs.ts`), shared with the medal. |
+| 024 | Achievement Medal | Progress | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Brass, because it is a medal. The state word was navy and too faint on a black page; now ink. |
+| 025 | Progress Jar | Progress | done | 5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | One marble per unit up to 36, in three shades of the accent. A meter for screen readers. |
+| 028 | Name Badge | Events | done (one fix) | 4.5 5 4.5 4 4.5 5 5 4.5 4.5 | | | The lanyard straps first crossed into an X; now a V. The clear sleeve looks grey on black. |
+| 029 | Countdown Clock | Events | done (one fix) | 4.5 5 4.5 4.5 4 5 5 4.5 4.5 | | | Was 22em wide at md, too wide for a phone; now 17em. Dashes until mounted. |
+| 030 | Schedule Board | Events | done | 4.5 4.5 4.5 4.5 4 5 5 5 4.5 | | | A real table. Rows flip down on view. |
+| 041 | Luggage Tag | Travel | done (one fix) | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | | | The pressed-in word was too dark to read; lightened. The card behind the window is described to screen readers. |
+| 042 | Map Pin | Travel | done | 5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | A drawn town, not a real map. Label sits on the side with more room. |
+| 050 | Kettle | Status | done | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 | | | The whistle only plays when it finishes on screen, not on a page that loads finished. |
+| 052 | Empty Box | Status | done | 4 4.5 4 4.5 4.5 5 5 4.5 4.5 | | | Server component. The plainest of round two. |
 | 022 | Punch Card | Progress | done | 4 4.5 4.5 4.5 4 5 5 4.5 4.5 | | | The punched hole shows a slightly darkened page colour, so it reads as a hole on any background. |
 | 027 | Admission Ticket | Events | done | 4.5 4.5 4.5 4.5 4 5 5 4.5 4.5 | | | Drag past 45% of the stub's width tears it; a shorter drag springs back. Press works too (keyboard). |
 | 032 | Price Tag | Shop | done | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 | | | Default sale colour is a red; it follows `--bk-accent`. |
@@ -74,8 +84,8 @@ Scores: the 8 questions in `COLLECTION.md`, then question 9, "Would this look ri
 Done: phase 1 fixes, the foundation, 17 new components (two of them not yet screenshot-reviewed: Coupon and Bank Card), the /components pages by category with search, category pages, redirects, review sheet.
 
 Next, in order:
-1. Review Coupon and Bank Card on `/sheet/coupon` and `/sheet/bank-card` (also `?p={"cut":true}` and `?p={"flipped":true}`); fill in their scores.
-2. Round two, to bring every category to four: Travel (Luggage Tag, Map Pin), Status (Kettle, Empty Box), Events (Countdown Clock, Name Badge, Schedule Board), Progress (Badge Board, Achievement Medal, Progress Jar).
+1. ~~Review Coupon and Bank Card~~ done 29 Nov.
+2. ~~Round two~~ done 29 Nov: every category has at least four.
 3. Website: landing page message and hero from several categories, categories section, `/theming` ("Make it match your site"), docs for categories, theming and shared props, nav/footer/README/meta.
 4. The rest of `EXPANSION-PLAN.md`, then sizes (`npm run sizes -w bragkit`) into this table.
 5. Update CLAUDE.md, PLAN.md, README; the note on the name.

@@ -88,6 +88,12 @@ export { Kettle } from "./exhibits/kettle/Kettle";
 export type { KettleProps } from "./exhibits/kettle/Kettle";
 export { EmptyBox } from "./exhibits/empty-box/EmptyBox";
 export type { EmptyBoxProps, EmptyBoxAction } from "./exhibits/empty-box/EmptyBox";
+export { BadgeBoard } from "./exhibits/badge-board/BadgeBoard";
+export type { BadgeBoardProps, Badge, BadgeBoardLabels } from "./exhibits/badge-board/BadgeBoard";
+export { AchievementMedal } from "./exhibits/achievement-medal/AchievementMedal";
+export type { AchievementMedalProps, AchievementMedalLabels } from "./exhibits/achievement-medal/AchievementMedal";
+export { ProgressJar } from "./exhibits/progress-jar/ProgressJar";
+export type { ProgressJarProps, ProgressJarLabels } from "./exhibits/progress-jar/ProgressJar";
 // @exhibits-end
 
 

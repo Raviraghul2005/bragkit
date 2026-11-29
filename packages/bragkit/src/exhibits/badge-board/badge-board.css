@@ -1,0 +1,27 @@
+/* No. 023 Badge Board: enamel pins on felt. Pointed at, a pin wiggles on its post and shows its name. */
+.bk-badge-board { --bk-bb-felt: #3a3c42; --bk-bb-felt-lo: #2b2d32; display: inline-block; width: 18em; color: #f4f4f5; }
+.bk-badge-board[data-tone="plain"] { --bk-a: var(--bk-accent, #e0a73a); }
+.bk-badge-board:not([data-tone="plain"]) { --bk-bb-felt: var(--bk-t); --bk-bb-felt-lo: color-mix(in srgb, var(--bk-t) 80%, #000); --bk-a: var(--bk-accent, var(--bk-t-deep)); color: var(--bk-on-case); }
+.bk-badge-board[data-tone="cobalt"] { color: var(--bk-on-cobalt); --bk-a: var(--bk-accent, #ffd166); }
+
+/* Felt: soft, matt, with a fine fibre. */
+.bk-bb-felt { display: grid; gap: 0.9em; padding: 1em 1.1em 1.15em; border-radius: calc(var(--bk-radius) * 1); background: repeating-linear-gradient(35deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px), repeating-linear-gradient(-55deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 4px), linear-gradient(var(--bk-bb-felt), var(--bk-bb-felt-lo)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 0.4em rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.6em -0.8em var(--bk-shade), 0 2.2em 3em -1.8em var(--bk-shade); }
+.bk-badge-board:not([data-tone="plain"]) .bk-bb-felt { box-shadow: inset 0 1px 0 var(--bk-t-rim), inset 0 0 0 0.4em rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.15), 0 1em 1.6em -0.8em var(--bk-t-shade), 0 2.2em 3em -1.8em var(--bk-t-shade); }
+.bk-bb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; }
+.bk-bb-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.0625em; letter-spacing: -0.01em; }
+.bk-bb-count { font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+
+.bk-bb-pins { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.4em, 1fr)); gap: 0.9em 0.6em; justify-items: center; }
+.bk-bb-pin { position: relative; width: 3.2em; height: 3.2em; border-radius: 50%; cursor: default; }
+.bk-bb-pin:focus-visible { outline-offset: 3px; }
+
+/* Not earned: an outline pressed into the felt. */
+.bk-bb-face { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0.12em 0.25em rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.08); transition: transform var(--bk-dur-lift) var(--bk-ease-lift); }
+.bk-bb-face svg { width: 1.45em; height: 1.45em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.32; }
+
+/* Earned: enamel in a metal rim, standing on its post with a shadow on the felt. */
+.bk-bb-pin[data-earned] .bk-bb-face { background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.55), transparent 32%), radial-gradient(circle, var(--bk-bb-enamel, var(--bk-a)) 58%, color-mix(in srgb, var(--bk-bb-enamel, var(--bk-a)) 65%, #000) 100%); box-shadow: 0 0 0 0.16em #d9d9de, 0 0 0 0.22em #8b8b93, 0 0.3em 0.45em rgba(0, 0, 0, 0.45); }
+.bk-bb-pin[data-earned] .bk-bb-face svg { stroke: #ffffff; opacity: 1; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25)); }
+.bk-bb-pin[data-earned]:hover .bk-bb-face,
+.bk-bb-pin[data-earned]:focus-visible .bk-bb-face { animation: bk-bb-wiggle 620ms var(--bk-ease-settle); }
+@keyframes bk-bb-wiggle { 0% { transform: rotate(0); } 20% { transform: rotate(-12deg) translateY(-0.1em); } 45% { transform: rotate(8deg); } 70% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
