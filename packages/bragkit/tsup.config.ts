@@ -23,7 +23,8 @@ export default defineConfig((options) => ({
   // Type files are slow and memory-hungry with one entry per component; the watcher skips them.
   dts: !options.watch,
   sourcemap: true,
-  clean: true,
+  // The watcher and scripts/check.sh (BK_NO_CLEAN) update dist in place, so a running site keeps its files.
+  clean: !options.watch && process.env.BK_NO_CLEAN !== "1",
   splitting: true,
   target: "es2020",
   external: ["react", "react-dom", "react/jsx-runtime"],
