@@ -1332,12 +1332,40 @@ select:focus-visible {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
   border-radius: 32px;
+  isolation: isolate;
   color: var(--on-brass);
-  background: linear-gradient(160deg, var(--brass-hi) 0%, #e6c97f 34%, var(--brass-mid) 62%, #b88f3e 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.95), inset 0 -2px 0 rgba(80, 56, 10, 0.35), 0 2px 3px rgba(60, 40, 0, 0.2),
-    0 50px 80px -36px rgba(120, 84, 10, 0.6);
   transform: rotate(-1.4deg);
   text-shadow: 0 1px 0 rgba(255, 246, 214, 0.5);
+  /* Where the stub starts, and the half-circle notches cut at each end of the tear line. */
+  --t-cut: calc(100% - 320px);
+  --t-notch: 16px;
+  --t-holes: radial-gradient(circle at var(--t-cut) 0, transparent var(--t-notch), #000 calc(var(--t-notch) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--t-cut) 100%, transparent var(--t-notch), #000 calc(var(--t-notch) + 0.5px)) bottom / 100% 51% no-repeat;
+}
+
+/* The brass, with the notches cut right through it: the page shows in them, whatever its colour.
+   It is its own layer so the cut does not clip Glint, who perches over the top edge. */
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ticket::before {
+  z-index: -1;
+  background: linear-gradient(160deg, var(--brass-hi) 0%, #e6c97f 34%, var(--brass-mid) 62%, #b88f3e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.95), inset 0 -2px 0 rgba(80, 56, 10, 0.35);
+  -webkit-mask: var(--t-holes);
+  mask: var(--t-holes);
+}
+
+/* The shadow, under the brass. */
+.ticket::after {
+  z-index: -2;
+  box-shadow: 0 2px 3px rgba(60, 40, 0, 0.2), 0 50px 80px -36px rgba(120, 84, 10, 0.6);
 }
 
 .ticket :focus-visible {
@@ -1350,6 +1378,8 @@ select:focus-visible {
   overflow: hidden;
   border-radius: inherit;
   pointer-events: none;
+  -webkit-mask: var(--t-holes);
+  mask: var(--t-holes);
 }
 
 .t-main {
@@ -1406,7 +1436,8 @@ select:focus-visible {
 .t-stub {
   position: relative;
   padding: clamp(24px, 3vw, 40px);
-  border-left: 2px dashed rgba(51, 37, 10, 0.5);
+  /* The tear line: dashes that stop short of the two notches. */
+  background: repeating-linear-gradient(to bottom, rgba(51, 37, 10, 0.5) 0 6px, transparent 6px 11px) 0 20px / 2px calc(100% - 40px) no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1908,8 +1939,15 @@ select:focus-visible {
   }
 
   .t-stub {
-    border-left: 0;
+    background: none;
     border-top: 2px dashed rgba(51, 37, 10, 0.5);
+  }
+
+  /* The stub sits under the ticket here, so there are no side notches to cut. */
+  .ticket::before,
+  .t-clip {
+    -webkit-mask: none;
+    mask: none;
   }
 
   .browser,
