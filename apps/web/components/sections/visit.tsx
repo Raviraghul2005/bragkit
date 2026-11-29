@@ -6,10 +6,12 @@ const faq: [string, string, string][] = [
   ["Is it free?", "Yes.", "MIT licence. No account, no sign-up."],
   ["How do I install it?", `${site.install}.`, "pnpm, yarn and bun work too."],
   ["What do I need?", "React 18 or 19.", "Works with Next.js, Vite and Astro."],
-  ["Can I change how it looks?", "Yes.", "Colours, fonts and sizes are CSS variables."],
+  ["Can I change how it looks?", "Yes.", "Set your accent colour, font and corner radius with three CSS variables."],
+  ["Is it only for portfolios?", "No.", "There are components for shops, events, apps, messages, loading and empty states, media and dashboards."],
   ["Is there a dark mode?", "Yes.", "Every component has a light and a dark theme."],
   ["Does it track anything?", "No.", "You pass the data in. The only request it makes is to load GitHub data, and only if you give it a username."],
   ["Is it accessible?", "Yes.", "Keyboard friendly, and motion stops for people who turn it off."],
+  ["Can I use the name or Glint?", "Not for your own product.", "The code is MIT; the name Bragkit and Glint the magpie are the owner's. A fork needs its own name and logo."],
   ["Found a bug?", "Tell us.", "Open an issue on GitHub."],
 ];
 

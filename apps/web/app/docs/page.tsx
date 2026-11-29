@@ -58,18 +58,25 @@ const wordsCode = `<PunchCard
   }}
 />`;
 
-const dataCode = `// The component keeps its own state; the callback tells you, so you can save it.
-<PunchCard value={visits} onChange={(n) => saveVisits(n)} />
+const dataCode = `// It keeps its own state and tells you,
+// so you can save what changed.
+<PunchCard value={visits} onChange={saveVisits} />
 
-// Or you hold the state and the component follows.
+// Or you hold the state and it follows.
 const [playing, setPlaying] = useState(false)
-<Cassette playing={playing} onToggle={setPlaying} progress={time / length} />`;
+<Cassette
+  playing={playing}
+  onToggle={setPlaying}
+  progress={time / length}
+/>`;
 
-const primitives = `import { Case, Placard, Plinth, Hang, BrassPlate, Medal, LiveDot } from "bragkit"
+const primitives = `import {
+  Case, Placard, Plinth, Hang, BrassPlate, Medal, LiveDot,
+} from "bragkit"
 
 <Hang drop={80} sway={2}>
   <Case tone="mint">
-    <Placard number="070" title="My own component" medium="React, CSS" />
+    <Placard number="070" title="My own" medium="React" />
   </Case>
 </Hang>
 

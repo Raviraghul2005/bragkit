@@ -97,4 +97,4 @@ export type { ProgressJarProps, ProgressJarLabels } from "./exhibits/progress-ja
 // @exhibits-end
 
 
-export const version = "0.2.0";
+export const version = "0.3.0";

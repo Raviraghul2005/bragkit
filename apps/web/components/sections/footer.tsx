@@ -90,9 +90,10 @@ export function Footer() {
                 </a>
               </div>
               <p className="foot-fine">
-                © 2026 Bragkit · MIT licence
+                © 2026 {site.curator} · Code under the MIT licence
                 <br />
-                Made by {site.curator}
+                The name and Glint are not:{" "}
+                <a href={`${site.repo}/blob/main/TRADEMARKS.md`}>trademarks</a>
               </p>
             </div>
 
