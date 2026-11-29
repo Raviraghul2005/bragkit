@@ -84,6 +84,10 @@ export { LuggageTag } from "./exhibits/luggage-tag/LuggageTag";
 export type { LuggageTagProps, LuggageTagLabels } from "./exhibits/luggage-tag/LuggageTag";
 export { MapPin } from "./exhibits/map-pin/MapPin";
 export type { MapPinProps, MapPinLabels } from "./exhibits/map-pin/MapPin";
+export { Kettle } from "./exhibits/kettle/Kettle";
+export type { KettleProps } from "./exhibits/kettle/Kettle";
+export { EmptyBox } from "./exhibits/empty-box/EmptyBox";
+export type { EmptyBoxProps, EmptyBoxAction } from "./exhibits/empty-box/EmptyBox";
 // @exhibits-end
 
 

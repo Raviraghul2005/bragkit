@@ -37,6 +37,8 @@ import { meta as nameBadge } from "./exhibits/name-badge/meta";
 import { meta as scheduleBoard } from "./exhibits/schedule-board/meta";
 import { meta as luggageTag } from "./exhibits/luggage-tag/meta";
 import { meta as mapPin } from "./exhibits/map-pin/meta";
+import { meta as kettle } from "./exhibits/kettle/meta";
+import { meta as emptyBox } from "./exhibits/empty-box/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -78,6 +80,8 @@ const all: ExhibitMeta[] = [
   scheduleBoard,
   luggageTag,
   mapPin,
+  kettle,
+  emptyBox,
   // @list-end
 ];
 
