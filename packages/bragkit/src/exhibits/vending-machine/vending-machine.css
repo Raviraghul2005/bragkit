@@ -1,0 +1,64 @@
+/* No. 066 Vending Machine: a pricing table. Choose a plan: the coil turns, it drops into the tray. */
+.bk-vending-machine { display: inline-block; width: 18em; }
+.bk-vending-machine[data-tone="plain"] { --bk-a: var(--bk-accent, #2b4bb5); }
+.bk-vending-machine:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The cabinet, painted in the accent. */
+.bk-vm-body { display: grid; gap: 0.7em; padding: 0.75em; border-radius: calc(var(--bk-radius) * 1.1) calc(var(--bk-radius) * 1.1) calc(var(--bk-radius) * 0.5) calc(var(--bk-radius) * 0.5); background: linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 8%, transparent 92%, rgba(0, 0, 0, 0.18)), linear-gradient(color-mix(in srgb, var(--bk-a) 85%, white), var(--bk-a) 35%, color-mix(in srgb, var(--bk-a) 75%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1.1em 1.6em -0.9em var(--bk-shade), 0 2.4em 3em -2em var(--bk-shade); }
+/* A lit sign across the top. */
+.bk-vm-sign { justify-self: stretch; padding: 0.35em; border-radius: calc(var(--bk-radius) * 0.4); background: linear-gradient(#ffffff, #eef1f8); color: color-mix(in srgb, var(--bk-a) 80%, black); font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 0.875em; letter-spacing: 0.18em; text-align: center; text-transform: uppercase; box-shadow: inset 0 -0.15em 0 rgba(0, 0, 0, 0.08), 0 0 0.8em rgba(255, 255, 255, 0.35); }
+
+/* The glass front and the dark inside, with one coil per plan. */
+.bk-vm-glass { position: relative; display: grid; grid-template-columns: repeat(var(--bk-vm-n), 1fr); gap: 0.4em; padding: 0.8em 0.55em 0.55em; border-radius: calc(var(--bk-radius) * 0.45); background: linear-gradient(#24272e, #15171b); box-shadow: inset 0 0.2em 0.5em rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.2); overflow: hidden; }
+.bk-vm-glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 35%, transparent 36%, transparent 58%, rgba(255, 255, 255, 0.06) 59%, transparent 75%); pointer-events: none; }
+
+.bk-vm-slot { position: relative; display: grid; justify-items: center; gap: 0.25em; min-width: 0; cursor: pointer; }
+.bk-vm-slot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; z-index: 2; }
+/* The packet on the coil, with the plan's name on its label. */
+.bk-vm-item,
+.bk-vm-fall { display: grid; place-items: center; width: 84%; height: 3.5em; padding: 0.3em; border-radius: 0.35em 0.35em 0.2em 0.2em; background: linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.12)), linear-gradient(#fbfaf7, #e9e6df); box-shadow: inset 0 0.5em 0 -0.25em var(--bk-a), 0 0.15em 0.3em rgba(0, 0, 0, 0.5); color: #1f2128; }
+.bk-vm-item span,
+.bk-vm-fall span { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(0.8125em * var(--bk-vm-fit, 1)); line-height: 1.05; text-align: center; }
+.bk-vm-slot:hover .bk-vm-item { transform: translateY(-0.1em); }
+.bk-vm-item { transition: transform 200ms var(--bk-ease-lift); }
+/* The packet that falls: it is pushed off the coil and drops out of sight behind the glass. */
+.bk-vm-fall { position: absolute; top: 0; left: 8%; z-index: 1; animation: bk-vm-fall 760ms cubic-bezier(0.5, 0, 0.9, 0.6) forwards; }
+@keyframes bk-vm-fall {
+  0% { transform: none; }
+  30% { transform: translateY(-0.1em) scale(1.08); }
+  100% { transform: translateY(9em) rotate(28deg) scale(1.08); }
+}
+/* The steel coil: a spiral seen from the front. It turns when its plan is chosen. */
+.bk-vm-coil { width: 90%; height: 0.75em; border-radius: 0.2em; background: repeating-linear-gradient(110deg, transparent 0 0.32em, #c5cad3 0.32em 0.45em, #7d838d 0.45em 0.52em, transparent 0.52em 0.7em); }
+.bk-vm-coil[data-turn] { animation: bk-vm-turn 700ms ease-in-out; }
+@keyframes bk-vm-turn { from { background-position-x: 0.7em; } to { background-position-x: -1.4em; } }
+
+/* The price tag on the shelf edge, with the slot code. */
+.bk-vm-tag { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0 0.3em; width: 100%; min-height: 2.75em; align-content: center; padding: 0.25em 0.2em; border-radius: 0.3em; background: #f6f4ee; color: #1f2128; font-family: var(--bk-font-mono); font-size: 0.8125em; font-weight: 600; box-shadow: inset 0 -0.12em 0 rgba(0, 0, 0, 0.1); transition: box-shadow 160ms; }
+.bk-vm-tag small { font-size: 0.75em; font-weight: 500; opacity: 0.55; }
+.bk-vm-per { font-size: 0.75em; font-weight: 500; opacity: 0.7; }
+.bk-vm-slot[data-on] .bk-vm-tag { box-shadow: inset 0 -0.12em 0 rgba(0, 0, 0, 0.1), 0 0 0 0.16em #ffd24d; }
+.bk-vm-slot:has(input:focus-visible) .bk-vm-tag { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+/* The tray at the bottom, behind a swinging flap; the chosen plan lands in it. */
+.bk-vm-tray { position: relative; min-height: 7.4em; padding: 0.95em 0.6em 0.6em; border-radius: calc(var(--bk-radius) * 0.45); background: linear-gradient(#0f1013, #23262c); box-shadow: inset 0 0.35em 0.6em rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.2); }
+.bk-vm-flap { position: absolute; left: 0.3em; right: 0.3em; top: 0.25em; height: 0.5em; border-radius: 0.2em; background: rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.bk-vm-card { position: relative; display: grid; gap: 0.5em; padding: 0.75em 0.8em 0.8em; border-radius: calc(var(--bk-radius) * 0.4); background: linear-gradient(#ffffff, #f1efe9); color: #1f2128; box-shadow: 0 0.3em 0.6em rgba(0, 0, 0, 0.45); }
+.bk-vm-card[data-fresh] { animation: bk-vm-land 560ms 520ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+@keyframes bk-vm-land {
+  from { transform: translateY(-1.6em) rotate(-5deg); opacity: 0; }
+  40% { opacity: 1; }
+}
+.bk-vm-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6em; }
+.bk-vm-card-head b { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.15em; letter-spacing: -0.01em; }
+.bk-vm-card-head span { font-family: var(--bk-font-mono); font-size: 1em; font-weight: 600; white-space: nowrap; }
+.bk-vm-card-head small { font-size: 0.7em; font-weight: 500; opacity: 0.7; }
+.bk-vm-features { display: grid; gap: 0.25em; font-size: 0.8125em; line-height: 1.3; color: #444851; }
+.bk-vm-features li { position: relative; padding-left: 1.2em; }
+.bk-vm-features li::before { content: ""; position: absolute; left: 0.1em; top: 0.25em; width: 0.35em; height: 0.6em; border: solid var(--bk-a); border-width: 0 0.13em 0.13em 0; transform: rotate(40deg); }
+.bk-vm-cta { display: grid; place-items: center; min-height: 2.75em; border-radius: calc(var(--bk-radius) * 0.6); background: #1f2128; color: #ffffff; font-size: 0.875em; font-weight: 500; text-align: center; transition: transform var(--bk-dur-press); }
+.bk-vm-cta:active { transform: translateY(1px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-vm-slot:hover .bk-vm-item { transform: none; }
+}

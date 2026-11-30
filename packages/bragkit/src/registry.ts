@@ -60,6 +60,7 @@ import { meta as pullChain } from "./exhibits/pull-chain/meta";
 import { meta as combinationLock } from "./exhibits/combination-lock/meta";
 import { meta as rubberStamp } from "./exhibits/rubber-stamp/meta";
 import { meta as takeANumber } from "./exhibits/take-a-number/meta";
+import { meta as vendingMachine } from "./exhibits/vending-machine/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -124,6 +125,7 @@ const all: ExhibitMeta[] = [
   combinationLock,
   rubberStamp,
   takeANumber,
+  vendingMachine,
   // @list-end
 ];
 

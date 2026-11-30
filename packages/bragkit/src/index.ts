@@ -130,6 +130,8 @@ export { RubberStamp } from "./exhibits/rubber-stamp/RubberStamp";
 export type { RubberStampProps, RubberStampLabels } from "./exhibits/rubber-stamp/RubberStamp";
 export { TakeANumber } from "./exhibits/take-a-number/TakeANumber";
 export type { TakeANumberProps, TakeANumberLabels } from "./exhibits/take-a-number/TakeANumber";
+export { VendingMachine } from "./exhibits/vending-machine/VendingMachine";
+export type { VendingMachineProps, VendingMachineLabels, VendingPlan } from "./exhibits/vending-machine/VendingMachine";
 // @exhibits-end
 
 
