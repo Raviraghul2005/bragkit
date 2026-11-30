@@ -158,6 +158,8 @@ export { TapeMeasure } from "./exhibits/tape-measure/TapeMeasure";
 export type { TapeMeasureProps } from "./exhibits/tape-measure/TapeMeasure";
 export { MetroLine } from "./exhibits/metro-line/MetroLine";
 export type { MetroLineProps, MetroLineLabels } from "./exhibits/metro-line/MetroLine";
+export { ServiceBell } from "./exhibits/service-bell/ServiceBell";
+export type { ServiceBellProps, ServiceBellLabels } from "./exhibits/service-bell/ServiceBell";
 // @exhibits-end
 
 

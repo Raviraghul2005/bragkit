@@ -1,0 +1,40 @@
+/* No. 080 Service Bell: a desk bell with a count tag. It dings when pressed or when the count goes up. */
+.bk-service-bell { display: inline-block; }
+.bk-service-bell[data-tone="plain"] { --bk-a: var(--bk-accent, #e5372b); }
+.bk-service-bell:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+.bk-sb-button { position: relative; display: grid; justify-items: center; width: 7em; height: 6em; padding-top: 0.6em; border-radius: calc(var(--bk-radius) * 0.6); cursor: pointer; }
+.bk-sb-button:focus-visible { outline-offset: 2px; }
+
+/* The bell: a chrome dome with a plunger on top. */
+.bk-sb-bell { position: relative; z-index: 1; display: grid; justify-items: center; transform-origin: 50% 100%; }
+.bk-sb-plunger { width: 0.42em; height: 0.9em; border-radius: 0.2em 0.2em 0 0; background: linear-gradient(90deg, #8e939a, #f2f3f5 45%, #9aa0a7); }
+.bk-sb-plunger::before { content: ""; display: block; width: 1.1em; height: 0.45em; margin: -0.3em 0 0 -0.34em; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #ffffff, #a6abb2); box-shadow: 0 0.08em 0.1em rgba(0, 0, 0, 0.3); }
+.bk-sb-dome { width: 5em; height: 2.9em; border-radius: 2.5em 2.5em 0.2em 0.2em / 2.7em 2.7em 0.2em 0.2em; background: radial-gradient(ellipse 30% 35% at 32% 28%, rgba(255, 255, 255, 0.95), transparent 70%), linear-gradient(90deg, #7a7f87, #e9ebee 30%, #b9bdc3 55%, #f5f6f7 70%, #868b93); box-shadow: inset 0 -0.2em 0.3em rgba(0, 0, 0, 0.25), 0 0.12em 0.2em rgba(0, 0, 0, 0.3); }
+/* The base: black, with the bell on it. */
+.bk-sb-base { width: 5.8em; height: 0.8em; margin-top: -0.05em; border-radius: 0.3em 0.3em 0.45em 0.45em; background: linear-gradient(#3a3b3f, #141416); box-shadow: 0 0.35em 0.5em -0.15em var(--bk-shade), 0 0.9em 1em -0.7em var(--bk-shade); }
+
+/* The ding: the plunger goes down, the dome shivers and two rings of sound go out. */
+.bk-sb-bell[data-ring] .bk-sb-plunger { animation: bk-sb-press 220ms ease-out; }
+@keyframes bk-sb-press { 40% { transform: translateY(0.35em); } }
+.bk-sb-bell[data-ring] .bk-sb-dome { animation: bk-sb-shiver 520ms 80ms ease-out; }
+@keyframes bk-sb-shiver {
+  15% { transform: rotate(3deg); }
+  30% { transform: rotate(-2.5deg); }
+  45% { transform: rotate(1.8deg); }
+  60% { transform: rotate(-1deg); }
+  75% { transform: rotate(0.5deg); }
+}
+.bk-sb-waves { position: absolute; left: 50%; top: 0.3em; width: 0; height: 0; }
+.bk-sb-waves::before,
+.bk-sb-waves::after { content: ""; position: absolute; left: -3.2em; top: -1.6em; width: 6.4em; height: 3.6em; border: 0.14em solid var(--bk-a); border-color: var(--bk-a) transparent transparent; border-radius: 50%; opacity: 0; }
+.bk-sb-bell[data-ring] .bk-sb-waves::before { animation: bk-sb-wave 700ms 100ms ease-out; }
+.bk-sb-bell[data-ring] .bk-sb-waves::after { animation: bk-sb-wave 700ms 280ms ease-out; }
+@keyframes bk-sb-wave {
+  from { transform: scale(0.6); opacity: 0.85; }
+  to { transform: scale(1.25); opacity: 0; }
+}
+
+/* The count: a small tag in the accent that flips over to each new number. */
+.bk-sb-tag { position: absolute; right: 0; top: 0.2em; z-index: 2; min-width: 1.7em; height: 1.7em; padding: 0 0.4em; border-radius: 0.85em; display: grid; place-items: center; background: var(--bk-a); color: #ffffff; font-family: var(--bk-font-mono); font-size: 0.875em; font-weight: 700; box-shadow: 0 0 0 0.14em var(--bk-wall, #ffffff), 0 0.15em 0.3em rgba(0, 0, 0, 0.3); animation: bk-sb-flip 420ms var(--bk-ease-lift); }
+@keyframes bk-sb-flip { from { transform: rotateX(90deg) scale(0.8); } }

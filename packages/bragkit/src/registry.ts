@@ -74,6 +74,7 @@ import { meta as mailbox } from "./exhibits/mailbox/meta";
 import { meta as filingCabinet } from "./exhibits/filing-cabinet/meta";
 import { meta as tapeMeasure } from "./exhibits/tape-measure/meta";
 import { meta as metroLine } from "./exhibits/metro-line/meta";
+import { meta as serviceBell } from "./exhibits/service-bell/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -152,6 +153,7 @@ const all: ExhibitMeta[] = [
   filingCabinet,
   tapeMeasure,
   metroLine,
+  serviceBell,
   // @list-end
 ];
 
