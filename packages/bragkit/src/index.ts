@@ -136,6 +136,8 @@ export { FortuneCookie } from "./exhibits/fortune-cookie/FortuneCookie";
 export type { FortuneCookieProps, FortuneCookieLabels } from "./exhibits/fortune-cookie/FortuneCookie";
 export { LaunchButton } from "./exhibits/launch-button/LaunchButton";
 export type { LaunchButtonProps, LaunchButtonLabels } from "./exhibits/launch-button/LaunchButton";
+export { PaperPlane } from "./exhibits/paper-plane/PaperPlane";
+export type { PaperPlaneProps, PaperPlaneLabels } from "./exhibits/paper-plane/PaperPlane";
 // @exhibits-end
 
 
