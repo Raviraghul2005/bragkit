@@ -263,6 +263,7 @@ select:focus-visible {
 }
 
 .nav-links a {
+  white-space: nowrap;
   padding: 12px 14px;
   font-size: 15px;
   line-height: 20px;
