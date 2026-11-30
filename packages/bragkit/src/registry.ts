@@ -52,6 +52,7 @@ import { meta as menuBoard } from "./exhibits/menu-board/meta";
 import { meta as passportStamps } from "./exhibits/passport-stamps/meta";
 import { meta as walkieTalkie } from "./exhibits/walkie-talkie/meta";
 import { meta as backSoonSign } from "./exhibits/back-soon-sign/meta";
+import { meta as radioDial } from "./exhibits/radio-dial/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -108,6 +109,7 @@ const all: ExhibitMeta[] = [
   passportStamps,
   walkieTalkie,
   backSoonSign,
+  radioDial,
   // @list-end
 ];
 

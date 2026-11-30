@@ -114,6 +114,8 @@ export { WalkieTalkie } from "./exhibits/walkie-talkie/WalkieTalkie";
 export type { WalkieTalkieProps, WalkieTalkieLabels } from "./exhibits/walkie-talkie/WalkieTalkie";
 export { BackSoonSign } from "./exhibits/back-soon-sign/BackSoonSign";
 export type { BackSoonSignProps, BackSoonSignLabels } from "./exhibits/back-soon-sign/BackSoonSign";
+export { RadioDial } from "./exhibits/radio-dial/RadioDial";
+export type { RadioDialProps, RadioStation } from "./exhibits/radio-dial/RadioDial";
 // @exhibits-end
 
 
