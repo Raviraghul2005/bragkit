@@ -89,6 +89,7 @@ import { meta as marqueeSign } from "./exhibits/marquee-sign/meta";
 import { meta as magnifier } from "./exhibits/magnifier/meta";
 import { meta as giftTags } from "./exhibits/gift-tags/meta";
 import { meta as starStickers } from "./exhibits/star-stickers/meta";
+import { meta as corkBoard } from "./exhibits/cork-board/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -182,6 +183,7 @@ const all: ExhibitMeta[] = [
   magnifier,
   giftTags,
   starStickers,
+  corkBoard,
   // @list-end
 ];
 

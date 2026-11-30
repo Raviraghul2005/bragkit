@@ -1,0 +1,27 @@
+/* No. 095 Cork Board: testimonials pinned to cork. A note lifts off its pin when pointed at. */
+.bk-cork-board { display: block; width: 28em; max-width: 100%; padding: 0.8em; border-radius: calc(var(--bk-radius) * 0.6); background: radial-gradient(circle at 20% 30%, rgba(90, 50, 20, 0.35) 0 1px, transparent 1.5px) 0 0 / 0.5em 0.6em, radial-gradient(circle at 70% 60%, rgba(255, 230, 190, 0.35) 0 1px, transparent 1.5px) 0 0 / 0.7em 0.45em, radial-gradient(circle at 40% 80%, rgba(70, 35, 10, 0.25) 0 1.5px, transparent 2px) 0 0 / 1.1em 0.9em, linear-gradient(#c79a63, #b78550); box-shadow: inset 0 0 0 0.45em #8a5a2e, inset 0 0 0 0.6em #6d4421, inset 0 0.8em 1.2em -0.6em rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.6em -0.9em var(--bk-shade), 0 2.2em 3em -2em var(--bk-shade); }
+.bk-ck-notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: 0.9em; padding: 0.8em 0.6em 0.6em; }
+
+/* A note: its own paper, pinned at the top, hung a little crooked. */
+.bk-ck-note { display: block; }
+.bk-ck-card { position: relative; display: grid; gap: 0.6em; margin: 0; padding: 1.1em 0.9em 0.85em; background: var(--bk-ck-paper); color: #2b2620; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12), 0 0.3em 0.5em -0.2em rgba(60, 30, 0, 0.35); transform: rotate(var(--bk-ck-tilt)); transform-origin: 50% 0.4em; transition: transform 380ms var(--bk-ease-lift), box-shadow 380ms; outline-offset: 3px; }
+.bk-ck-card:hover,
+.bk-ck-card:focus-visible { z-index: 1; transform: translateY(-0.35em) scale(1.04) rotate(0deg); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1), 0 1em 1.4em -0.5em rgba(60, 30, 0, 0.5); }
+/* The push pin: a coloured plastic head with a highlight. */
+.bk-ck-pin { position: absolute; left: 50%; top: -0.35em; width: 0.95em; height: 0.95em; margin-left: -0.475em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--bk-ck-pin) 40%, white), var(--bk-ck-pin) 55%, color-mix(in srgb, var(--bk-ck-pin) 70%, black)); box-shadow: 0.15em 0.2em 0.2em rgba(0, 0, 0, 0.35); transition: transform 380ms var(--bk-ease-lift); }
+.bk-ck-card:hover .bk-ck-pin,
+.bk-ck-card:focus-visible .bk-ck-pin { transform: translateY(-0.1em); }
+.bk-ck-quote { margin: 0; }
+.bk-ck-quote p { margin: 0; font-size: 0.875em; line-height: 1.45; }
+.bk-ck-quote p::before { content: "\201C"; }
+.bk-ck-quote p::after { content: "\201D"; }
+.bk-ck-who { display: grid; gap: 0.05em; font-size: 0.75em; }
+.bk-ck-who b { font-weight: 600; }
+.bk-ck-who span { color: #6a6153; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-ck-card:hover,
+  .bk-ck-card:focus-visible { transform: rotate(var(--bk-ck-tilt)); }
+  .bk-ck-card:hover .bk-ck-pin,
+  .bk-ck-card:focus-visible .bk-ck-pin { transform: none; }
+}
