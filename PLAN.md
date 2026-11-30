@@ -18,8 +18,7 @@ Done:
 1. **First npm publish**, by the owner: `npm publish` from `packages/bragkit` (the `prepublishOnly` script runs the checks). Until then the install line on the site does not work for strangers.
 2. **Turn the best clips into MP4** for X (`launch-media/README.md` has the command) and post them.
 3. **A real-device pass**: the new controls on iOS Safari, Android Chrome and Firefox, and with a screen reader (only Chromium-based browsers have been used).
-4. **Sizes** for the 51 new components: `npm run sizes -w bragkit`, into `V3-LOG.md`.
-5. **Ideas held back** (see `V3-LOG.md`): a washing-machine loader, a vertical fader, a range (two-thumb) fader, a time picker on the Wall Calendar, a Rolodex with search.
+4. **Ideas held back** (see `V3-LOG.md`): a washing-machine loader, a vertical fader, a range (two-thumb) fader, a time picker on the Wall Calendar, a Rolodex with search.
 
 ## Categories
 

@@ -170,6 +170,64 @@ Scores: the 8 questions in `COLLECTION.md` (1–8), question 9 from `EXPANSION.m
 | 099 | Index Cards | Feedback and status | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 3.5 | aria-busy while loading, one Loading announcement, blank cards hidden from screen readers. A soft sweep runs along the pencil lines; when loading turns false the words are written in card after card. |
 | 100 | Caution Barrier | Feedback and status | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 4 | A status (or alert) that swings down from upright on its post, and lifts away when dismissed or when open turns false. Only the stripes take the accent, so the message stays black on white for contrast. |
 
+## Sizes (30 Nov)
+
+Each new component imported alone, minified and gzipped, without React (`npm run sizes -w bragkit`). The largest JavaScript is Wall Calendar at 2.22 KB; all 51 are under 2.5 KB. All the CSS together (`bragkit/styles.css`, 95 components) is 60.75 KB gzipped; one component's CSS is 1 to 2 KB.
+
+| No. | Component | JS gzip | CSS gzip |
+|---|---|---|---|
+| 026 | Scratch Card | 1.67 KB | 1.00 KB |
+| 031 | RSVP Card | 1.17 KB | 1.24 KB |
+| 036 | Piggy Bank | 1.39 KB | 1.08 KB |
+| 038 | Menu Board | 1.30 KB | 1.15 KB |
+| 040 | Passport Stamps | 1.25 KB | 0.99 KB |
+| 047 | Walkie-Talkie | 0.87 KB | 1.20 KB |
+| 048 | Back Soon Sign | 1.26 KB | 1.26 KB |
+| 055 | Radio Dial | 1.24 KB | 1.29 KB |
+| 056 | Film Strip | 1.44 KB | 1.17 KB |
+| 059 | Flap Stats | 1.19 KB | 0.50 KB |
+| 060 | Balance Scale | 1.16 KB | 1.19 KB |
+| 062 | Pull Chain | 1.19 KB | 1.56 KB |
+| 063 | Combination Lock | 1.36 KB | 1.14 KB |
+| 064 | Rubber Stamp | 1.21 KB | 1.13 KB |
+| 065 | Take a Number | 1.34 KB | 1.40 KB |
+| 066 | Vending Machine | 1.48 KB | 1.71 KB |
+| 067 | Fortune Cookie | 1.20 KB | 1.13 KB |
+| 068 | Launch Button | 0.98 KB | 1.33 KB |
+| 069 | Paper Plane | 1.10 KB | 1.09 KB |
+| 070 | Light Switch | 0.80 KB | 0.88 KB |
+| 071 | Fader | 0.96 KB | 1.13 KB |
+| 072 | Preset Buttons | 0.95 KB | 0.83 KB |
+| 073 | Gear Shift | 1.13 KB | 1.13 KB |
+| 074 | Mail Slot | 1.28 KB | 1.36 KB |
+| 075 | Rolodex | 1.79 KB | 1.18 KB |
+| 076 | Mailbox | 1.13 KB | 1.47 KB |
+| 077 | Filing Cabinet | 0.88 KB | 1.09 KB |
+| 078 | Tape Measure | 1.01 KB | 1.06 KB |
+| 079 | Metro Line | 0.78 KB | 0.76 KB |
+| 080 | Service Bell | 0.81 KB | 1.05 KB |
+| 081 | Ticker Tape | 0.53 KB | 0.88 KB |
+| 082 | Printout | 0.96 KB | 0.85 KB |
+| 083 | Padlock | 1.35 KB | 1.03 KB |
+| 084 | Wall Calendar | 2.22 KB | 1.29 KB |
+| 085 | Wax Seal | 0.91 KB | 0.99 KB |
+| 086 | Folder Tabs | 1.11 KB | 0.97 KB |
+| 087 | Label Maker | 0.96 KB | 0.66 KB |
+| 088 | Marquee Sign | 0.83 KB | 0.98 KB |
+| 089 | Hourglass | 0.67 KB | 1.01 KB |
+| 090 | Circuit Breaker | 0.82 KB | 1.09 KB |
+| 091 | Telegraph | 1.26 KB | 1.16 KB |
+| 092 | Magnifier | 0.98 KB | 0.87 KB |
+| 093 | Gift Tags | 1.35 KB | 1.03 KB |
+| 094 | Star Stickers | 1.15 KB | 0.82 KB |
+| 095 | Cork Board | 0.82 KB | 0.86 KB |
+| 096 | Card Fan | 0.76 KB | 0.82 KB |
+| 097 | Tick Box | 0.83 KB | 0.68 KB |
+| 098 | Logbook | 1.08 KB | 0.75 KB |
+| 099 | Index Cards | 0.81 KB | 0.73 KB |
+| 100 | Caution Barrier | 0.84 KB | 0.81 KB |
+| 101 | Slide Projector | 1.32 KB | 1.49 KB |
+
 ## The website (30 Nov, evening)
 
 - **Hero.** The frames on the rail are now the most shareable new objects: Take a Number (with Glint in shades on top), Rubber Stamp, Combination Lock, and the Pull Chain hanging on its own cord. The hero lamp is wired to the site: pull it and the whole site switches to dark or light (the same `data-theme` as the nav switch, saved the same way). The line under the headline names the new objects. The marquee names new components first.
@@ -184,11 +242,11 @@ Scores: the 8 questions in `COLLECTION.md` (1–8), question 9 from `EXPANSION.m
 ## Skipped and ideas for later
 
 - From the scores: a separate Hi-fi Knob (the Rating Knob covers it), team lanyards (Name Badge), keycap features (replaced by Label Maker), a washing-machine loader (Hourglass and Kettle cover loading), polaroid testimonials (replaced by Cork Board), sticky-note and receipt toasts (replaced by Paper Plane).
-- Not done in this job: sizes for the 51 new components (`npm run sizes -w bragkit`), a check in Safari and Firefox and with a screen reader, a vertical fader, a two-thumb range fader, a time picker on the Wall Calendar, a search box in the Rolodex, and a demo on the Circuit Breaker's page that answers its retry.
+- Not done in this job: a check in Safari and Firefox and with a screen reader, a vertical fader, a two-thumb range fader, a time picker on the Wall Calendar, a search box in the Rolodex, and a demo on the Circuit Breaker's page that answers its retry.
 - The site demo of a few components waits on a prop the page never changes (Index Cards stays loading, Circuit Breaker stays retrying after a flip). Their props panels can flip loading and status by hand.
 
 ## Where it stopped (30 Nov, night)
 
 Done: research and scores; categories regrouped by what you build (ten); the 11 left from 2.0; 40 new components; the website (hero, categories, Build a page, docs, FAQ, README); launch clips; CLAUDE.md, PLAN.md and the 2.0 files updated. Not published to npm.
 
-Next, in order: 1) the owner publishes to npm; 2) MP4s of the best clips for X; 3) a real-device and screen reader pass on the controls; 4) sizes; 5) the ideas above.
+Next, in order: 1) the owner publishes to npm; 2) MP4s of the best clips for X; 3) a real-device and screen reader pass on the controls; 4) the ideas above.
