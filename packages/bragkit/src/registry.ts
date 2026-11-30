@@ -85,6 +85,7 @@ import { meta as waxSeal } from "./exhibits/wax-seal/meta";
 import { meta as folderTabs } from "./exhibits/folder-tabs/meta";
 import { meta as telegraph } from "./exhibits/telegraph/meta";
 import { meta as labelMaker } from "./exhibits/label-maker/meta";
+import { meta as marqueeSign } from "./exhibits/marquee-sign/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -174,6 +175,7 @@ const all: ExhibitMeta[] = [
   folderTabs,
   telegraph,
   labelMaker,
+  marqueeSign,
   // @list-end
 ];
 

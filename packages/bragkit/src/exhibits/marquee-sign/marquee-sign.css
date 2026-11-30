@@ -1,0 +1,21 @@
+/* No. 088 Marquee Sign: an announcement bar as a theatre marquee. The bulbs chase round the board. */
+.bk-marquee-sign { position: relative; display: block; width: 26em; max-width: 100%; padding: 0.7em; border-radius: calc(var(--bk-radius) * 0.6); background: linear-gradient(color-mix(in srgb, var(--bk-a) 85%, white), var(--bk-a) 50%, color-mix(in srgb, var(--bk-a) 75%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 2px rgba(0, 0, 0, 0.25), 0 0.9em 1.4em -0.8em var(--bk-shade), 0 2em 2.6em -1.8em var(--bk-shade); }
+.bk-marquee-sign[data-tone="plain"] { --bk-a: var(--bk-accent, #b3202a); }
+.bk-marquee-sign:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The bulbs: two sets, lit in turn, so the light seems to run round the frame. */
+.bk-mq-bulbs { position: absolute; inset: 0.18em; border-radius: inherit; pointer-events: none; --bk-mq-on: radial-gradient(circle, #fff8d8 0 0.13em, #ffd257 0.16em, rgba(255, 200, 70, 0.45) 0.22em, transparent 0.3em); --bk-mq-off: radial-gradient(circle, #8a6a3a 0 0.12em, rgba(0, 0, 0, 0.25) 0.15em, transparent 0.2em); background: var(--bk-mq-on) 0 0 / 1.1em 0.36em repeat-x, var(--bk-mq-on) 0 100% / 1.1em 0.36em repeat-x, var(--bk-mq-off) 0.55em 0 / 1.1em 0.36em repeat-x, var(--bk-mq-off) 0.55em 100% / 1.1em 0.36em repeat-x; animation: bk-mq-chase 900ms steps(2, jump-none) infinite; }
+@keyframes bk-mq-chase {
+  50% { background-position: 0.55em 0, 0.55em 100%, 0 0, 0 100%; }
+}
+
+/* The board: a lit white panel with black peg letters. */
+.bk-mq-board { position: relative; display: grid; justify-items: center; gap: 0.2em; padding: 0.55em 1em; border-radius: calc(var(--bk-radius) * 0.3); background: repeating-linear-gradient(transparent 0 1.25em, rgba(0, 0, 0, 0.05) 1.25em calc(1.25em + 1px)), linear-gradient(#fffefa, #f3efe4); box-shadow: inset 0 0 0 0.18em rgba(0, 0, 0, 0.25), inset 0 0 1em rgba(255, 220, 140, 0.35); color: #151515; text-align: center; }
+a.bk-mq-board { transition: filter 160ms; }
+a.bk-mq-board:hover { filter: brightness(1.04); }
+a.bk-mq-board:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+.bk-mq-msg { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: 600; font-size: calc(1.2em * var(--bk-mq-fit, 1)); line-height: 1.15; letter-spacing: 0.06em; text-transform: uppercase; }
+.bk-mq-note { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #5a554b; }
+.bk-mq-close { position: absolute; right: -0.6em; top: -0.6em; z-index: 1; display: grid; place-items: center; width: 2.75em; height: 2.75em; border-radius: 50%; }
+.bk-mq-close::before { content: ""; position: absolute; inset: 0.6em; border-radius: 50%; background: #151515; box-shadow: 0 0.15em 0.3em rgba(0, 0, 0, 0.35); }
+.bk-mq-close svg { position: relative; width: 0.8em; height: 0.8em; fill: none; stroke: #ffffff; stroke-width: 1.8; stroke-linecap: round; }

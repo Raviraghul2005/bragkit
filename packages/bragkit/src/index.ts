@@ -180,6 +180,8 @@ export { Telegraph } from "./exhibits/telegraph/Telegraph";
 export type { TelegraphProps, TelegraphLabels } from "./exhibits/telegraph/Telegraph";
 export { LabelMaker } from "./exhibits/label-maker/LabelMaker";
 export type { LabelMakerProps, LabelItem } from "./exhibits/label-maker/LabelMaker";
+export { MarqueeSign } from "./exhibits/marquee-sign/MarqueeSign";
+export type { MarqueeSignProps, MarqueeSignLabels } from "./exhibits/marquee-sign/MarqueeSign";
 // @exhibits-end
 
 
