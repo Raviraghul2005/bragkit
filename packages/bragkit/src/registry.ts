@@ -77,6 +77,7 @@ import { meta as metroLine } from "./exhibits/metro-line/meta";
 import { meta as serviceBell } from "./exhibits/service-bell/meta";
 import { meta as tickerTape } from "./exhibits/ticker-tape/meta";
 import { meta as printout } from "./exhibits/printout/meta";
+import { meta as padlock } from "./exhibits/padlock/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -158,6 +159,7 @@ const all: ExhibitMeta[] = [
   serviceBell,
   tickerTape,
   printout,
+  padlock,
   // @list-end
 ];
 

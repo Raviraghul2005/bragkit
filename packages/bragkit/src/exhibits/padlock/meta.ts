@@ -1,0 +1,41 @@
+import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+
+export const meta: ExhibitMeta = {
+  number: "083",
+  slug: "padlock",
+  name: "Padlock",
+  component: "Padlock",
+  category: "forms",
+  useFor: ["Sign-up forms", "Changing a password", "Any field with a strength hint", "Setting a PIN or passphrase"],
+  summary: "A password field with a padlock that closes as it gets stronger.",
+  object: "A steel padlock with four notches on its body, beside a password field.",
+  moment:
+    "Type: with every step stronger the shackle comes down a notch and another notch lights, red to amber to the accent, and at full strength it clicks shut.",
+  how: "A real password input with a visible label, autocomplete new-password and minLength, and a show / hide button. The strength word is linked to the field and read politely as it changes. The built-in check (length and kinds of characters) is only a hint; pass score to use your own checker. onStrength gets 0 to 4. The ref reaches the input.",
+  props: {
+    value: { type: "string", placeholder: "correct horse", description: "The password." },
+    defaultValue: { type: "string", placeholder: "", description: "The password at the start." },
+    minLength: { type: "number", default: 8, min: 1, max: 64, step: 1, description: "Shortest allowed." },
+    autoComplete: { type: "string", default: "new-password", description: "new-password, or current-password on a sign-in form." },
+    name: { type: "string", placeholder: "password", description: "The field name in a form." },
+    required: { type: "boolean", default: false, description: "The form will not send without one." },
+    disabled: { type: "boolean", default: false, description: "Can't be typed in." },
+    tone: toneProp("plain", "the strong notches"),
+    onChange: { type: "function", shape: "(value: string) => void", description: "Called after every change." },
+    onStrength: { type: "function", shape: "(score: number) => void", description: "Called when the strength changes, 0 to 4." },
+    score: { type: "function", shape: "(password: string) => number", description: "Your own strength check, 0 to 4." },
+    labels: labelsProp("Partial<PadlockLabels>", {
+      label: "Password",
+      empty: "Type a password",
+      weak: "Weak",
+      fair: "Fair",
+      good: "Good",
+      strong: "Strong",
+      show: "Show password",
+      hide: "Hide password",
+    }),
+  },
+  example: { defaultValue: "tulip-7" },
+  live: false,
+  client: true,
+};

@@ -164,6 +164,8 @@ export { TickerTape } from "./exhibits/ticker-tape/TickerTape";
 export type { TickerTapeProps, TickerTapeLabels } from "./exhibits/ticker-tape/TickerTape";
 export { Printout } from "./exhibits/printout/Printout";
 export type { PrintoutProps } from "./exhibits/printout/Printout";
+export { Padlock } from "./exhibits/padlock/Padlock";
+export type { PadlockProps, PadlockLabels } from "./exhibits/padlock/Padlock";
 // @exhibits-end
 
 
