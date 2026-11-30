@@ -160,6 +160,8 @@ export { MetroLine } from "./exhibits/metro-line/MetroLine";
 export type { MetroLineProps, MetroLineLabels } from "./exhibits/metro-line/MetroLine";
 export { ServiceBell } from "./exhibits/service-bell/ServiceBell";
 export type { ServiceBellProps, ServiceBellLabels } from "./exhibits/service-bell/ServiceBell";
+export { TickerTape } from "./exhibits/ticker-tape/TickerTape";
+export type { TickerTapeProps, TickerTapeLabels } from "./exhibits/ticker-tape/TickerTape";
 // @exhibits-end
 
 

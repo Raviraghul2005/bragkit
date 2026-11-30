@@ -1,0 +1,20 @@
+/* No. 081 Ticker Tape: a stock ticker under a glass dome. While it waits, the tape feeds out. */
+.bk-ticker-tape { display: flex; align-items: flex-end; width: 18em; max-width: 100%; height: 6.2em; }
+.bk-ticker-tape[data-tone="plain"] { --bk-a: var(--bk-accent, #3d4f7c); }
+.bk-ticker-tape:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+.bk-tt-machine { position: relative; z-index: 2; flex: none; display: grid; justify-items: center; width: 5.4em; }
+/* The glass dome with the type wheel inside. */
+.bk-tt-dome { position: relative; display: grid; place-items: center; width: 4.6em; height: 4.4em; border-radius: 2.3em 2.3em 0.3em 0.3em; background: radial-gradient(ellipse 30% 40% at 30% 25%, rgba(255, 255, 255, 0.85), transparent 70%), linear-gradient(rgba(220, 235, 245, 0.35), rgba(200, 220, 235, 0.15)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), inset 0 -0.4em 0.6em rgba(120, 150, 170, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.bk-tt-wheel { width: 2.2em; height: 2.2em; margin-top: 0.8em; border-radius: 50%; background: repeating-conic-gradient(#2a2b30 0 14deg, #4a4c53 14deg 30deg); box-shadow: 0 0 0 0.22em color-mix(in srgb, var(--bk-a) 80%, black), 0 0.2em 0.3em rgba(0, 0, 0, 0.35); }
+.bk-ticker-tape[data-active] .bk-tt-wheel { animation: bk-tt-spin 1.2s linear infinite; }
+@keyframes bk-tt-spin { to { transform: rotate(360deg); } }
+.bk-tt-base { width: 5.4em; height: 1.1em; border-radius: 0.3em 0.3em 0.5em 0.5em; background: linear-gradient(color-mix(in srgb, var(--bk-a) 80%, white), var(--bk-a) 45%, color-mix(in srgb, var(--bk-a) 70%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0.35em 0.5em -0.15em var(--bk-shade), 0 0.9em 1em -0.7em var(--bk-shade); }
+
+/* The tape: a narrow paper strip that feeds out to the right and sags a little. */
+.bk-tt-tape { position: relative; z-index: 1; flex: 1; min-width: 0; height: 1.35em; margin: 0 0 1.55em -0.6em; overflow: hidden; background: linear-gradient(#fffdf6, #f1ebda); box-shadow: 0 0.15em 0.25em rgba(0, 0, 0, 0.18); border-radius: 0 0.2em 0.2em 0; -webkit-mask: linear-gradient(90deg, #000 85%, transparent); mask: linear-gradient(90deg, #000 85%, transparent); transform: rotate(1.5deg); transform-origin: 0 50%; }
+.bk-tt-print { display: flex; width: max-content; height: 100%; align-items: center; }
+.bk-tt-print span { padding-right: 1.6em; font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 600; letter-spacing: 0.14em; white-space: pre; color: #2b2721; }
+.bk-ticker-tape[data-active] .bk-tt-print { animation: bk-tt-feed 9s linear infinite; }
+@keyframes bk-tt-feed { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.bk-ticker-tape:not([data-active]) .bk-tt-print { opacity: 0.55; }
