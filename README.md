@@ -12,7 +12,7 @@
   <a href="https://bragkit.vercel.app/docs">Docs</a>
 </p>
 
-Bragkit is a kit of React components that look and move like real objects: a ticket you tear, a receipt that prints, a price tag on a string, a gauge, a door sign, a record player. Each one is lit from above, stands on its own shadow and does one thing when you touch it. They are for any site that wants to feel alive: shops, events, apps, AI tools, blogs and portfolios. One import each, no account, no keys.
+Bragkit is a kit of React components that look and move like real objects: a lamp you pull for dark mode, a combination lock for one-time codes, a deli ticket machine for your waitlist, a vending machine for your prices, a fortune cookie for the cookie banner, a ticket you tear, a receipt that prints. The everyday parts of a site, rebuilt as objects, with real inputs underneath. Each one is lit from above, stands on its own shadow and does one thing when you touch it. They are for any site that wants to feel alive: shops, events, apps, AI tools, blogs and portfolios. One import each, no account, no keys.
 
 ## Install
 
@@ -40,63 +40,147 @@ To ship only one component, import it by name: `import { PriceTag } from "bragki
 
 ## The components
 
-41 components in nine categories. Try each one, change its props and copy the code at [bragkit.vercel.app/components](https://bragkit.vercel.app/components).
+<!-- components:start -->
+95 components in 10 categories. Try each one, change its props and copy the code at [bragkit.vercel.app/components](https://bragkit.vercel.app/components).
 
-### Shop and pay
+### Controls
 
-| Component | Import | What it is |
-|---|---|---|
-| [Price Tag](https://bragkit.vercel.app/components/price-tag) | `PriceTag` | A price tag on a string that swings when touched. |
-| [Receipt](https://bragkit.vercel.app/components/receipt) | `Receipt` | A till receipt that prints itself out. |
-| [Coupon](https://bragkit.vercel.app/components/coupon) | `Coupon` | A coupon you cut out to copy its code. |
-| [Bank Card](https://bragkit.vercel.app/components/bank-card) | `BankCard` | A payment card that tilts toward the pointer and turns over. |
-
-### Events and tickets
+Switches, sliders, knobs and choices: real form controls you can touch.
 
 | Component | Import | What it is |
 |---|---|---|
-| [Admission Ticket](https://bragkit.vercel.app/components/admission-ticket) | `AdmissionTicket` | A paper ticket with a stub you can tear off. |
-| [Name Badge](https://bragkit.vercel.app/components/name-badge) | `NameBadge` | A conference name badge on a lanyard. |
-| [Countdown Clock](https://bragkit.vercel.app/components/countdown-clock) | `CountdownClock` | A split-flap clock counting down to a moment. |
-| [Schedule Board](https://bragkit.vercel.app/components/schedule-board) | `ScheduleBoard` | An event's programme on a departures board. |
+| [Rating Knob](https://bragkit.vercel.app/components/rating-knob) | `RatingKnob` | A rating you give by turning a knob. |
+| [Tally Counter](https://bragkit.vercel.app/components/tally-counter) | `TallyCounter` | A hand-held clicker that counts one press at a time. |
+| [Pull Chain](https://bragkit.vercel.app/components/pull-chain) | `PullChain` | A lamp with a pull chain: a dark mode switch you pull. |
+| [Light Switch](https://bragkit.vercel.app/components/light-switch) | `LightSwitch` | A toggle switch on a wall plate, with a small lamp. |
+| [Fader](https://bragkit.vercel.app/components/fader) | `Fader` | A slider as a mixing-desk fader. |
+| [Preset Buttons](https://bragkit.vercel.app/components/preset-buttons) | `PresetButtons` | A choice of one, as the preset keys on an old radio. |
+| [Gear Shift](https://bragkit.vercel.app/components/gear-shift) | `GearShift` | A segmented control as a gear lever in a gate. |
+| [Tick Box](https://bragkit.vercel.app/components/tick-box) | `TickBox` | A checkbox as the box on a paper form, ticked with a pen. |
 
-### Messages and feedback
+### Forms and input
+
+Codes, passwords, uploads, dates, selects, and send and copy buttons.
 
 | Component | Import | What it is |
 |---|---|---|
-| [Visitors' Book](https://bragkit.vercel.app/components/visitors-book) | `VisitorsBook` | A guestbook visitors can sign. |
-| [Sticky Note](https://bragkit.vercel.app/components/sticky-note) | `StickyNote` | A toast that sticks onto the page like a note. |
+| [RSVP Card](https://bragkit.vercel.app/components/rsvp-card) | `RsvpCard` | An invitation you answer by stamping it. |
 | [Envelope](https://bragkit.vercel.app/components/envelope) | `Envelope` | A send button that seals itself like a letter. |
-| [Typewriter](https://bragkit.vercel.app/components/typewriter) | `Typewriter` | Text that types itself out on a typewriter. |
+| [Combination Lock](https://bragkit.vercel.app/components/combination-lock) | `CombinationLock` | A one-time code input on a lock with number rollers. |
+| [Rubber Stamp](https://bragkit.vercel.app/components/rubber-stamp) | `RubberStamp` | A copy button that stamps "Copied" in ink. |
+| [Mail Slot](https://bragkit.vercel.app/components/mail-slot) | `MailSlot` | A file upload as the letterbox in a front door. |
+| [Rolodex](https://bragkit.vercel.app/components/rolodex) | `Rolodex` | A select as a rotary card file. |
+| [Padlock](https://bragkit.vercel.app/components/padlock) | `Padlock` | A password field with a padlock that closes as it gets stronger. |
+| [Wall Calendar](https://bragkit.vercel.app/components/wall-calendar) | `WallCalendar` | A date picker as a wall calendar on a nail. |
+| [Wax Seal](https://bragkit.vercel.app/components/wax-seal) | `WaxSeal` | A like button as a wax seal. |
+| [Magnifier](https://bragkit.vercel.app/components/magnifier) | `Magnifier` | A search field with a magnifying glass on it. |
+| [Gift Tags](https://bragkit.vercel.app/components/gift-tags) | `GiftTags` | A tag input as paper tags on a string. |
+| [Star Stickers](https://bragkit.vercel.app/components/star-stickers) | `StarStickers` | A star rating as a sheet of gold star stickers. |
 
-### Status and empty states
+### Landing page
+
+Waitlists, pricing, FAQs, testimonials, newsletters and cookie banners.
 
 | Component | Import | What it is |
 |---|---|---|
+| [Menu Board](https://bragkit.vercel.app/components/menu-board) | `MenuBoard` | A felt letter board for a pricing table. |
+| [Take a Number](https://bragkit.vercel.app/components/take-a-number) | `TakeANumber` | A waitlist signup on a deli ticket machine. |
+| [Vending Machine](https://bragkit.vercel.app/components/vending-machine) | `VendingMachine` | A pricing table in a vending machine. |
+| [Fortune Cookie](https://bragkit.vercel.app/components/fortune-cookie) | `FortuneCookie` | A cookie consent card that cracks open a fortune cookie. |
+| [Launch Button](https://bragkit.vercel.app/components/launch-button) | `LaunchButton` | A big button under a flip-up safety cover. |
+| [Mailbox](https://bragkit.vercel.app/components/mailbox) | `Mailbox` | A newsletter signup on a mailbox with a flag. |
+| [Filing Cabinet](https://bragkit.vercel.app/components/filing-cabinet) | `FilingCabinet` | An FAQ as a steel filing cabinet with a drawer for each question. |
+| [Folder Tabs](https://bragkit.vercel.app/components/folder-tabs) | `FolderTabs` | Tabs as a stack of manila folders. |
+| [Label Maker](https://bragkit.vercel.app/components/label-maker) | `LabelMaker` | A feature list on embossed label tape. |
+| [Marquee Sign](https://bragkit.vercel.app/components/marquee-sign) | `MarqueeSign` | An announcement bar as a theatre marquee. |
+| [Cork Board](https://bragkit.vercel.app/components/cork-board) | `CorkBoard` | Testimonials as notes pinned to a cork board. |
+| [Logbook](https://bragkit.vercel.app/components/logbook) | `Logbook` | A changelog typed in a logbook. |
+
+### Feedback and status
+
+Toasts, loaders, progress, steps, errors, empty states and 404 pages.
+
+| Component | Import | What it is |
+|---|---|---|
+| [Sticky Note](https://bragkit.vercel.app/components/sticky-note) | `StickyNote` | A toast that sticks onto the page like a note. |
+| [Back Soon Sign](https://bragkit.vercel.app/components/back-soon-sign) | `BackSoonSign` | A 'will return at' sign with a clock, for maintenance pages. |
 | [Missing Poster](https://bragkit.vercel.app/components/missing-poster) | `MissingPoster` | A 404 page as a poster with tear-off links. |
 | [Kettle](https://bragkit.vercel.app/components/kettle) | `Kettle` | A loading state: a kettle on the stove. |
 | [Clipboard](https://bragkit.vercel.app/components/clipboard) | `Clipboard` | A checklist on a clipboard that you tick off with a pen. |
 | [Empty Box](https://bragkit.vercel.app/components/empty-box) | `EmptyBox` | An empty state: an open cardboard box. |
+| [Paper Plane](https://bragkit.vercel.app/components/paper-plane) | `PaperPlane` | A toast that flies in as a paper plane and unfolds into a note. |
+| [Tape Measure](https://bragkit.vercel.app/components/tape-measure) | `TapeMeasure` | A progress bar as a steel tape measure. |
+| [Metro Line](https://bragkit.vercel.app/components/metro-line) | `MetroLine` | Steps as a metro line map, with a train at the current station. |
+| [Service Bell](https://bragkit.vercel.app/components/service-bell) | `ServiceBell` | A notification button as a hotel desk bell with a count. |
+| [Hourglass](https://bragkit.vercel.app/components/hourglass) | `Hourglass` | A loading indicator as an hourglass that turns over. |
+| [Circuit Breaker](https://bragkit.vercel.app/components/circuit-breaker) | `CircuitBreaker` | An error state with a retry, as a tripped breaker in a fuse box. |
+| [Index Cards](https://bragkit.vercel.app/components/index-cards) | `IndexCards` | A loading skeleton as blank index cards. |
+| [Caution Barrier](https://bragkit.vercel.app/components/caution-barrier) | `CautionBarrier` | An alert banner as a striped boom barrier. |
 
-### Progress and rewards
+### AI apps
+
+Prompt boxes, thinking states, streamed answers, suggestions and model pickers.
+
+| Component | Import | What it is |
+|---|---|---|
+| [Typewriter](https://bragkit.vercel.app/components/typewriter) | `Typewriter` | Text that types itself out on a typewriter. |
+| [Walkie-Talkie](https://bragkit.vercel.app/components/walkie-talkie) | `WalkieTalkie` | A push-to-talk key for voice input. |
+| [Radio Dial](https://bragkit.vercel.app/components/radio-dial) | `RadioDial` | A radio tuning dial for choosing one of a few options. |
+| [Ticker Tape](https://bragkit.vercel.app/components/ticker-tape) | `TickerTape` | A thinking indicator as a stock ticker feeding out tape. |
+| [Printout](https://bragkit.vercel.app/components/printout) | `Printout` | An AI answer on dot-matrix paper. |
+| [Telegraph](https://bragkit.vercel.app/components/telegraph) | `Telegraph` | A chat input as a telegram form and a telegraph key. |
+| [Card Fan](https://bragkit.vercel.app/components/card-fan) | `CardFan` | Prompt suggestions as a fanned hand of index cards. |
+
+### Shop and pay
+
+Prices, receipts, coupons, cards, carts and loyalty cards.
 
 | Component | Import | What it is |
 |---|---|---|
 | [Punch Card](https://bragkit.vercel.app/components/punch-card) | `PunchCard` | A paper punch card that fills up one hole at a time. |
-| [Badge Board](https://bragkit.vercel.app/components/badge-board) | `BadgeBoard` | Enamel pins on a felt board, earned and still to earn. |
-| [Achievement Medal](https://bragkit.vercel.app/components/achievement-medal) | `AchievementMedal` | A medal on a ribbon that spins when it is won. |
-| [Progress Jar](https://bragkit.vercel.app/components/progress-jar) | `ProgressJar` | A glass jar filling with marbles toward a goal. |
+| [Scratch Card](https://bragkit.vercel.app/components/scratch-card) | `ScratchCard` | A scratch-off card that hides a prize under silver. |
+| [Price Tag](https://bragkit.vercel.app/components/price-tag) | `PriceTag` | A price tag on a string that swings when touched. |
+| [Receipt](https://bragkit.vercel.app/components/receipt) | `Receipt` | A till receipt that prints itself out. |
+| [Coupon](https://bragkit.vercel.app/components/coupon) | `Coupon` | A coupon you cut out to copy its code. |
+| [Bank Card](https://bragkit.vercel.app/components/bank-card) | `BankCard` | A payment card that tilts toward the pointer and turns over. |
+| [Piggy Bank](https://bragkit.vercel.app/components/piggy-bank) | `PiggyBank` | A piggy bank that fills toward a savings goal. |
+| [Shopping Bag](https://bragkit.vercel.app/components/shopping-bag) | `ShoppingBag` | A paper shopping bag that shows what is in your cart. |
 
-### Travel and places
+### Events and travel
+
+Tickets, badges, countdowns, schedules, boarding passes and places.
 
 | Component | Import | What it is |
 |---|---|---|
 | [Local Time](https://bragkit.vercel.app/components/local-time) | `LocalTime` | Your local time, so people know when to reach you. |
+| [Admission Ticket](https://bragkit.vercel.app/components/admission-ticket) | `AdmissionTicket` | A paper ticket with a stub you can tear off. |
+| [Name Badge](https://bragkit.vercel.app/components/name-badge) | `NameBadge` | A conference name badge on a lanyard. |
+| [Countdown Clock](https://bragkit.vercel.app/components/countdown-clock) | `CountdownClock` | A split-flap clock counting down to a moment. |
+| [Schedule Board](https://bragkit.vercel.app/components/schedule-board) | `ScheduleBoard` | An event's programme on a departures board. |
 | [Boarding Pass](https://bragkit.vercel.app/components/boarding-pass) | `BoardingPass` | A boarding pass with the route drawn as an arc. |
+| [Passport Stamps](https://bragkit.vercel.app/components/passport-stamps) | `PassportStamps` | An open passport page, stamped with the places visited. |
 | [Luggage Tag](https://bragkit.vercel.app/components/luggage-tag) | `LuggageTag` | A leather luggage tag that turns over to show its card. |
 | [Map Pin](https://bragkit.vercel.app/components/map-pin) | `MapPin` | A push pin dropped on a paper map. |
 
+### Data and progress
+
+Counters, gauges, goals and rewards for dashboards and landing pages.
+
+| Component | Import | What it is |
+|---|---|---|
+| [Stats Plaque](https://bragkit.vercel.app/components/stats-plaque) | `StatsPlaque` | Your key numbers, like stars and downloads. |
+| [Head Count](https://bragkit.vercel.app/components/head-count) | `HeadCount` | A visitor counter for your site. |
+| [Badge Board](https://bragkit.vercel.app/components/badge-board) | `BadgeBoard` | Enamel pins on a felt board, earned and still to earn. |
+| [Achievement Medal](https://bragkit.vercel.app/components/achievement-medal) | `AchievementMedal` | A medal on a ribbon that spins when it is won. |
+| [Progress Jar](https://bragkit.vercel.app/components/progress-jar) | `ProgressJar` | A glass jar filling with marbles toward a goal. |
+| [Gauge](https://bragkit.vercel.app/components/gauge) | `Gauge` | An analogue dial with a needle that swings to the value. |
+| [Flap Stats](https://bragkit.vercel.app/components/flap-stats) | `FlapStats` | A split-flap board of figures. |
+| [Balance Scale](https://bragkit.vercel.app/components/balance-scale) | `BalanceScale` | A balance that tips toward the bigger of two numbers. |
+| [Goal Thermometer](https://bragkit.vercel.app/components/goal-thermometer) | `GoalThermometer` | The fundraising thermometer, rising to the amount raised. |
+
 ### Music and media
+
+Players, playlists and galleries.
 
 | Component | Import | What it is |
 |---|---|---|
@@ -104,17 +188,12 @@ To ship only one component, import it by name: `import { PriceTag } from "bragki
 | [Polaroid Stack](https://bragkit.vercel.app/components/polaroid-stack) | `PolaroidStack` | Your projects, as a stack of photos. |
 | [Cassette](https://bragkit.vercel.app/components/cassette) | `Cassette` | A cassette tape that plays when pressed. |
 | [Record Player](https://bragkit.vercel.app/components/record-player) | `RecordPlayer` | A turntable that starts when you press its button. |
-
-### Data and counters
-
-| Component | Import | What it is |
-|---|---|---|
-| [Stats Plaque](https://bragkit.vercel.app/components/stats-plaque) | `StatsPlaque` | Your key numbers, like stars and downloads. |
-| [Head Count](https://bragkit.vercel.app/components/head-count) | `HeadCount` | A visitor counter for your site. |
-| [Gauge](https://bragkit.vercel.app/components/gauge) | `Gauge` | An analogue dial with a needle that swings to the value. |
-| [Tally Counter](https://bragkit.vercel.app/components/tally-counter) | `TallyCounter` | A hand-held clicker that counts one press at a time. |
+| [Film Strip](https://bragkit.vercel.app/components/film-strip) | `FilmStrip` | A strip of film on a light box: a gallery you pull through. |
+| [Slide Projector](https://bragkit.vercel.app/components/slide-projector) | `SlideProjector` | A gallery as a carousel slide projector. |
 
 ### Personal
+
+Portfolios, personal sites and link-in-bio pages.
 
 | Component | Import | What it is |
 |---|---|---|
@@ -127,6 +206,9 @@ To ship only one component, import it by name: `import { PriceTag } from "bragki
 | [Signature](https://bragkit.vercel.app/components/signature) | `Signature` | Your signature, written out by hand. |
 | [Postcard](https://bragkit.vercel.app/components/postcard) | `Postcard` | Where you are, and how to contact you. |
 | [Desk Setup](https://bragkit.vercel.app/components/desk-setup) | `DeskSetup` | The gear on your desk. |
+| [Visitors' Book](https://bragkit.vercel.app/components/visitors-book) | `VisitorsBook` | A guestbook visitors can sign. |
+
+<!-- components:end -->
 
 ## Make it match your site
 

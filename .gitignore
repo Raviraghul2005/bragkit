@@ -19,3 +19,6 @@ bragkit-handoff/
 
 # Claude Code settings: kept on this computer only
 .claude/
+
+# Launch clips: the recorder's scratch folder
+launch-media/.raw/

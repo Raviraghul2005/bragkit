@@ -70,6 +70,27 @@ const [playing, setPlaying] = useState(false)
   progress={time / length}
 />`;
 
+const formsCode = `import { Controller, useForm } from "react-hook-form";
+import { CombinationLock, LightSwitch, Rolodex, TickBox } from "bragkit";
+
+// Each control is a real input underneath, so a plain form works:
+<form action="/signup" method="post">
+  <TickBox name="terms" label="I agree to the terms" required />
+  <Rolodex name="city" label="City" options={cities} />
+  <button>Sign up</button>
+</form>
+
+// With React Hook Form, use Controller: value, onChange and ref line up.
+const { control, handleSubmit } = useForm();
+<form onSubmit={handleSubmit(save)}>
+  <Controller name="emails" control={control} render={({ field }) => (
+    <LightSwitch label="Email me" checked={field.value} onChange={field.onChange} ref={field.ref} />
+  )} />
+  <Controller name="code" control={control} rules={{ required: true }} render={({ field }) => (
+    <CombinationLock value={field.value} onChange={field.onChange} ref={field.ref} />
+  )} />
+</form>`;
+
 const primitives = `import {
   Case, Placard, Plinth, Hang, BrassPlate, Medal, LiveDot,
 } from "bragkit"
@@ -119,6 +140,7 @@ export default function Docs() {
           <a href="#size">Size and layout</a>
           <a href="#words">Words</a>
           <a href="#data">Your data</a>
+          <a href="#forms">Forms</a>
           <a href="#shared">Shared props</a>
           <a href="#primitives">Primitives</a>
           {shown.map((c) => (
@@ -189,6 +211,27 @@ export default function Docs() {
             </p>
           </div>
           <pre className="code-light">{dataCode}</pre>
+        </section>
+
+        <section className="docs-widget" id="forms">
+          <div className="docs-copy">
+            <span className="mono">Controls and forms</span>
+            <h2>Real inputs underneath</h2>
+            <p>
+              The controls and inputs (Pull Chain, Light Switch, Fader, Preset Buttons, Gear Shift, Tick Box,
+              Combination Lock, Padlock, Mail Slot, Rolodex, Wall Calendar, Gift Tags, Star Stickers and the rest) are
+              built on real inputs, or on the full ARIA pattern with a hidden input where no native one fits. They take
+              name, value or defaultValue, onChange, disabled and required, and forward their ref to the input.
+            </p>
+            <p>
+              So they send their value in a plain form, and work with form libraries: with React Hook Form, wrap them
+              in Controller (onChange gets the plain value, and the ref reaches the input for focus on errors). Keys
+              follow the platform: arrows on sliders, radios and tabs,
+              Space and Enter on switches. Every target is at least 44 pixels, and with reduced motion the change still
+              happens at once.
+            </p>
+          </div>
+          <pre className="code-light">{formsCode}</pre>
         </section>
 
         <section className="docs-widget" id="shared">

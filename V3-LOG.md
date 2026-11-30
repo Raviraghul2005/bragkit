@@ -108,6 +108,10 @@ Need / Wow / Ours, 1 to 5 each. Under 9 is skipped. The full list with objects a
 - **Form controls forward their ref** with `forwardRef` (React 18 and 19 both), so the registry test now accepts a component that is an object as well as a function.
 - **Checks per commit** (30 Nov, evening). The full check (package and a full site build) takes three to six minutes now, mostly the site build and the type files. From Rolodex on, every commit runs the package type check and all package tests first; the full site build (`scripts/check.sh`) runs every few commits and before the website work. Previews build the package without type files (`BK_NO_DTS=1`, read by `tsup.config.ts`).
 
+- **Launch clips** (30 Nov). `scripts/record-clips.mjs` records each signature moment with Playwright on `/clip/<slug>` (an unlinked page with one component, large, on a plain page), in the installed Edge, at 1080×1080 and 1280×720, light and dark, into `launch-media/`. Dev dependency added: `playwright-core` (reason: the brief asks for Playwright clips; `-core` drives the installed Edge, so no browser download), plus Playwright's own ffmpeg (`npx playwright-core install ffmpeg`), which trims the loading time off the start. Clips are WebM (VP9), the only video format that ffmpeg build writes; `launch-media/README.md` gives the one-line command to turn one into MP4 for X.
+- **React Hook Form.** The controls call onChange with a plain value. register() accepts that at run time, but its TypeScript types expect an event, so the docs show Controller (value, onChange and ref line up, in plain JS and TS).
+- **The README component list** is now generated from the registry by `scripts/readme-table.mjs --write`, so the counts never drift.
+
 ## Components
 
 Scores: the 8 questions in `COLLECTION.md` (1–8), question 9 from `EXPANSION.md` (a stranger's site), then question 10 from `V3.md` (would someone post a 5-second clip of it). Each checked on `/sheet/<slug>`: three scales, light and dark, two other sites (another font, accent and radius), a 320px column.
