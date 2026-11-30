@@ -190,6 +190,8 @@ export { StarStickers } from "./exhibits/star-stickers/StarStickers";
 export type { StarStickersProps, StarStickersLabels } from "./exhibits/star-stickers/StarStickers";
 export { CorkBoard } from "./exhibits/cork-board/CorkBoard";
 export type { CorkBoardProps, CorkNote } from "./exhibits/cork-board/CorkBoard";
+export { CardFan } from "./exhibits/card-fan/CardFan";
+export type { CardFanProps, CardFanLabels } from "./exhibits/card-fan/CardFan";
 // @exhibits-end
 
 

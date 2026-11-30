@@ -1,0 +1,29 @@
+/* No. 096 Card Fan: prompt suggestions as a fanned hand of index cards. A card rises when pointed at. */
+.bk-card-fan { position: relative; display: block; width: 18em; height: 10.8em; }
+.bk-card-fan[data-tone="plain"] { --bk-a: var(--bk-accent, #c8442c); }
+.bk-card-fan:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* Each card turns round a point below the hand, like cards held in one hand. */
+.bk-cf-card { position: absolute; left: 50%; bottom: 0.6em; z-index: var(--bk-cf-i); width: 6em; height: 8.4em; margin-left: -3em; transform-origin: 50% 150%; transform: translateX(var(--bk-cf-x)) rotate(var(--bk-cf-turn)); transition: transform 360ms var(--bk-ease-lift); }
+.bk-cf-face { display: grid; align-content: start; gap: 0.4em; width: 100%; height: 100%; padding: 0.7em 1.5em 0.7em 0.6em; border-radius: calc(var(--bk-radius) * 0.4); background: repeating-linear-gradient(transparent 0 1.35em, rgba(80, 120, 170, 0.18) 1.35em calc(1.35em + 1px)) 0 1.9em / 100% calc(100% - 1.9em) no-repeat, linear-gradient(transparent 1.6em, rgba(200, 60, 60, 0.3) 1.6em calc(1.6em + 1px), transparent calc(1.6em + 1px)), linear-gradient(#fffefa, #f3efe4); box-shadow: 0 0 0 1px rgba(60, 50, 30, 0.1), 0 0.2em 0.4em rgba(0, 0, 0, 0.12), 0 0.8em 1.2em -0.7em var(--bk-shade); color: #24211b; text-align: left; }
+.bk-cf-card:last-child .bk-cf-face { padding-right: 0.6em; }
+.bk-cf-face small { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bk-a); }
+.bk-cf-face span { font-size: 0.8125em; font-weight: 500; line-height: 1.35; }
+/* Pointed at or focused, the card rises out of the fan. */
+.bk-cf-card:hover,
+.bk-cf-card:focus-visible { z-index: 9; transform: translateX(var(--bk-cf-x)) rotate(var(--bk-cf-turn)) translateY(-1.4em); }
+.bk-cf-card:focus-visible { outline: none; }
+.bk-cf-card:focus-visible .bk-cf-face { box-shadow: 0 0 0 2px var(--bk-focus, var(--bk-ink)), 0 0.8em 1.2em -0.7em var(--bk-shade); }
+/* Picked, it flies up and away, then the hand deals it back. */
+.bk-cf-card[data-picked] .bk-cf-face { animation: bk-cf-pick 900ms var(--bk-ease-settle); }
+@keyframes bk-cf-pick {
+  0% { transform: none; opacity: 1; }
+  40% { transform: translateY(-6em) rotate(calc(var(--bk-cf-turn) * -1)) scale(1.08); opacity: 0; }
+  41% { transform: translateY(2em); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-cf-card:hover,
+  .bk-cf-card:focus-visible { transform: translateX(var(--bk-cf-x)) rotate(var(--bk-cf-turn)); }
+}
