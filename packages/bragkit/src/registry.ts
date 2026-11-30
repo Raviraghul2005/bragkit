@@ -95,6 +95,7 @@ import { meta as slideProjector } from "./exhibits/slide-projector/meta";
 import { meta as tickBox } from "./exhibits/tick-box/meta";
 import { meta as logbook } from "./exhibits/logbook/meta";
 import { meta as indexCards } from "./exhibits/index-cards/meta";
+import { meta as cautionBarrier } from "./exhibits/caution-barrier/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -194,6 +195,7 @@ const all: ExhibitMeta[] = [
   tickBox,
   logbook,
   indexCards,
+  cautionBarrier,
   // @list-end
 ];
 

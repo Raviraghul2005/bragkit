@@ -200,6 +200,8 @@ export { Logbook } from "./exhibits/logbook/Logbook";
 export type { LogbookProps, LogEntry } from "./exhibits/logbook/Logbook";
 export { IndexCards } from "./exhibits/index-cards/IndexCards";
 export type { IndexCardsProps, IndexCard, IndexCardsLabels } from "./exhibits/index-cards/IndexCards";
+export { CautionBarrier } from "./exhibits/caution-barrier/CautionBarrier";
+export type { CautionBarrierProps, CautionBarrierLabels } from "./exhibits/caution-barrier/CautionBarrier";
 // @exhibits-end
 
 
