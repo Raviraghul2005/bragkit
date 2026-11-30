@@ -57,6 +57,7 @@ import { meta as filmStrip } from "./exhibits/film-strip/meta";
 import { meta as flapStats } from "./exhibits/flap-stats/meta";
 import { meta as balanceScale } from "./exhibits/balance-scale/meta";
 import { meta as pullChain } from "./exhibits/pull-chain/meta";
+import { meta as combinationLock } from "./exhibits/combination-lock/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -118,6 +119,7 @@ const all: ExhibitMeta[] = [
   flapStats,
   balanceScale,
   pullChain,
+  combinationLock,
   // @list-end
 ];
 

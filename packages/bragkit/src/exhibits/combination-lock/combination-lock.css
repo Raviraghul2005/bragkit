@@ -1,0 +1,34 @@
+/* No. 063 Combination Lock: a lock with number rollers. Type the code; the shackle springs open. */
+.bk-combination-lock { --bk-cl-w: 2.1em; display: inline-grid; justify-items: center; padding-top: 0.2em; }
+.bk-combination-lock[data-tone="plain"] { --bk-a: var(--bk-accent, #2b2d33); }
+.bk-combination-lock:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The steel shackle. When the lock opens it pops up and swings out on its long leg. */
+.bk-cl-shackle { position: relative; z-index: 0; width: 50%; height: 4.6em; margin-bottom: -1.3em; border: 0.72em solid #b7bcc4; border-bottom: 0; border-radius: 3em 3em 0 0; box-shadow: inset 0.12em 0.1em 0 rgba(255, 255, 255, 0.55), 0.1em -0.05em 0 rgba(0, 0, 0, 0.12); transform-origin: 100% 100%; transition: transform 560ms var(--bk-ease-lift); }
+.bk-cl-shackle::after { content: ""; position: absolute; left: -0.72em; right: -0.72em; top: -0.72em; bottom: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.4) 30%, rgba(0, 0, 0, 0.1) 60%, rgba(255, 255, 255, 0.25)); -webkit-mask: linear-gradient(#000, #000) content-box exclude, linear-gradient(#000, #000); mask: linear-gradient(#000, #000) content-box exclude, linear-gradient(#000, #000); padding: 0.72em 0.72em 0; pointer-events: none; }
+.bk-combination-lock[data-status="open"] .bk-cl-shackle { transform: translateY(-1.3em) rotate(-20deg); }
+
+/* The body, in the accent, and the window of rollers. */
+.bk-cl-body { position: relative; z-index: 1; padding: 1.5em 0.9em 1.3em; border-radius: calc(var(--bk-radius) * 1.1); background: radial-gradient(ellipse 70% 60% at 35% 0%, color-mix(in srgb, var(--bk-a) 60%, white), transparent 70%), linear-gradient(color-mix(in srgb, var(--bk-a) 85%, white), var(--bk-a) 45%, color-mix(in srgb, var(--bk-a) 75%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -0.25em 0.4em rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.6em -0.9em var(--bk-shade), 0 2.2em 3em -2em var(--bk-shade); }
+.bk-cl-body[data-shake] { animation: bk-cl-shake 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes bk-cl-shake {
+  15%, 85% { transform: translateX(-0.12em); }
+  30%, 70% { transform: translateX(0.3em); }
+  45%, 55% { transform: translateX(-0.4em); }
+}
+.bk-combination-lock:has(.bk-cl-input:focus-visible) .bk-cl-body { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 3px; }
+
+.bk-cl-rollers { display: flex; gap: 0.22em; padding: 0.3em; border-radius: calc(var(--bk-radius) * 0.45); background: #15161a; box-shadow: inset 0 0.2em 0.35em rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.15); }
+/* Each roller: a cream drum with the digits round it; only the middle one faces you. */
+.bk-cl-roller { position: relative; width: var(--bk-cl-w); height: 3.1em; overflow: hidden; border-radius: 0.2em; background: #f3ecdb; }
+.bk-cl-roller::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.08) 32%, rgba(255, 255, 255, 0.15) 50%, rgba(0, 0, 0, 0.08) 68%, rgba(0, 0, 0, 0.62)); pointer-events: none; }
+.bk-cl-strip { display: grid; transform: translateY(calc(0.75em - var(--bk-cl-at) * 1.6em)); transition: transform 460ms var(--bk-ease-lift); }
+.bk-cl-strip span { display: grid; place-items: center; height: 1.6em; font-family: var(--bk-font-mono); font-size: 1.35em; font-weight: 600; line-height: 1; color: #1d1d20; }
+.bk-cl-strip span { height: calc(1.6em / 1.35); }
+/* The roller the next digit goes into, while typing. */
+.bk-cl-roller[data-current] { box-shadow: 0 0 0 0.13em #f7c948; }
+
+/* The real input lies over the rollers, invisible, so typing, pasting and tapping all work. */
+.bk-cl-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: transparent; caret-color: transparent; font-size: 16px; opacity: 0; cursor: text; }
+.bk-combination-lock[data-disabled] { opacity: 0.6; }
+.bk-combination-lock[data-disabled] .bk-cl-input { cursor: default; }

@@ -124,6 +124,8 @@ export { BalanceScale } from "./exhibits/balance-scale/BalanceScale";
 export type { BalanceScaleProps, BalanceSide } from "./exhibits/balance-scale/BalanceScale";
 export { PullChain } from "./exhibits/pull-chain/PullChain";
 export type { PullChainProps } from "./exhibits/pull-chain/PullChain";
+export { CombinationLock } from "./exhibits/combination-lock/CombinationLock";
+export type { CombinationLockProps, CombinationLockLabels, LockStatus } from "./exhibits/combination-lock/CombinationLock";
 // @exhibits-end
 
 
