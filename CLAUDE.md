@@ -2,7 +2,7 @@
 
 Bragkit is an open-source kit of React components that feel like real objects, for any site that wants to feel alive: shops, events, apps, AI tools, blogs and portfolios. A ticket you tear, a receipt that prints, a price tag on a string, a gauge, a door sign. Each component is one physical object that does one thing when touched. One import each. The code is MIT; the name and Glint are the owner's brand (see `TRADEMARKS.md`).
 
-Since 28 Nov 2026 (Bragkit 2.0, brief in `EXPANSION.md`) the portfolio widgets are one category of nine. We do not make general UI (buttons, inputs, modals, chat bubbles): every component must be a real-world object.
+Since 28 Nov 2026 (Bragkit 2.0, brief in `EXPANSION.md`) the portfolio widgets are one category among many. Since 30 Nov 2026 (Bragkit 3.0, brief in `V3.md`) the kit also rebuilds everyday UI as real objects: the dark mode switch is a lamp with a pull chain, the one-time code input is a combination lock, the waitlist is a deli ticket machine, the FAQ is a filing cabinet. 95 components in ten categories. Every component must still be one real-world object; we do not make plain UI (a bare button, a modal, a chat bubble). Controls and inputs are real inputs underneath (see "Form controls" below).
 
 This file is the design and project brief. Read it before building anything. These files are the source of truth:
 
@@ -13,6 +13,10 @@ This file is the design and project brief. Read it before building anything. The
 | `EXPANSION.md` | The Bragkit 2.0 brief: the wider direction, the categories, "built to fit any website", the quality bar with question 9. |
 | `EXPANSION-PLAN.md` | The categories and the planned components (object, moment, props), with the build order. |
 | `EXPANSION-LOG.md` | The running record since 2.0: decisions, quality scores, sizes, what was skipped, ideas. Update it when you add or change a component. Start a session with "Read EXPANSION.md and EXPANSION-LOG.md, then continue where you stopped." |
+| `V3.md` | The Bragkit 3.0 brief: everyday UI as real objects, the Need / Wow / Ours scores, the rules for form controls, the categories by what you build, launch clips. |
+| `V3-PLAN.md` | The ten categories and every 3.0 component with its scores. |
+| `V3-LOG.md` | The running record since 3.0: research, scores, decisions, each component's review. Start a session with "Read V3.md and V3-LOG.md, then continue where you stopped." |
+| `launch-media/` | Launch clips of the signature moments (WebM), and its README with the best 10 for X. Not in the npm package. |
 | `COLLECTION.md`, `COLLECTION-LOG.md` | The first brief (the portfolio collection) and its record. Its design language and its 8 quality questions still apply. |
 | `TRADEMARKS.md`, `LICENSE`, `design/assets/LICENSE` | Code: MIT, Copyright (c) 2026 Ravi Raghul. The name, the wordmark and Glint are not covered; Glint's artwork is CC BY-NC-ND 4.0. |
 | `design/landing-page.html` | The approved landing page design (static HTML + CSS, sample data). Open it in a browser. Rebuild it as React; match the look, the class names are free to change. |
@@ -30,7 +34,10 @@ Run from the repo root:
 - `npm test -w bragkit`: runs the package tests (every exhibit is rendered to HTML).
 - `npm run sizes -w bragkit`: builds and prints the gzipped size of each component.
 - `sh scripts/check.sh`: run before every commit. Package type check and tests, then a full site build in its own folder (`.next-build`), so a running dev server is not disturbed. It fails loudly.
-- `node scripts/dev-alt.mjs`: runs the site alone on port 3100 with its own build folder, beside a running `npm run dev`. It does not watch the package; run `npm run build:pkg` after package changes.
+- `node scripts/dev-alt.mjs`: runs the site alone on port 3100 with its own build folder, beside a running `npm run dev`. It does not watch the package; run `npm run build:pkg` after package changes (`BK_NO_DTS=1` skips the slow type files for a quick look).
+- `node packages/bragkit/scripts/register.mjs <slug> <Component> [Types]` (from `packages/bragkit`): adds a new component to `index.ts`, `registry.ts` and `styles.css`.
+- `node scripts/readme-table.mjs --write`: rewrites the README's component list from the registry.
+- `node scripts/record-clips.mjs [url] [slug ...]`: records launch clips from `/clip/<slug>` into `launch-media/` (needs `playwright-core`, Edge, and `npx playwright-core install ffmpeg`).
 
 The site imports the package from its built `dist`, so the package must build before the site. `apps/web` has a `prebuild` script that does this, so the site also builds on its own (Vercel root directory: `apps/web`).
 
@@ -66,7 +73,8 @@ Rules for package code:
 - The resting state in CSS is always the finished state. Animations only run from an earlier state, so reduced motion (which switches animations off) never hides anything.
 - Anything the server cannot know (the visitor's clock) renders a same-size placeholder first.
 - Each component imports from `"bragkit"` or from its own entry: `"bragkit/now-playing"`.
-- Review every new component on `/sheet/<slug>` (three scales, light and dark, two "stranger's site" rows, a 320px column; `?p={...}` shows another state) and score it on the 8 questions in `COLLECTION.md` plus question 9 in `EXPANSION.md`.
+- **Form controls.** A control or input is built on a real `<input>`, `<button>` or `<select>`, or on the full ARIA pattern (switch, slider, radiogroup, listbox, tablist, accordion, grid) with a hidden input that carries the value into a plain form. It takes `name`, `value` / `defaultValue` (or `checked` / `defaultChecked`), `onChange(value)`, `disabled`, `required`, forwards its `ref` with `forwardRef` (React 18 and 19), and keeps the platform's keys. Use `useControlled()` and `FieldProps` from `src/internal/form.ts`. Targets are at least 44px at `--bk-scale: 1`. React Hook Form: the docs show `Controller`.
+- Review every new component on `/sheet/<slug>` (three scales, light and dark, two "stranger's site" rows, a 320px column; `?p={...}` shows another state) and score it on the 8 questions in `COLLECTION.md`, question 9 in `EXPANSION.md` and question 10 in `V3.md` (would someone post a 5-second clip of it). Record the scores in `V3-LOG.md`.
 
 ## The idea: a small gallery
 

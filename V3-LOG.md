@@ -169,3 +169,26 @@ Scores: the 8 questions in `COLLECTION.md` (1–8), question 9 from `EXPANSION.m
 | 098 | Logbook | Landing | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 4 | All text is in the page from the start; only the newest entries (fresh) type in with stepped clip-paths, line after line. Round one had ruled lines that ran through the type; now just the red margin. |
 | 099 | Index Cards | Feedback and status | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 3.5 | aria-busy while loading, one Loading announcement, blank cards hidden from screen readers. A soft sweep runs along the pencil lines; when loading turns false the words are written in card after card. |
 | 100 | Caution Barrier | Feedback and status | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 4 | A status (or alert) that swings down from upright on its post, and lifts away when dismissed or when open turns false. Only the stripes take the accent, so the message stays black on white for contrast. |
+
+## The website (30 Nov, evening)
+
+- **Hero.** The frames on the rail are now the most shareable new objects: Take a Number (with Glint in shades on top), Rubber Stamp, Combination Lock, and the Pull Chain hanging on its own cord. The hero lamp is wired to the site: pull it and the whole site switches to dark or light (the same `data-theme` as the nav switch, saved the same way). The line under the headline names the new objects. The marquee names new components first.
+- **Ten category cases** on the home page, with a new object peeking out of each (the lamp for Controls, the lock for Forms, the ticket machine for Landing page and so on). The heading counts them ("Ten categories").
+- **`/build`, "Build a page"**: a sample landing page for an invented bakery app, made only of Bragkit components: a Marquee Sign announcement, a nav with the Pull Chain (it switches the site theme), a Take a Number waitlist hero, Label Maker features, Vending Machine pricing, Cork Board quotes, a Filing Cabinet FAQ, a Mailbox newsletter and a Fortune Cookie banner in the corner. Each part has a small tag naming its component and linking to it. Linked from the nav.
+- **Component pages** need no change: they come from the registry. On the Pull Chain's own page the lamp switches the site theme too.
+- **Docs**: a "Real inputs underneath" section on controls and forms, with plain-form and React Hook Form (Controller) examples.
+- **FAQ**: the category answer lists the new kinds, and a new "Do the controls work in my forms?".
+- **README**: the intro names the new objects; the component list is generated from the registry (95 components, ten categories).
+- **`/clip/<slug>`**: an unlinked page with one component, large, for recording clips.
+
+## Skipped and ideas for later
+
+- From the scores: a separate Hi-fi Knob (the Rating Knob covers it), team lanyards (Name Badge), keycap features (replaced by Label Maker), a washing-machine loader (Hourglass and Kettle cover loading), polaroid testimonials (replaced by Cork Board), sticky-note and receipt toasts (replaced by Paper Plane).
+- Not done in this job: sizes for the 51 new components (`npm run sizes -w bragkit`), a check in Safari and Firefox and with a screen reader, a vertical fader, a two-thumb range fader, a time picker on the Wall Calendar, a search box in the Rolodex, and a demo on the Circuit Breaker's page that answers its retry.
+- The site demo of a few components waits on a prop the page never changes (Index Cards stays loading, Circuit Breaker stays retrying after a flip). Their props panels can flip loading and status by hand.
+
+## Where it stopped (30 Nov, night)
+
+Done: research and scores; categories regrouped by what you build (ten); the 11 left from 2.0; 40 new components; the website (hero, categories, Build a page, docs, FAQ, README); launch clips; CLAUDE.md, PLAN.md and the 2.0 files updated. Not published to npm.
+
+Next, in order: 1) the owner publishes to npm; 2) MP4s of the best clips for X; 3) a real-device and screen reader pass on the controls; 4) sizes; 5) the ideas above.

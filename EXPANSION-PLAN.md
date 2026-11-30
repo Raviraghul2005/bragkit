@@ -142,7 +142,7 @@ Held back (ideas for later, see the log): Stock Shelf ("only 3 left"), Gift Card
 ## Status (29 Nov)
 
 Built and reviewed (29): 022–025, 027–030, 032–035, 037, 039, 041–046, 049–054, 057, 058, 061. Every category has at least four.
-Not built yet (11): 026 Scratch Card, 031 RSVP Card, 036 Piggy Bank, 038 Menu Board, 040 Passport Stamps, 047 Walkie-Talkie, 048 Back Soon Sign, 055 Radio Dial, 056 Film Strip, 059 Flap Stats, 060 Balance Scale.
+The 11 left over (026 Scratch Card, 031 RSVP Card, 036 Piggy Bank, 038 Menu Board, 040 Passport Stamps, 047 Walkie-Talkie, 048 Back Soon Sign, 055 Radio Dial, 056 Film Strip, 059 Flap Stats, 060 Balance Scale) were built on 30 Nov as part of Bragkit 3.0. The categories in this file were regrouped then; the current ones are in `V3-PLAN.md`.
 Size is now `--bk-scale` plus `variant` where the layout changes (see the log).
 
 ## Build order

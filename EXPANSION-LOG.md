@@ -150,6 +150,10 @@ Next, in order:
 4. The rest of `EXPANSION-PLAN.md` (11 components left; see PLAN.md). Shopping Bag, Rating Knob and Goal Thermometer were added on 29 Nov. ~~Sizes~~ done 29 Nov.
 5. ~~CLAUDE.md, PLAN.md, README, the note on the name~~ done 29 Nov.
 
+## Continued in V3-LOG.md (30 Nov)
+
+Bragkit 3.0 (`V3.md`) finished the 11 components left in this plan, added 40 new ones and regrouped the categories by what you build (ten categories). Its record is `V3-LOG.md`.
+
 ## Skipped and ideas for later
 
 - Commits: Cassette, Gauge and Tally Counter went into one commit, and Receipt's registry lines landed in the Price Tag commit.

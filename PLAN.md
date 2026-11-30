@@ -1,63 +1,64 @@
 # Bragkit plan
 
-`EXPANSION.md` is the brief for Bragkit 2.0, `EXPANSION-PLAN.md` the plan and `EXPANSION-LOG.md` the running record (decisions, scores, sizes, what was cut). Start a session with: "Read EXPANSION.md and EXPANSION-LOG.md, then continue where you stopped."
+`V3.md` is the brief for Bragkit 3.0, `V3-PLAN.md` the plan and `V3-LOG.md` the running record (research, scores, decisions). The 2.0 brief and record are `EXPANSION.md` and `EXPANSION-LOG.md`. Start a session with: "Read V3.md and V3-LOG.md, then continue where you stopped."
 
-## Where things stand (29 Nov 2026)
+## Where things stand (30 Nov 2026)
 
 Done:
 
-- **The direction.** "Components that feel real." Nine categories; the first fifteen portfolio components are now one category (Personal) and six of them moved to where a stranger would look for them.
-- **The foundation.** Categories and use cases in the registry; `--bk-accent`, `--bk-font-sans` and `--bk-radius` carry across every component; every fixed word is a prop (`labels`); new components default to a neutral `plain` tone; size is one CSS variable (`--bk-scale`), and `variant="compact"` exists where the layout changes (Now Playing, Admission Ticket, Boarding Pass).
-- **44 components** (15 from the first collection, 29 new). Every category has at least four.
-- **The site.** New landing message and hero, a categories section with live examples, `/components` grouped and searchable, a page per category, component pages with "Use it for", related components, On a page / Replay (the preview follows the site's light/dark switch); `/theming` ("Make it match your site"); docs by category; a site-wide dark switch. `/exhibits` redirects.
-- **Fixes.** Counters always show the real number; the real album cover was removed, then restored on the site demo at the owner's request (the package never ships it); old CSS removed.
-- **Licensing.** Code MIT (Copyright (c) 2026 Ravi Raghul); the name, wordmark and Glint are the owner's (`TRADEMARKS.md`); Glint's artwork is CC BY-NC-ND 4.0.
-- **Ready to publish.** `bragkit` 0.3.0; the name is free on npm (checked 28 Nov); `npm pack` works. Not published.
+- **The direction.** "Components that feel real", and since 3.0: everyday UI rebuilt as real objects. The dark mode switch is a lamp, the code input a combination lock, the waitlist a deli ticket machine, the pricing table a vending machine, the cookie banner a fortune cookie.
+- **95 components in 10 categories**, grouped by what you build. The 11 left from the 2.0 plan and 40 new ones were built in 3.0 (51 in all), each reviewed on `/sheet/<slug>` and scored in `V3-LOG.md`.
+- **Real form controls.** Controls and inputs are real inputs or full ARIA patterns, with name, value / defaultValue, onChange, disabled, required and a forwarded ref.
+- **The site.** The hero hangs the lamp (pull it and the whole site goes dark), the ticket machine, the copy stamp and the code lock; ten category cases; `/build`, a sample landing page made only of Bragkit components; docs on controls and forms; the README list generated from the registry. Old category URLs redirect.
+- **Launch clips** in `launch-media/` (WebM, 1080x1080 and 1280x720, light and dark) with the best 10 for X in its README.
+- **Not published** to npm (the owner does that).
 
 ## Next, in order
 
 1. **First npm publish**, by the owner: `npm publish` from `packages/bragkit` (the `prepublishOnly` script runs the checks). Until then the install line on the site does not work for strangers.
-2. **The rest of `EXPANSION-PLAN.md`**: Scratch Card, RSVP Card, Piggy Bank, Menu Board, Passport Stamps, Walkie-Talkie, Back Soon Sign, Radio Dial, Film Strip, Flap Stats, Balance Scale.
-3. **Sizes** for the three newest components (Shopping Bag, Rating Knob, Goal Thermometer): run `npm run sizes -w bragkit` and fill the columns in `EXPANSION-LOG.md`.
-4. **A screen reader pass** and a check in Safari and Firefox (only Chromium has been used).
-5. **Server adapters** for live data that needs a secret (Spotify for Now Playing, analytics for Head Count). Examples, not package code.
+2. **Turn the best clips into MP4** for X (`launch-media/README.md` has the command) and post them.
+3. **A real-device pass**: the new controls on iOS Safari, Android Chrome and Firefox, and with a screen reader (only Chromium-based browsers have been used).
+4. **Sizes** for the 51 new components: `npm run sizes -w bragkit`, into `V3-LOG.md`.
+5. **Ideas held back** (see `V3-LOG.md`): a washing-machine loader, a vertical fader, a range (two-thumb) fader, a time picker on the Wall Calendar, a Rolodex with search.
 
 ## Categories
 
 | Slug | Name | Components |
 |---|---|---|
-| `shop` | Shop and pay | Price Tag, Receipt, Coupon, Bank Card, Shopping Bag |
-| `events` | Events and tickets | Admission Ticket, Name Badge, Countdown Clock, Schedule Board |
-| `messages` | Messages and feedback | Visitors' Book, Sticky Note, Envelope, Typewriter, Rating Knob |
-| `status` | Status and empty states | Missing Poster, Kettle, Clipboard, Empty Box |
-| `progress` | Progress and rewards | Punch Card, Badge Board, Achievement Medal, Progress Jar |
-| `travel` | Travel and places | Local Time, Boarding Pass, Luggage Tag, Map Pin |
-| `media` | Music and media | Now Playing, Polaroid Stack, Cassette, Record Player |
-| `data` | Data and counters | Stats Plaque, Head Count, Gauge, Tally Counter, Goal Thermometer |
-| `personal` | Personal | Status Card, Tech Stack Keyboard, Open For Work, Currently Reading, Contribution Almanac, Calling Cards, Signature, Postcard, Desk Setup |
+| `controls` | Controls | Rating Knob, Tally Counter, Pull Chain, Light Switch, Fader, Preset Buttons, Gear Shift, Tick Box |
+| `forms` | Forms and input | RSVP Card, Envelope, Combination Lock, Rubber Stamp, Mail Slot, Rolodex, Padlock, Wall Calendar, Wax Seal, Magnifier, Gift Tags, Star Stickers |
+| `landing` | Landing page | Menu Board, Take a Number, Vending Machine, Fortune Cookie, Launch Button, Mailbox, Filing Cabinet, Folder Tabs, Label Maker, Marquee Sign, Cork Board, Logbook |
+| `status` | Feedback and status | Sticky Note, Back Soon Sign, Missing Poster, Kettle, Clipboard, Empty Box, Paper Plane, Tape Measure, Metro Line, Service Bell, Hourglass, Circuit Breaker, Index Cards, Caution Barrier |
+| `ai` | AI apps | Typewriter, Walkie-Talkie, Radio Dial, Ticker Tape, Printout, Telegraph, Card Fan |
+| `shop` | Shop and pay | Punch Card, Scratch Card, Price Tag, Receipt, Coupon, Bank Card, Piggy Bank, Shopping Bag |
+| `events` | Events and travel | Local Time, Admission Ticket, Name Badge, Countdown Clock, Schedule Board, Boarding Pass, Passport Stamps, Luggage Tag, Map Pin |
+| `data` | Data and progress | Stats Plaque, Head Count, Badge Board, Achievement Medal, Progress Jar, Gauge, Flap Stats, Balance Scale, Goal Thermometer |
+| `media` | Music and media | Now Playing, Polaroid Stack, Cassette, Record Player, Film Strip, Slide Projector |
+| `personal` | Personal | Status Card, Tech Stack Keyboard, Open For Work, Currently Reading, Contribution Almanac, Calling Cards, Signature, Postcard, Desk Setup, Visitors' Book |
 
 Retired numbers, never reused: 002, 008, 010, 011, 013, 021.
+Old category URLs redirect: `/components/progress` to `data`, `/components/travel` to `events`, `/components/messages` to `status`.
 
 ## Promises the site makes
 
 Each one must stay true, or the line gets removed.
 
-- React 18 and 19 supported (peer dependencies; tested on 19).
+- React 18 and 19 supported (peer dependencies; tested on 19). Form controls use `forwardRef`, which both support.
 - Works in Next.js, Vite and Astro.
 - Typed props with autocomplete.
 - You only ship the components you import (one entry per component; split output).
 - Restyle everything with CSS variables (`--bk-*`); three of them carry your brand.
-- Dark theme included, and a switch on the site.
-- Keyboard friendly, calm with reduced motion.
+- Dark theme included, and a switch on the site (and a lamp).
+- Keyboard friendly, calm with reduced motion. Controls are real inputs and work in plain forms.
 - MIT licence for the code, no account needed.
 - Installs with npm, pnpm, yarn and bun. **Not true until the first publish.**
 
 ## Demo data
 
-Everything shown on the site is each component's `example` in its `meta.ts`: invented, plausible, and not presented as the maintainer's. The only real numbers on the site are the visitor count and the clocks. The Star button shows no count for now (owner's call).
+Everything shown on the site is each component's `example` in its `meta.ts`, or the sample page on `/build`: invented, plausible, and not presented as the maintainer's. Sample quotes are about an invented bakery, never about Bragkit. The only real numbers on the site are the visitor count and the clocks.
 
 ## Open items
 
 - Check that the domain and the X handle for "bragkit" are still free, and decide on the name (see the note in `EXPANSION-LOG.md`).
-- The Signature uses a script face from the visitor's device, so it looks a little different on Windows, macOS and Android. A bundled path font would fix that.
+- The Signature uses a script face from the visitor's device, so it looks a little different on Windows, macOS and Android.
 - Glint has no head-only logo yet; the full bird is used as the icon.

@@ -1,5 +1,7 @@
 # Bragkit 2.0 — from portfolio widgets to tactile components for any website
 
+> Done. The next brief is `V3.md` (Bragkit 3.0, 30 Nov 2026), which changed the categories; this file is kept as written.
+
 You are the lead designer and engineer of Bragkit. This is a very long, autonomous job. I have a high usage limit and I want you to keep going for as long as you can. Read this whole prompt first, think hard, make a plan, then build without stopping to ask me questions. When something is unclear, make the most reasonable decision, write it in `EXPANSION-LOG.md`, and keep going.
 
 Before anything else, save this prompt as `EXPANSION.md` in the repo root, so a later session can reread it. Then read `CLAUDE.md`, `PLAN.md`, `COLLECTION.md` and `COLLECTION-LOG.md`. Everything in them still applies unless this prompt changes it. At the end, update all of them to match.

@@ -167,6 +167,17 @@ const ffmpeg = existsSync(ffDir)
       .map((d) => join(ffDir, d, readdirSync(join(ffDir, d)).find((f) => f.startsWith("ffmpeg")) ?? ""))
       .find((f) => existsSync(f))
   : undefined;
+/** The length of a video in seconds, read from ffmpeg's report. */
+const length = (file) => {
+  let text = "";
+  try {
+    execFileSync(ffmpeg, ["-hide_banner", "-i", file], { stdio: "pipe" });
+  } catch (e) {
+    text = String(e.stderr);
+  }
+  const m = /Duration: (\d+):(\d+):([\d.]+)/.exec(text);
+  return m ? Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) : 0;
+};
 const trim = (from, to, seconds) =>
   execFileSync(ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-ss", seconds.toFixed(2), "-i", from, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "30", "-row-mt", "1", "-deadline", "good", "-cpu-used", "4", to]);
 
@@ -185,6 +196,7 @@ for (const [slug, act] of Object.entries(clips)) {
       const page = await context.newPage();
       const started = Date.now();
       let ready = started;
+      let ended = 0;
       try {
         await page.goto(`${base}/clip/${slug}?s=${size.scale}`, { waitUntil: "networkidle" });
         // Wait until React has taken over the page, and hide the dev server's badge.
@@ -192,6 +204,7 @@ for (const [slug, act] of Object.entries(clips)) {
         await page.waitForTimeout(1500);
         ready = Date.now();
         await act(page);
+        ended = Date.now();
       } catch (e) {
         console.error(`${slug} ${size.name} ${theme}: ${e.message.split("\n")[0]}`);
       }
@@ -200,7 +213,9 @@ for (const [slug, act] of Object.entries(clips)) {
       const file = await video?.path();
       if (file) {
         const dest = new URL(`${slug}-${size.name}-${theme}.webm`, out).pathname.replace(/^\/(\w:)/, "$1");
-        trim(file, dest, Math.max(0, (ready - started) / 1000 - 0.3));
+        // The video can start late (it begins at the first paint), so keep the act's length from the end.
+        const act = ((ended || Date.now()) - ready) / 1000;
+        trim(file, dest, Math.max(0, length(file) - act - 0.4));
         made++;
         console.log(`recorded ${slug}-${size.name}-${theme}.webm`);
       }

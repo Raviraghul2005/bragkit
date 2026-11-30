@@ -135,6 +135,10 @@ Numbers: the 11 left over from 2.0 keep their planned numbers (026–060, they w
 
 That is 11 + 40 = 51 new components, 95 in all.
 
+## Status (30 Nov, evening)
+
+All 51 are built, reviewed and committed (one commit each); scores and notes are in `V3-LOG.md`. 95 components in all.
+
 ## Build order
 
 1. Research and scores. Done 30 Nov.
