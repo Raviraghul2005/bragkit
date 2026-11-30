@@ -100,6 +100,8 @@ export { RatingKnob } from "./exhibits/rating-knob/RatingKnob";
 export type { RatingKnobProps } from "./exhibits/rating-knob/RatingKnob";
 export { GoalThermometer } from "./exhibits/goal-thermometer/GoalThermometer";
 export type { GoalThermometerProps, GoalThermometerLabels } from "./exhibits/goal-thermometer/GoalThermometer";
+export { ScratchCard } from "./exhibits/scratch-card/ScratchCard";
+export type { ScratchCardProps, ScratchCardLabels } from "./exhibits/scratch-card/ScratchCard";
 // @exhibits-end
 
 

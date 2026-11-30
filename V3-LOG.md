@@ -103,3 +103,11 @@ Need / Wow / Ours, 1 to 5 each. Under 9 is skipped. The full list with objects a
 ## Decisions
 
 - **Recategorise first, not fourth.** The brief's order puts recategorising after the new set, but every new component's `meta.ts` names its category, so the categories have to exist first. Done before the 11 leftovers.
+
+## Components
+
+Scores: the 8 questions in `COLLECTION.md` (1–8), question 9 from `EXPANSION.md` (a stranger's site), then question 10 from `V3.md` (would someone post a 5-second clip of it). Each checked on `/sheet/<slug>`: three scales, light and dark, two other sites (another font, accent and radius), a 320px column.
+
+| No. | Component | Category | Scores (1–10) | Notes |
+|---|---|---|---|---|
+| 026 | Scratch Card | Shop | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 4.5 | The silver is a canvas; a CSS panel of the same size shows until it paints, so nothing jumps. A button scratches it all off for keyboards. |

@@ -1,0 +1,29 @@
+/* No. 026 Scratch Card: a scratch-off card. The silver panel scratches away under the pointer. */
+.bk-scratch-card { --bk-sc-top: #ffffff; --bk-sc-bot: #f3f2ee; display: inline-block; width: 18em; color: var(--bk-on-case); }
+.bk-scratch-card[data-tone="plain"] { --bk-a: var(--bk-accent, #c2410c); }
+.bk-scratch-card:not([data-tone="plain"]) { --bk-sc-top: var(--bk-t-top); --bk-sc-bot: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-scratch-card[data-tone="cobalt"] { color: var(--bk-on-cobalt); --bk-a: var(--bk-accent, #ffffff); }
+
+.bk-sc-card { position: relative; display: grid; justify-items: center; gap: 0.8em; padding: 1.25em 1.1em 1em; border-radius: calc(var(--bk-radius) * 0.7); background: linear-gradient(var(--bk-sc-top), var(--bk-sc-bot)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0, 0, 0, 0.1), 0 0.8em 1.4em -0.8em var(--bk-shade), 0 2em 2.6em -1.8em var(--bk-shade); overflow: hidden; }
+.bk-scratch-card:not([data-tone="plain"]) .bk-sc-card { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 2px rgba(0, 0, 0, 0.08), 0 0.8em 1.4em -0.8em var(--bk-t-shade), 0 2em 2.6em -1.8em var(--bk-t-shade); }
+/* A printed band of the accent across the top, in security stripes. */
+.bk-sc-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 0.5em; background: repeating-linear-gradient(-45deg, var(--bk-a) 0 0.35em, color-mix(in srgb, var(--bk-a) 70%, white) 0.35em 0.7em); }
+.bk-sc-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.15em; letter-spacing: -0.01em; text-align: center; }
+
+.bk-sc-window { position: relative; display: grid; width: 100%; min-height: 5.4em; border-radius: calc(var(--bk-radius) * 0.5); background: color-mix(in srgb, var(--bk-a) 7%, var(--bk-sc-top)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bk-a) 35%, transparent); overflow: hidden; }
+.bk-sc-prize { display: grid; place-content: center; gap: 0.3em; padding: 0.8em; text-align: center; }
+.bk-sc-prize strong { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.85em * var(--bk-sc-fit, 1)); line-height: 1; letter-spacing: -0.03em; color: var(--bk-a); }
+.bk-sc-prize span { font-size: 0.8125em; opacity: 0.8; }
+.bk-scratch-card[data-open] .bk-sc-prize strong { animation: bk-sc-pop 520ms var(--bk-ease-lift) backwards; }
+@keyframes bk-sc-pop { from { transform: scale(0.7); opacity: 0; } }
+
+/* The silver. A CSS panel shows first; the canvas paints over it and is what scratches away. */
+.bk-sc-foil,
+.bk-sc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.bk-sc-foil { display: grid; place-items: center; background: linear-gradient(135deg, #d9dade, #f3f4f6 45%, #c4c6cc 55%, #e4e5e9); font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(70, 72, 80, 0.65); }
+.bk-sc-foil[data-painted] { visibility: hidden; }
+.bk-sc-canvas { cursor: crosshair; touch-action: none; }
+
+.bk-sc-button { min-height: 2.75em; padding: 0 1.2em; border-radius: 99em; font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent); transition: background 160ms; }
+.bk-sc-button:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+.bk-sc-button[hidden] { display: none; }
