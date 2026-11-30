@@ -1,0 +1,70 @@
+/* No. 062 Pull Chain: a pendant lamp with a beaded pull chain. Pull it: the chain snaps back and the bulb clicks. */
+.bk-pull-chain { position: relative; display: inline-block; width: 10em; height: 17.5em; user-select: none; -webkit-user-select: none; }
+.bk-pull-chain[data-tone="plain"] { --bk-a: var(--bk-accent, #2f3237); }
+.bk-pull-chain:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The flex coming down from the ceiling. */
+.bk-pc-cord { position: absolute; left: 50%; top: 0; width: 0.14em; height: 3.2em; margin-left: -0.07em; background: #2a2a2e; }
+[data-theme="dark"] .bk-pc-cord,
+[data-bk-theme="dark"] .bk-pc-cord { background: #6b6b72; }
+
+/* The lamp: an enamel dome shade, the bulb under it, and the light it throws when lit. */
+.bk-pc-lamp { position: absolute; left: 50%; top: 3em; width: 8em; height: 8em; margin-left: -4em; transform-origin: 50% 0; }
+.bk-pc-lamp[data-snap] { animation: bk-pc-swing 1.6s var(--bk-ease-settle); }
+@keyframes bk-pc-swing {
+  20% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(1.5deg); }
+  75% { transform: rotate(-0.6deg); }
+}
+.bk-pc-shade { position: absolute; left: 0; top: 0; z-index: 2; width: 8em; height: 3.7em; border-radius: 4em 4em 0.5em 0.5em / 3.7em 3.7em 0.5em 0.5em; background: radial-gradient(ellipse 60% 70% at 38% 20%, color-mix(in srgb, var(--bk-a) 55%, white), transparent 70%), linear-gradient(color-mix(in srgb, var(--bk-a) 85%, white), var(--bk-a) 55%, color-mix(in srgb, var(--bk-a) 70%, black)); box-shadow: inset 0 -0.2em 0 color-mix(in srgb, var(--bk-a) 60%, black), 0 0.5em 0.8em -0.4em rgba(0, 0, 0, 0.35); }
+/* The fitting at the top, where the cord goes in. */
+.bk-pc-shade::before { content: ""; position: absolute; left: 50%; top: -0.55em; width: 1.3em; height: 0.75em; margin-left: -0.65em; border-radius: 0.3em 0.3em 0 0; background: linear-gradient(90deg, #4a4a50, #9a9aa2 45%, #3a3a40); }
+/* The white enamel inside, seen at the rim. */
+.bk-pc-shade::after { content: ""; position: absolute; left: 0.25em; right: 0.25em; bottom: -0.35em; height: 0.8em; border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #fffdf5, #d9d6cc); transition: background 200ms; }
+.bk-pull-chain:not([data-on]) .bk-pc-shade::after { background: radial-gradient(ellipse at 50% 30%, #c9c7c0, #8e8c86); }
+
+.bk-pc-bulb { position: absolute; left: 50%; top: 3.05em; z-index: 1; width: 2.5em; height: 2.6em; margin-left: -1.25em; border-radius: 50% 50% 48% 48%; background: radial-gradient(circle at 40% 35%, #ffffff, #fff1b8 30%, #ffcf5c 75%); box-shadow: 0 0 1.4em 0.4em rgba(255, 205, 90, 0.75), 0 0 4em 1.6em rgba(255, 196, 70, 0.28); transition: background 180ms, box-shadow 220ms; }
+.bk-pull-chain:not([data-on]) .bk-pc-bulb { background: radial-gradient(circle at 40% 35%, #ffffff, #e9eaec 45%, #c6c9ce); box-shadow: inset 0 -0.2em 0.3em rgba(0, 0, 0, 0.12), 0 0.15em 0.25em rgba(0, 0, 0, 0.18); }
+.bk-pc-filament { position: absolute; left: 50%; top: 0.9em; width: 0.9em; height: 0.5em; margin-left: -0.45em; border: 0.08em solid #b8860b; border-top: 0; border-radius: 0 0 0.5em 0.5em; opacity: 0.8; }
+.bk-pull-chain:not([data-on]) .bk-pc-filament { border-color: #8a8d93; opacity: 0.6; }
+/* The bulb flickers as it comes on. */
+.bk-pull-chain[data-on] .bk-pc-lamp[data-snap] .bk-pc-bulb { animation: bk-pc-flicker 420ms steps(1, end); }
+@keyframes bk-pc-flicker {
+  0% { filter: brightness(0.55); }
+  18% { filter: brightness(1.15); }
+  30% { filter: brightness(0.7); }
+  48% { filter: none; }
+}
+
+/* The light it throws: a soft cone under the shade. */
+.bk-pc-beam { position: absolute; left: -1em; right: -1em; top: 3.4em; height: 11em; z-index: 0; background: linear-gradient(rgba(255, 214, 110, 0.4), rgba(255, 214, 110, 0.12) 55%, transparent); clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); pointer-events: none; transition: opacity 220ms; }
+.bk-pull-chain:not([data-on]) .bk-pc-beam { opacity: 0; }
+
+/* The beaded chain hangs from inside the shade; the knob on the end is what you pull. */
+.bk-pc-chain-wrap { position: absolute; left: 7.3em; top: 5.9em; z-index: 3; width: 1.4em; }
+.bk-pc-chain { position: absolute; left: 0; top: 0; display: grid; justify-items: center; width: 1.4em; }
+.bk-pc-beads { display: block; width: 0.42em; height: calc(5.4em + var(--bk-pc-pull)); background: radial-gradient(circle at 45% 40%, #f3f3f5, #9b9ea5 55%, #5f6269 80%, transparent 82%) 0 0 / 0.42em 0.46em repeat-y; transition: height 520ms var(--bk-ease-lift); }
+.bk-pull-chain[data-held] .bk-pc-beads { transition: none; }
+.bk-pc-pull { display: grid; place-items: center; width: 2.75em; height: 3.4em; margin-top: -0.5em; cursor: grab; touch-action: none; }
+.bk-pull-chain[data-held] .bk-pc-pull { cursor: grabbing; }
+.bk-pull-chain[data-disabled] .bk-pc-pull { cursor: default; }
+.bk-pc-knob { width: 0.95em; height: 1.7em; border-radius: 0.5em 0.5em 0.45em 0.45em / 0.4em 0.4em 0.9em 0.9em; background: linear-gradient(90deg, #8b5a2b, #d49a5e 40%, #a86c34 70%, #7a4b20); box-shadow: inset 0 0.1em 0 rgba(255, 255, 255, 0.35), 0 0.2em 0.3em rgba(0, 0, 0, 0.3); }
+.bk-pull-chain:has(.bk-pc-input:focus-visible) .bk-pc-knob { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 4px; }
+
+/* After a pull the chain springs back: from rest for a click, from where it was for a drag. */
+.bk-pc-chain[data-snap="click"] .bk-pc-beads { animation: bk-pc-yank 640ms var(--bk-ease-settle); }
+.bk-pc-chain[data-snap="release"] .bk-pc-beads { animation: bk-pc-spring 640ms var(--bk-ease-settle); }
+@keyframes bk-pc-yank {
+  0% { height: 5.4em; }
+  22% { height: 7em; }
+  52% { height: 4.9em; }
+  76% { height: 5.6em; }
+}
+@keyframes bk-pc-spring {
+  0% { height: 7.2em; }
+  40% { height: 4.8em; }
+  70% { height: 5.6em; }
+}
+
+/* The real control: a checkbox with the switch role, kept off screen. */
+.bk-pc-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; opacity: 0; }

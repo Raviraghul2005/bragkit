@@ -122,6 +122,8 @@ export { FlapStats } from "./exhibits/flap-stats/FlapStats";
 export type { FlapStatsProps, FlapStat } from "./exhibits/flap-stats/FlapStats";
 export { BalanceScale } from "./exhibits/balance-scale/BalanceScale";
 export type { BalanceScaleProps, BalanceSide } from "./exhibits/balance-scale/BalanceScale";
+export { PullChain } from "./exhibits/pull-chain/PullChain";
+export type { PullChainProps } from "./exhibits/pull-chain/PullChain";
 // @exhibits-end
 
 

@@ -56,6 +56,7 @@ import { meta as radioDial } from "./exhibits/radio-dial/meta";
 import { meta as filmStrip } from "./exhibits/film-strip/meta";
 import { meta as flapStats } from "./exhibits/flap-stats/meta";
 import { meta as balanceScale } from "./exhibits/balance-scale/meta";
+import { meta as pullChain } from "./exhibits/pull-chain/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -116,6 +117,7 @@ const all: ExhibitMeta[] = [
   filmStrip,
   flapStats,
   balanceScale,
+  pullChain,
   // @list-end
 ];
 
