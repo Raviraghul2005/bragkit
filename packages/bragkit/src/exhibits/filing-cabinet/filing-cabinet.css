@@ -1,0 +1,36 @@
+/* No. 077 Filing Cabinet: an FAQ as a steel filing cabinet. Each question is a drawer that slides out. */
+.bk-filing-cabinet { display: block; width: 100%; max-width: 34em; min-width: 0; }
+.bk-filing-cabinet[data-tone="plain"] { --bk-a: var(--bk-accent, #6b7a6f); }
+.bk-filing-cabinet:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The cabinet: painted steel in the accent, lit from above. */
+.bk-fi-body { display: grid; gap: 0.45em; padding: 0.55em; border-radius: calc(var(--bk-radius) * 0.6) calc(var(--bk-radius) * 0.6) 0.25em 0.25em; background: linear-gradient(color-mix(in srgb, var(--bk-a) 85%, white), var(--bk-a) 40%, color-mix(in srgb, var(--bk-a) 80%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.5em -0.9em var(--bk-shade), 0 2.2em 2.8em -2em var(--bk-shade); }
+.bk-fi-feet { display: block; height: 0.45em; margin: 0 1.2em; background: linear-gradient(90deg, #2a2b2e 0 1.4em, transparent 1.4em calc(100% - 1.4em), #2a2b2e calc(100% - 1.4em)); }
+
+.bk-fi-q { margin: 0; font: inherit; }
+/* A drawer front: a raised panel with a card holder for the question and a pull handle. */
+.bk-fi-front { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.8em; width: 100%; min-height: 3.4em; padding: 0.55em 0.9em; border-radius: calc(var(--bk-radius) * 0.35); background: linear-gradient(color-mix(in srgb, var(--bk-a) 75%, white), color-mix(in srgb, var(--bk-a) 92%, white) 60%, var(--bk-a)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -0.15em 0 rgba(0, 0, 0, 0.15), 0 0.12em 0.2em rgba(0, 0, 0, 0.25); text-align: left; transition: transform 380ms var(--bk-ease-lift), box-shadow 380ms; }
+.bk-fi-front:hover { transform: translateY(-0.06em); }
+.bk-fi-front:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+/* Pulled out, the drawer front comes toward you: a little bigger, a deeper shadow. */
+.bk-fi-drawer[data-open] .bk-fi-front { transform: translateY(0.12em) scale(1.012); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -0.15em 0 rgba(0, 0, 0, 0.15), 0 0.5em 0.7em -0.2em rgba(0, 0, 0, 0.45); }
+/* The card holder: a little steel frame with the question on a paper card. */
+.bk-fi-holder { display: block; padding: 0.35em 0.6em; border-radius: 0.2em; background: #fbf9f3; box-shadow: 0 0 0 0.16em #c7ccd2, 0 0 0 0.2em rgba(0, 0, 0, 0.2), inset 0 0.1em 0.15em rgba(0, 0, 0, 0.08); color: #24221d; font-weight: 500; font-size: 0.9375em; line-height: 1.3; }
+.bk-fi-handle { position: relative; width: 3.4em; height: 1.1em; border-radius: 0.55em; background: linear-gradient(#f3f4f6, #a6abb2); box-shadow: inset 0 1px 0 #ffffff, 0 0.15em 0.25em rgba(0, 0, 0, 0.4); }
+.bk-fi-handle::after { content: ""; position: absolute; inset: 0.32em 0.5em; border-radius: 0.3em; background: rgba(0, 0, 0, 0.35); }
+
+/* The inside of the drawer: a dark box with the answer filed in a folder. */
+.bk-fi-inside { margin: 0.1em 0.5em 0.2em; padding: 0.55em 0.55em 0.6em; border-radius: 0 0 0.35em 0.35em; background: linear-gradient(#1f2022, #2d2e31); box-shadow: inset 0 0.4em 0.5em rgba(0, 0, 0, 0.65); }
+.bk-fi-inside[hidden] { display: none; }
+.bk-filing-cabinet[data-moved] .bk-fi-drawer[data-open] .bk-fi-inside { animation: bk-fi-slide 460ms var(--bk-ease-settle); }
+@keyframes bk-fi-slide { from { clip-path: inset(0 0 100% 0); transform: translateY(-0.6em); } }
+.bk-fi-folder { position: relative; padding: 0.75em 0.9em 0.8em; border-radius: 0.25em; background: linear-gradient(#f4e4bd, #ead6a6); color: #2d2717; font-size: 0.875em; line-height: 1.5; box-shadow: 0 -0.12em 0 rgba(255, 255, 255, 0.4) inset; }
+.bk-fi-tab { position: absolute; left: 0.9em; top: -0.55em; width: 3.4em; height: 0.6em; border-radius: 0.25em 0.25em 0 0; background: #f4e4bd; }
+.bk-fi-answer > :first-child { margin-top: 0; }
+.bk-fi-answer > :last-child { margin-bottom: 0; }
+.bk-fi-answer a { color: inherit; text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-fi-front:hover,
+  .bk-fi-drawer[data-open] .bk-fi-front { transform: none; }
+}
