@@ -186,6 +186,8 @@ export { Magnifier } from "./exhibits/magnifier/Magnifier";
 export type { MagnifierProps, MagnifierLabels } from "./exhibits/magnifier/Magnifier";
 export { GiftTags } from "./exhibits/gift-tags/GiftTags";
 export type { GiftTagsProps, GiftTagsLabels } from "./exhibits/gift-tags/GiftTags";
+export { StarStickers } from "./exhibits/star-stickers/StarStickers";
+export type { StarStickersProps, StarStickersLabels } from "./exhibits/star-stickers/StarStickers";
 // @exhibits-end
 
 
