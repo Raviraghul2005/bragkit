@@ -156,6 +156,8 @@ export { FilingCabinet } from "./exhibits/filing-cabinet/FilingCabinet";
 export type { FilingCabinetProps, FilingItem } from "./exhibits/filing-cabinet/FilingCabinet";
 export { TapeMeasure } from "./exhibits/tape-measure/TapeMeasure";
 export type { TapeMeasureProps } from "./exhibits/tape-measure/TapeMeasure";
+export { MetroLine } from "./exhibits/metro-line/MetroLine";
+export type { MetroLineProps, MetroLineLabels } from "./exhibits/metro-line/MetroLine";
 // @exhibits-end
 
 
