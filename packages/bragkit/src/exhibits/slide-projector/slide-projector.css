@@ -1,0 +1,36 @@
+/* No. 101 Slide Projector: a gallery on a carousel slide projector. Each slide clacks in after a blink. */
+.bk-slide-projector { display: inline-grid; justify-items: center; gap: 0.5em; width: 18em; max-width: 100%; }
+.bk-slide-projector[data-tone="plain"] { --bk-a: var(--bk-accent, #c7782d); }
+.bk-slide-projector:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The screen: a white beaded screen with the picture thrown on it, a little warm. */
+.bk-sp-screen { position: relative; width: 100%; aspect-ratio: 3 / 2; padding: 0.45em; border-radius: 0.2em; background: radial-gradient(circle, rgba(0, 0, 0, 0.04) 0.5px, transparent 1px) 0 0 / 3px 3px, #fafaf8; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 0.8em 1.2em -0.7em var(--bk-shade); overflow: hidden; }
+.bk-sp-slide { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 0.1em; box-shadow: 0 0 1.2em rgba(255, 220, 160, 0.6); }
+.bk-sp-slide::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(255, 240, 210, 0.12), rgba(0, 0, 0, 0.18)); pointer-events: none; }
+.bk-sp-slide img,
+.bk-sp-scene { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Next: a blink of dark, then the slide clacks in from the side it came. */
+.bk-sp-slide[data-dir="1"] { animation: bk-sp-next 420ms steps(1, end) backwards, bk-sp-in-r 280ms 120ms cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+.bk-sp-slide[data-dir="-1"] { animation: bk-sp-next 420ms steps(1, end) backwards, bk-sp-in-l 280ms 120ms cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+@keyframes bk-sp-next { 0% { filter: brightness(0); } 25% { filter: none; } }
+@keyframes bk-sp-in-r { from { transform: translateX(8%); } }
+@keyframes bk-sp-in-l { from { transform: translateX(-8%); } }
+/* Drawn slides, for slides without a picture: faded holiday colours. */
+.bk-sp-scene[data-scene="0"] { background: radial-gradient(circle at 70% 35%, #fff1b0 0 9%, transparent 10%), linear-gradient(transparent 60%, #e3c48e 60%), linear-gradient(#7cc3e8, #c8e9f5 60%); }
+.bk-sp-scene[data-scene="1"] { background: linear-gradient(to top left, transparent 49.5%, #8a4b32 50%) 30% 40% / 40% 25% no-repeat, linear-gradient(#d2b48c, #d2b48c) 33% 70% / 34% 32% no-repeat, linear-gradient(transparent 62%, #3d6f8f 62%), linear-gradient(#b7d7c4, #e8efe3 62%); }
+.bk-sp-scene[data-scene="2"] { background: linear-gradient(to top right, transparent 49.5%, #b4653d 50%) left 60% / 50% 30% no-repeat, linear-gradient(to top left, transparent 49.5%, #c97b4c 50%) right 60% / 50% 30% no-repeat, linear-gradient(transparent 70%, #4a4540 70% 74%, #d9a55f 74%), linear-gradient(#f2a65a, #f8d9a0 70%); }
+.bk-sp-scene[data-scene="3"] { background: radial-gradient(circle at 25% 30%, #ffffff 0 1.5%, transparent 2%) 0 0 / 20% 25%, linear-gradient(transparent 65%, #f4f6f8 65%), linear-gradient(#8aa3b8, #cfdce6 65%); }
+
+.bk-sp-caption { margin: 0; min-height: 1.3em; font-family: var(--bk-font-mono); font-size: 0.75em; letter-spacing: 0.04em; color: var(--bk-ink-soft); text-align: center; }
+
+/* The projector: a beige box with the lens, the round tray on top and the two buttons. */
+.bk-sp-projector { position: relative; display: flex; align-items: center; gap: 0.5em; padding-top: 0.9em; }
+.bk-sp-beam { position: absolute; left: 50%; bottom: 2.4em; width: 9em; height: 4em; margin-left: -4.5em; background: linear-gradient(to top, rgba(255, 230, 170, 0.35), transparent); clip-path: polygon(44% 100%, 56% 100%, 100% 0, 0 0); pointer-events: none; }
+.bk-sp-tray { position: absolute; left: 50%; top: 0; width: 5em; height: 1.2em; margin-left: -2.5em; border-radius: 50%; background: repeating-conic-gradient(from var(--bk-sp-turn), #6f6a60 0 6deg, #4b4740 6deg 12deg); box-shadow: inset 0 0 0 0.35em #3a3732, 0 0.15em 0.2em rgba(0, 0, 0, 0.3); transition: background 300ms; }
+.bk-sp-body { position: relative; display: grid; place-items: center; width: 6em; height: 3.4em; border-radius: 0.5em; background: linear-gradient(#ece3cf, #cfc3a8); box-shadow: inset 0 1px 0 #ffffff, inset 0 -0.2em 0.3em rgba(0, 0, 0, 0.15), 0 0.4em 0.6em -0.2em var(--bk-shade), 0 1em 1.2em -0.8em var(--bk-shade); }
+.bk-sp-lens { position: absolute; left: 50%; top: -0.5em; width: 1.9em; height: 1.9em; margin-left: -0.95em; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff4d6, #6b7b8a 35%, #1e2328 70%); box-shadow: 0 0 0 0.25em #2e2b27, 0 0 0.8em rgba(255, 220, 150, 0.6); }
+.bk-sp-count { margin-top: 1.4em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 600; color: #4d4637; }
+.bk-sp-btn { display: grid; place-items: center; width: 2.75em; height: 2.75em; border-radius: 50%; background: linear-gradient(#5a5650, #36332e); color: #f3efe6; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0.2em 0.3em rgba(0, 0, 0, 0.3); transition: transform var(--bk-dur-press); }
+.bk-sp-btn:active { transform: translateY(1px); }
+.bk-sp-btn:disabled { opacity: 0.5; cursor: default; }
+.bk-sp-btn svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

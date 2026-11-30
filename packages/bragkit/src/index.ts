@@ -192,6 +192,8 @@ export { CorkBoard } from "./exhibits/cork-board/CorkBoard";
 export type { CorkBoardProps, CorkNote } from "./exhibits/cork-board/CorkBoard";
 export { CardFan } from "./exhibits/card-fan/CardFan";
 export type { CardFanProps, CardFanLabels } from "./exhibits/card-fan/CardFan";
+export { SlideProjector } from "./exhibits/slide-projector/SlideProjector";
+export type { SlideProjectorProps, Slide, SlideProjectorLabels } from "./exhibits/slide-projector/SlideProjector";
 // @exhibits-end
 
 

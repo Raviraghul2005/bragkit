@@ -91,6 +91,7 @@ import { meta as giftTags } from "./exhibits/gift-tags/meta";
 import { meta as starStickers } from "./exhibits/star-stickers/meta";
 import { meta as corkBoard } from "./exhibits/cork-board/meta";
 import { meta as cardFan } from "./exhibits/card-fan/meta";
+import { meta as slideProjector } from "./exhibits/slide-projector/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -186,6 +187,7 @@ const all: ExhibitMeta[] = [
   starStickers,
   corkBoard,
   cardFan,
+  slideProjector,
   // @list-end
 ];
 
