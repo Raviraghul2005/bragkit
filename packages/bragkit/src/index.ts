@@ -138,6 +138,8 @@ export { LaunchButton } from "./exhibits/launch-button/LaunchButton";
 export type { LaunchButtonProps, LaunchButtonLabels } from "./exhibits/launch-button/LaunchButton";
 export { PaperPlane } from "./exhibits/paper-plane/PaperPlane";
 export type { PaperPlaneProps, PaperPlaneLabels } from "./exhibits/paper-plane/PaperPlane";
+export { LightSwitch } from "./exhibits/light-switch/LightSwitch";
+export type { LightSwitchProps } from "./exhibits/light-switch/LightSwitch";
 // @exhibits-end
 
 

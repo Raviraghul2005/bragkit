@@ -1,0 +1,25 @@
+/* No. 070 Light Switch: a rocker on a wall plate. It snaps over and a small lamp lights when on. */
+.bk-light-switch { display: inline-flex; align-items: center; gap: 0.9em; max-width: 18em; }
+.bk-light-switch[data-tone="plain"] { --bk-a: var(--bk-accent, #ff9f1a); }
+.bk-light-switch:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The plate: off-white plastic with a screw above and below, lit from above. */
+.bk-ls-plate { position: relative; flex: none; display: grid; justify-items: center; align-content: space-between; width: 3.6em; height: 5.6em; padding: 0.35em 0; border-radius: calc(var(--bk-radius) * 0.5); background: linear-gradient(#fbfbf9, #e9e8e3); box-shadow: inset 0 1px 0 #ffffff, inset 0 -0.1em 0.15em rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.06), 0 0.3em 0.5em -0.2em var(--bk-shade), 0 0.9em 1.2em -0.8em var(--bk-shade); }
+.bk-ls-screw { width: 0.42em; height: 0.42em; border-radius: 50%; background: linear-gradient(135deg, transparent 44%, rgba(0, 0, 0, 0.4) 45% 55%, transparent 56%), radial-gradient(circle at 35% 30%, #ffffff, #b8b8b2); }
+
+/* The rocker: it tips top-in for on and bottom-in for off, and snaps there. */
+.bk-ls-rocker { position: relative; width: 1.9em; height: 3.1em; border-radius: 0.35em; background: linear-gradient(#f1f0ec, #ffffff 48%, #dddcd6 52%, #f6f5f1); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 0 0 0.18em #dcdbd5, 0 0 0 0.24em rgba(0, 0, 0, 0.08); transform: perspective(6em) rotateX(-16deg); transition: transform 160ms cubic-bezier(0.5, 1.9, 0.5, 1), background 160ms; }
+.bk-light-switch[data-on] .bk-ls-rocker { background: linear-gradient(#e4e3de, #f2f1ed 48%, #ffffff 52%, #f6f5f1); transform: perspective(6em) rotateX(16deg); }
+/* The little lamp in the top of the rocker. */
+.bk-ls-lamp { position: absolute; left: 50%; top: 0.45em; width: 0.42em; height: 0.42em; margin-left: -0.21em; border-radius: 50%; background: #c9c7bf; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25); transition: background 140ms, box-shadow 140ms; }
+.bk-light-switch[data-on] .bk-ls-lamp { background: var(--bk-a); box-shadow: 0 0 0.35em var(--bk-a), 0 0 0.8em color-mix(in srgb, var(--bk-a) 60%, transparent); }
+
+/* The real switch covers the whole plate, so the plate is the target (at least 44 by 44 px). */
+.bk-ls-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bk-ls-input:disabled { cursor: default; }
+.bk-light-switch:has(.bk-ls-input:focus-visible) .bk-ls-plate { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 3px; }
+.bk-light-switch[data-disabled] { opacity: 0.55; }
+
+.bk-ls-words { display: grid; gap: 0.2em; min-width: 0; }
+.bk-ls-label { font-size: 0.9375em; font-weight: 500; line-height: 1.3; color: var(--bk-ink); cursor: pointer; }
+.bk-ls-note { font-size: 0.8125em; line-height: 1.35; color: var(--bk-ink-soft); }
