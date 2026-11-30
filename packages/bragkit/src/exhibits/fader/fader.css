@@ -1,0 +1,33 @@
+/* No. 071 Fader: a mixing-desk fader. A metal cap slides in a slot over a printed scale. */
+.bk-fader { --bk-fd-cap-w: 1.7em; display: block; width: 18em; max-width: 100%; }
+.bk-fader[data-tone="plain"] { --bk-a: var(--bk-accent, #ff6a3d); }
+.bk-fader:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The panel: dark anodised aluminium, lit from above. */
+.bk-fd-panel { display: grid; gap: 0.55em; padding: 0.85em 1em 0.75em; border-radius: calc(var(--bk-radius) * 0.8); background: linear-gradient(#34363c, #222327); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.3), 0 0.9em 1.4em -0.8em var(--bk-shade), 0 2em 2.6em -1.8em var(--bk-shade); color: #e6e6e3; }
+.bk-fd-head { display: flex; align-items: center; justify-content: space-between; gap: 0.8em; }
+.bk-fd-label { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #c9c9c5; }
+/* A small LED readout. */
+.bk-fd-led { min-width: 3.6em; padding: 0.2em 0.45em; border-radius: 0.25em; background: #0d0e10; box-shadow: inset 0 0.08em 0.2em rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.07); color: var(--bk-a); font-family: var(--bk-font-mono); font-size: 0.8125em; font-weight: 600; letter-spacing: 0.06em; text-align: right; text-shadow: 0 0 0.4em color-mix(in srgb, var(--bk-a) 70%, transparent); }
+
+.bk-fd-track { position: relative; display: block; height: 3em; margin: 0 calc(var(--bk-fd-cap-w) / 2); }
+.bk-fd-slot { position: absolute; left: 0; right: 0; top: 50%; height: 0.36em; margin-top: -0.18em; border-radius: 0.18em; background: #08090a; box-shadow: inset 0 0.08em 0.12em rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08); overflow: hidden; }
+.bk-fd-level { position: absolute; inset: 0.1em auto 0.1em 0.1em; width: calc(var(--bk-fd-share) * 100%); border-radius: 0.1em; background: var(--bk-a); opacity: 0.75; transition: width 140ms ease-out; }
+/* The printed scale under the slot. */
+.bk-fd-scale { position: absolute; left: 0; right: 0; top: 0.1em; display: flex; justify-content: space-between; height: 0.55em; }
+.bk-fd-scale i { width: 1px; height: 0.35em; background: rgba(230, 230, 227, 0.4); }
+.bk-fd-scale i[data-major] { height: 0.55em; background: rgba(230, 230, 227, 0.75); }
+/* The cap: brushed metal with rubber grips and a white line across the middle. */
+.bk-fd-cap { position: absolute; left: calc(var(--bk-fd-share) * 100%); top: 50%; width: var(--bk-fd-cap-w); height: 2.9em; margin: -1.45em 0 0 calc(var(--bk-fd-cap-w) / -2); border-radius: 0.3em; background: linear-gradient(90deg, #1c1d20 0 18%, transparent 18% 82%, #1c1d20 82%), repeating-linear-gradient(#d7d8db 0 0.14em, #b8babf 0.14em 0.28em); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0.3em 0.45em rgba(0, 0, 0, 0.55), 0 0.08em 0 rgba(0, 0, 0, 0.6); pointer-events: none; transition: left 140ms ease-out; }
+.bk-fd-cap::after { content: ""; position: absolute; left: 18%; right: 18%; top: 50%; height: 0.16em; margin-top: -0.08em; background: #ffffff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
+
+/* The real range input: invisible, with a thumb the size of the cap, so dragging the cap works. */
+.bk-fd-input { position: absolute; left: calc(var(--bk-fd-cap-w) / -2); right: calc(var(--bk-fd-cap-w) / -2); top: 0; width: calc(100% + var(--bk-fd-cap-w)); height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; -webkit-appearance: none; appearance: none; background: transparent; }
+.bk-fd-input:active { cursor: grabbing; }
+.bk-fd-input:disabled { cursor: default; }
+.bk-fd-input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--bk-fd-cap-w); height: 3em; }
+.bk-fd-input::-moz-range-thumb { width: var(--bk-fd-cap-w); height: 3em; border: 0; }
+.bk-fader:has(.bk-fd-input:focus-visible) .bk-fd-cap { outline: 2px solid #ffffff; outline-offset: 2px; }
+.bk-fader[data-disabled] { opacity: 0.6; }
+
+.bk-fd-ends { display: flex; justify-content: space-between; font-family: var(--bk-font-mono); font-size: 0.625em; letter-spacing: 0.06em; color: rgba(230, 230, 227, 0.6); }

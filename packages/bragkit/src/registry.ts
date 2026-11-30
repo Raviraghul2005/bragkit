@@ -65,6 +65,7 @@ import { meta as fortuneCookie } from "./exhibits/fortune-cookie/meta";
 import { meta as launchButton } from "./exhibits/launch-button/meta";
 import { meta as paperPlane } from "./exhibits/paper-plane/meta";
 import { meta as lightSwitch } from "./exhibits/light-switch/meta";
+import { meta as fader } from "./exhibits/fader/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -134,6 +135,7 @@ const all: ExhibitMeta[] = [
   launchButton,
   paperPlane,
   lightSwitch,
+  fader,
   // @list-end
 ];
 

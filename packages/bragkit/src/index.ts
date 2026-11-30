@@ -140,6 +140,8 @@ export { PaperPlane } from "./exhibits/paper-plane/PaperPlane";
 export type { PaperPlaneProps, PaperPlaneLabels } from "./exhibits/paper-plane/PaperPlane";
 export { LightSwitch } from "./exhibits/light-switch/LightSwitch";
 export type { LightSwitchProps } from "./exhibits/light-switch/LightSwitch";
+export { Fader } from "./exhibits/fader/Fader";
+export type { FaderProps } from "./exhibits/fader/Fader";
 // @exhibits-end
 
 
