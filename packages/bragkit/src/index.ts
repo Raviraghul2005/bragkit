@@ -150,6 +150,8 @@ export { MailSlot } from "./exhibits/mail-slot/MailSlot";
 export type { MailSlotProps, MailSlotLabels } from "./exhibits/mail-slot/MailSlot";
 export { Rolodex } from "./exhibits/rolodex/Rolodex";
 export type { RolodexProps, RolodexCard, RolodexLabels } from "./exhibits/rolodex/Rolodex";
+export { Mailbox } from "./exhibits/mailbox/Mailbox";
+export type { MailboxProps, MailboxLabels } from "./exhibits/mailbox/Mailbox";
 // @exhibits-end
 
 

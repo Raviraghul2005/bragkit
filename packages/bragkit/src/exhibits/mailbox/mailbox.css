@@ -1,0 +1,49 @@
+/* No. 076 Mailbox: a newsletter signup on a mailbox. Subscribe: the letter goes in, the flag goes up. */
+.bk-mailbox { display: inline-grid; justify-items: center; gap: 0.75em; width: 18em; text-align: center; }
+.bk-mailbox[data-tone="plain"] { --bk-a: var(--bk-accent, #3b4a5c); }
+.bk-mailbox:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The mailbox from the side: a tunnel with a round top, a door at the front, a flag on the side. */
+.bk-mx-scene { position: relative; width: 13em; height: 9.6em; }
+.bk-mx-box { position: absolute; left: 2.6em; top: 1.6em; z-index: 1; width: 9em; height: 4.6em; border-radius: 2.3em 2.3em 0.35em 0.35em / 2.3em 2.3em 0.35em 0.35em; background: linear-gradient(color-mix(in srgb, var(--bk-a) 75%, white), var(--bk-a) 40%, color-mix(in srgb, var(--bk-a) 75%, black)); box-shadow: inset 0 0.15em 0 rgba(255, 255, 255, 0.35), inset 0 -0.25em 0.4em rgba(0, 0, 0, 0.25), 0 0.6em 0.8em -0.5em var(--bk-shade); }
+/* Rolled seams along the tunnel. */
+.bk-mx-box::before { content: ""; position: absolute; inset: 0.4em 1.2em 0.5em 1.4em; border-radius: inherit; background: repeating-linear-gradient(90deg, transparent 0 1.6em, rgba(0, 0, 0, 0.12) 1.6em 1.7em, rgba(255, 255, 255, 0.12) 1.7em 1.8em); }
+/* The door at the front end: it drops open while the letter goes in. */
+.bk-mx-door { position: absolute; left: -0.25em; top: 0; bottom: 0; width: 0.55em; border-radius: 2.3em 0.2em 0.2em 0.35em / 2.3em 0.2em 0.2em 0.35em; background: linear-gradient(90deg, color-mix(in srgb, var(--bk-a) 60%, black), color-mix(in srgb, var(--bk-a) 85%, white)); transform-origin: 50% 100%; }
+.bk-mailbox[data-posted] .bk-mx-door { animation: bk-mx-door 1100ms ease-in-out; }
+@keyframes bk-mx-door {
+  15%, 70% { transform: rotate(-70deg); }
+}
+/* The flag: down along the side, it swings up on its pivot. */
+.bk-mx-flag { position: absolute; right: 1.1em; top: 1.9em; z-index: 2; width: 0; height: 0; transform: rotate(90deg); transition: transform 700ms cubic-bezier(0.3, 1.8, 0.45, 1) 700ms; }
+.bk-mx-flag span { position: absolute; left: -0.18em; bottom: -0.2em; width: 0.36em; height: 3.6em; border-radius: 0.18em; background: #c62828; box-shadow: 0.1em 0.1em 0.15em rgba(0, 0, 0, 0.3); }
+.bk-mx-flag span::before { content: ""; position: absolute; left: 0; top: 0; width: 1.7em; height: 1.15em; border-radius: 0.12em 0.25em 0.25em 0.12em; background: linear-gradient(#e53935, #b71c1c); }
+.bk-mx-flag::after { content: ""; position: absolute; left: -0.3em; top: -0.3em; width: 0.6em; height: 0.6em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f2f2f2, #8a8d93); }
+.bk-mailbox[data-up] .bk-mx-flag { transform: rotate(0deg); }
+.bk-mailbox[data-up]:not([data-posted]) .bk-mx-flag { transition: none; }
+/* The post. */
+.bk-mx-post { position: absolute; left: 6.2em; top: 6em; width: 1.6em; height: 3.6em; background: linear-gradient(90deg, #6d4c32, #9c7350 45%, #5f412a); box-shadow: 0 0.4em 0.6em -0.3em var(--bk-shade); }
+.bk-mx-post::after { content: ""; position: absolute; left: -2.2em; right: -2.2em; bottom: -0.25em; height: 0.5em; border-radius: 50%; background: radial-gradient(closest-side, var(--bk-contact), transparent); }
+
+/* The letter: it slides in from the left through the open door. */
+.bk-mx-letter { position: absolute; left: 0; top: 2.9em; z-index: 0; width: 3.6em; height: 2.3em; border-radius: 0.15em; background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(0, 0, 0, 0.12) 50%, transparent calc(50% + 0.5px)) top left / 50% 60% no-repeat, linear-gradient(to bottom left, transparent calc(50% - 0.5px), rgba(0, 0, 0, 0.12) 50%, transparent calc(50% + 0.5px)) top right / 50% 60% no-repeat, #fffdf7; box-shadow: 0 0.2em 0.35em rgba(0, 0, 0, 0.25); transform-origin: 100% 50%; opacity: 0; animation: bk-mx-post 1000ms 100ms ease-in forwards; }
+@keyframes bk-mx-post {
+  0% { transform: translate(-2.5em, -1.5em) rotate(-12deg); opacity: 0; }
+  20% { opacity: 1; }
+  55% { transform: translate(0.8em, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(3em, 0) scaleX(0); opacity: 1; }
+}
+
+.bk-mx-words { display: grid; gap: 0.2em; }
+.bk-mx-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.15em; letter-spacing: -0.01em; color: var(--bk-ink); }
+.bk-mx-note { font-size: 0.8125em; color: var(--bk-ink-soft); }
+.bk-mx-form { display: grid; grid-template-columns: 1fr auto; gap: 0.45em; width: 100%; }
+.bk-mx-input { min-width: 0; min-height: 2.75em; padding: 0 0.9em; border: 1px solid var(--bk-hairline); border-radius: calc(var(--bk-radius) * 0.7); background: var(--bk-plinth); color: var(--bk-ink); font: inherit; font-size: max(16px, 1em); }
+.bk-mx-input::placeholder { color: var(--bk-ink-soft); opacity: 0.8; }
+.bk-mx-input:focus-visible { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 1px; }
+.bk-mx-button { min-height: 2.75em; padding: 0 1em; border-radius: calc(var(--bk-radius) * 0.7); background: var(--bk-lacquer); color: var(--bk-on-lacquer); font-weight: 500; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); transition: transform var(--bk-dur-press); }
+.bk-mx-button:active { transform: translateY(1px); }
+.bk-mx-button:disabled { opacity: 0.7; cursor: default; }
+.bk-mx-error { grid-column: 1 / -1; margin: 0; font-size: 0.8125em; color: var(--bk-ink); }
+.bk-mx-error:empty { display: none; }
+.bk-mx-done { margin: 0; font-size: 0.875em; color: var(--bk-ink-soft); }

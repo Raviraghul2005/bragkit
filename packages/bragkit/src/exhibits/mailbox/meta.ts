@@ -1,0 +1,35 @@
+import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+
+export const meta: ExhibitMeta = {
+  number: "076",
+  slug: "mailbox",
+  name: "Mailbox",
+  component: "Mailbox",
+  category: "landing",
+  useFor: ["Newsletter signups", "Release and update emails", "Blog subscriptions", '"Notify me" forms'],
+  summary: "A newsletter signup on a mailbox with a flag.",
+  object: "A rural mailbox on a wooden post, with a door at the front and a red flag on the side.",
+  moment: "Subscribe: the door drops open, a letter slides in, the door shuts, and the red flag swings up with a spring.",
+  how: "A real form: an email field (required, autocomplete email, labelled) and a submit button. onSubscribe gets the email; throw or reject to show the error line, which is an alert. Pass action for a plain form post instead, or subscribed to show the flag already up. The ref reaches the email field.",
+  props: {
+    subscribed: { type: "boolean", default: false, description: "Show it already subscribed." },
+    name: { type: "string", default: "email", description: "The email field's name." },
+    action: { type: "string", placeholder: "/api/subscribe", description: "Send the form here instead (a plain form post)." },
+    disabled: { type: "boolean", default: false, description: "Can't be sent." },
+    tone: toneProp("plain", "the mailbox"),
+    onSubscribe: { type: "function", shape: "(email: string) => void | Promise<void>", description: "Called with the email." },
+    labels: labelsProp("Partial<MailboxLabels>", {
+      title: "Get the newsletter",
+      note: "One email a month. No spam.",
+      email: "Email",
+      placeholder: "you@example.com",
+      subscribe: "Subscribe",
+      sending: "Posting…",
+      done: "You're on the list. The flag is up.",
+      error: "That didn't go through. Please try again.",
+    }),
+  },
+  example: {},
+  live: false,
+  client: true,
+};
