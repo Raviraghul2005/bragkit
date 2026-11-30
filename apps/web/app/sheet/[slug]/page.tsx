@@ -52,7 +52,7 @@ export default async function Sheet({
               <span className="mono">
                 {theme} · scale {size}
               </span>
-              <ExhibitView slug={slug} scale={size} props={props} />
+              <ExhibitView slug={slug} scale={size} props={props} theme={theme} />
             </div>
           ))}
         </section>
@@ -63,13 +63,13 @@ export default async function Sheet({
           <div className="sheet-cell">
             <span className="mono">{theme} · another site: accent #0f766e, system font, radius 4px</span>
             <div style={{ "--bk-accent": "#0f766e", "--bk-font-sans": "Georgia, 'Times New Roman', serif", "--bk-radius": "4px" } as React.CSSProperties}>
-              <ExhibitView slug={slug} props={props} />
+              <ExhibitView slug={slug} props={props} theme={theme} />
             </div>
           </div>
           <div className="sheet-cell">
             <span className="mono">{theme} · accent #7c3aed, Segoe UI, radius 1.4em</span>
             <div style={{ "--bk-accent": "#7c3aed", "--bk-font-sans": "'Segoe UI', system-ui, sans-serif", "--bk-radius": "1.4em" } as React.CSSProperties}>
-              <ExhibitView slug={slug} props={props} />
+              <ExhibitView slug={slug} props={props} theme={theme} />
             </div>
           </div>
         </section>
@@ -77,7 +77,7 @@ export default async function Sheet({
       <section className="sheet-row sheet-narrow" data-theme="light" id="narrow">
         <div className="sheet-cell sheet-320">
           <span className="mono">320px wide</span>
-          <ExhibitView slug={slug} props={props} />
+          <ExhibitView slug={slug} props={props} theme="light" />
         </div>
       </section>
     </main>

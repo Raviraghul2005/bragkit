@@ -104,6 +104,8 @@ export { ScratchCard } from "./exhibits/scratch-card/ScratchCard";
 export type { ScratchCardProps, ScratchCardLabels } from "./exhibits/scratch-card/ScratchCard";
 export { RsvpCard } from "./exhibits/rsvp-card/RsvpCard";
 export type { RsvpCardProps, RsvpCardLabels, RsvpOption } from "./exhibits/rsvp-card/RsvpCard";
+export { PiggyBank } from "./exhibits/piggy-bank/PiggyBank";
+export type { PiggyBankProps, PiggyBankLabels } from "./exhibits/piggy-bank/PiggyBank";
 // @exhibits-end
 
 

@@ -1,0 +1,45 @@
+/* No. 036 Piggy Bank: a glazed ceramic pig. A coin drops through the slot and the pig bounces. */
+.bk-piggy-bank { display: inline-grid; justify-items: center; gap: 0.7em; width: 15em; text-align: center; }
+.bk-piggy-bank[data-tone="plain"] { --bk-a: var(--bk-accent, #ef8fa8); }
+.bk-piggy-bank:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+
+.bk-pb-label { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; letter-spacing: -0.01em; color: var(--bk-fg); }
+
+.bk-pb-stage { position: relative; width: 12em; height: 9.6em; }
+.bk-pb-pig { position: absolute; inset: 0.6em 0 0; z-index: 1; display: block; transform-origin: 50% 92%; }
+.bk-pb-pig svg { width: 100%; height: auto; }
+.bk-pb-body { fill: var(--bk-a); }
+.bk-pb-ear,
+.bk-pb-snout { fill: color-mix(in srgb, var(--bk-a) 82%, #7a1f3a); }
+.bk-pb-leg { fill: color-mix(in srgb, var(--bk-a) 88%, #7a1f3a); }
+.bk-pb-far { fill: color-mix(in srgb, var(--bk-a) 70%, #3b0f1d); }
+.bk-pb-tail { fill: none; stroke: color-mix(in srgb, var(--bk-a) 80%, #7a1f3a); stroke-width: 4; stroke-linecap: round; }
+.bk-pb-nostril,
+.bk-pb-eye { fill: #3a1420; }
+.bk-pb-gloss { fill: #ffffff; opacity: 0.45; }
+.bk-pb-slot { fill: #3a1420; opacity: 0.85; }
+/* Light from above: the glaze is brighter on top. */
+.bk-pb-pig svg { filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.5)); }
+.bk-pb-floor { position: absolute; left: 12%; right: 12%; bottom: 0.1em; height: 0.9em; border-radius: 50%; background: radial-gradient(closest-side, var(--bk-contact), transparent); }
+
+/* The coin: it spins to its edge over the slot and drops in behind the pig's back. */
+.bk-pb-coin { position: absolute; left: 50%; top: 0.95em; z-index: 0; width: 2em; height: 2em; margin-left: -1.15em; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff4c2, #f2c94c 45%, #b8860b 90%); box-shadow: inset 0 0 0 0.16em #d9a520, inset 0 0 0 0.28em #f7dc7c; opacity: 0; animation: bk-pb-drop 620ms cubic-bezier(0.5, 0, 0.75, 0) forwards; }
+@keyframes bk-pb-drop {
+  0% { transform: translateY(-2.6em) rotateY(0deg); opacity: 1; }
+  55% { transform: translateY(-1.6em) rotateY(540deg); opacity: 1; }
+  100% { transform: translateY(1.4em) rotateY(630deg); opacity: 1; }
+}
+.bk-pb-pig[data-bounce] { animation: bk-pb-bounce 560ms 520ms var(--bk-ease-lift) backwards; }
+@keyframes bk-pb-bounce {
+  0% { transform: none; }
+  30% { transform: scale(1.05, 0.93); }
+  65% { transform: translateY(-0.35em) scale(0.98, 1.03); }
+}
+
+.bk-pb-read { display: grid; justify-items: center; gap: 0.4em; width: 100%; }
+.bk-pb-amount { font-family: var(--bk-font-mono); font-size: 0.875em; font-weight: 500; letter-spacing: 0.02em; color: var(--bk-fg); }
+.bk-pb-bar { position: relative; width: 100%; height: 0.4em; border-radius: 99em; background: color-mix(in srgb, var(--bk-fg) 10%, transparent); overflow: hidden; }
+.bk-pb-bar span { position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--bk-a) 85%, var(--bk-fg)); transform: scaleX(var(--bk-pb-share)); transform-origin: left; transition: transform 600ms var(--bk-ease-settle); }
+
+.bk-pb-add { min-height: 2.75em; padding: 0 1.3em; border-radius: 99em; background: var(--bk-lacquer); color: var(--bk-on-lacquer); font-size: 0.875em; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0.3em 0.6em -0.3em var(--bk-shade); transition: transform var(--bk-dur-press); }
+.bk-pb-add:active { transform: translateY(1px); }
