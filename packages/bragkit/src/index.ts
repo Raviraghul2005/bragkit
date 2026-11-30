@@ -198,6 +198,8 @@ export { TickBox } from "./exhibits/tick-box/TickBox";
 export type { TickBoxProps } from "./exhibits/tick-box/TickBox";
 export { Logbook } from "./exhibits/logbook/Logbook";
 export type { LogbookProps, LogEntry } from "./exhibits/logbook/Logbook";
+export { IndexCards } from "./exhibits/index-cards/IndexCards";
+export type { IndexCardsProps, IndexCard, IndexCardsLabels } from "./exhibits/index-cards/IndexCards";
 // @exhibits-end
 
 

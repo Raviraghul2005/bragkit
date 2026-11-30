@@ -94,6 +94,7 @@ import { meta as cardFan } from "./exhibits/card-fan/meta";
 import { meta as slideProjector } from "./exhibits/slide-projector/meta";
 import { meta as tickBox } from "./exhibits/tick-box/meta";
 import { meta as logbook } from "./exhibits/logbook/meta";
+import { meta as indexCards } from "./exhibits/index-cards/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -192,6 +193,7 @@ const all: ExhibitMeta[] = [
   slideProjector,
   tickBox,
   logbook,
+  indexCards,
   // @list-end
 ];
 
