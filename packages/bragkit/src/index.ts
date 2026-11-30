@@ -120,6 +120,8 @@ export { FilmStrip } from "./exhibits/film-strip/FilmStrip";
 export type { FilmStripProps, FilmFrame } from "./exhibits/film-strip/FilmStrip";
 export { FlapStats } from "./exhibits/flap-stats/FlapStats";
 export type { FlapStatsProps, FlapStat } from "./exhibits/flap-stats/FlapStats";
+export { BalanceScale } from "./exhibits/balance-scale/BalanceScale";
+export type { BalanceScaleProps, BalanceSide } from "./exhibits/balance-scale/BalanceScale";
 // @exhibits-end
 
 
