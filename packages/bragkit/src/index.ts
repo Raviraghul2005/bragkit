@@ -146,6 +146,8 @@ export { PresetButtons } from "./exhibits/preset-buttons/PresetButtons";
 export type { PresetButtonsProps, PresetOption } from "./exhibits/preset-buttons/PresetButtons";
 export { GearShift } from "./exhibits/gear-shift/GearShift";
 export type { GearShiftProps, GearOption } from "./exhibits/gear-shift/GearShift";
+export { MailSlot } from "./exhibits/mail-slot/MailSlot";
+export type { MailSlotProps, MailSlotLabels } from "./exhibits/mail-slot/MailSlot";
 // @exhibits-end
 
 

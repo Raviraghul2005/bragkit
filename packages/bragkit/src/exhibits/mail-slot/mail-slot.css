@@ -1,0 +1,42 @@
+/* No. 074 Mail Slot: a file upload as the letterbox in a front door. The letter slides through the flap. */
+.bk-mail-slot { display: inline-grid; justify-items: center; gap: 0.55em; width: 18em; }
+.bk-mail-slot[data-tone="plain"] { --bk-a: var(--bk-accent, #2d5a4c); }
+.bk-mail-slot:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The door: painted wood with raised panels, in the accent. */
+.bk-ms-door { position: relative; display: grid; place-items: center; width: 100%; height: 11em; border-radius: calc(var(--bk-radius) * 0.5) calc(var(--bk-radius) * 0.5) 0.2em 0.2em; background: linear-gradient(90deg, rgba(0, 0, 0, 0.14), transparent 10%, transparent 90%, rgba(0, 0, 0, 0.18)), linear-gradient(color-mix(in srgb, var(--bk-a) 88%, white), var(--bk-a) 40%, color-mix(in srgb, var(--bk-a) 80%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.5em -0.9em var(--bk-shade), 0 2em 2.6em -1.8em var(--bk-shade); cursor: pointer; transition: box-shadow 200ms; }
+.bk-ms-panel { position: absolute; inset: 0.9em 1em; border-radius: 0.3em; box-shadow: inset 0 0 0 0.25em rgba(0, 0, 0, 0.12), inset 0.25em 0.25em 0 -0.12em rgba(255, 255, 255, 0.14), inset -0.25em -0.25em 0 -0.12em rgba(0, 0, 0, 0.18); }
+.bk-mail-slot[data-over] .bk-ms-door { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 0 0.2em color-mix(in srgb, var(--bk-a) 40%, white), 0 1em 1.5em -0.9em var(--bk-shade); }
+.bk-mail-slot:has(.bk-ms-input:focus-visible) .bk-ms-door { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 3px; }
+.bk-mail-slot[data-disabled] .bk-ms-door { cursor: default; filter: grayscale(0.6); }
+.bk-ms-knocker { position: absolute; right: 1.4em; top: 50%; width: 0.6em; height: 1.6em; margin-top: -0.8em; border-radius: 0.3em; background: linear-gradient(90deg, #8e939a, #f0f1f3 45%, #9ca1a8); box-shadow: 0 0.15em 0.25em rgba(0, 0, 0, 0.4); }
+
+/* The letterbox: a chrome plate, a dark mouth and a flap hinged at the top. */
+.bk-ms-box { position: relative; z-index: 1; width: 9.4em; height: 2.6em; border-radius: 0.4em; background: linear-gradient(#eef0f2, #a7acb3); box-shadow: inset 0 1px 0 #ffffff, 0 0.2em 0.35em rgba(0, 0, 0, 0.35); perspective: 12em; }
+.bk-ms-mouth { position: absolute; inset: 0.45em 0.6em; border-radius: 0.2em; background: #0e0f11; box-shadow: inset 0 0.15em 0.2em rgba(0, 0, 0, 0.9); }
+.bk-ms-flap { position: absolute; inset: 0.4em 0.55em; z-index: 2; display: grid; place-items: center; border-radius: 0.2em; background: linear-gradient(#f6f7f8, #b9bdc3); box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(0, 0, 0, 0.2); color: #4b4f56; font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; transform-origin: 50% 0; transition: transform 300ms var(--bk-ease-lift); }
+/* A file over the door: the flap lifts a little, as if something is coming. */
+.bk-mail-slot[data-over] .bk-ms-flap { transform: rotateX(-28deg); }
+.bk-ms-flap[data-swing] { animation: bk-ms-swing 900ms 150ms var(--bk-ease-settle); }
+@keyframes bk-ms-swing {
+  0% { transform: rotateX(0deg); }
+  25% { transform: rotateX(-75deg); }
+  60% { transform: rotateX(-70deg); }
+  78% { transform: rotateX(12deg); }
+  90% { transform: rotateX(-5deg); }
+}
+
+/* The letter: an envelope with the file's name. It comes in from the front and slides into the slot. */
+.bk-ms-letter { position: absolute; left: 50%; top: -0.2em; z-index: 3; display: grid; place-items: center; width: 7.6em; height: 4.4em; margin-left: -3.8em; padding: 0 0.6em; border-radius: 0.2em; background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(0, 0, 0, 0.08) 50%, transparent calc(50% + 0.5px)) top left / 50% 55% no-repeat, linear-gradient(to bottom left, transparent calc(50% - 0.5px), rgba(0, 0, 0, 0.08) 50%, transparent calc(50% + 0.5px)) top right / 50% 55% no-repeat, #fffdf8; box-shadow: 0 0.2em 0.4em rgba(0, 0, 0, 0.25); color: #2b2822; transform-origin: 50% 100%; opacity: 0; animation: bk-ms-post 900ms ease-in forwards; }
+.bk-ms-letter span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-top: 1.4em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; }
+@keyframes bk-ms-post {
+  0% { transform: translateY(-3.6em) scale(1.15); opacity: 0; }
+  20% { transform: translateY(-3em) scale(1.05); opacity: 1; }
+  45% { transform: translateY(-2.6em) scale(1, 1); opacity: 1; }
+  100% { transform: translateY(-2.6em) scale(1, 0); opacity: 1; }
+}
+
+.bk-ms-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.bk-ms-hint { margin: 0; font-size: 0.8125em; line-height: 1.4; text-align: center; color: var(--bk-ink-soft); }
+.bk-ms-choose { color: var(--bk-ink); text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+.bk-ms-status { margin: 0; min-height: 1.3em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--bk-font-mono); font-size: 0.75em; color: var(--bk-ink); }
