@@ -64,3 +64,8 @@ export function describeExhibit(
     });
   });
 }
+
+/** The value of each checked input in rendered HTML, whatever order React writes the attributes in. */
+export function checkedValues(out: string): string[] {
+  return (out.match(/<input[^>]*>/g) ?? []).filter((tag) => /\schecked=""/.test(tag)).map((tag) => tag.match(/\svalue="([^"]*)"/)?.[1] ?? "");
+}

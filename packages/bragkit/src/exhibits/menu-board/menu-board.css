@@ -1,0 +1,42 @@
+/* No. 038 Menu Board: a felt letter board in an oak frame. The prices swap letter by letter. */
+.bk-menu-board { display: inline-block; width: 18em; }
+.bk-menu-board[data-tone="plain"] { --bk-a: var(--bk-accent, #f4c430); }
+.bk-menu-board:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+
+/* Oak frame, lit from above. */
+.bk-mb-frame { padding: 0.55em; border-radius: calc(var(--bk-radius) * 0.5); background: linear-gradient(#d6a76c, #b07c43 55%, #8f5f2c); box-shadow: inset 0 1px 0 rgba(255, 238, 205, 0.7), inset 0 -1px 0 rgba(60, 30, 5, 0.5), 0 1px 2px rgba(0, 0, 0, 0.2), 0 0.9em 1.5em -0.8em var(--bk-shade), 0 2.2em 3em -2em var(--bk-shade); }
+/* Black felt with the fine grooves the letters push into. */
+.bk-mb-felt { display: grid; gap: 0.65em; padding: 0.95em 0.95em 1.05em; border-radius: calc(var(--bk-radius) * 0.25); background: repeating-linear-gradient(#1d1d20 0 0.36em, #121214 0.36em 0.42em); box-shadow: inset 0 0.15em 0.4em rgba(0, 0, 0, 0.7); color: #f7f5ef; font-family: var(--bk-font-sans); text-transform: uppercase; }
+.bk-mb-title { justify-self: center; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.15em; letter-spacing: 0.12em; text-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.6); }
+
+/* The period switch: two words on little pegs. The chosen one is lit in the accent. */
+.bk-mb-switch { justify-self: center; display: inline-flex; gap: 0.25em; padding: 0.2em; border-radius: 99em; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.bk-mb-tab { position: relative; display: grid; place-items: center; min-height: 2.75em; min-width: 5.2em; padding: 0 0.8em; border-radius: 99em; cursor: pointer; font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.1em; color: rgba(247, 245, 239, 0.6); transition: color 160ms, background 200ms; }
+.bk-mb-tab input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.bk-mb-tab:has(input:checked) { background: #f7f5ef; color: #141414; box-shadow: 0 0.15em 0.3em rgba(0, 0, 0, 0.5); }
+.bk-mb-tab span { display: inline-flex; align-items: center; gap: 0.5em; }
+.bk-mb-tab:has(input:checked) span::before { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--bk-a); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); }
+.bk-mb-tab:has(input:focus-visible) { outline: 2px solid #f7f5ef; outline-offset: 2px; }
+
+.bk-mb-rows { display: grid; gap: 0.15em; }
+.bk-mb-row { display: block; }
+.bk-mb-link,
+.bk-mb-row:not(:has(.bk-mb-link)) { display: flex; align-items: baseline; gap: 0.5em; min-height: 2.75em; padding: 0.35em 0.2em; border-radius: 0.3em; }
+.bk-mb-link { transition: background 160ms; }
+.bk-mb-link:hover { background: rgba(255, 255, 255, 0.05); }
+.bk-mb-link:focus-visible { outline: 2px solid #f7f5ef; outline-offset: 0; }
+.bk-mb-name { display: grid; gap: 0.15em; font-weight: 600; letter-spacing: 0.08em; text-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.6); }
+.bk-mb-name small { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 400; letter-spacing: 0.06em; text-transform: none; color: rgba(247, 245, 239, 0.62); }
+.bk-mb-leader { flex: 1; min-width: 0.8em; border-bottom: 2px dotted rgba(247, 245, 239, 0.25); transform: translateY(-0.3em); }
+.bk-mb-price { display: inline-flex; align-items: baseline; gap: 0.15em; white-space: nowrap; font-weight: 600; font-size: 1.125em; letter-spacing: 0.06em; text-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.6); }
+.bk-mb-price small { font-family: var(--bk-font-mono); font-size: 0.6em; font-weight: 500; letter-spacing: 0.04em; color: rgba(247, 245, 239, 0.62); }
+.bk-mb-row[data-featured] .bk-mb-name,
+.bk-mb-row[data-featured] .bk-mb-price { color: color-mix(in srgb, var(--bk-a) 72%, #ffffff); }
+
+/* Each letter is pulled off its groove and the next one pushed in. */
+.bk-mb-letters span { display: inline-block; }
+.bk-mb-letters span[data-fresh],
+.bk-mb-price small[data-fresh] { animation: bk-mb-peg 380ms calc(var(--bk-mb-i, 0) * 45ms) var(--bk-ease-lift) backwards; }
+@keyframes bk-mb-peg {
+  from { transform: translateY(-0.5em) rotate(-14deg); opacity: 0; }
+}

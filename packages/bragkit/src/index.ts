@@ -106,6 +106,8 @@ export { RsvpCard } from "./exhibits/rsvp-card/RsvpCard";
 export type { RsvpCardProps, RsvpCardLabels, RsvpOption } from "./exhibits/rsvp-card/RsvpCard";
 export { PiggyBank } from "./exhibits/piggy-bank/PiggyBank";
 export type { PiggyBankProps, PiggyBankLabels } from "./exhibits/piggy-bank/PiggyBank";
+export { MenuBoard } from "./exhibits/menu-board/MenuBoard";
+export type { MenuBoardProps, MenuBoardLabels, MenuPlan, MenuPeriod } from "./exhibits/menu-board/MenuBoard";
 // @exhibits-end
 
 
