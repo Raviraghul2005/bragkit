@@ -9,11 +9,11 @@ const columns: { title: string; links: FootLink[] }[] = [
   {
     title: "Components",
     links: [
-      { label: "Shop and pay", href: "/components/shop" },
-      { label: "Events and tickets", href: "/components/events" },
-      { label: "Messages and feedback", href: "/components/messages" },
-      { label: "Status and empty states", href: "/components/status" },
-      { label: "Personal", href: "/components/personal" },
+      { label: "Controls", href: "/components/controls" },
+      { label: "Forms and input", href: "/components/forms" },
+      { label: "Landing page", href: "/components/landing" },
+      { label: "Feedback and status", href: "/components/status" },
+      { label: "AI apps", href: "/components/ai" },
       { label: "All components", href: "/components" },
     ],
   },

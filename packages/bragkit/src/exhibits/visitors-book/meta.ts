@@ -5,7 +5,7 @@ export const meta: ExhibitMeta = {
   slug: "visitors-book",
   name: "Visitors' Book",
   component: "VisitorsBook",
-  category: "messages",
+  category: "personal",
   useFor: ["Guestbooks", "Wedding and event sites", "Community pages"],
   summary: "A guestbook visitors can sign.",
   object: "An open guest book with ruled pages and a ribbon.",

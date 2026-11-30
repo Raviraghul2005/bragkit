@@ -5,7 +5,7 @@ export const meta: ExhibitMeta = {
   slug: "rating-knob",
   name: "Rating Knob",
   component: "RatingKnob",
-  category: "messages",
+  category: "controls",
   useFor: ["Ratings after an order", "Feedback on an answer", "Satisfaction surveys", "A volume or strength setting"],
   summary: "A rating you give by turning a knob.",
   object: "An aluminium rotary knob with a knurled edge on a face plate with numbered steps.",

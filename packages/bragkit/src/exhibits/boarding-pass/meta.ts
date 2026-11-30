@@ -5,7 +5,7 @@ export const meta: ExhibitMeta = {
   slug: "boarding-pass",
   name: "Boarding Pass",
   component: "BoardingPass",
-  category: "travel",
+  category: "events",
   useFor: ["Booking confirmations", "Trip pages on a travel blog", "Event travel details", "Itineraries"],
   summary: "A boarding pass with the route drawn as an arc.",
   object: "A paper boarding pass with a tear-off stub and a barcode.",

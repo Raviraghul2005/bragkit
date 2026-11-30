@@ -5,7 +5,7 @@ export const meta: ExhibitMeta = {
   slug: "tally-counter",
   name: "Tally Counter",
   component: "TallyCounter",
-  category: "data",
+  category: "controls",
   useFor: ["Counting people at a door", "Reps and sets", "Votes and likes", "A counter on a landing page"],
   summary: "A hand-held clicker that counts one press at a time.",
   object: "A round chrome hand tally counter with a plunger, digit wheels and a reset knob.",

@@ -5,7 +5,7 @@ export const meta: ExhibitMeta = {
   slug: "badge-board",
   name: "Badge Board",
   component: "BadgeBoard",
-  category: "progress",
+  category: "data",
   useFor: ["Achievements in a learning app", "Community member badges", "Game progress", "Course milestones"],
   summary: "Enamel pins on a felt board, earned and still to earn.",
   object: "A felt board with enamel pins, and empty pressed outlines where the next ones will go.",

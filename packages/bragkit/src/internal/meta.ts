@@ -1,7 +1,7 @@
 import type { Tone } from "./base";
 
 /** The category slugs. Each is also a URL on the website: /components/<slug>. */
-export type Category = "personal" | "progress" | "events" | "shop" | "travel" | "messages" | "status" | "media" | "data";
+export type Category = "controls" | "forms" | "landing" | "status" | "ai" | "shop" | "events" | "data" | "media" | "personal";
 
 /** One prop of an exhibit, described well enough for the website to build a control for it. */
 export type PropSpec =

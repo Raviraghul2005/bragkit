@@ -5,7 +5,7 @@ export const meta: ExhibitMeta = {
   slug: "sticky-note",
   name: "Sticky Note",
   component: "StickyNote",
-  category: "messages",
+  category: "status",
   useFor: ["Toasts after saving", "Tips and reminders", "Notes left for a team", "Cookie and update notices"],
   summary: "A toast that sticks onto the page like a note.",
   object: "A square sticky note, stuck on slightly crooked.",

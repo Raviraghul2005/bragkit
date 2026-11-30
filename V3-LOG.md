@@ -1,0 +1,105 @@
+# V3 log
+
+The running record of Bragkit 3.0 (brief: `V3.md`, plan: `V3-PLAN.md`). If a session stops, the next one starts with: "Read V3.md and V3-LOG.md, then continue where you stopped."
+
+## Research (30 Nov 2026)
+
+### What developers use and ask for
+
+Sources: the component lists of shadcn/ui, Radix, HeroUI, Origin UI and 21st.dev; the shadcn/ui changelog (layouts and marketing sections were its most requested addition, which became "Blocks"); the State of React 2024 survey (shadcn/ui went from 20% to 42% use in a year); a count of 111 SaaS home pages by Virlo (107 have a features section, 87 end with a call to action, 43 have an FAQ, about a quarter show pricing on the home page, 79% of pricing pages carry an FAQ); landing page guides from Unbounce, Userpilot and Indie Hackers. No source ranks single components by use, so the ranking below is a judgment from what every kit ships first and what every landing page has.
+
+What every kit ships, roughly in order of how often a real app needs it:
+
+1. **Form controls**: switch, checkbox, radio group, select, slider, input, one-time code input, date picker, file upload, password with strength, tag input, search.
+2. **Feedback**: toast, progress, spinner, skeleton, alert, empty state, steps.
+3. **Navigation**: tabs, accordion (FAQ), breadcrumb, pagination.
+4. **Page sections** (the "blocks" people asked shadcn for): hero, features, pricing with a monthly / yearly switch, FAQ, testimonials, newsletter or waitlist signup, cookie consent, changelog, final call to action.
+5. **AI apps** (new in 2025–26 kits): a prompt box, a "thinking" state, a streamed answer, prompt suggestions, a model picker, push to talk.
+
+What we will not make, because it is general UI with no object in it: modal, popover, tooltip, dropdown menu, table, sidebar, breadcrumb, pagination.
+
+### What gets shared
+
+From CodePen picks, 21st.dev, Freefrontend's collections and the posts that travel on X (for example the pull-cord light bulb dark mode toggle, skeuomorphic toggles by Meng To and Alvish, the "egg in a pan" switch, safe-dial code inputs):
+
+- **A physical cause and effect in under three seconds.** Pull, the light goes off. The clip loops well and needs no caption.
+- **Weight and sound you can see**: a snap, an overshoot, a bounce, a puff of ink. Things that feel heavy.
+- **A surprise at the end**: the ticket pops out, the cookie cracks, the stamp leaves ink.
+- **It is a real control.** The shared ones people actually install are switches and inputs, not decorations, because they can put them on their own site the same day.
+- What does not travel: decoration with no interaction, slow entrances, anything that needs explaining.
+
+### Our 44, judged honestly
+
+Strongest (needed and memorable): Admission Ticket (the tear), Coupon (the scissors), Price Tag, Receipt, Bank Card, Countdown Clock, Tech Stack Keyboard, Boarding Pass, Map Pin, Now Playing, Envelope, Sticky Note.
+
+Weakest (admired, rarely needed): Kettle, Cassette, Desk Setup, Calling Cards, Signature, Empty Box (plain), Shopping Bag (plain), Contribution Almanac (niche), Head Count, Badge Board. They stay (nothing is removed), but the home page will stop leading with them.
+
+The gap is clear: we have almost no **controls**, **form inputs**, **page sections** or **AI** pieces, which are what people install every week. That is this phase.
+
+## Scores
+
+Need / Wow / Ours, 1 to 5 each. Under 9 is skipped. The full list with objects and moments is in `V3-PLAN.md`.
+
+| Idea | Need | Wow | Ours | Total | Decision |
+|---|---|---|---|---|---|
+| Pull-chain Lamp (dark mode toggle) | 5 | 5 | 5 | 15 | build |
+| Combination Lock (one-time code) | 5 | 5 | 5 | 15 | build |
+| Rubber Stamp (copy button) | 5 | 5 | 5 | 15 | build |
+| Take-a-Number (waitlist) | 5 | 5 | 5 | 15 | build |
+| Vending Machine (pricing) | 5 | 5 | 5 | 15 | build |
+| Fortune Cookie (cookie consent) | 5 | 5 | 5 | 15 | build |
+| Launch Button (call to action under a safety cover) | 5 | 5 | 5 | 15 | build (my idea) |
+| Paper Plane (toast) | 5 | 5 | 5 | 15 | build (my idea, instead of telegram / receipt toast) |
+| Light Switch (toggle) | 5 | 4 | 5 | 14 | build |
+| Fader (slider) | 5 | 4 | 5 | 14 | build |
+| Preset Buttons (radio choice) | 5 | 4 | 5 | 14 | build |
+| Gear Shift (segmented control) | 4 | 5 | 5 | 14 | build (instead of points lever: everyone knows a gear stick) |
+| Mail Slot (file upload) | 5 | 4 | 5 | 14 | build |
+| Rolodex (select) | 5 | 4 | 5 | 14 | build |
+| Mailbox (newsletter) | 5 | 4 | 5 | 14 | build |
+| Filing Cabinet (FAQ) | 5 | 4 | 5 | 14 | build |
+| Tape Measure (progress bar) | 5 | 4 | 5 | 14 | build |
+| Metro Line (steps) | 5 | 4 | 5 | 14 | build (my idea: onboarding and checkout steps) |
+| Service Bell (notification count) | 5 | 4 | 5 | 14 | build (my idea) |
+| Ticker Tape ("thinking") | 5 | 4 | 5 | 14 | build |
+| Printout (streamed AI answer) | 5 | 4 | 5 | 14 | build (dot-matrix paper; Receipt stays for shops) |
+| Padlock (password strength) | 4 | 4 | 5 | 13 | build |
+| Wall Calendar (date picker) | 5 | 4 | 4 | 13 | build (a month grid is what a date picker needs; a tear-off pad shows one day) |
+| Wax Seal (like) | 4 | 4 | 5 | 13 | build |
+| Folder Tabs (tabs) | 5 | 4 | 4 | 13 | build |
+| Label Maker (feature list) | 4 | 4 | 5 | 13 | build (instead of keycaps: the Tech Stack Keyboard already has keys) |
+| Marquee Sign (announcement bar) | 4 | 4 | 5 | 13 | build (my idea) |
+| Hourglass (loading) | 5 | 4 | 4 | 13 | build |
+| Circuit Breaker (error, retry) | 4 | 4 | 5 | 13 | build |
+| Telegraph (chat input) | 5 | 4 | 4 | 13 | build |
+| Menu Board (pricing, monthly / yearly) | 4 | 4 | 4 | 12 | build (planned) |
+| Walkie-Talkie (push to talk) | 3 | 4 | 5 | 12 | build (planned) |
+| Radio Dial (model picker) | 3 | 4 | 5 | 12 | build (planned) |
+| Magnifier (search) | 5 | 3 | 4 | 12 | build |
+| Gift Tags (tag input) | 4 | 4 | 4 | 12 | build |
+| Star Stickers (star rating) | 4 | 4 | 4 | 12 | build |
+| Cork Board (testimonials) | 5 | 3 | 4 | 12 | build |
+| Card Fan (prompt suggestions) | 4 | 4 | 4 | 12 | build |
+| Slide Projector (gallery) | 3 | 4 | 5 | 12 | build |
+| Passport Stamps | 2 | 4 | 5 | 11 | build (planned) |
+| Tick Box (checkbox) | 5 | 3 | 3 | 11 | build |
+| Logbook (changelog) | 4 | 3 | 4 | 11 | build |
+| Index Cards (skeleton) | 4 | 3 | 4 | 11 | build |
+| Caution Barrier (alert banner) | 4 | 3 | 4 | 11 | build |
+| Scratch Card | 2 | 4 | 4 | 10 | build (planned) |
+| RSVP Card | 3 | 3 | 4 | 10 | build (planned) |
+| Piggy Bank | 2 | 4 | 4 | 10 | build (planned) |
+| Back Soon Sign | 3 | 3 | 4 | 10 | build (planned) |
+| Film Strip | 3 | 3 | 4 | 10 | build (planned) |
+| Flap Stats | 3 | 4 | 3 | 10 | build (planned; the split flaps exist, the stats board is new) |
+| Balance Scale | 2 | 3 | 4 | 9 | build last (planned; just makes the bar) |
+| Hi-fi Knob (value knob) | 3 | 4 | 2 | 9 | skip: the Rating Knob already turns with detents; it moves to Controls |
+| Team lanyards | 3 | 3 | 2 | 8 | skip: Name Badge already swings on its lanyard |
+| Keycap feature list | 4 | 3 | 2 | 9 | replaced by Label Maker |
+| Washing machine loader | 3 | 4 | 3 | 10 | skip for now: Hourglass and Kettle cover loading |
+| Polaroid testimonials | 5 | 3 | 2 | 10 | replaced by Cork Board (Polaroid Stack exists) |
+| Sticky note / receipt toast | 5 | 3 | 2 | 10 | replaced by Paper Plane (Sticky Note exists) |
+
+## Decisions
+
+- **Recategorise first, not fourth.** The brief's order puts recategorising after the new set, but every new component's `meta.ts` names its category, so the categories have to exist first. Done before the 11 leftovers.

@@ -8,15 +8,16 @@ import { inCategory, registry, shownCategories } from "@/lib/exhibits";
  * The object is only a picture of the category: it is inert, and the whole case links to the category.
  */
 const cases: Record<string, { pick: string; also?: string; colour: string; size: "half" | "third" | "full"; scale: number }> = {
-  shop: { pick: "price-tag", colour: "c-ap", size: "half", scale: 0.95 },
-  events: { pick: "admission-ticket", colour: "c-li", size: "half", scale: 0.8 },
-  messages: { pick: "sticky-note", colour: "c-mi", size: "third", scale: 0.75 },
-  status: { pick: "kettle", colour: "c-ro", size: "third", scale: 0.75 },
-  progress: { pick: "punch-card", colour: "c-ap", size: "third", scale: 0.7 },
-  travel: { pick: "boarding-pass", colour: "c-li", size: "third", scale: 0.62 },
-  media: { pick: "cassette", colour: "c-mi", size: "third", scale: 0.62 },
+  controls: { pick: "rating-knob", colour: "c-ap", size: "half", scale: 0.8 },
+  forms: { pick: "envelope", colour: "c-li", size: "half", scale: 0.8 },
+  landing: { pick: "price-tag", colour: "c-mi", size: "third", scale: 0.75 },
+  status: { pick: "sticky-note", colour: "c-ro", size: "third", scale: 0.75 },
+  ai: { pick: "typewriter", colour: "c-ap", size: "third", scale: 0.62 },
+  shop: { pick: "price-tag", colour: "c-li", size: "third", scale: 0.85 },
+  events: { pick: "admission-ticket", colour: "c-mi", size: "third", scale: 0.62 },
   data: { pick: "gauge", colour: "c-ro", size: "third", scale: 0.7 },
-  personal: { pick: "open-for-work", also: "calling-cards", colour: "c-ap", size: "full", scale: 0.8 },
+  media: { pick: "cassette", colour: "c-ap", size: "half", scale: 0.62 },
+  personal: { pick: "open-for-work", also: "calling-cards", colour: "c-li", size: "half", scale: 0.8 },
 };
 const order = Object.keys(cases);
 
@@ -34,6 +35,9 @@ function lastWord(name: string) {
   );
 }
 
+const NUMBER_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const numberWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
+
 export function Categories() {
   const groups = shownCategories().sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 
@@ -43,7 +47,7 @@ export function Categories() {
         <div className="head-title">
           <span className="mono">{registry.length} components</span>
           <h2 className="h2">
-            {groups.length === 9 ? "Nine" : groups.length} <em>categories.</em>
+            {numberWord(groups.length)} <em>categories.</em>
           </h2>
         </div>
         <p className="lede">Each component is a separate import, so your site only loads the ones you use.</p>

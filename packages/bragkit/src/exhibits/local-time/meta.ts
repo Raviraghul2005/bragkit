@@ -5,7 +5,7 @@ export const meta: ExhibitMeta = {
   slug: "local-time",
   name: "Local Time",
   component: "LocalTime",
-  category: "travel",
+  category: "events",
   useFor: ["Remote teams", "Office and hotel pages", "Personal sites"],
   summary: "Your local time, so people know when to reach you.",
   object: "A small arched window with the sky behind it, clouds drifting past.",

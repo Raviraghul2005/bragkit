@@ -5,7 +5,7 @@ export const meta: ExhibitMeta = {
   slug: "map-pin",
   name: "Map Pin",
   component: "MapPin",
-  category: "travel",
+  category: "events",
   useFor: ["Find us sections", "Shop and office locations", "Event venues", "Where I am now"],
   summary: "A push pin dropped on a paper map.",
   object: "A red push pin stuck in a paper map that is pinned to a cork board.",

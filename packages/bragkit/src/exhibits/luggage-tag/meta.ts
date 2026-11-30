@@ -5,7 +5,7 @@ export const meta: ExhibitMeta = {
   slug: "luggage-tag",
   name: "Luggage Tag",
   component: "LuggageTag",
-  category: "travel",
+  category: "events",
   useFor: ["Trip summaries", "Travel blog author cards", "Booking references", "Contact details"],
   summary: "A leather luggage tag that turns over to show its card.",
   object: "A stitched leather luggage tag on a strap with a buckle, with a clear window on the back.",

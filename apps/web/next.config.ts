@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/exhibits", destination: "/components", permanent: true },
       { source: "/exhibits/:slug", destination: "/components/:slug", permanent: true },
+      // Bragkit 3.0 regrouped the categories (V3-PLAN.md). Old category pages go to the new ones.
+      { source: "/components/progress", destination: "/components/data", permanent: true },
+      { source: "/components/travel", destination: "/components/events", permanent: true },
+      { source: "/components/messages", destination: "/components/status", permanent: true },
     ];
   },
 };

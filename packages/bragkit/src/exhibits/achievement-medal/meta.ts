@@ -5,7 +5,7 @@ export const meta: ExhibitMeta = {
   slug: "achievement-medal",
   name: "Achievement Medal",
   component: "AchievementMedal",
-  category: "progress",
+  category: "data",
   useFor: ["Achievement unlocked moments", "Milestones in a course", "Game rewards", "Thank-you screens"],
   summary: "A medal on a ribbon that spins when it is won.",
   object: "A struck brass medal hanging from a striped ribbon.",

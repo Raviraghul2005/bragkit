@@ -101,15 +101,16 @@ export const registry: readonly ExhibitMeta[] = all.sort((a, b) => a.number.loca
 
 /** The categories, in the order the website shows them. */
 export const categories: readonly CategoryInfo[] = [
-  { slug: "personal", name: "Personal", line: "For portfolios, personal sites and link-in-bio pages." },
-  { slug: "progress", name: "Progress and rewards", line: "For learning apps, habit trackers, games and communities." },
-  { slug: "events", name: "Events and tickets", line: "For conferences, meetups, launches and waitlists." },
-  { slug: "shop", name: "Shop and pay", line: "For online shops, product pages, pricing pages and checkouts." },
-  { slug: "travel", name: "Travel and places", line: "For booking sites, travel blogs and location pages." },
-  { slug: "messages", name: "Messages and feedback", line: "For notifications, contact forms, ratings, and AI and chat apps." },
-  { slug: "status", name: "Status and empty states", line: "For any app: 404 pages, loading, maintenance, onboarding and empty lists." },
-  { slug: "media", name: "Music and media", line: "For players, podcasts, playlists and galleries." },
-  { slug: "data", name: "Data and counters", line: "For dashboards and the numbers on a landing page." },
+  { slug: "controls", name: "Controls", line: "Switches, sliders, knobs and choices: real form controls you can touch." },
+  { slug: "forms", name: "Forms and input", line: "Codes, passwords, uploads, dates, selects, and send and copy buttons." },
+  { slug: "landing", name: "Landing page", line: "Waitlists, pricing, FAQs, testimonials, newsletters and cookie banners." },
+  { slug: "status", name: "Feedback and status", line: "Toasts, loaders, progress, steps, errors, empty states and 404 pages." },
+  { slug: "ai", name: "AI apps", line: "Prompt boxes, thinking states, streamed answers, suggestions and model pickers." },
+  { slug: "shop", name: "Shop and pay", line: "Prices, receipts, coupons, cards, carts and loyalty cards." },
+  { slug: "events", name: "Events and travel", line: "Tickets, badges, countdowns, schedules, boarding passes and places." },
+  { slug: "data", name: "Data and progress", line: "Counters, gauges, goals and rewards for dashboards and landing pages." },
+  { slug: "media", name: "Music and media", line: "Players, playlists and galleries." },
+  { slug: "personal", name: "Personal", line: "Portfolios, personal sites and link-in-bio pages." },
 ];
 
 export interface CategoryInfo {

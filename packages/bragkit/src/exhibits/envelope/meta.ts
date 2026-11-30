@@ -5,7 +5,7 @@ export const meta: ExhibitMeta = {
   slug: "envelope",
   name: "Envelope",
   component: "Envelope",
-  category: "messages",
+  category: "forms",
   useFor: ["Contact form send buttons", "Newsletter sign-ups", "Invite and share buttons", "Feedback forms"],
   summary: "A send button that seals itself like a letter.",
   object: "A paper envelope with the letter half out and the flap open.",
