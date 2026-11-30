@@ -1,0 +1,41 @@
+/* No. 089 Hourglass: a loader. The sand runs down; when the top is empty the glass turns over. */
+.bk-hourglass { display: inline-grid; justify-items: center; gap: 0.6em; }
+.bk-hourglass[data-tone="plain"] { --bk-a: var(--bk-accent, #d9a441); }
+.bk-hourglass:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+
+/* The frame: two turned wooden caps joined by three dowels (two show). */
+.bk-hg-frame { position: relative; display: block; width: 4.6em; height: 7.6em; }
+.bk-hourglass[data-mode="loop"] .bk-hg-frame { animation: bk-hg-turn var(--bk-hg-dur) var(--bk-ease-settle) infinite; }
+@keyframes bk-hg-turn {
+  0%, 84% { transform: rotate(0deg); }
+  100% { transform: rotate(180deg); }
+}
+.bk-hg-cap { position: absolute; left: 0; right: 0; z-index: 2; height: 0.75em; border-radius: 0.4em; background: linear-gradient(#a8753f, #7c5126 60%, #613d1a); box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.5), 0 0.15em 0.25em rgba(0, 0, 0, 0.3); }
+.bk-hg-cap[data-end="top"] { top: 0; }
+.bk-hg-cap[data-end="bottom"] { bottom: 0; }
+.bk-hg-post { position: absolute; top: 0.5em; bottom: 0.5em; z-index: 1; width: 0.32em; border-radius: 0.16em; background: linear-gradient(90deg, #6e4720, #b07c45 45%, #6e4720); }
+.bk-hg-post[data-side="left"] { left: 0.35em; }
+.bk-hg-post[data-side="right"] { right: 0.35em; }
+
+/* The glass: two bulbs that meet at a narrow neck, with sand in the accent. */
+.bk-hg-glass { position: absolute; left: 0.85em; right: 0.85em; top: 0.75em; bottom: 0.75em; z-index: 1; }
+.bk-hg-glass::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(210, 230, 240, 0.25) 30%, rgba(255, 255, 255, 0.1) 70%, rgba(255, 255, 255, 0.4)); clip-path: polygon(0 0, 100% 0, 100% 8%, 56% 48%, 56% 52%, 100% 92%, 100% 100%, 0 100%, 0 92%, 44% 52%, 44% 48%, 0 8%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+.bk-hg-bulb { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; }
+.bk-hg-bulb[data-end="top"] { top: 0; clip-path: polygon(0 0, 100% 0, 100% 16%, 56% 96%, 56% 100%, 44% 100%, 44% 96%, 0 16%); }
+.bk-hg-bulb[data-end="bottom"] { bottom: 0; clip-path: polygon(44% 0, 56% 0, 56% 4%, 100% 84%, 100% 100%, 0 100%, 0 84%, 44% 4%); }
+.bk-hg-sand,
+.bk-hg-pile { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(color-mix(in srgb, var(--bk-a) 80%, white), var(--bk-a)); }
+/* The sand left on top and the pile below follow progress. */
+.bk-hg-sand { height: calc((1 - var(--bk-hg-p)) * 82%); }
+.bk-hg-pile { height: calc(var(--bk-hg-p) * 70%); clip-path: polygon(0 100%, 0 45%, 50% 0, 100% 45%, 100% 100%); transform-origin: 50% 100%; }
+.bk-hg-stream { position: absolute; left: 50%; top: 48%; width: 0.12em; height: 45%; margin-left: -0.06em; background: var(--bk-a); opacity: 0; }
+.bk-hourglass[data-mode="progress"] .bk-hg-stream { opacity: calc(min(1, var(--bk-hg-p) * 100) * min(1, (1 - var(--bk-hg-p)) * 100)); }
+/* Running on its own: the sand empties and the pile grows, then the whole glass turns over. */
+.bk-hourglass[data-mode="loop"] .bk-hg-sand { animation: bk-hg-empty var(--bk-hg-dur) linear infinite; }
+.bk-hourglass[data-mode="loop"] .bk-hg-pile { animation: bk-hg-fill var(--bk-hg-dur) linear infinite; }
+.bk-hourglass[data-mode="loop"] .bk-hg-stream { animation: bk-hg-stream var(--bk-hg-dur) linear infinite; }
+@keyframes bk-hg-empty { 0% { height: 82%; } 82%, 100% { height: 0; } }
+@keyframes bk-hg-fill { 0% { height: 0; } 82%, 100% { height: 70%; } }
+@keyframes bk-hg-stream { 0%, 82% { opacity: 1; } 84%, 100% { opacity: 0; } }
+
+.bk-hg-caption { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bk-ink-soft); }

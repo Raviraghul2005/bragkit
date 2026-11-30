@@ -79,6 +79,7 @@ import { meta as tickerTape } from "./exhibits/ticker-tape/meta";
 import { meta as printout } from "./exhibits/printout/meta";
 import { meta as padlock } from "./exhibits/padlock/meta";
 import { meta as wallCalendar } from "./exhibits/wall-calendar/meta";
+import { meta as hourglass } from "./exhibits/hourglass/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -162,6 +163,7 @@ const all: ExhibitMeta[] = [
   printout,
   padlock,
   wallCalendar,
+  hourglass,
   // @list-end
 ];
 

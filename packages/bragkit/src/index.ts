@@ -168,6 +168,8 @@ export { Padlock } from "./exhibits/padlock/Padlock";
 export type { PadlockProps, PadlockLabels } from "./exhibits/padlock/Padlock";
 export { WallCalendar } from "./exhibits/wall-calendar/WallCalendar";
 export type { WallCalendarProps, WallCalendarLabels } from "./exhibits/wall-calendar/WallCalendar";
+export { Hourglass } from "./exhibits/hourglass/Hourglass";
+export type { HourglassProps, HourglassLabels } from "./exhibits/hourglass/Hourglass";
 // @exhibits-end
 
 
