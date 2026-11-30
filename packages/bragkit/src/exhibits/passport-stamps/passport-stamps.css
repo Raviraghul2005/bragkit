@@ -1,0 +1,29 @@
+/* No. 040 Passport Stamps: an open passport page. The stamps press on one by one, crooked. */
+.bk-passport-stamps { display: inline-block; width: 18em; }
+
+/* The page: pale security paper with a fine printed pattern, the spine's shadow on the left. */
+.bk-ps-page { position: relative; padding: 0.9em 1em 1.3em 1.4em; border-radius: calc(var(--bk-radius) * 0.15) calc(var(--bk-radius) * 0.6) calc(var(--bk-radius) * 0.6) calc(var(--bk-radius) * 0.15); background: radial-gradient(circle at 30% 20%, rgba(120, 170, 160, 0.13) 0 1px, transparent 1.5px) 0 0 / 0.9em 0.9em, repeating-radial-gradient(circle at 70% 115%, transparent 0 0.9em, rgba(110, 160, 150, 0.12) 0.9em 0.98em), linear-gradient(90deg, rgba(0, 0, 0, 0.1), transparent 1.2em), linear-gradient(#f6f3e8, #ece7d6); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1), 0 0.7em 1.2em -0.7em var(--bk-shade), 0 1.8em 2.4em -1.6em var(--bk-shade); color: #29322f; }
+.bk-ps-head { display: flex; justify-content: space-between; margin-bottom: 0.6em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(41, 50, 47, 0.55); }
+
+.bk-ps-stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9em 0.5em; align-items: center; justify-items: center; }
+.bk-ps-stamp { --bk-ps-col: #24408e; display: block; max-width: 100%; transform: rotate(var(--bk-ps-tilt)); }
+.bk-ps-stamp[data-ink="1"] { --bk-ps-col: #a3262a; }
+.bk-ps-stamp[data-ink="2"] { --bk-ps-col: #1f6b4a; }
+.bk-ps-stamp:nth-child(2n) { margin-top: 0.8em; }
+.bk-ps-ink { --bk-ps-c: var(--bk-accent, var(--bk-ps-col)); display: grid; justify-items: center; gap: 0.12em; max-width: 8em; padding: 0.45em 0.65em; color: var(--bk-ps-c); border: 0.14em solid var(--bk-ps-c); opacity: 0.84; text-align: center; text-transform: uppercase; }
+.bk-ps-kind { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 600; letter-spacing: 0.18em; }
+.bk-ps-place { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: 700; font-size: calc(0.95em * var(--bk-ps-fit, 1)); line-height: 1.05; letter-spacing: 0.02em; }
+.bk-ps-date { font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 600; letter-spacing: 0.06em; }
+
+/* Four stamp shapes, as border styles. */
+.bk-ps-stamp[data-shape="round"] .bk-ps-ink { width: 6.6em; height: 6.6em; align-content: center; border-radius: 50%; box-shadow: inset 0 0 0 0.25em transparent, inset 0 0 0 0.36em var(--bk-ps-c); padding: 0.6em; }
+.bk-ps-stamp[data-shape="box"] .bk-ps-ink { border-radius: 0.2em; box-shadow: inset 0 0 0 0.2em transparent, inset 0 0 0 0.3em var(--bk-ps-c); }
+.bk-ps-stamp[data-shape="oval"] .bk-ps-ink { border-radius: 50%; padding: 0.7em 1em; }
+.bk-ps-stamp[data-shape="tag"] .bk-ps-ink { border-style: double; border-width: 0.3em; border-radius: 0.6em 0.6em 1.6em 1.6em; }
+
+/* Pressed on one by one when the page comes into view. */
+.bk-passport-stamps[data-phase="run"] .bk-ps-ink { animation: bk-ps-thump 380ms calc(250ms + var(--bk-ps-i) * 330ms) cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
+@keyframes bk-ps-thump {
+  from { transform: scale(1.8) rotate(6deg); opacity: 0; }
+  60% { transform: scale(0.95); opacity: 0.9; }
+}

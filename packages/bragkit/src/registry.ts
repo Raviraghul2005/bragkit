@@ -49,6 +49,7 @@ import { meta as scratchCard } from "./exhibits/scratch-card/meta";
 import { meta as rsvpCard } from "./exhibits/rsvp-card/meta";
 import { meta as piggyBank } from "./exhibits/piggy-bank/meta";
 import { meta as menuBoard } from "./exhibits/menu-board/meta";
+import { meta as passportStamps } from "./exhibits/passport-stamps/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -102,6 +103,7 @@ const all: ExhibitMeta[] = [
   rsvpCard,
   piggyBank,
   menuBoard,
+  passportStamps,
   // @list-end
 ];
 
