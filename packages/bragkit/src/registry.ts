@@ -72,6 +72,7 @@ import { meta as mailSlot } from "./exhibits/mail-slot/meta";
 import { meta as rolodex } from "./exhibits/rolodex/meta";
 import { meta as mailbox } from "./exhibits/mailbox/meta";
 import { meta as filingCabinet } from "./exhibits/filing-cabinet/meta";
+import { meta as tapeMeasure } from "./exhibits/tape-measure/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -148,6 +149,7 @@ const all: ExhibitMeta[] = [
   rolodex,
   mailbox,
   filingCabinet,
+  tapeMeasure,
   // @list-end
 ];
 

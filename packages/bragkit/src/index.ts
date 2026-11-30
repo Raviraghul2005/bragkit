@@ -154,6 +154,8 @@ export { Mailbox } from "./exhibits/mailbox/Mailbox";
 export type { MailboxProps, MailboxLabels } from "./exhibits/mailbox/Mailbox";
 export { FilingCabinet } from "./exhibits/filing-cabinet/FilingCabinet";
 export type { FilingCabinetProps, FilingItem } from "./exhibits/filing-cabinet/FilingCabinet";
+export { TapeMeasure } from "./exhibits/tape-measure/TapeMeasure";
+export type { TapeMeasureProps } from "./exhibits/tape-measure/TapeMeasure";
 // @exhibits-end
 
 
