@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, words, type BaseProps, type ToneProps } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -71,6 +71,20 @@ export function StickyNote({
     else setState((s) => (s === "gone" ? s : prefersReducedMotion() ? "gone" : "leaving"));
   }, [open]);
 
+  // The peel ends on its animation. If that never comes (the note is hidden, or animations are off
+  // in the page's own CSS), it goes anyway a moment later.
+  const finish = useRef<() => void>(() => {});
+  finish.current = () => {
+    setState("gone");
+    if (byButton.current) onClose?.();
+    byButton.current = false;
+  };
+  useEffect(() => {
+    if (state !== "leaving") return;
+    const t = window.setTimeout(() => finish.current(), 900);
+    return () => window.clearTimeout(t);
+  }, [state]);
+
   const close = () => {
     byButton.current = true;
     if (prefersReducedMotion()) {
@@ -87,11 +101,7 @@ export function StickyNote({
       role={urgency === "assertive" ? "alert" : "status"}
       data-state={state}
       onAnimationEnd={(e) => {
-        if (state === "leaving" && e.target === e.currentTarget) {
-          setState("gone");
-          if (byButton.current) onClose?.();
-          byButton.current = false;
-        }
+        if (state === "leaving" && e.target === e.currentTarget) finish.current();
       }}
     >
       <div className="bk-sn-paper">
@@ -99,7 +109,7 @@ export function StickyNote({
         <div className="bk-sn-message">{message}</div>
         {action ? (
           action.href ? (
-            <a className="bk-sn-action" href={action.href} onClick={action.onClick}>
+            <a className="bk-sn-action" href={safeHref(action.href)} onClick={action.onClick}>
               {action.label}
             </a>
           ) : (

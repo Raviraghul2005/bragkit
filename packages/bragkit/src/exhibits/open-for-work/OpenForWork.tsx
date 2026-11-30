@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { root, type BaseProps, type ToneProps, words } from "../../internal/base";
+import { root, safeHref, words, type BaseProps, type ToneProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface OpenForWorkLabels {
@@ -103,7 +103,7 @@ export function OpenForWork({
       </div>
       <div className="bk-ofw-foot">
         {href && showing ? (
-          <a className="bk-ofw-link" href={href}>
+          <a className="bk-ofw-link" href={safeHref(href)}>
             {linkLabel}
             <span aria-hidden="true"> →</span>
           </a>

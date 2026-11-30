@@ -14,6 +14,8 @@ export const meta: ExhibitMeta = {
   props: {
     issuer: { type: "string", default: "Debit", description: "Your own name for the card, top left." },
     number: { type: "string", default: "4821", description: "The card number. Only the last four digits are shown." },
+    masked: { type: "boolean", default: true, description: "Hide all but the last four digits, and the security code. Turn it off only for a made-up card." },
+    cvv: { type: "string", default: "•••", description: "Printed on the back. Shown as dots while masked is on." },
     name: { type: "string", default: "A. Customer", description: "The cardholder." },
     expiry: { type: "string", default: "08/29", description: "Valid thru." },
     flipped: { type: "boolean", default: false, description: "Shows the back." },

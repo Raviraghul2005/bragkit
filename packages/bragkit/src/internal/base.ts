@@ -58,3 +58,48 @@ export function words<T extends { [K in keyof T]: string }>(defaults: T, given?:
 export function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (hole, key: string) => (key in values ? String(values[key]) : hole));
 }
+
+/**
+ * A link address with the schemes that run code removed (`javascript:`, `vbscript:`, `data:`), so
+ * an address that came from your users cannot run a script when clicked. Returns undefined for
+ * those, and the component then shows plain text instead of a link.
+ */
+export function safeHref(url: string | undefined | null): string | undefined {
+  if (url == null || url === "") return undefined;
+  const bare = String(url).replace(/[\u0000- \u007f-\u009f]/g, "").toLowerCase();
+  return /^(javascript|vbscript|data):/.test(bare) ? undefined : String(url);
+}
+
+/** An image address: like `safeHref`, but `data:image/...` pictures are allowed. */
+export function safeSrc(url: string | undefined | null): string | undefined {
+  if (url == null || url === "") return undefined;
+  const bare = String(url).replace(/[\u0000- \u007f-\u009f]/g, "").toLowerCase();
+  if (/^data:image\/(png|jpe?g|gif|webp|avif|svg\+xml)[;,]/.test(bare)) return String(url);
+  return safeHref(url);
+}
+
+/** An image address as a CSS `url(...)`, with the characters that could end it escaped. */
+export function cssUrl(url: string | undefined | null): string | undefined {
+  const src = safeSrc(url);
+  return src ? `url("${src.replace(/["'\\\n\r()]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`)}")` : undefined;
+}
+
+/**
+ * How much to shrink big text so a long value still fits its object: 1 while it fits in `room`
+ * characters a line over `lines` lines, then in proportion, never below 0.55. The longest single
+ * word must fit on one line, since words only break when nothing else works.
+ */
+export function fit(text: unknown, room: number, lines = 1): number {
+  const s = String(text ?? "").trim();
+  const longest = Math.max(0, ...s.split(/\s+/).map((w) => w.length));
+  const len = Math.max(longest, Math.ceil(s.length / lines));
+  return len > room ? Math.max(0.55, Math.round((room / len) * 100) / 100) : 1;
+}
+
+/** A number as money: the sign before the currency (-$5.00, not $-5.00), and a dash for no number. */
+export function money(n: number, currency: string, digits: number | "auto" = 2): string {
+  if (!Number.isFinite(n)) return "–";
+  const abs = Math.abs(n);
+  const body = digits === "auto" ? (Number.isInteger(abs) ? String(abs) : abs.toFixed(2)) : abs.toFixed(digits);
+  return `${n < 0 ? "-" : ""}${currency}${body}`;
+}

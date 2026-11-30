@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FocusEvent, type PointerEvent } from "react";
-import { root, type BaseProps, type BragStyle, type ToneProps, words } from "../../internal/base";
+import { root, safeHref, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
 import { toDayKey, type DayInput } from "../../internal/days";
 import { useReveal } from "../../internal/hooks";
 import { useNow } from "../../internal/use-now";
@@ -197,7 +197,7 @@ export function ContributionAlmanac({
             </span>
           </div>
           {link ? (
-            <a className="bk-ca-link" href={link}>
+            <a className="bk-ca-link" href={safeHref(link)}>
               {user ? `@${user}` : "Profile"}
               <span aria-hidden="true"> ↗</span>
             </a>

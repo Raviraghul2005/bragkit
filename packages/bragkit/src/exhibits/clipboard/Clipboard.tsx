@@ -57,7 +57,10 @@ export function Clipboard({
   const say = words(LABELS, labels);
   const id = useId();
   const [list, setList] = useState(items);
-  useEffect(() => setList(items), [items]);
+  // A list written straight into the page is a new array on every redraw; only a real change of
+  // the items replaces what the visitor ticked.
+  const key = JSON.stringify(items.map((it) => [it.label, Boolean(it.done), it.note ?? ""]));
+  useEffect(() => setList(items), [key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggle = (i: number) => {
     if (readOnly) return;
@@ -93,7 +96,9 @@ export function Clipboard({
                     </svg>
                   </span>
                   <span className="bk-cb-text">
-                    <span className="bk-cb-label">{it.label}</span>
+                    <span className="bk-cb-label">
+                      <span>{it.label}</span>
+                    </span>
                     {it.note ? <span className="bk-cb-note">{it.note}</span> : null}
                   </span>
                 </label>

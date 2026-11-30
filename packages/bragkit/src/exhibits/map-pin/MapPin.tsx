@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { clamp, fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, fill, root, safeHref, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -80,7 +80,7 @@ export function MapPin({ place = "Studio", note, href, x = 46, y = 52, tone = "p
             <span className="bk-mp2-needle" />
           </button>
           {href ? (
-            <a className="bk-mp2-label" href={href}>
+            <a className="bk-mp2-label" href={safeHref(href)}>
               {label}
             </a>
           ) : (

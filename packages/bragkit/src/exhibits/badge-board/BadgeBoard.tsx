@@ -63,7 +63,6 @@ export function BadgeBoard({ badges = DEFAULT_BADGES, title = "Badges", tone = "
               className="bk-bb-pin bk-has-tip"
               data-earned={b.earned || undefined}
               tabIndex={0}
-              aria-label={`${b.label}, ${b.earned ? say.earned : say.locked}`}
               style={b.color ? ({ "--bk-bb-enamel": b.color } as BragStyle) : undefined}
             >
               <span className="bk-bb-face" aria-hidden="true">
@@ -74,6 +73,7 @@ export function BadgeBoard({ badges = DEFAULT_BADGES, title = "Badges", tone = "
               <span className="bk-tip" aria-hidden="true">
                 {b.label}
               </span>
+              <span className="bk-sr">{`${b.label}, ${b.earned ? say.earned : say.locked}`}</span>
             </li>
           ))}
         </ul>

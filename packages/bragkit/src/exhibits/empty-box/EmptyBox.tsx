@@ -1,4 +1,4 @@
-import { root, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, type BaseProps, type ToneProps } from "../../internal/base";
 
 export interface EmptyBoxAction {
   label: string;
@@ -52,7 +52,7 @@ export function EmptyBox({ title = "Nothing here yet", note, action, level = 2, 
       {note ? <p className="bk-eb-note">{note}</p> : null}
       {action ? (
         action.href ? (
-          <a className="bk-eb-action" href={action.href} onClick={action.onClick}>
+          <a className="bk-eb-action" href={safeHref(action.href)} onClick={action.onClick}>
             {action.label}
           </a>
         ) : (

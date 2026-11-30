@@ -45,7 +45,10 @@ export function marbleCount(value: number, goal: number): number {
 export function ProgressJar({ value = 18, goal = 30, label = "Lessons", tone = "plain", labels, ...base }: ProgressJarProps) {
   const say = words(LABELS, labels);
   const [ref, phase] = useReveal<HTMLDivElement>();
-  const count = marbleCount(value, goal);
+  // A goal of zero or no number cannot be filled: 1 stands in. No number counts as nothing yet.
+  const g = Number.isFinite(goal) && goal > 0 ? Math.round(goal) : 1;
+  const v = Number.isFinite(value) ? value : 0;
+  const count = marbleCount(v, g);
   // Marbles from this index on are dropping in. Null: none are (the server, and at rest).
   const [from, setFrom] = useState<number | null>(null);
   const prev = useRef(count);
@@ -57,7 +60,7 @@ export function ProgressJar({ value = 18, goal = 30, label = "Lessons", tone = "
     prev.current = count;
   }, [count]);
 
-  const shown = clamp(Math.round(value), 0, Number.MAX_SAFE_INTEGER);
+  const shown = clamp(Math.round(v), 0, Number.MAX_SAFE_INTEGER);
 
   return (
     <div
@@ -66,9 +69,9 @@ export function ProgressJar({ value = 18, goal = 30, label = "Lessons", tone = "
       role="meter"
       aria-label={label}
       aria-valuemin={0}
-      aria-valuemax={goal}
-      aria-valuenow={clamp(value, 0, goal)}
-      aria-valuetext={fill(say.count, { value: shown, goal })}
+      aria-valuemax={g}
+      aria-valuenow={clamp(v, 0, g)}
+      aria-valuetext={fill(say.count, { value: shown, goal: g })}
     >
       <span className="bk-pj-lid" aria-hidden="true" />
       <div className="bk-pj-glass" aria-hidden="true">
@@ -97,7 +100,7 @@ export function ProgressJar({ value = 18, goal = 30, label = "Lessons", tone = "
         <span className="bk-pj-shine" />
         <span className="bk-pj-label">
           <span className="bk-pj-what">{label}</span>
-          <span className="bk-pj-count">{fill(say.count, { value: shown, goal })}</span>
+          <span className="bk-pj-count">{fill(say.count, { value: shown, goal: g })}</span>
         </span>
       </div>
     </div>

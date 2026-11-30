@@ -25,6 +25,7 @@
 .bk-bank-card:not([data-tone="plain"]) .bk-bc-number { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4); }
 .bk-bc-row { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1em; margin-top: 0.35em; }
 .bk-bc-field { display: grid; min-width: 0; overflow: hidden; font-size: 0.75em; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.bk-bc-value { overflow: hidden; text-overflow: ellipsis; }
 .bk-bc-field small { font-family: var(--bk-font-mono); font-size: 0.7em; letter-spacing: 0.1em; opacity: 0.65; }
 .bk-bc-exp { flex: none; text-align: right; }
 

@@ -21,8 +21,8 @@ a.bk-bp-pass:focus-visible .bk-bp-band { box-shadow: inset 0 0 0 2px #fff; }
 .bk-bp-route { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 6.4em minmax(0, 1fr); align-items: end; gap: 0.3em; padding: 0.85em 1.05em 0.2em; }
 .bk-bp-end { display: grid; min-width: 0; }
 .bk-bp-end-to { justify-items: end; text-align: right; }
-.bk-bp-end b { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.75em; line-height: 1; letter-spacing: -0.03em; }
-.bk-bp-end small { margin-top: 0.3em; overflow: hidden; font-size: 0.6875em; text-overflow: ellipsis; white-space: nowrap; opacity: 0.7; }
+.bk-bp-end b { white-space: nowrap; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.75em; line-height: 1; letter-spacing: -0.03em; }
+.bk-bp-end small { max-width: 100%; margin-top: 0.3em; overflow: hidden; font-size: 0.6875em; text-overflow: ellipsis; white-space: nowrap; opacity: 0.7; }
 
 /* The arc is the top of a circle; the plane rides on an arm from its centre. */
 .bk-bp-sky { position: relative; align-self: stretch; height: 2.6em; margin-bottom: 0.65em; }
@@ -47,6 +47,7 @@ a.bk-bp-pass:focus-visible .bk-bp-band { box-shadow: inset 0 0 0 2px #fff; }
 
 .bk-bp-facts { display: grid; justify-content: space-between; gap: 0.6em; padding: 0.65em 1.05em calc(var(--bk-bp-stub) + 0.65em); border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
 .bk-bp-fact { display: grid; min-width: 0; font-size: 0.75em; font-weight: 500; white-space: nowrap; }
+.bk-bp-value { overflow: hidden; text-overflow: ellipsis; }
 .bk-bp-fact small { margin-bottom: 0.3em; font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
 
 /* The stub: a perforation, then a printed barcode. */

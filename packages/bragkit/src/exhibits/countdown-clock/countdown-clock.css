@@ -12,7 +12,7 @@
 .bk-cd-groups { display: flex; align-items: flex-start; }
 .bk-cd-group { position: relative; display: grid; justify-items: center; gap: 0.45em; }
 .bk-cd-group + .bk-cd-group { margin-left: 0.85em; }
-.bk-cd-digits { display: flex; gap: 0.1em; font-size: 1.35em; }
+.bk-cd-digits { display: flex; gap: 0.1em; font-size: calc(1.35em * var(--bk-cd-fit, 1)); }
 .bk-cd-digits .bk-flap { width: 0.98em; height: 1.45em; }
 .bk-cd-unit { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; }
 /* The colon between groups: two small studs. */

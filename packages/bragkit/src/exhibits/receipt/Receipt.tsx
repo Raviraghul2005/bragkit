@@ -1,6 +1,6 @@
 "use client";
 
-import { root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { money, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 export interface ReceiptItem {
@@ -68,8 +68,8 @@ export function Receipt({
 }: ReceiptProps) {
   const say = words(LABELS, labels);
   const [ref, phase] = useReveal<HTMLDivElement>();
-  const money = (n: number) => (format ? format(n) : `${currency}${n.toFixed(2)}`);
-  const show = (v: number | string) => (typeof v === "number" ? money(v) : v);
+  const cash = (n: number) => (format ? format(n) : money(n, currency));
+  const show = (v: number | string) => (typeof v === "number" ? cash(v) : v);
   const sub = items.reduce((sum, it) => sum + (typeof it.price === "number" ? it.price * (it.qty ?? 1) : 0), 0);
   const sum = total ?? sub + (tax ?? 0);
   // One printer step per printed line, so the paper comes out in jerks like a real one.
@@ -98,7 +98,7 @@ export function Receipt({
                   {it.label}
                 </span>
                 <span className="bk-rc-dots" aria-hidden="true" />
-                <span className="bk-rc-num">{typeof it.price === "number" ? money(it.price * (it.qty ?? 1)) : it.price}</span>
+                <span className="bk-rc-num">{typeof it.price === "number" ? cash(it.price * (it.qty ?? 1)) : it.price}</span>
               </li>
             ))}
           </ul>
@@ -107,11 +107,11 @@ export function Receipt({
               <>
                 <div>
                   <dt>{say.subtotal}</dt>
-                  <dd>{money(sub)}</dd>
+                  <dd>{cash(sub)}</dd>
                 </div>
                 <div>
                   <dt>{say.tax}</dt>
-                  <dd>{money(tax)}</dd>
+                  <dd>{cash(tax)}</dd>
                 </div>
               </>
             ) : null}

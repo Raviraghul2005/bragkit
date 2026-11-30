@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { root, type BaseProps, type ToneProps } from "../../internal/base";
+import { fit, root, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
 import { tiltToward, untilt } from "../../internal/hooks";
 
 export interface NameBadgeProps extends BaseProps, ToneProps {
@@ -58,7 +58,9 @@ export function NameBadge({
           <div className="bk-nb-card">
             <span className="bk-nb-event">{event}</span>
             <span className="bk-nb-who">
-              <span className="bk-nb-name">{name}</span>
+              <span className="bk-nb-name" style={{ "--bk-nb-fit": fit(name, 8, 2) } as BragStyle}>
+                {name}
+              </span>
               {surname ? <span className="bk-nb-surname">{surname}</span> : null}
             </span>
             {role || company ? (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { fill, root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { fill, fit, money, root, safeHref, words, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface PriceTagLabels {
@@ -51,7 +51,7 @@ export function PriceTag({
   ...base
 }: PriceTagProps) {
   const say = words(LABELS, labels);
-  const money = (v: string | number) => (typeof v === "number" ? `${currency}${Number.isInteger(v) ? v : v.toFixed(2)}` : v);
+  const cash = (v: string | number) => (typeof v === "number" ? money(v, currency, "auto") : v);
   // Each touch swings it again, the other way round.
   const [swings, setSwings] = useState(0);
   const swing = () => setSwings((n) => n + 1);
@@ -66,14 +66,14 @@ export function PriceTag({
         {sale ? (
           <>
             <s className="bk-pt-was">
-              <span className="bk-sr">{fill(say.was, { price: money(was!) })}</span>
-              <span aria-hidden="true">{money(was!)}</span>
+              <span className="bk-sr">{fill(say.was, { price: cash(was!) })}</span>
+              <span aria-hidden="true">{cash(was!)}</span>
             </s>
-            <span className="bk-sr">{fill(say.now, { price: money(price) })}</span>
+            <span className="bk-sr">{fill(say.now, { price: cash(price) })}</span>
           </>
         ) : null}
-        <span className="bk-pt-now" aria-hidden={sale || undefined}>
-          {money(price)}
+        <span className="bk-pt-now" aria-hidden={sale || undefined} style={{ "--bk-pt-fit": fit(cash(price), 5) } as BragStyle}>
+          {cash(price)}
         </span>
       </span>
       {note ? <span className="bk-pt-note">{note}</span> : null}
@@ -93,7 +93,7 @@ export function PriceTag({
           <path d="M20 1 C 13 18, 27 34, 20 59" />
         </svg>
         {href ? (
-          <a className="bk-pt-tag" href={href} onFocus={swing}>
+          <a className="bk-pt-tag" href={safeHref(href)} onFocus={swing}>
             {face}
           </a>
         ) : (

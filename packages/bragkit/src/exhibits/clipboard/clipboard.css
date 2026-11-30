@@ -32,6 +32,8 @@
 [data-done] .bk-cb-box svg { stroke-dashoffset: 0; }
 
 .bk-cb-text { display: grid; gap: 0.15em; min-width: 0; }
-.bk-cb-label { font-size: 0.875em; line-height: 1.4; background: linear-gradient(var(--bk-a), var(--bk-a)) 0 58% / 0% 1.5px no-repeat; transition: background-size 380ms var(--bk-ease-unveil) 200ms, opacity 300ms 200ms; }
-[data-done] .bk-cb-label { background-size: 100% 1.5px; opacity: 0.6; }
+.bk-cb-label { font-size: 0.875em; line-height: 1.4; transition: opacity 300ms 200ms; }
+.bk-cb-label > span { background: linear-gradient(var(--bk-a), var(--bk-a)) 0 58% / 0% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 380ms var(--bk-ease-unveil) 200ms; }
+[data-done] .bk-cb-label { opacity: 0.6; }
+[data-done] .bk-cb-label > span { background-size: 100% 1.5px; }
 .bk-cb-note { font-size: 0.75em; line-height: 1.35; opacity: 0.66; }

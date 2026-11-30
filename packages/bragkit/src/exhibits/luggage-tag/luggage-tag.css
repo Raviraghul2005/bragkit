@@ -28,9 +28,9 @@
 .bk-lt2-slot { position: absolute; top: 1em; left: 50%; width: 2em; height: 0.55em; margin-left: -1em; border-radius: 0.3em; background: rgba(0, 0, 0, 0.45); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.12); }
 
 /* Pressed into the leather: dark on top, light underneath. */
-.bk-lt2-title { max-width: 100%; overflow-wrap: anywhere; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.6em; line-height: 1; letter-spacing: -0.02em; text-align: center; color: color-mix(in srgb, var(--bk-lt2-ink) 62%, var(--bk-lt2-bot)); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.14); }
+.bk-lt2-title { max-width: 100%; overflow-wrap: anywhere; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.6em * var(--bk-lt2-fit, 1)); line-height: 1; letter-spacing: -0.02em; text-align: center; color: color-mix(in srgb, var(--bk-lt2-ink) 62%, var(--bk-lt2-bot)); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.14); }
 .bk-luggage-tag:not([data-tone="plain"]) .bk-lt2-title { color: color-mix(in srgb, var(--bk-t-deep) 80%, #000); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4), 0 -1px 0 rgba(0, 0, 0, 0.2); }
-.bk-lt2-route { display: flex; align-items: center; gap: 0.4em; font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+.bk-lt2-route { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; max-width: 100%; text-align: center; gap: 0.4em; font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
 
 /* The window: clear plastic over a paper card. */
 .bk-lt2-window { display: grid; padding: 0.35em; border-radius: 0.5em; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 2px 4px rgba(0, 0, 0, 0.35); }

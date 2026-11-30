@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp, root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, fit, root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 export interface GaugeProps extends BaseProps, ToneProps {
@@ -40,7 +40,7 @@ function arc(from: number, to: number, r: number): string {
 }
 
 /** Short numbers for the scale: 1500 is "1.5k". */
-const scaleText = (v: number) => (Math.abs(v) >= 1000 ? `${n(v / 1000)}k` : String(n(v)));
+const scaleText = (v: number) => (Math.abs(v) >= 1e6 ? `${n(v / 1e6)}M` : Math.abs(v) >= 1000 ? `${n(v / 1000)}k` : String(n(v)));
 
 /**
  * No. 057 · Gauge. An analogue dial gauge. The needle swings to the value with a small overshoot,
@@ -66,9 +66,14 @@ export function Gauge({
   const lo = Math.min(min, max);
   const hi = Math.max(min, max) === lo ? lo + 1 : Math.max(min, max);
   const share = (v: number) => (clamp(v, lo, hi) - lo) / (hi - lo);
-  const angle = START + SWEEP * share(value);
+  // No number (NaN, Infinity): the needle rests at the start and the readout shows a dash.
+  const known = Number.isFinite(value);
+  const at = known ? clamp(value, lo, hi) : lo;
+  const angle = START + SWEEP * share(at);
   const count = Math.round(clamp(steps, 1, 12));
-  const readout = format ? format(value) : Math.round(value).toLocaleString("en-US");
+  const readout = !known ? "–" : format ? format(value) : Math.round(value).toLocaleString("en-US");
+  // The label on the face shrinks for a long name, and past 28 letters is shortened (the full one is read out).
+  const face = label.length > 28 ? `${label.slice(0, 27).trimEnd()}…` : label;
 
   const majors = Array.from({ length: count + 1 }, (_, i) => i / count);
   const minors = Array.from({ length: count * 5 + 1 }, (_, i) => i / (count * 5)).filter((_, i) => i % 5 !== 0);
@@ -82,7 +87,7 @@ export function Gauge({
       aria-label={label}
       aria-valuemin={lo}
       aria-valuemax={hi}
-      aria-valuenow={clamp(value, lo, hi)}
+      aria-valuenow={at}
       aria-valuetext={`${readout}${unit ? ` ${unit}` : ""}`}
     >
       <div className="bk-gg-bezel">
@@ -109,8 +114,8 @@ export function Gauge({
               </g>
             );
           })}
-          <text className="bk-gg-label" x={C} y={70} dy="0.35em">
-            {label}
+          <text className="bk-gg-label" x={C} y={70} dy="0.35em" style={{ "--bk-gg-fit": fit(face, 16) } as BragStyle}>
+            {face}
           </text>
           <g className="bk-gg-needle" style={{ "--bk-gg-a": `${n(angle)}deg` } as BragStyle}>
             <path d="M100 26 L103.4 104 Q100 110 96.6 104 Z" />

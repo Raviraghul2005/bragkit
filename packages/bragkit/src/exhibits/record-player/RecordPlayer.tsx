@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { clamp, fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, cssUrl, fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface RecordPlayerLabels {
@@ -58,8 +58,8 @@ export function RecordPlayer({
       <div className="bk-rp-deck">
         <span className="bk-rp-platter" aria-hidden="true">
           <span className="bk-rp-record">
-            <span className="bk-rp-label" style={cover ? { backgroundImage: `url("${cover}")` } : undefined}>
-              {cover ? null : <span className="bk-rp-label-title">{title}</span>}
+            <span className="bk-rp-label" style={cssUrl(cover) ? { backgroundImage: cssUrl(cover) } : undefined}>
+              {cssUrl(cover) ? null : <span className="bk-rp-label-title">{title}</span>}
             </span>
           </span>
           <span className="bk-rp-sheen" />

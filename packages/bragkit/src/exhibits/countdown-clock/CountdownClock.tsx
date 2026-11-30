@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { fit, root, words, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
 import { Flap } from "../../internal/Flap";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -60,11 +60,17 @@ export function CountdownClock({ to, caption = "Starts in", seconds = true, onCo
     const tick = () => {
       const n = Date.now();
       setNow(n);
+      // Once the moment has passed nothing changes, so the clock stops.
+      if (Number.isFinite(target) && n >= target) return;
       t = setTimeout(tick, 1000 - (n % 1000) + 10);
     };
     tick();
     return () => clearTimeout(t);
-  }, []);
+  }, [target]);
+  // A new moment can be reached again.
+  useEffect(() => {
+    fired.current = false;
+  }, [target]);
 
   const left = now === null || !Number.isFinite(target) ? null : timeLeft(target, now);
   useEffect(() => {
@@ -94,9 +100,9 @@ export function CountdownClock({ to, caption = "Starts in", seconds = true, onCo
           <span className="bk-cd-lamp" aria-hidden="true" />
           <span>{left?.done ? say.done : caption}</span>
         </div>
-        <div className="bk-cd-groups" aria-hidden="true">
+        <div className="bk-cd-groups" aria-hidden="true" style={{ "--bk-cd-fit": fit(groups.map(([d]) => d).join(""), 8) } as BragStyle}>
           {groups.map(([digits, unit], i) => (
-            <div className="bk-cd-group" key={unit}>
+            <div className="bk-cd-group" key={i}>
               {i > 0 ? <span className="bk-cd-sep" /> : null}
               <span className="bk-cd-digits">
                 {Array.from(digits, (c, j) => (

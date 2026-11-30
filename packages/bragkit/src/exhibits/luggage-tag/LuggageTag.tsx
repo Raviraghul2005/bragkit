@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { fit, root, words, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface LuggageTagLabels {
@@ -77,7 +77,9 @@ export function LuggageTag({
         >
           <span className="bk-lt2-face bk-lt2-front" aria-hidden="true">
             <span className="bk-lt2-slot" />
-            <span className="bk-lt2-title">{title}</span>
+            <span className="bk-lt2-title" style={{ "--bk-lt2-fit": fit(title, 8, 3) } as BragStyle}>
+              {title}
+            </span>
             {from || to ? (
               <span className="bk-lt2-route">
                 {from}

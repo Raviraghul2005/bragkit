@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { fill, root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { fill, fit, root, words, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -9,10 +9,12 @@ export interface CouponLabels {
   /** The button. `{code}` is filled in. */
   copy: string;
   copied: string;
+  /** When the browser does not allow copying. `{code}` is filled in. */
+  failed: string;
   code: string;
 }
 
-const LABELS: CouponLabels = { copy: "Cut out and copy the code {code}", copied: "Code copied", code: "Code" };
+const LABELS: CouponLabels = { copy: "Cut out and copy the code {code}", copied: "Code copied", failed: "Copy the code: {code}", code: "Code" };
 
 export interface CouponProps extends BaseProps, ToneProps {
   /** The code to copy. Default "SPRING20". */
@@ -25,8 +27,8 @@ export interface CouponProps extends BaseProps, ToneProps {
   expires?: string;
   /** Starts already cut out. Default `false`. */
   cut?: boolean;
-  /** Called with the code after it is copied (or when copying is not allowed, after the cut). */
-  onCopy?: (code: string) => void;
+  /** Called with the code after the cut: `copied` is false when the browser did not allow copying (the code is then selected, to copy by hand). */
+  onCopy?: (code: string, copied: boolean) => void;
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<CouponLabels>;
 }
@@ -53,17 +55,44 @@ export function Coupon({
   const say = words(LABELS, labels);
   // rest: on the page. cutting: the scissors are going round. cut: lifted out.
   const [state, setState] = useState<"rest" | "cutting" | "cut">(cut ? "cut" : "rest");
-  const [copied, setCopied] = useState(false);
+  // null: not tried yet. true: on the clipboard. false: the browser refused, so the code is selected to copy by hand.
+  const [copied, setCopied] = useState<boolean | null>(null);
   const timer = useRef<number | undefined>(undefined);
+  const codeText = useRef<HTMLSpanElement>(null);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => setState(cut ? "cut" : "rest"), [cut]);
 
   const copy = () => {
-    const done = () => {
-      setCopied(true);
-      onCopy?.(code);
+    const done = (ok: boolean) => {
+      setCopied(ok);
+      onCopy?.(code, ok);
+      if (!ok && codeText.current) {
+        // Select the code, so the visitor can copy it with one keystroke.
+        const range = document.createRange();
+        range.selectNodeContents(codeText.current);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
     };
-    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) navigator.clipboard.writeText(code).then(done, done);
-    else done();
+    const fallback = () => {
+      // Older browsers and pages outside https: copy through a hidden text field.
+      try {
+        const field = document.createElement("textarea");
+        field.value = code;
+        field.setAttribute("readonly", "");
+        field.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+        document.body.appendChild(field);
+        field.select();
+        const ok = document.execCommand("copy");
+        field.remove();
+        done(ok);
+      } catch {
+        done(false);
+      }
+    };
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) navigator.clipboard.writeText(code).then(() => done(true), fallback);
+    else fallback();
   };
 
   const press = () => {
@@ -92,16 +121,18 @@ export function Coupon({
         </span>
       </span>
       <button type="button" className="bk-cp-coupon" onClick={press} aria-label={fill(say.copy, { code })}>
-        <span className="bk-cp-offer">{offer}</span>
+        <span className="bk-cp-offer" style={{ "--bk-cp-fit": fit(offer, 9, 2) } as BragStyle}>
+          {offer}
+        </span>
         {note ? <span className="bk-cp-note">{note}</span> : null}
-        <span className="bk-cp-code">
+        <span className="bk-cp-code" style={{ "--bk-cp-fit": fit(code, 12) } as BragStyle}>
           <small>{say.code}</small>
-          {code}
+          <span ref={codeText}>{code}</span>
         </span>
         {expires ? <span className="bk-cp-expires">{expires}</span> : null}
       </button>
       <span className="bk-cp-toast" aria-live="polite">
-        {copied ? say.copied : ""}
+        {copied === true ? say.copied : copied === false ? fill(say.failed, { code }) : ""}
       </span>
     </div>
   );

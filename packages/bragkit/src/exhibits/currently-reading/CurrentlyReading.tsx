@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { clamp, root, type BaseProps, type BragStyle, type ToneProps, words } from "../../internal/base";
+import { clamp, root, safeHref, safeSrc, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
 
 /** A book that stands beside the one you are reading. */
 export interface ShelfBook {
@@ -92,7 +92,7 @@ export function CurrentlyReading({
       </span>
       <span className="bk-cr-cover" data-art={cover ? "" : undefined}>
         {cover ? (
-          <img className="bk-cr-art" src={cover} alt="" loading="lazy" decoding="async" draggable={false} />
+          <img className="bk-cr-art" src={safeSrc(cover)} alt="" loading="lazy" decoding="async" draggable={false} />
         ) : (
           <>
             <span className="bk-cr-cover-title">{title}</span>
@@ -116,7 +116,7 @@ export function CurrentlyReading({
         <Neighbour n="1" book={others[0]} />
         <Neighbour n="2" book={others[1]} />
         {href ? (
-          <a className="bk-cr-book" href={href} aria-label={`${title}${author ? ` ${say.by} ${author}` : ""}`}>
+          <a className="bk-cr-book" href={safeHref(href)} aria-label={`${title}${author ? ` ${say.by} ${author}` : ""}`}>
             {book}
           </a>
         ) : (

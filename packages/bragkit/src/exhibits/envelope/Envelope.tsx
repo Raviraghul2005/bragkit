@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { fit, root, words, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface EnvelopeLabels {
@@ -67,6 +67,10 @@ export function Envelope({
             e.preventDefault();
             return;
           }
+          // A submit button in a form with an empty required field: the browser stops the form and
+          // shows why, so nothing is sent and the envelope stays open.
+          const form = e.currentTarget.form;
+          if (type === "submit" && form && !form.noValidate && !form.checkValidity()) return;
           onSend?.();
           if (sent === undefined) setSealed(true);
         }}
@@ -74,13 +78,15 @@ export function Envelope({
         <span className="bk-ev-back" aria-hidden="true" />
         <span className="bk-ev-letter">
           <span className="bk-ev-lines" aria-hidden="true" />
-          <span className="bk-ev-label">{label}</span>
+          <span className="bk-ev-label" style={{ "--bk-ev-fit": fit(label, 14, 2) } as BragStyle}>
+            {label}
+          </span>
         </span>
         <span className="bk-ev-front" aria-hidden="true" />
         <span className="bk-ev-flap" aria-hidden="true" />
-        <span className="bk-ev-mark" aria-hidden="true">
+        <span className="bk-ev-mark" aria-hidden="true" style={{ "--bk-ev-mark-fit": fit(sentLabel, 6) } as BragStyle}>
           <small>{say.postmark}</small>
-          {sentLabel}
+          <span>{sentLabel}</span>
         </span>
         <span className="bk-sr" aria-live="polite">
           {sealed ? sentLabel : ""}

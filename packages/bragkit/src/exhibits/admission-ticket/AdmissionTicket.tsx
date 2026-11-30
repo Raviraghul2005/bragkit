@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { clamp, fill, root, words, type Variant, type BaseProps, type ToneProps } from "../../internal/base";
+import { clamp, fill, fit, root, words, type Variant, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -171,7 +171,7 @@ export function AdmissionTicket({
             {say.admit}
           </span>
           {seat ? (
-            <span className="bk-tk-seat" aria-hidden="true">
+            <span className="bk-tk-seat" aria-hidden="true" style={{ "--bk-tk-fit": fit(seat, 4, 2) } as BragStyle}>
               <small>{say.seat}</small>
               {seat}
             </span>

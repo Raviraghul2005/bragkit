@@ -33,7 +33,7 @@ export interface BankCardProps extends BaseProps, ToneProps {
   expiry?: string;
   /** Your own name for the card or the bank, top left. Default "Debit". */
   issuer?: string;
-  /** Printed on the back's signature strip. Default "•••". */
+  /** Printed on the back's signature strip. Default "•••". While `masked` is true, digits show as dots. */
   cvv?: string;
   /** Shows the back. The card also turns itself over when pressed. */
   flipped?: boolean;
@@ -77,6 +77,8 @@ export function BankCard({
   useEffect(() => setBack(flipped), [flipped]);
   const card = useRef<HTMLButtonElement>(null);
   const groups = cardGroups(number, masked);
+  // A real security code never shows while the number is hidden.
+  const code = masked ? cvv.replace(/\d/g, "•") : cvv;
 
   return (
     <div {...root("bank-card", { ...base, tone })} data-side={back ? "back" : "front"}>
@@ -109,11 +111,11 @@ export function BankCard({
             <span className="bk-bc-row">
               <span className="bk-bc-field">
                 <small>{say.cardholder}</small>
-                {name}
+                <span className="bk-bc-value">{name}</span>
               </span>
               <span className="bk-bc-field bk-bc-exp">
                 <small>{say.validThru}</small>
-                {expiry}
+                <span className="bk-bc-value">{expiry}</span>
               </span>
             </span>
             <span className="bk-bc-sheen" />
@@ -124,7 +126,7 @@ export function BankCard({
               <span className="bk-bc-sign-strip" />
               <span className="bk-bc-cvv">
                 <small>{say.security}</small>
-                {cvv}
+                {code}
               </span>
             </span>
             <span className="bk-bc-small">{say.back}</span>

@@ -27,7 +27,7 @@
 @keyframes bk-sb2-bounce-a { 30% { transform: scale(1.06, 0.92); } 60% { transform: scale(0.98, 1.03); } }
 @keyframes bk-sb2-bounce-b { 30% { transform: scale(1.06, 0.92); } 60% { transform: scale(0.98, 1.03); } }
 .bk-sb2-fold { position: absolute; left: 0; right: 0; top: 0; height: 0.9em; border-radius: inherit; background: linear-gradient(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.02)); border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
-.bk-sb2-word { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.05em; letter-spacing: -0.01em; }
+.bk-sb2-word { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.05em * var(--bk-sb2-fit, 1)); line-height: 1.05; text-align: center; letter-spacing: -0.01em; }
 
 /* The count: a round tag on a short string, tied to the handle. */
 .bk-sb2-tag { position: absolute; right: -0.4em; top: 1.6em; display: grid; place-items: center; min-width: 1.75em; height: 1.75em; padding: 0 0.4em; border-radius: 0.9em; background: var(--bk-a); color: #fff; font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); transform-origin: 30% -60%; }

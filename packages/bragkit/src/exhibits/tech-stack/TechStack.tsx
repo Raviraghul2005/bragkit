@@ -1,4 +1,4 @@
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, safeHref, safeSrc, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
 import { isPale, shortName, toGroups, withLogo, type TechItem } from "./logic";
 
 export type { TechItem } from "./logic";
@@ -38,7 +38,7 @@ function Key({ item, color }: { item: TechItem; color: "brand" | "ink" }) {
   const legend = item.icon ? (
     <span className="bk-kb-logo">{item.icon}</span>
   ) : item.src ? (
-    <img className="bk-kb-logo" src={item.src} alt="" loading="lazy" decoding="async" />
+    <img className="bk-kb-logo" src={safeSrc(item.src)} alt="" loading="lazy" decoding="async" />
   ) : item.path ? (
     <svg
       className="bk-kb-logo"
@@ -72,7 +72,7 @@ function Key({ item, color }: { item: TechItem; color: "brand" | "ink" }) {
   return (
     <li data-w={item.wide ? "2" : undefined}>
       {item.href ? (
-        <a {...props} href={item.href}>
+        <a {...props} href={safeHref(item.href)}>
           {face}
         </a>
       ) : (

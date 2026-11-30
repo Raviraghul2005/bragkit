@@ -1,4 +1,4 @@
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, safeHref, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
 
 export interface CallingCard {
   /** Where it leads: "GitHub", "Email". */
@@ -38,7 +38,7 @@ export function CallingCards({ links = DEFAULT_LINKS, caption = "Calling cards",
       <ul className="bk-cc-fan">
         {links.map((link, i) => (
           <li key={`${link.label}-${i}`} style={{ "--bk-i": i } as BragStyle}>
-            <a className="bk-cc-card" href={link.href}>
+            <a className="bk-cc-card" href={safeHref(link.href)}>
               <span className="bk-cc-label">{link.label}</span>
               <span className="bk-cc-handle">{link.handle}</span>
               <span className="bk-cc-arrow" aria-hidden="true">

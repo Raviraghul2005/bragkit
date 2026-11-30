@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { root, type BaseProps, type BragStyle, type ToneProps, words } from "../../internal/base";
+import { root, safeHref, safeSrc, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
 
 export interface Polaroid {
   /** Written under the picture. */
@@ -80,7 +80,7 @@ export function PolaroidStack({ photos = DEFAULT_PHOTOS, caption = "Polaroids", 
             >
               <span className="bk-ps-print">
                 {photo.src ? (
-                  <img src={photo.src} alt={place === 0 ? (photo.alt ?? photo.caption) : ""} loading="lazy" decoding="async" />
+                  <img src={safeSrc(photo.src)} alt={place === 0 ? (photo.alt ?? photo.caption) : ""} loading="lazy" decoding="async" />
                 ) : (
                   <span className="bk-ps-art" data-art={i % 4} aria-hidden="true" />
                 )}
@@ -104,7 +104,7 @@ export function PolaroidStack({ photos = DEFAULT_PHOTOS, caption = "Polaroids", 
           <span className="bk-text">{say.empty}</span>
         )}
         {current?.href ? (
-          <a className="bk-ps-open" href={current.href}>
+          <a className="bk-ps-open" href={safeHref(current.href)}>
             Open<span className="bk-sr"> {current.caption}</span>
             <span aria-hidden="true"> →</span>
           </a>

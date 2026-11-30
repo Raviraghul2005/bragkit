@@ -1,4 +1,4 @@
-import { fill, root, words, type Variant, type BaseProps, type ToneProps } from "../../internal/base";
+import { fill, root, safeHref, words, type Variant, type BaseProps, type ToneProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface BoardingPassLabels {
@@ -106,11 +106,11 @@ export function BoardingPass({
         </span>
         <span className="bk-sr">{fill(say.route, { from: fromCity || from, to: toCity || to })}</span>
       </span>
-      <span className="bk-bp-facts" style={{ gridTemplateColumns: `repeat(${facts.length}, auto)` }}>
+      <span className="bk-bp-facts" style={{ gridTemplateColumns: `repeat(${facts.length}, minmax(0, max-content))` }}>
         {facts.map(([k, v]) => (
           <span className="bk-bp-fact" key={k}>
             <small>{k}</small>
-            {v}
+            <span className="bk-bp-value">{v}</span>
           </span>
         ))}
       </span>
@@ -121,7 +121,7 @@ export function BoardingPass({
   return (
     <div {...root("boarding-pass", { ...base, tone })} data-variant={variant}>
       {href ? (
-        <a className="bk-bp-pass" href={href}>
+        <a className="bk-bp-pass" href={safeHref(href)}>
           {pass}
         </a>
       ) : (

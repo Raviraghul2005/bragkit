@@ -35,7 +35,7 @@ a.bk-pt-tag:focus-visible .bk-pt-price { text-decoration: underline; text-decora
 .bk-price-tag[data-tone="cobalt"] .bk-pt-sale { background: #fff; color: var(--bk-cobalt); }
 .bk-pt-label { margin-top: 0.15em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.72; }
 .bk-pt-price { display: grid; justify-items: center; gap: 0.1em; margin-top: 0.25em; }
-.bk-pt-now { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.9em; line-height: 1; letter-spacing: -0.03em; }
+.bk-pt-now { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.9em * var(--bk-pt-fit, 1)); line-height: 1; letter-spacing: -0.03em; }
 .bk-price-tag[data-sale] .bk-pt-now { color: var(--bk-a); }
 .bk-price-tag:not([data-tone="plain"])[data-sale] .bk-pt-now { color: inherit; }
 .bk-pt-was { position: relative; font-family: var(--bk-font-mono); font-size: 0.8125em; text-decoration: none; opacity: 0.6; }

@@ -1,4 +1,4 @@
-import { root, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, type BaseProps, type ToneProps } from "../../internal/base";
 import { BOX, DRAWINGS, type DeskKind } from "./drawings";
 
 export type { DeskKind } from "./drawings";
@@ -51,7 +51,7 @@ export function DeskSetup({ items = DEFAULT_ITEMS, caption = "Desk setup", tone 
           return (
             <li key={`${item.kind}-${i}`} className="bk-has-tip">
               {item.href ? (
-                <a className="bk-dk-item" href={item.href}>
+                <a className="bk-dk-item" href={safeHref(item.href)}>
                   {art}
                 </a>
               ) : (

@@ -47,11 +47,18 @@ export function GoalThermometer({
 }: GoalThermometerProps) {
   const say = words(LABELS, labels);
   const [ref, phase] = useReveal<HTMLDivElement>();
-  const g = Math.max(1, goal);
-  const share = clamp(value, 0, g) / g;
-  const money = (n: number) => (format ? format(n) : `${currency}${Math.round(n).toLocaleString("en-US")}`);
+  // No goal or a goal of zero would divide by nothing: 1 stands in. No number counts as nothing raised.
+  const g = Number.isFinite(goal) && goal > 0 ? goal : 1;
+  const v = Number.isFinite(value) ? value : 0;
+  const share = clamp(v, 0, g) / g;
+  const money = (n: number) => (format ? format(n) : `${n < 0 ? "-" : ""}${currency}${Math.round(Math.abs(n)).toLocaleString("en-US")}`);
+  // The scale is narrow: a long amount is written short there ($1.5M), in full everywhere else.
+  const short = (n: number) => {
+    const full = money(n);
+    return format || full.length <= 8 ? full : `${currency}${new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n)}`;
+  };
   const marks = [1, 0.75, 0.5, 0.25, 0];
-  const text = fill(say.raised, { value: money(value), goal: money(g) });
+  const text = fill(say.raised, { value: money(v), goal: money(g) });
 
   return (
     <div
@@ -62,7 +69,7 @@ export function GoalThermometer({
       aria-label={title}
       aria-valuemin={0}
       aria-valuemax={g}
-      aria-valuenow={clamp(value, 0, g)}
+      aria-valuenow={clamp(v, 0, g)}
       aria-valuetext={text}
     >
       <div className="bk-gt-board">
@@ -71,7 +78,7 @@ export function GoalThermometer({
           <div className="bk-gt-scale" aria-hidden="true">
             {marks.map((m) => (
               <span key={m} className="bk-gt-mark" style={{ "--bk-gt-m": m } as BragStyle}>
-                {m === 1 ? `${say.goal} ${money(g)}` : money(g * m)}
+                {m === 1 ? `${say.goal} ${short(g)}` : short(g * m)}
               </span>
             ))}
           </div>

@@ -1,6 +1,8 @@
 /* bragkit base: the root of every exhibit and primitive, the tones, the sizes and the shared labels. */
 
+/* A long word from your data (a name, an address, a code) breaks rather than spilling out of the object. */
 .bk {
+  overflow-wrap: anywhere;
   --bk-t-top: var(--bk-plinth);
   --bk-t: var(--bk-plinth-shade);
   --bk-t-shade: var(--bk-shade);

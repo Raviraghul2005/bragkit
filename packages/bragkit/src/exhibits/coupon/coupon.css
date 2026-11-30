@@ -19,10 +19,10 @@
 /* The coupon itself. */
 .bk-cp-coupon { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0.35em; width: calc(100% - var(--bk-cp-gap) * 2); margin: var(--bk-cp-gap); padding: 1.1em 1em 1em; border-radius: calc(var(--bk-radius) * 0.3); color: inherit; text-align: center; transition: transform 520ms var(--bk-ease-lift), box-shadow 520ms var(--bk-ease-lift); }
 .bk-cp-coupon:hover { transform: translateY(-0.12em); }
-.bk-cp-offer { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.9em; line-height: 1; letter-spacing: -0.03em; color: var(--bk-a); }
+.bk-cp-offer { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.9em * var(--bk-cp-fit, 1)); line-height: 1; letter-spacing: -0.03em; color: var(--bk-a); }
 .bk-coupon:not([data-tone="plain"]) .bk-cp-offer { color: inherit; }
 .bk-cp-note { font-size: 0.875em; line-height: 1.35; opacity: 0.8; }
-.bk-cp-code { display: inline-flex; align-items: baseline; gap: 0.6em; margin-top: 0.45em; padding: 0.45em 0.8em; border-radius: 0.35em; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: color-mix(in srgb, currentColor 4%, transparent); font-family: var(--bk-font-mono); font-size: 0.9375em; font-weight: 500; letter-spacing: 0.1em; }
+.bk-cp-code { display: inline-flex; align-items: baseline; gap: 0.6em; margin-top: 0.45em; padding: 0.45em 0.8em; border-radius: 0.35em; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: color-mix(in srgb, currentColor 4%, transparent); font-family: var(--bk-font-mono); max-width: 100%; font-size: calc(0.9375em * var(--bk-cp-fit, 1)); font-weight: 500; letter-spacing: 0.1em; }
 .bk-cp-code small { font-size: 0.6em; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
 .bk-cp-expires { margin-top: 0.2em; font-family: var(--bk-font-mono); font-size: 0.625em; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.6; }
 

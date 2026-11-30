@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type MouseEvent } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, words, type BaseProps, type ToneProps } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 
 export interface PosterLink {
@@ -69,10 +69,11 @@ export function MissingPoster({
     onTear?.(link);
     // A new tab or window opens as usual; the strip stays.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    if (prefersReducedMotion()) return;
+    const href = safeHref(link.href);
+    if (!href || prefersReducedMotion()) return;
     e.preventDefault();
     setTorn((t) => [...t, i]);
-    window.setTimeout(() => window.location.assign(link.href), 420);
+    window.setTimeout(() => window.location.assign(href), 420);
   };
 
   return (
@@ -97,7 +98,7 @@ export function MissingPoster({
               <a
                 key={i}
                 className="bk-mp-strip"
-                href={link.href}
+                href={safeHref(link.href)}
                 data-torn={torn.includes(i) || undefined}
                 onClick={tear(i, link)}
                 tabIndex={copy ? -1 : undefined}

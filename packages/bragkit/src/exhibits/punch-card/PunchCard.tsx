@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { clamp, fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -66,8 +66,20 @@ export function PunchCard({
   const [chip, setChip] = useState<number | null>(null);
   useEffect(() => setCount(Math.round(clamp(value, 0, holes))), [value, holes]);
 
+  // After a punch with the keyboard, focus moves on to the next hole (the punched one is no longer a button).
+  const holesRef = useRef<HTMLOListElement>(null);
+  const refocus = useRef(false);
+  useEffect(() => {
+    if (!refocus.current) return;
+    refocus.current = false;
+    const next = holesRef.current?.querySelector<HTMLButtonElement>("button");
+    if (next) next.focus();
+    else holesRef.current?.closest<HTMLElement>(".bk-pc-card")?.focus();
+  });
+
   const punch = () => {
     if (readOnly || count >= holes) return;
+    refocus.current = typeof document !== "undefined" && document.activeElement instanceof HTMLButtonElement;
     const next = count + 1;
     setCount(next);
     setChip(count);
@@ -76,16 +88,17 @@ export function PunchCard({
   };
 
   const full = count >= holes;
-  const perRow = holes <= 6 ? holes : Math.ceil(holes / 2);
+  // At most seven holes a row, spread evenly over the rows.
+  const perRow = holes <= 6 ? holes : Math.ceil(holes / Math.ceil(holes / 7));
 
   return (
     <div {...root("punch-card", { ...base, tone })} data-full={full || undefined}>
-      <div className="bk-pc-card" key={chip ?? "rest"} data-pressed={chip === null ? undefined : ""}>
+      <div className="bk-pc-card" key={chip ?? "rest"} data-pressed={chip === null ? undefined : ""} tabIndex={-1}>
         <div className="bk-pc-head">
           <span className="bk-label">{say.caption}</span>
           <span className="bk-pc-title">{title}</span>
         </div>
-        <ol className="bk-pc-holes" style={{ "--bk-pc-row": perRow } as BragStyle}>
+        <ol className="bk-pc-holes" ref={holesRef} style={{ "--bk-pc-row": perRow } as BragStyle}>
           {Array.from({ length: holes }, (_, i) => {
             const punched = i < count;
             const last = i === holes - 1;

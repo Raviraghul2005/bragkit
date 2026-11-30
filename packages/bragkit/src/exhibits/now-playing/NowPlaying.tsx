@@ -1,4 +1,4 @@
-import { clamp, root, type Variant, type BaseProps, type ToneProps, words } from "../../internal/base";
+import { clamp, root, safeHref, safeSrc, words, type Variant, type BaseProps, type ToneProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface NowPlayingLabels {
@@ -75,7 +75,7 @@ export function NowPlaying({
         <div className="bk-np-sleeve" data-cover={cover ? "" : undefined}>
           {cover ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className="bk-np-cover" src={cover} alt="" draggable={false} />
+            <img className="bk-np-cover" src={safeSrc(cover)} alt="" draggable={false} />
           ) : (
             <>
               <span className="bk-np-print">{say.side}</span>
@@ -95,7 +95,7 @@ export function NowPlaying({
           {heading}
         </span>
         {href ? (
-          <a className="bk-title bk-np-track" href={href}>
+          <a className="bk-title bk-np-track" href={safeHref(href)}>
             {track}
           </a>
         ) : (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { fill, root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { fill, fit, root, safeHref, words, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface ShoppingBagLabels {
@@ -51,7 +51,9 @@ export function ShoppingBag({ count = 2, label = "Bag", href, onClick, tone = "p
       <span className="bk-sb2-item" aria-hidden="true" />
       <span className="bk-sb2-bag" aria-hidden="true">
         <span className="bk-sb2-fold" />
-        <span className="bk-sb2-word">{label}</span>
+        <span className="bk-sb2-word" style={{ "--bk-sb2-fit": fit(label, 6, 2) } as BragStyle}>
+          {label}
+        </span>
       </span>
       <span className="bk-sb2-tag" aria-hidden="true" data-empty={n === 0 || undefined}>
         {shown}
@@ -63,7 +65,7 @@ export function ShoppingBag({ count = 2, label = "Bag", href, onClick, tone = "p
   return (
     <div {...root("shopping-bag", { ...base, tone })} data-drop={drop}>
       {href ? (
-        <a className="bk-sb2-button" href={href} aria-label={name} onClick={onClick}>
+        <a className="bk-sb2-button" href={safeHref(href)} aria-label={name} onClick={onClick}>
           {body}
         </a>
       ) : (
