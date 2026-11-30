@@ -53,6 +53,7 @@ import { meta as passportStamps } from "./exhibits/passport-stamps/meta";
 import { meta as walkieTalkie } from "./exhibits/walkie-talkie/meta";
 import { meta as backSoonSign } from "./exhibits/back-soon-sign/meta";
 import { meta as radioDial } from "./exhibits/radio-dial/meta";
+import { meta as filmStrip } from "./exhibits/film-strip/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -110,6 +111,7 @@ const all: ExhibitMeta[] = [
   walkieTalkie,
   backSoonSign,
   radioDial,
+  filmStrip,
   // @list-end
 ];
 

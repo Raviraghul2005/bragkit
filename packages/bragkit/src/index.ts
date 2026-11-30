@@ -116,6 +116,8 @@ export { BackSoonSign } from "./exhibits/back-soon-sign/BackSoonSign";
 export type { BackSoonSignProps, BackSoonSignLabels } from "./exhibits/back-soon-sign/BackSoonSign";
 export { RadioDial } from "./exhibits/radio-dial/RadioDial";
 export type { RadioDialProps, RadioStation } from "./exhibits/radio-dial/RadioDial";
+export { FilmStrip } from "./exhibits/film-strip/FilmStrip";
+export type { FilmStripProps, FilmFrame } from "./exhibits/film-strip/FilmStrip";
 // @exhibits-end
 
 
