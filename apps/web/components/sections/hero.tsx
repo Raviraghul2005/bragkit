@@ -3,6 +3,7 @@ import { CopyPlate } from "../copy-command";
 import { ExhibitView } from "../exhibit-view";
 import { Glint } from "../glint";
 import { ArrowRight } from "../icons";
+import { ThemeLamp } from "../theme-lamp";
 
 interface HangProps {
   side: "left" | "right";
@@ -49,8 +50,9 @@ export function Hero() {
           that feel <em>real.</em>
         </h1>
         <p className="lede" style={{ maxWidth: "27em" }}>
-          React components that look and move like real objects: tickets you tear, receipts that print, gauges,
-          door signs and record players. For shops, events, apps and portfolios. One import each.
+          React components that look and move like real objects: a lamp you pull for dark mode, a lock for one-time
+          codes, a ticket machine for your waitlist, a vending machine for your prices. Real inputs underneath. One
+          import each.
         </p>
         <div className="cta-row">
           <CopyPlate />
@@ -68,22 +70,22 @@ export function Hero() {
         <div className="hangs-track">
           {[false, true].map((copy) => (
             <Fragment key={String(copy)}>
-              <Hang side="left" inset={["2%", 650]} drop={84} from={-2.4} to={1} dur={6.5} z={2} copy={copy}>
-                <ExhibitView slug="boarding-pass" scale={0.8} />
-              </Hang>
-              <Hang side="left" inset={["4.5%", 618]} drop={452} from={1.6} to={-1.2} dur={8} z={1} copy={copy}>
-                <ExhibitView slug="price-tag" scale={0.8} />
-              </Hang>
-              <Hang side="right" inset={["2%", 650]} drop={196} from={2} to={-1.4} dur={7.4} z={2} copy={copy}>
+              <Hang side="left" inset={["2%", 650]} drop={70} from={-2.2} to={1} dur={6.5} z={2} copy={copy}>
                 <div className="perched">
-                  <ExhibitView slug="local-time" scale={0.8} />
+                  <ExhibitView slug="take-a-number" scale={0.72} />
                   <div className="bird" aria-hidden="true">
-                    <Glint pose="pearl" size={108} sticker />
+                    <Glint pose="shades" size={96} sticker />
                   </div>
                 </div>
               </Hang>
-              <Hang side="right" inset={["4.5%", 618]} drop={478} from={-1.8} to={1.4} dur={9} z={1} copy={copy}>
-                <ExhibitView slug="admission-ticket" scale={0.8} />
+              <Hang side="left" inset={["4.5%", 618]} drop={470} from={1.6} to={-1.2} dur={8} z={1} copy={copy}>
+                <ExhibitView slug="rubber-stamp" scale={0.85} />
+              </Hang>
+              <Hang side="right" inset={["4%", 600]} drop={2} from={1.2} to={-1.2} dur={7.4} z={3} copy={copy}>
+                {copy ? <ExhibitView slug="pull-chain" scale={0.82} /> : <ThemeLamp style={{ "--bk-scale": 0.82 }} />}
+              </Hang>
+              <Hang side="right" inset={["2%", 650]} drop={360} from={-1.8} to={1.4} dur={9} z={1} copy={copy}>
+                <ExhibitView slug="combination-lock" scale={0.78} props={{ label: "Code", code: "123456" }} />
               </Hang>
             </Fragment>
           ))}

@@ -3,6 +3,7 @@
 import type { ComponentType } from "react";
 import * as bragkit from "bragkit";
 import { bySlug, demoProps, type Values } from "@/lib/exhibits";
+import { ThemeLamp } from "./theme-lamp";
 
 type Any = ComponentType<Record<string, unknown>>;
 const noop = () => {};
@@ -35,5 +36,6 @@ export function ExhibitView({
   );
   const shown = props ?? demoProps(meta);
   const style = scale ? { ...(shown.style as object | undefined), "--bk-scale": scale } : (shown.style as object | undefined);
+  if (slug === "pull-chain" && !("checked" in shown) && theme === undefined) return <ThemeLamp {...(shown as object)} style={style as never} />;
   return <Exhibit {...handlers} {...shown} style={style} theme={theme} />;
 }

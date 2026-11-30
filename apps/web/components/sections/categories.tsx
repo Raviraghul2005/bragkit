@@ -8,14 +8,14 @@ import { inCategory, registry, shownCategories } from "@/lib/exhibits";
  * The object is only a picture of the category: it is inert, and the whole case links to the category.
  */
 const cases: Record<string, { pick: string; also?: string; colour: string; size: "half" | "third" | "full"; scale: number }> = {
-  controls: { pick: "rating-knob", colour: "c-ap", size: "half", scale: 0.8 },
-  forms: { pick: "envelope", colour: "c-li", size: "half", scale: 0.8 },
-  landing: { pick: "price-tag", colour: "c-mi", size: "third", scale: 0.75 },
-  status: { pick: "sticky-note", colour: "c-ro", size: "third", scale: 0.75 },
-  ai: { pick: "typewriter", colour: "c-ap", size: "third", scale: 0.62 },
+  controls: { pick: "pull-chain", also: "light-switch", colour: "c-ap", size: "half", scale: 0.62 },
+  forms: { pick: "combination-lock", colour: "c-li", size: "half", scale: 0.8 },
+  landing: { pick: "take-a-number", colour: "c-mi", size: "third", scale: 0.62 },
+  status: { pick: "tape-measure", colour: "c-ro", size: "third", scale: 0.7 },
+  ai: { pick: "ticker-tape", colour: "c-ap", size: "third", scale: 0.66 },
   shop: { pick: "price-tag", colour: "c-li", size: "third", scale: 0.85 },
   events: { pick: "admission-ticket", colour: "c-mi", size: "third", scale: 0.62 },
-  data: { pick: "gauge", colour: "c-ro", size: "third", scale: 0.7 },
+  data: { pick: "flap-stats", colour: "c-ro", size: "third", scale: 0.62 },
   media: { pick: "cassette", colour: "c-ap", size: "half", scale: 0.62 },
   personal: { pick: "open-for-work", also: "calling-cards", colour: "c-li", size: "half", scale: 0.8 },
 };

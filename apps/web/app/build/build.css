@@ -1,0 +1,28 @@
+/* "Build a page": a sample landing page made only of Bragkit components. */
+.bp-page { padding-bottom: var(--space-8, 64px); }
+.bp-frame { position: relative; display: grid; gap: 56px; margin-top: 32px; padding: 20px clamp(16px, 4vw, 48px) 48px; border-radius: 28px; background: var(--wall); box-shadow: 0 0 0 1px var(--hairline), 0 24px 60px -30px rgba(0, 0, 0, 0.25); overflow: clip; }
+.bp-nav { position: relative; display: flex; align-items: center; gap: 24px; min-height: 56px; padding-right: 96px; }
+.bp-brand { font-family: var(--font-display); font-stretch: var(--display-stretch, 125%); font-weight: 500; font-size: 22px; letter-spacing: -0.03em; color: var(--ink); }
+.bp-links { display: flex; gap: 20px; margin-left: auto; font-size: 15px; color: var(--ink-soft); }
+.bp-links a:hover { color: var(--ink); }
+/* The lamp hangs from the top of the sample page, over the hero. */
+.bp-lamp { position: absolute; right: 8px; top: -20px; z-index: 3; display: grid; justify-items: center; gap: 4px; }
+.bp-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; }
+.bp-hero-copy { display: grid; justify-items: start; gap: 16px; max-width: 30em; }
+.bp-h1 { margin: 0; font-size: clamp(36px, 6vw, 60px); font-weight: 450; line-height: 1.02; letter-spacing: -0.05em; color: var(--ink); }
+.bp-h1 em { font-family: var(--font-display); font-stretch: var(--display-stretch, 125%); font-style: normal; font-weight: 500; letter-spacing: -0.055em; }
+.bp-lede { margin: 0; font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
+.bp-part { display: grid; justify-items: center; gap: 20px; }
+.bp-part-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 12px; }
+.bp-h2 { margin: 0; font-size: clamp(26px, 4vw, 36px); font-weight: 450; letter-spacing: -0.045em; color: var(--ink); }
+.bp-made { display: inline-block; padding: 3px 9px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--hairline); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); background: var(--wall); }
+.bp-made:hover { color: var(--ink); }
+.bp-foot { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--hairline); font-size: 14px; color: var(--ink-soft); }
+/* The cookie banner sits in the corner of the screen while the sample page is open. */
+.bp-cookie { position: fixed; left: 16px; bottom: 16px; z-index: 50; display: grid; justify-items: start; gap: 6px; max-width: calc(100vw - 32px); }
+
+@media (max-width: 760px) {
+  .bp-hero { grid-template-columns: 1fr; justify-items: center; }
+  .bp-hero-copy { justify-items: center; text-align: center; }
+  .bp-links { display: none; }
+}
