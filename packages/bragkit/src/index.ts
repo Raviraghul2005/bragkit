@@ -170,6 +170,8 @@ export { WallCalendar } from "./exhibits/wall-calendar/WallCalendar";
 export type { WallCalendarProps, WallCalendarLabels } from "./exhibits/wall-calendar/WallCalendar";
 export { Hourglass } from "./exhibits/hourglass/Hourglass";
 export type { HourglassProps, HourglassLabels } from "./exhibits/hourglass/Hourglass";
+export { CircuitBreaker } from "./exhibits/circuit-breaker/CircuitBreaker";
+export type { CircuitBreakerProps, CircuitBreakerLabels, BreakerStatus } from "./exhibits/circuit-breaker/CircuitBreaker";
 // @exhibits-end
 
 

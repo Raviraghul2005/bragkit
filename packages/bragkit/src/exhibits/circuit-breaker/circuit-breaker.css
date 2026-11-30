@@ -1,0 +1,35 @@
+/* No. 090 Circuit Breaker: an error with a retry. Flip the tripped switch back up to try again. */
+.bk-circuit-breaker { display: inline-flex; align-items: center; gap: 1.1em; width: 18em; max-width: 100%; }
+.bk-circuit-breaker[data-tone="plain"] { --bk-a: var(--bk-accent, #f08c00); }
+.bk-circuit-breaker:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The fuse box: grey steel with two screws, and one breaker in it. */
+.bk-cb2-box { position: relative; flex: none; display: grid; place-items: center; width: 5.4em; height: 7.4em; border-radius: calc(var(--bk-radius) * 0.4); background: linear-gradient(#d9dce0, #b4b9c0); box-shadow: inset 0 1px 0 #ffffff, inset 0 -0.15em 0.2em rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.08), 0 0.5em 0.8em -0.4em var(--bk-shade), 0 1.2em 1.6em -1em var(--bk-shade); }
+.bk-cb2-screw { position: absolute; left: 50%; width: 0.45em; height: 0.45em; margin-left: -0.225em; border-radius: 50%; background: linear-gradient(135deg, transparent 44%, rgba(0, 0, 0, 0.45) 45% 55%, transparent 56%), radial-gradient(circle at 35% 30%, #ffffff, #9aa0a8); }
+.bk-cb2-screw:first-child { top: 0.4em; }
+.bk-cb2-screw:nth-child(2) { bottom: 0.4em; }
+/* The breaker: a black module with a lamp and a toggle in a slot. */
+.bk-cb2-unit { display: grid; justify-items: center; gap: 0.35em; width: 3em; padding: 0.4em 0 0.5em; border-radius: 0.3em; background: linear-gradient(#2e3034, #1b1c1f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0.15em 0.2em rgba(0, 0, 0, 0.35); }
+.bk-cb2-lamp { width: 0.45em; height: 0.45em; border-radius: 50%; background: #4a2a12; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5); }
+.bk-circuit-breaker[data-state="retrying"] .bk-cb2-lamp { background: var(--bk-a); box-shadow: 0 0 0.4em var(--bk-a); animation: bk-cb2-blink 600ms steps(1, end) infinite; }
+.bk-circuit-breaker[data-state="on"] .bk-cb2-lamp { background: var(--bk-a); box-shadow: 0 0 0.45em var(--bk-a); }
+@keyframes bk-cb2-blink { 50% { opacity: 0.25; } }
+.bk-cb2-switch { position: relative; width: 1.8em; height: 3.6em; border-radius: 0.25em; background: #0d0e10; box-shadow: inset 0 0.15em 0.25em rgba(0, 0, 0, 0.9); cursor: pointer; }
+.bk-cb2-switch:disabled { cursor: progress; }
+.bk-cb2-switch:focus-visible { outline-offset: 3px; }
+/* The lever: down when tripped (with an orange flag), up when on. It snaps up, and clacks down on a trip. */
+.bk-cb2-lever { position: absolute; left: 0.15em; right: 0.15em; top: 1.85em; height: 1.6em; border-radius: 0.2em; background: linear-gradient(#5b5e65, #2f3135); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0.12em 0.15em rgba(0, 0, 0, 0.6); transition: top 140ms cubic-bezier(0.5, 1.8, 0.5, 1); }
+.bk-circuit-breaker:not([data-state="tripped"]) .bk-cb2-lever { top: 0.15em; }
+.bk-cb2-lever[data-trip] { animation: bk-cb2-clack 360ms ease-out; }
+@keyframes bk-cb2-clack {
+  0% { top: 0.15em; }
+  45% { top: 1.95em; }
+  70% { top: 1.75em; }
+}
+.bk-cb2-flag { position: absolute; left: -0.1em; right: -0.1em; top: -1.5em; display: grid; place-items: center; height: 1.2em; border-radius: 0.15em; background: var(--bk-a); color: #1b1c1f; font-family: var(--bk-font-mono); font-size: 0.4375em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; overflow: hidden; }
+
+.bk-cb2-words { display: grid; gap: 0.3em; min-width: 0; }
+.bk-cb2-title { margin: 0; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.05em; line-height: 1.2; letter-spacing: -0.01em; color: var(--bk-ink); }
+.bk-cb2-message { margin: 0; font-size: 0.875em; line-height: 1.4; color: var(--bk-ink-soft); }
+.bk-cb2-hint { margin: 0; font-family: var(--bk-font-mono); font-size: 0.6875em; letter-spacing: 0.04em; color: var(--bk-ink-soft); }
+.bk-cb2-hint:empty { display: none; }

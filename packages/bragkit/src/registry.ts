@@ -80,6 +80,7 @@ import { meta as printout } from "./exhibits/printout/meta";
 import { meta as padlock } from "./exhibits/padlock/meta";
 import { meta as wallCalendar } from "./exhibits/wall-calendar/meta";
 import { meta as hourglass } from "./exhibits/hourglass/meta";
+import { meta as circuitBreaker } from "./exhibits/circuit-breaker/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -164,6 +165,7 @@ const all: ExhibitMeta[] = [
   padlock,
   wallCalendar,
   hourglass,
+  circuitBreaker,
   // @list-end
 ];
 
