@@ -176,6 +176,8 @@ export { WaxSeal } from "./exhibits/wax-seal/WaxSeal";
 export type { WaxSealProps, WaxSealLabels } from "./exhibits/wax-seal/WaxSeal";
 export { FolderTabs } from "./exhibits/folder-tabs/FolderTabs";
 export type { FolderTabsProps, FolderTab } from "./exhibits/folder-tabs/FolderTabs";
+export { Telegraph } from "./exhibits/telegraph/Telegraph";
+export type { TelegraphProps, TelegraphLabels } from "./exhibits/telegraph/Telegraph";
 // @exhibits-end
 
 
