@@ -162,6 +162,8 @@ export { ServiceBell } from "./exhibits/service-bell/ServiceBell";
 export type { ServiceBellProps, ServiceBellLabels } from "./exhibits/service-bell/ServiceBell";
 export { TickerTape } from "./exhibits/ticker-tape/TickerTape";
 export type { TickerTapeProps, TickerTapeLabels } from "./exhibits/ticker-tape/TickerTape";
+export { Printout } from "./exhibits/printout/Printout";
+export type { PrintoutProps } from "./exhibits/printout/Printout";
 // @exhibits-end
 
 

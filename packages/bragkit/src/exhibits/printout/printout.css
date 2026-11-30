@@ -1,0 +1,19 @@
+/* No. 082 Printout: an answer on continuous dot-matrix paper. It prints line by line. */
+.bk-printout { display: block; width: 24em; max-width: 100%; min-width: 0; }
+.bk-printout[data-tone="plain"] { --bk-a: var(--bk-accent, #1f2a24); }
+.bk-printout:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The paper: green-bar continuous stationery with tractor-feed holes down both edges. */
+.bk-po-sheet { position: relative; padding: 1em 2.4em 1.4em; background: radial-gradient(circle, var(--bk-wall, #ffffff) 0 0.22em, rgba(0, 0, 0, 0.12) 0.23em 0.27em, transparent 0.28em) 0.55em 0.3em / 0.9em 1.05em repeat-y, radial-gradient(circle, var(--bk-wall, #ffffff) 0 0.22em, rgba(0, 0, 0, 0.12) 0.23em 0.27em, transparent 0.28em) calc(100% - 0.55em) 0.3em / 0.9em 1.05em repeat-y, linear-gradient(90deg, transparent 1.6em, rgba(0, 0, 0, 0.08) 1.6em calc(1.6em + 1px), transparent calc(1.6em + 1px) calc(100% - 1.6em - 1px), rgba(0, 0, 0, 0.08) calc(100% - 1.6em - 1px) calc(100% - 1.6em), transparent calc(100% - 1.6em)), repeating-linear-gradient(transparent 0 2.1em, rgba(120, 190, 140, 0.16) 2.1em 4.2em), #fdfdf8; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.6em 1em -0.6em var(--bk-shade), 0 1.4em 2em -1.4em var(--bk-shade); color: var(--bk-a); }
+.bk-po-label { display: block; margin-bottom: 0.6em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: color-mix(in srgb, var(--bk-a) 75%, #fdfdf8); }
+/* The type: a dot-matrix look from the mono font, a little uneven ink. */
+.bk-po-text { display: grid; gap: 0.75em; }
+.bk-po-text p { margin: 0; font-family: var(--bk-font-mono); font-size: 0.875em; line-height: 1.6; letter-spacing: 0.01em; white-space: pre-wrap; text-shadow: 0.02em 0 0 currentColor, 0 0 0.04em color-mix(in srgb, currentColor 40%, transparent); }
+/* The print head: a small block at the end of the text while it streams. */
+.bk-po-head { display: inline-block; width: 0.6em; height: 1.1em; margin-left: 0.15em; vertical-align: -0.2em; border-radius: 0.1em; background: color-mix(in srgb, var(--bk-a) 85%, transparent); animation: bk-po-chatter 300ms steps(2, jump-none) infinite; }
+@keyframes bk-po-chatter { 50% { transform: translateX(0.12em); opacity: 0.55; } }
+/* An answer already there prints in, one paragraph after another, left to right. */
+.bk-printout[data-phase="run"] .bk-po-text p { animation: bk-po-print 700ms calc(var(--bk-po-i) * 520ms) steps(18, end) backwards; }
+@keyframes bk-po-print { from { clip-path: inset(0 100% 0 0); } }
+/* The perforated tear line at the bottom of the sheet. */
+.bk-po-tear { position: absolute; left: 0; right: 0; bottom: 0.45em; height: 1px; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 0.35em, transparent 0.35em 0.6em); }
