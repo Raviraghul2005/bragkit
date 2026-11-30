@@ -1,0 +1,33 @@
+/* No. 086 Folder Tabs: tabs as a stack of manila folders. The chosen folder comes to the front. */
+.bk-folder-tabs { --bk-ft-paper: #f1dfae; --bk-ft-paper-lo: #e6cf94; display: block; width: 100%; max-width: 34em; min-width: 0; color: #2f2816; }
+.bk-folder-tabs[data-tone="plain"] { --bk-a: var(--bk-accent, #9a6b1e); }
+.bk-folder-tabs:not([data-tone="plain"]) { --bk-ft-paper: var(--bk-t-top); --bk-ft-paper-lo: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The tabs: each folder's tab sits at its own place along the top, like real cut folders. */
+.bk-ft-tabs { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(var(--bk-ft-n), 1fr); gap: 0.2em; padding: 0 0.4em; }
+.bk-ft-tab { position: relative; min-width: 0; min-height: 2.75em; margin-bottom: -1px; padding: 0.4em 0.7em 0.3em; border-radius: 0.6em 0.6em 0 0; background: linear-gradient(color-mix(in srgb, var(--bk-ft-paper) 85%, #6b5420), color-mix(in srgb, var(--bk-ft-paper-lo) 80%, #6b5420)); color: color-mix(in srgb, #2f2816 75%, transparent); font-size: 0.8125em; font-weight: 500; text-align: left; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); transform: translateY(0.35em); transition: transform 300ms var(--bk-ease-lift), background 200ms; }
+.bk-ft-tab span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-ft-tab:hover:not([data-on]) { transform: translateY(0.15em); }
+/* The open folder's tab: the same paper as the folder, joined to it. */
+.bk-ft-tab[data-on] { z-index: 2; background: var(--bk-ft-paper); color: #2f2816; font-weight: 600; transform: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 -0.15em 0.3em -0.15em rgba(0, 0, 0, 0.2); }
+.bk-ft-tab[data-on]::after { content: ""; position: absolute; left: 0.7em; right: 0.7em; bottom: 0.35em; height: 2px; border-radius: 1px; background: var(--bk-a); }
+.bk-ft-tab:focus-visible { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 2px; }
+
+/* The stack: the front folder and the edges of two behind it. */
+.bk-ft-stack { position: relative; }
+.bk-ft-back { position: absolute; left: 0.25em; right: 0.25em; top: -0.25em; height: 2em; border-radius: 0.4em 0.4em 0 0; background: color-mix(in srgb, var(--bk-ft-paper-lo) 85%, #6b5420); }
+.bk-ft-back + .bk-ft-back { left: 0.5em; right: 0.5em; top: -0.45em; background: color-mix(in srgb, var(--bk-ft-paper-lo) 70%, #6b5420); z-index: -1; }
+.bk-ft-folder { position: relative; z-index: 1; min-height: 6em; padding: 1.1em 1.2em 1.2em; border-radius: 0.3em 0.3em calc(var(--bk-radius) * 0.4) calc(var(--bk-radius) * 0.4); background: linear-gradient(var(--bk-ft-paper), var(--bk-ft-paper-lo)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.12), 0 0.8em 1.2em -0.7em var(--bk-shade), 0 1.8em 2.4em -1.6em var(--bk-shade); font-size: 0.9375em; line-height: 1.5; }
+.bk-ft-folder:focus-visible { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 2px; }
+.bk-ft-folder > :first-child { margin-top: 0; }
+.bk-ft-folder > :last-child { margin-bottom: 0; }
+/* A new folder is pulled up out of the stack and drops in front. */
+.bk-ft-folder[data-pull] { animation: bk-ft-pull 460ms var(--bk-ease-settle); }
+@keyframes bk-ft-pull {
+  0% { transform: translateY(-0.9em) rotate(-0.6deg); opacity: 0.6; }
+  60% { transform: translateY(0.12em); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-ft-tab:hover:not([data-on]) { transform: translateY(0.35em); }
+}

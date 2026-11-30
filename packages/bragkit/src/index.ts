@@ -174,6 +174,8 @@ export { CircuitBreaker } from "./exhibits/circuit-breaker/CircuitBreaker";
 export type { CircuitBreakerProps, CircuitBreakerLabels, BreakerStatus } from "./exhibits/circuit-breaker/CircuitBreaker";
 export { WaxSeal } from "./exhibits/wax-seal/WaxSeal";
 export type { WaxSealProps, WaxSealLabels } from "./exhibits/wax-seal/WaxSeal";
+export { FolderTabs } from "./exhibits/folder-tabs/FolderTabs";
+export type { FolderTabsProps, FolderTab } from "./exhibits/folder-tabs/FolderTabs";
 // @exhibits-end
 
 

@@ -82,6 +82,7 @@ import { meta as wallCalendar } from "./exhibits/wall-calendar/meta";
 import { meta as hourglass } from "./exhibits/hourglass/meta";
 import { meta as circuitBreaker } from "./exhibits/circuit-breaker/meta";
 import { meta as waxSeal } from "./exhibits/wax-seal/meta";
+import { meta as folderTabs } from "./exhibits/folder-tabs/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -168,6 +169,7 @@ const all: ExhibitMeta[] = [
   hourglass,
   circuitBreaker,
   waxSeal,
+  folderTabs,
   // @list-end
 ];
 
