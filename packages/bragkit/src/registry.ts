@@ -69,6 +69,7 @@ import { meta as fader } from "./exhibits/fader/meta";
 import { meta as presetButtons } from "./exhibits/preset-buttons/meta";
 import { meta as gearShift } from "./exhibits/gear-shift/meta";
 import { meta as mailSlot } from "./exhibits/mail-slot/meta";
+import { meta as rolodex } from "./exhibits/rolodex/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -142,6 +143,7 @@ const all: ExhibitMeta[] = [
   presetButtons,
   gearShift,
   mailSlot,
+  rolodex,
   // @list-end
 ];
 

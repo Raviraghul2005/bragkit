@@ -1,0 +1,38 @@
+/* No. 075 Rolodex: a select as a rotary card file. The cards flip forward or back to the chosen one. */
+.bk-rolodex { display: inline-grid; gap: 0.5em; width: 17em; }
+.bk-rolodex[data-tone="plain"] { --bk-a: var(--bk-accent, #c2410c); }
+.bk-rolodex:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-rx-label { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bk-fg-soft); }
+
+.bk-rx-file { position: relative; display: grid; grid-template-columns: 1.5em 1fr 1.5em; align-items: end; padding-bottom: 1.1em; }
+/* The two knobs on the axle, one each side. They turn the cards too. */
+.bk-rx-knob { position: relative; z-index: 3; width: 1.5em; height: 3.2em; margin-bottom: 1.6em; border-radius: 0.35em; background: repeating-linear-gradient(#26272b 0 0.18em, #3b3c41 0.18em 0.36em); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0.2em 0.3em rgba(0, 0, 0, 0.35); }
+.bk-rx-knob:disabled { cursor: default; opacity: 0.85; }
+/* The stand: a chrome base the axle rests on. */
+.bk-rx-stand { position: absolute; left: 0.6em; right: 0.6em; bottom: 0; height: 1.3em; border-radius: 0.4em 0.4em 0.6em 0.6em; background: linear-gradient(#e9ebee, #9aa0a8); box-shadow: inset 0 1px 0 #ffffff, 0 0.5em 0.8em -0.4em var(--bk-shade), 0 1.2em 1.6em -1em var(--bk-shade); }
+
+/* The cards. The wheel is the focusable list. */
+.bk-rx-wheel { position: relative; height: 8.6em; margin: 0 -0.2em; perspective: 26em; outline-offset: 4px; border-radius: 0.4em; }
+.bk-rx-back,
+.bk-rx-card { position: absolute; left: 0; right: 0; bottom: 0.4em; height: 6.4em; border-radius: 0.35em; background: linear-gradient(#fffefa, #f1ede1); box-shadow: 0 0 0 1px rgba(60, 50, 30, 0.12), 0 0.15em 0.3em rgba(0, 0, 0, 0.12); }
+/* The cards behind stand a little higher, so their tabs show. */
+.bk-rx-back { transform: translateY(calc(var(--bk-rx-k) * -0.55em)) scale(calc(1 - var(--bk-rx-k) * 0.03)); filter: brightness(calc(1 - var(--bk-rx-k) * 0.05)); z-index: calc(3 - var(--bk-rx-k)); }
+.bk-rx-back i,
+.bk-rx-tab { position: absolute; top: -0.9em; height: 1em; min-width: 1.6em; padding: 0 0.35em; border-radius: 0.25em 0.25em 0 0; background: inherit; box-shadow: 0 -1px 0 rgba(60, 50, 30, 0.12); font-family: var(--bk-font-mono); font-size: 0.75em; font-style: normal; font-weight: 600; line-height: 1.2; text-align: center; text-transform: uppercase; color: #6b6150; }
+.bk-rx-back:nth-child(1) i { left: 30%; }
+.bk-rx-back:nth-child(2) i { left: 52%; }
+.bk-rx-back:nth-child(3) i { left: 74%; }
+.bk-rx-tab { left: 8%; color: var(--bk-a); }
+
+/* The front card: ruled like an index card, with the label large. */
+.bk-rx-card { z-index: 4; display: grid; align-content: center; gap: 0.2em; padding: 0.6em 1em 0.4em; background: repeating-linear-gradient(transparent 0 1.38em, rgba(80, 120, 170, 0.18) 1.38em calc(1.38em + 1px)) 0 1.2em / 100% calc(100% - 1.2em) no-repeat, linear-gradient(transparent 1.05em, rgba(200, 60, 60, 0.28) 1.05em calc(1.05em + 1px), transparent calc(1.05em + 1px)), linear-gradient(#fffefa, #f4f0e5); color: #24211b; cursor: pointer; transform-origin: 50% 100%; }
+.bk-rx-card b { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.35em * var(--bk-rx-fit, 1)); line-height: 1.1; letter-spacing: -0.01em; }
+.bk-rx-card small { font-size: 0.8125em; color: #5d574b; }
+/* A flip: forward, the next card falls in from behind; back, the card comes up from the front. */
+.bk-rx-card[data-dir="1"] { animation: bk-rx-forward 170ms ease-out; }
+.bk-rx-card[data-dir="-1"] { animation: bk-rx-back 170ms ease-out; }
+@keyframes bk-rx-forward { from { transform: rotateX(70deg); filter: brightness(0.8); } }
+@keyframes bk-rx-back { from { transform: rotateX(-70deg); filter: brightness(1.05); } }
+.bk-rolodex:has(.bk-rx-wheel:focus-visible) .bk-rx-card { box-shadow: 0 0 0 2px var(--bk-focus, var(--bk-ink)), 0 0.15em 0.3em rgba(0, 0, 0, 0.12); }
+.bk-rx-wheel:focus-visible { outline: none; }
+.bk-rolodex[data-disabled] { opacity: 0.6; }

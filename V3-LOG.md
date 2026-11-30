@@ -106,6 +106,7 @@ Need / Wow / Ours, 1 to 5 each. Under 9 is skipped. The full list with objects a
 
 - **More memory for the type files.** At 51 entries tsup's type build ran out of memory. `packages/bragkit/scripts/tsup.mjs` runs tsup with an 8 GB heap; `build`, `sizes` and `scripts/check.sh` use it.
 - **Form controls forward their ref** with `forwardRef` (React 18 and 19 both), so the registry test now accepts a component that is an object as well as a function.
+- **Checks per commit** (30 Nov, evening). The full check (package and a full site build) takes three to six minutes now, mostly the site build and the type files. From Rolodex on, every commit runs the package type check and all package tests first; the full site build (`scripts/check.sh`) runs every few commits and before the website work. Previews build the package without type files (`BK_NO_DTS=1`, read by `tsup.config.ts`).
 
 ## Components
 
@@ -137,3 +138,4 @@ Scores: the 8 questions in `COLLECTION.md` (1–8), question 9 from `EXPANSION.m
 | 072 | Preset Buttons | Controls | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 4.5 | Real radio buttons in a labelled group. The key that was down replays a pop-up spring when another is pressed. Two to six short labels. |
 | 073 | Gear Shift | Controls | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 4.5 | Real radio buttons placed round an arc gate; the lever leans with a springy overshoot and the knob drops into the notch (a short squash) on arrival. Labels sit outside the knob's reach. |
 | 074 | Mail Slot | Forms | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 4.5 | A real file input behind the door; dropped files are copied into it so a plain form sends them. The flap lifts while a file is dragged over. Checked by pausing the animation at set times, because the hidden browser pane draws no frames. |
+| 075 | Rolodex | Forms | 4.5 5 4.5 4.5 4.5 5 5 4.5 4.5 4.5 | A listbox with aria-activedescendant; arrows, Page Up / Down, Home / End and typing letters (typeahead) flip through the cards, faster for long jumps. A hidden input sends the value. |
