@@ -144,6 +144,8 @@ export { Fader } from "./exhibits/fader/Fader";
 export type { FaderProps } from "./exhibits/fader/Fader";
 export { PresetButtons } from "./exhibits/preset-buttons/PresetButtons";
 export type { PresetButtonsProps, PresetOption } from "./exhibits/preset-buttons/PresetButtons";
+export { GearShift } from "./exhibits/gear-shift/GearShift";
+export type { GearShiftProps, GearOption } from "./exhibits/gear-shift/GearShift";
 // @exhibits-end
 
 
