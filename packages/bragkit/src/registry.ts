@@ -61,6 +61,7 @@ import { meta as combinationLock } from "./exhibits/combination-lock/meta";
 import { meta as rubberStamp } from "./exhibits/rubber-stamp/meta";
 import { meta as takeANumber } from "./exhibits/take-a-number/meta";
 import { meta as vendingMachine } from "./exhibits/vending-machine/meta";
+import { meta as fortuneCookie } from "./exhibits/fortune-cookie/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -126,6 +127,7 @@ const all: ExhibitMeta[] = [
   rubberStamp,
   takeANumber,
   vendingMachine,
+  fortuneCookie,
   // @list-end
 ];
 

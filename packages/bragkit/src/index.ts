@@ -132,6 +132,8 @@ export { TakeANumber } from "./exhibits/take-a-number/TakeANumber";
 export type { TakeANumberProps, TakeANumberLabels } from "./exhibits/take-a-number/TakeANumber";
 export { VendingMachine } from "./exhibits/vending-machine/VendingMachine";
 export type { VendingMachineProps, VendingMachineLabels, VendingPlan } from "./exhibits/vending-machine/VendingMachine";
+export { FortuneCookie } from "./exhibits/fortune-cookie/FortuneCookie";
+export type { FortuneCookieProps, FortuneCookieLabels } from "./exhibits/fortune-cookie/FortuneCookie";
 // @exhibits-end
 
 

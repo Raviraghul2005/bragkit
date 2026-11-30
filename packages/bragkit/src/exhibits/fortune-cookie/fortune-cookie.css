@@ -1,0 +1,45 @@
+/* No. 067 Fortune Cookie: a cookie consent card. Either choice cracks the cookie and unrolls a fortune. */
+.bk-fortune-cookie { display: grid; justify-items: center; gap: 0.8em; width: 18em; padding: 1.2em 1.1em 1.1em; border-radius: calc(var(--bk-radius) * 1.1); background: linear-gradient(var(--bk-plinth), var(--bk-plinth-shade)); box-shadow: var(--bk-shadow-object); text-align: center; }
+.bk-fortune-cookie[data-tone="plain"] { --bk-a: var(--bk-accent, #c0392b); }
+.bk-fortune-cookie:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); background: linear-gradient(var(--bk-t-top), var(--bk-t)); box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 2px rgba(0, 0, 0, 0.08), 0 1em 1.6em -0.9em var(--bk-t-shade); }
+
+/* The cookie: two golden halves that come apart, and the slip of paper between them. */
+.bk-fc-cookie { position: relative; display: flex; justify-content: center; width: 9.6em; height: 6.4em; }
+.bk-fc-half { width: 4.8em; height: 6.4em; filter: drop-shadow(0 0.25em 0.25em rgba(120, 70, 10, 0.3)); transition: transform 600ms var(--bk-ease-lift); }
+.bk-fc-half[data-side="left"] { transform-origin: 100% 70%; }
+.bk-fc-half[data-side="right"] { transform-origin: 0 70%; }
+.bk-fc-bake { fill: #e9ad55; }
+.bk-fc-fold { fill: none; stroke: #b9772c; stroke-width: 1.6; stroke-linecap: round; opacity: 0.7; }
+.bk-fc-toast { fill: none; stroke: #c4822f; stroke-width: 2.6; stroke-linecap: round; }
+.bk-fc-edge { fill: none; stroke: #fbe2a8; stroke-width: 2; stroke-linecap: round; opacity: 0.8; }
+.bk-fortune-cookie[data-cracked] .bk-fc-half[data-side="left"] { transform: translate(-1.4em, 0.35em) rotate(-24deg); }
+.bk-fortune-cookie[data-cracked] .bk-fc-half[data-side="right"] { transform: translate(1.4em, 0.35em) rotate(24deg); }
+/* A little shake before it cracks. */
+.bk-fortune-cookie:not([data-cracked]) .bk-fc-cookie:hover .bk-fc-half { animation: bk-fc-wobble 500ms ease-in-out; }
+@keyframes bk-fc-wobble {
+  30% { transform: rotate(-3deg); }
+  70% { transform: rotate(3deg); }
+}
+
+/* The fortune: hidden inside until it cracks, then unrolled across the middle. */
+.bk-fc-slip { position: absolute; left: 50%; top: 0.7em; z-index: 1; display: grid; gap: 0.25em; width: 12.5em; margin-left: -6.25em; padding: 0.5em 0.7em; background: #fffdf8; color: var(--bk-a); box-shadow: 0 0.2em 0.4em rgba(0, 0, 0, 0.18); font-size: 0.875em; line-height: 1.3; transform: scaleX(0); opacity: 0; transition: transform 520ms 240ms var(--bk-ease-settle), opacity 120ms 240ms; }
+.bk-fc-slip span { font-family: var(--bk-font-mono); font-size: 0.8125em; font-weight: 500; letter-spacing: 0.01em; }
+.bk-fc-slip small { font-family: var(--bk-font-mono); font-size: 0.625em; letter-spacing: 0.12em; opacity: 0.75; }
+.bk-fortune-cookie[data-cracked] .bk-fc-slip { transform: none; opacity: 1; }
+
+.bk-fc-message { margin: 0; max-width: 15em; font-size: 0.9375em; line-height: 1.4; color: var(--bk-fg); }
+.bk-fc-message a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.bk-fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5em; width: 100%; }
+/* Both choices are the same size and equally easy to press. */
+.bk-fc-decline,
+.bk-fc-accept { min-height: 2.75em; padding: 0 1em; border-radius: calc(var(--bk-radius) * 0.7); font-weight: 500; text-align: center; transition: transform var(--bk-dur-press), opacity 200ms; }
+.bk-fc-decline { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bk-fg) 30%, transparent); color: var(--bk-fg); }
+.bk-fc-accept { background: var(--bk-lacquer); color: var(--bk-on-lacquer); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+.bk-fc-decline:active,
+.bk-fc-accept:active { transform: translateY(1px); }
+.bk-fortune-cookie[data-cracked] .bk-fc-actions button { opacity: 0.45; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-fortune-cookie[data-cracked] .bk-fc-half[data-side="left"],
+  .bk-fortune-cookie[data-cracked] .bk-fc-half[data-side="right"] { transition: none; }
+}
