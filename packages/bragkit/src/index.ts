@@ -134,6 +134,8 @@ export { VendingMachine } from "./exhibits/vending-machine/VendingMachine";
 export type { VendingMachineProps, VendingMachineLabels, VendingPlan } from "./exhibits/vending-machine/VendingMachine";
 export { FortuneCookie } from "./exhibits/fortune-cookie/FortuneCookie";
 export type { FortuneCookieProps, FortuneCookieLabels } from "./exhibits/fortune-cookie/FortuneCookie";
+export { LaunchButton } from "./exhibits/launch-button/LaunchButton";
+export type { LaunchButtonProps, LaunchButtonLabels } from "./exhibits/launch-button/LaunchButton";
 // @exhibits-end
 
 

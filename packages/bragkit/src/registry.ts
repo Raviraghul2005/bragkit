@@ -62,6 +62,7 @@ import { meta as rubberStamp } from "./exhibits/rubber-stamp/meta";
 import { meta as takeANumber } from "./exhibits/take-a-number/meta";
 import { meta as vendingMachine } from "./exhibits/vending-machine/meta";
 import { meta as fortuneCookie } from "./exhibits/fortune-cookie/meta";
+import { meta as launchButton } from "./exhibits/launch-button/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -128,6 +129,7 @@ const all: ExhibitMeta[] = [
   takeANumber,
   vendingMachine,
   fortuneCookie,
+  launchButton,
   // @list-end
 ];
 
