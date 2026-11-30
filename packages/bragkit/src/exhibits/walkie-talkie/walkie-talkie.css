@@ -1,0 +1,38 @@
+/* No. 047 Walkie-Talkie: a handset with a push-to-talk key. Held, the lamp lights and the grille pulses. */
+.bk-walkie-talkie { display: inline-grid; justify-items: center; width: 9.6em; padding-top: 0.2em; }
+.bk-walkie-talkie[data-tone="plain"] { --bk-a: var(--bk-accent, #f26b1d); }
+.bk-walkie-talkie:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The antenna, off to one side, with radio waves while talking. */
+.bk-wt-antenna { position: relative; justify-self: start; width: 1em; height: 3.2em; margin-left: 1.8em; margin-bottom: -0.3em; border-radius: 0.5em 0.5em 0.15em 0.15em; background: linear-gradient(90deg, #26272b, #45464c 45%, #1c1d20); box-shadow: 0 0.2em 0.3em rgba(0, 0, 0, 0.3); }
+.bk-wt-waves { position: absolute; left: 50%; top: 0.4em; width: 0; height: 0; }
+.bk-wt-waves::before,
+.bk-wt-waves::after { content: ""; position: absolute; left: -1.4em; top: -1.4em; width: 2.8em; height: 2.8em; border: 0.14em solid var(--bk-a); border-color: var(--bk-a) transparent transparent; border-radius: 50%; opacity: 0; }
+.bk-walkie-talkie[data-on] .bk-wt-waves::before,
+.bk-walkie-talkie[data-on] .bk-wt-waves::after { animation: bk-wt-wave 1.2s ease-out infinite; }
+.bk-walkie-talkie[data-on] .bk-wt-waves::after { animation-delay: 0.6s; }
+@keyframes bk-wt-wave {
+  from { transform: scale(0.4); opacity: 0.9; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+/* The body: moulded graphite plastic, lit from above. */
+.bk-wt-body { position: relative; display: grid; justify-items: center; gap: 0.75em; width: 100%; padding: 1em 1em 1.1em; border-radius: calc(var(--bk-radius) * 1.6) calc(var(--bk-radius) * 1.6) calc(var(--bk-radius) * 2) calc(var(--bk-radius) * 2); background: linear-gradient(#3a3b40, #26272b 30%, #1b1c1f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -0.3em 0.5em rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.6em -0.8em var(--bk-shade), 0 2.4em 3em -2em var(--bk-shade); color: #e8e8ea; }
+.bk-wt-lamp { position: absolute; right: 1.1em; top: 1.05em; width: 0.6em; height: 0.6em; border-radius: 50%; background: #4a1d1d; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6); transition: background 120ms, box-shadow 120ms; }
+.bk-walkie-talkie[data-on] .bk-wt-lamp { background: #ff3b30; box-shadow: 0 0 0.5em #ff3b30, inset 0 -1px 1px rgba(0, 0, 0, 0.3); }
+
+/* A small green-grey screen with the channel and the state. */
+.bk-wt-screen { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 0.9em; padding: 0.4em 0.6em; border-radius: 0.3em; background: linear-gradient(#b9c4a4, #a5b28d); box-shadow: inset 0 0.12em 0.25em rgba(0, 0, 0, 0.45); color: #23291b; font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* The speaker grille: rows of holes that pulse while talking. */
+.bk-wt-grille { width: 100%; height: 5.6em; border-radius: 0.6em; background: radial-gradient(circle, #0c0c0e 0 0.17em, transparent 0.2em) 0 0 / 0.62em 0.62em, #2b2c30; box-shadow: inset 0 0.1em 0.2em rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.06); }
+.bk-walkie-talkie[data-on] .bk-wt-grille { animation: bk-wt-pulse 420ms ease-in-out infinite alternate; }
+@keyframes bk-wt-pulse {
+  to { transform: scale(1.025); background-color: #34353a; }
+}
+
+/* The push-to-talk key: big, in the accent, it sinks while held. */
+.bk-wt-key { width: 100%; min-height: 3.4em; padding: 0.5em; border-radius: calc(var(--bk-radius) * 0.9); background: linear-gradient(color-mix(in srgb, var(--bk-a) 80%, white), var(--bk-a) 45%, color-mix(in srgb, var(--bk-a) 80%, black)); color: #ffffff; font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0.3em 0 color-mix(in srgb, var(--bk-a) 55%, black), 0 0.5em 0.6em rgba(0, 0, 0, 0.45); touch-action: none; user-select: none; -webkit-user-select: none; transition: transform 90ms, box-shadow 90ms; }
+.bk-walkie-talkie[data-on] .bk-wt-key { transform: translateY(0.25em); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0.05em 0 color-mix(in srgb, var(--bk-a) 55%, black), 0 0.15em 0.3em rgba(0, 0, 0, 0.45); }
+.bk-wt-key:disabled { filter: grayscale(0.8); opacity: 0.6; cursor: default; }
+.bk-wt-key:focus-visible { outline-color: #ffffff; outline-offset: 3px; }

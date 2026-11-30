@@ -110,6 +110,8 @@ export { MenuBoard } from "./exhibits/menu-board/MenuBoard";
 export type { MenuBoardProps, MenuBoardLabels, MenuPlan, MenuPeriod } from "./exhibits/menu-board/MenuBoard";
 export { PassportStamps } from "./exhibits/passport-stamps/PassportStamps";
 export type { PassportStampsProps, PassportStampsLabels, PassportStamp } from "./exhibits/passport-stamps/PassportStamps";
+export { WalkieTalkie } from "./exhibits/walkie-talkie/WalkieTalkie";
+export type { WalkieTalkieProps, WalkieTalkieLabels } from "./exhibits/walkie-talkie/WalkieTalkie";
 // @exhibits-end
 
 
