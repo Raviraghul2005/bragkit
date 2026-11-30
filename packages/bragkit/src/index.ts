@@ -118,6 +118,8 @@ export { RadioDial } from "./exhibits/radio-dial/RadioDial";
 export type { RadioDialProps, RadioStation } from "./exhibits/radio-dial/RadioDial";
 export { FilmStrip } from "./exhibits/film-strip/FilmStrip";
 export type { FilmStripProps, FilmFrame } from "./exhibits/film-strip/FilmStrip";
+export { FlapStats } from "./exhibits/flap-stats/FlapStats";
+export type { FlapStatsProps, FlapStat } from "./exhibits/flap-stats/FlapStats";
 // @exhibits-end
 
 

@@ -1,0 +1,14 @@
+/* No. 059 Flap Stats: a split-flap board of figures. Each figure rattles through the digits to its value. */
+.bk-flap-stats { display: inline-grid; gap: 0.6em; width: 18em; }
+.bk-flap-stats[data-tone="plain"] { --bk-a: var(--bk-accent, #f5b301); }
+.bk-flap-stats:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+.bk-fl-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; letter-spacing: -0.01em; color: var(--bk-fg); }
+
+/* The housing: a black metal board with a lamp line in the accent along the top. */
+.bk-fl-board { display: grid; gap: 0.75em; margin: 0; padding: 1em 1em 1.05em; border-radius: calc(var(--bk-radius) * 0.8); background: linear-gradient(#1f1f24, #141417); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0.25em 0 -0.1em var(--bk-a), 0 0 0 1px rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.6em -0.9em var(--bk-shade), 0 2.2em 3em -2em var(--bk-shade); }
+.bk-fl-row { display: grid; gap: 0.35em; }
+.bk-fl-row + .bk-fl-row { padding-top: 0.7em; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.bk-fl-label { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bk-a); }
+.bk-fl-value { margin: 0; }
+.bk-fl-cells { display: flex; flex-wrap: wrap; gap: 0.12em; font-size: 1.5em; }
+.bk-fl-cells .bk-flap { color: #f4f4f2; }
