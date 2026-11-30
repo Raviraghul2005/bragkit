@@ -142,6 +142,8 @@ export { LightSwitch } from "./exhibits/light-switch/LightSwitch";
 export type { LightSwitchProps } from "./exhibits/light-switch/LightSwitch";
 export { Fader } from "./exhibits/fader/Fader";
 export type { FaderProps } from "./exhibits/fader/Fader";
+export { PresetButtons } from "./exhibits/preset-buttons/PresetButtons";
+export type { PresetButtonsProps, PresetOption } from "./exhibits/preset-buttons/PresetButtons";
 // @exhibits-end
 
 

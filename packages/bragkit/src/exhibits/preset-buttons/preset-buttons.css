@@ -1,0 +1,20 @@
+/* No. 072 Preset Buttons: the preset keys of an old radio. Press one: it stays down, the others pop up. */
+.bk-preset-buttons { display: inline-grid; gap: 0.5em; width: calc(var(--bk-pb-n) * 3.6em + 1.2em); max-width: 18em; }
+.bk-preset-buttons[data-tone="plain"] { --bk-a: var(--bk-accent, #e2582a); }
+.bk-preset-buttons:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-pk-label { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bk-fg-soft); }
+
+/* The black bezel the keys sit in. */
+.bk-pk-bezel { display: grid; grid-template-columns: repeat(var(--bk-pb-n), 1fr); gap: 0.3em; padding: 0.45em; border-radius: calc(var(--bk-radius) * 0.6); background: linear-gradient(#2a2b2f, #17181b); box-shadow: inset 0 0.15em 0.3em rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.2), 0 0.8em 1.2em -0.8em var(--bk-shade); }
+
+/* Each key: cream plastic with a chrome-edged face. Up, it stands proud; down, it sinks and its edge lights in the accent. */
+.bk-pk-key { position: relative; display: block; min-width: 0; height: 3.4em; cursor: pointer; }
+.bk-pk-key input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; z-index: 1; }
+.bk-pk-face { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 0.35em; background: linear-gradient(#fbfaf6, #e6e3da); color: #24231f; font-family: var(--bk-font-mono); font-size: calc(0.9375em * var(--bk-pk-fit, 1)); font-weight: 600; letter-spacing: 0.04em; box-shadow: inset 0 1px 0 #ffffff, inset 0 -0.2em 0 rgba(0, 0, 0, 0.1), 0 0.42em 0 #a9a597, 0 0.55em 0.5em rgba(0, 0, 0, 0.55); transform: translateY(-0.4em); transition: transform 130ms cubic-bezier(0.4, 1.6, 0.5, 1), box-shadow 130ms; }
+.bk-pk-key[data-down] .bk-pk-face { transform: translateY(0); background: linear-gradient(#ece9e0, #dcd8cc); box-shadow: inset 0 0.12em 0.2em rgba(0, 0, 0, 0.15), inset 0 -0.18em 0 var(--bk-a), 0 0.05em 0 #8f8b7e, 0 0.1em 0.15em rgba(0, 0, 0, 0.5); }
+/* The key that was down jumps back up. */
+.bk-pk-face[data-pop] { animation: bk-pk-pop 360ms cubic-bezier(0.3, 1.8, 0.5, 1); }
+@keyframes bk-pk-pop { from { transform: translateY(0); } }
+.bk-pk-key:has(input:focus-visible) .bk-pk-face { outline: 2px solid #ffffff; outline-offset: 2px; }
+.bk-preset-buttons[data-disabled] { opacity: 0.6; }
+.bk-preset-buttons[data-disabled] .bk-pk-key { cursor: default; }
