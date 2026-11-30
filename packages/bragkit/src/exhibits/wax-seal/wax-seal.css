@@ -1,0 +1,38 @@
+/* No. 085 Wax Seal: a like button. Pressed, the seal comes down into a puddle of wax with a heart in it. */
+.bk-wax-seal { display: inline-flex; align-items: center; gap: 0.55em; }
+.bk-wax-seal[data-tone="plain"] { --bk-a: var(--bk-accent, #b3192f); }
+.bk-wax-seal:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+.bk-ws-button { position: relative; display: grid; place-items: center; width: 3.4em; height: 3.4em; border-radius: 50%; cursor: pointer; }
+.bk-ws-button:disabled { cursor: default; opacity: 0.6; }
+.bk-ws-button:focus-visible { outline-offset: 3px; }
+/* Before: a ring printed on the paper with an outline heart, waiting for the seal. */
+.bk-ws-paper { position: absolute; inset: 0.3em; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, #fdfaf2 0 62%, #f1ebdc 63%); box-shadow: inset 0 0 0 1.5px rgba(80, 60, 30, 0.22), 0 0.15em 0.3em rgba(0, 0, 0, 0.12); }
+.bk-ws-outline { width: 1.3em; height: 1.3em; fill: none; stroke: #8b7d63; stroke-width: 1.5; stroke-linejoin: round; transition: transform 200ms var(--bk-ease-lift); }
+.bk-ws-button:hover .bk-ws-outline { transform: scale(1.12); }
+
+/* The wax: an uneven puddle in the accent with a heart pressed into the middle. */
+.bk-ws-wax { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%; background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--bk-a) 65%, white), var(--bk-a) 48%, color-mix(in srgb, var(--bk-a) 65%, black)); box-shadow: inset 0 0.12em 0.15em rgba(255, 255, 255, 0.35), inset 0 -0.2em 0.3em rgba(0, 0, 0, 0.35), 0 0.2em 0.3em rgba(0, 0, 0, 0.3); opacity: 0; transform: scale(0.4); }
+.bk-wax-seal[data-on] .bk-ws-wax { opacity: 1; transform: none; }
+.bk-ws-drip { position: absolute; right: -0.18em; bottom: 0.5em; width: 0.8em; height: 0.7em; border-radius: 50% 60% 55% 45%; background: color-mix(in srgb, var(--bk-a) 85%, black); }
+/* The pressed ring and heart: lower than the wax round them. */
+.bk-ws-face { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: radial-gradient(circle at 60% 65%, color-mix(in srgb, var(--bk-a) 80%, white), var(--bk-a) 55%); box-shadow: inset 0 0.15em 0.2em rgba(0, 0, 0, 0.45), inset 0 -0.1em 0.12em rgba(255, 255, 255, 0.25); }
+.bk-ws-face svg { width: 1.25em; height: 1.25em; fill: color-mix(in srgb, var(--bk-a) 70%, black); filter: drop-shadow(0 -0.06em 0 rgba(0, 0, 0, 0.4)) drop-shadow(0 0.06em 0 rgba(255, 255, 255, 0.3)); }
+/* Pressed: the wax squashes out from under the seal and settles. */
+.bk-wax-seal[data-fresh][data-on] .bk-ws-wax { animation: bk-ws-press 520ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes bk-ws-press {
+  0% { transform: scale(0.3); opacity: 0; }
+  35% { transform: scale(1.18, 1.05); opacity: 1; }
+  60% { transform: scale(0.95, 1.02); }
+}
+/* Unpressed: the seal comes away. */
+.bk-wax-seal[data-fresh]:not([data-on]) .bk-ws-wax { animation: bk-ws-lift 360ms ease-in; }
+@keyframes bk-ws-lift { from { transform: none; opacity: 1; } to { transform: translateY(-0.6em) scale(0.8) rotate(-12deg); opacity: 0; } }
+
+.bk-ws-count { font-family: var(--bk-font-mono); font-size: 0.9375em; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--bk-ink); }
+.bk-wax-seal[data-fresh] .bk-ws-count { animation: bk-ws-count 300ms var(--bk-ease-lift); }
+@keyframes bk-ws-count { from { transform: translateY(-0.4em); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-ws-button:hover .bk-ws-outline { transform: none; }
+}

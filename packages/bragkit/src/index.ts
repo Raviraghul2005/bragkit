@@ -172,6 +172,8 @@ export { Hourglass } from "./exhibits/hourglass/Hourglass";
 export type { HourglassProps, HourglassLabels } from "./exhibits/hourglass/Hourglass";
 export { CircuitBreaker } from "./exhibits/circuit-breaker/CircuitBreaker";
 export type { CircuitBreakerProps, CircuitBreakerLabels, BreakerStatus } from "./exhibits/circuit-breaker/CircuitBreaker";
+export { WaxSeal } from "./exhibits/wax-seal/WaxSeal";
+export type { WaxSealProps, WaxSealLabels } from "./exhibits/wax-seal/WaxSeal";
 // @exhibits-end
 
 
