@@ -59,6 +59,7 @@ import { meta as balanceScale } from "./exhibits/balance-scale/meta";
 import { meta as pullChain } from "./exhibits/pull-chain/meta";
 import { meta as combinationLock } from "./exhibits/combination-lock/meta";
 import { meta as rubberStamp } from "./exhibits/rubber-stamp/meta";
+import { meta as takeANumber } from "./exhibits/take-a-number/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -122,6 +123,7 @@ const all: ExhibitMeta[] = [
   pullChain,
   combinationLock,
   rubberStamp,
+  takeANumber,
   // @list-end
 ];
 

@@ -128,6 +128,8 @@ export { CombinationLock } from "./exhibits/combination-lock/CombinationLock";
 export type { CombinationLockProps, CombinationLockLabels, LockStatus } from "./exhibits/combination-lock/CombinationLock";
 export { RubberStamp } from "./exhibits/rubber-stamp/RubberStamp";
 export type { RubberStampProps, RubberStampLabels } from "./exhibits/rubber-stamp/RubberStamp";
+export { TakeANumber } from "./exhibits/take-a-number/TakeANumber";
+export type { TakeANumberProps, TakeANumberLabels } from "./exhibits/take-a-number/TakeANumber";
 // @exhibits-end
 
 

@@ -1,0 +1,40 @@
+import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+
+export const meta: ExhibitMeta = {
+  number: "065",
+  slug: "take-a-number",
+  name: "Take a Number",
+  component: "TakeANumber",
+  category: "landing",
+  useFor: ["Waitlist signups", "Early access and beta lists", "Launch day queues", "Event and drop sign-ups"],
+  summary: "A waitlist signup on a deli ticket machine.",
+  object: "A red deli 'take a number' ticket dispenser with a slot and a tongue of paper tickets.",
+  moment: "Send your email and a numbered ticket pops out of the slot with a bounce, showing your place in line.",
+  how: "A real form with an email field (required, autocomplete email) and a submit button. onJoin gets the email; return the visitor's place in line, or a promise of it, and the ticket prints that number (next when you return none). Throw to show the error line. Pass action for a plain HTML form post instead, or ticket to show a ticket already taken. The ref reaches the email field.",
+  props: {
+    next: { type: "number", default: 1, min: 1, max: 99999, step: 1, description: "The number to print when onJoin returns none." },
+    ticket: { type: "number", min: 1, max: 99999, step: 1, description: "Show a ticket already taken, with this number." },
+    name: { type: "string", default: "email", description: "The email field's name." },
+    action: { type: "string", placeholder: "/api/waitlist", description: "Send the form here instead (a plain form post)." },
+    disabled: { type: "boolean", default: false, description: "Can't be sent." },
+    tone: toneProp("plain", "the machine"),
+    onJoin: {
+      type: "function",
+      shape: "(email: string) => number | void | Promise<number | void>",
+      description: "Called with the email. Return the place in line.",
+    },
+    labels: labelsProp("Partial<TakeANumberLabels>", {
+      sign: "Take a number",
+      email: "Email",
+      placeholder: "you@example.com",
+      join: "Join the waitlist",
+      joining: "Printing your ticket…",
+      ticket: "Your number",
+      done: "You're number {number} in line. We'll email you.",
+      error: "That didn't work. Please try again.",
+    }),
+  },
+  example: { next: 1284 },
+  live: false,
+  client: true,
+};
