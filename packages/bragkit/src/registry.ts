@@ -93,6 +93,7 @@ import { meta as corkBoard } from "./exhibits/cork-board/meta";
 import { meta as cardFan } from "./exhibits/card-fan/meta";
 import { meta as slideProjector } from "./exhibits/slide-projector/meta";
 import { meta as tickBox } from "./exhibits/tick-box/meta";
+import { meta as logbook } from "./exhibits/logbook/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -190,6 +191,7 @@ const all: ExhibitMeta[] = [
   cardFan,
   slideProjector,
   tickBox,
+  logbook,
   // @list-end
 ];
 

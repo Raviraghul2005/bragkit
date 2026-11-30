@@ -196,6 +196,8 @@ export { SlideProjector } from "./exhibits/slide-projector/SlideProjector";
 export type { SlideProjectorProps, Slide, SlideProjectorLabels } from "./exhibits/slide-projector/SlideProjector";
 export { TickBox } from "./exhibits/tick-box/TickBox";
 export type { TickBoxProps } from "./exhibits/tick-box/TickBox";
+export { Logbook } from "./exhibits/logbook/Logbook";
+export type { LogbookProps, LogEntry } from "./exhibits/logbook/Logbook";
 // @exhibits-end
 
 
