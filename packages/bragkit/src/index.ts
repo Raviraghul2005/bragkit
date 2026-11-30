@@ -184,6 +184,8 @@ export { MarqueeSign } from "./exhibits/marquee-sign/MarqueeSign";
 export type { MarqueeSignProps, MarqueeSignLabels } from "./exhibits/marquee-sign/MarqueeSign";
 export { Magnifier } from "./exhibits/magnifier/Magnifier";
 export type { MagnifierProps, MagnifierLabels } from "./exhibits/magnifier/Magnifier";
+export { GiftTags } from "./exhibits/gift-tags/GiftTags";
+export type { GiftTagsProps, GiftTagsLabels } from "./exhibits/gift-tags/GiftTags";
 // @exhibits-end
 
 

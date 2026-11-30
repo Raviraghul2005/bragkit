@@ -87,6 +87,7 @@ import { meta as telegraph } from "./exhibits/telegraph/meta";
 import { meta as labelMaker } from "./exhibits/label-maker/meta";
 import { meta as marqueeSign } from "./exhibits/marquee-sign/meta";
 import { meta as magnifier } from "./exhibits/magnifier/meta";
+import { meta as giftTags } from "./exhibits/gift-tags/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -178,6 +179,7 @@ const all: ExhibitMeta[] = [
   labelMaker,
   marqueeSign,
   magnifier,
+  giftTags,
   // @list-end
 ];
 
