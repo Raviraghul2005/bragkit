@@ -58,6 +58,7 @@ import { meta as flapStats } from "./exhibits/flap-stats/meta";
 import { meta as balanceScale } from "./exhibits/balance-scale/meta";
 import { meta as pullChain } from "./exhibits/pull-chain/meta";
 import { meta as combinationLock } from "./exhibits/combination-lock/meta";
+import { meta as rubberStamp } from "./exhibits/rubber-stamp/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -120,6 +121,7 @@ const all: ExhibitMeta[] = [
   balanceScale,
   pullChain,
   combinationLock,
+  rubberStamp,
   // @list-end
 ];
 

@@ -1,0 +1,39 @@
+/* No. 064 Rubber Stamp: a copy button. The stamp comes down on the paper and leaves "Copied" in ink. */
+.bk-rubber-stamp { display: inline-block; }
+.bk-rubber-stamp[data-tone="plain"] { --bk-a: var(--bk-accent, #c62828); }
+.bk-rubber-stamp:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+.bk-rs-button { position: relative; display: grid; padding-top: 4.4em; cursor: pointer; }
+.bk-rs-button:disabled { cursor: default; opacity: 0.6; }
+.bk-rs-button:focus-visible { outline-offset: 4px; border-radius: calc(var(--bk-radius) * 0.4); }
+
+/* The paper: the text to copy on the left, the spot the stamp lands on at the right. */
+.bk-rs-paper { display: flex; align-items: center; gap: 0.8em; min-height: 3.3em; padding: 0.55em 0.6em 0.55em 1em; border-radius: calc(var(--bk-radius) * 0.3); background: linear-gradient(#fffdf6, #f4efe1); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.5em 0.9em -0.5em var(--bk-shade), 0 1.2em 1.8em -1.2em var(--bk-shade); color: #2a2520; }
+.bk-rubber-stamp:not([data-text]) .bk-rs-paper { padding-left: 0.6em; }
+.bk-rs-text { flex: 1; min-width: 0; font-family: var(--bk-font-mono); font-size: calc(0.9375em * var(--bk-rs-fit, 1)); font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk-rs-spot { position: relative; display: grid; place-items: center; flex: none; width: 6.2em; height: 2.2em; border-radius: 0.3em; box-shadow: inset 0 0 0 1px rgba(42, 37, 32, 0.08); }
+
+/* The ink it leaves: a boxed word, crooked, pressed in unevenly. */
+.bk-rs-ink { padding: 0.18em 0.45em; border: 0.14em solid var(--bk-a); border-radius: 0.25em; color: var(--bk-a); font-family: var(--bk-font-mono); font-size: calc(0.875em * var(--bk-rs-mfit, 1)); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; opacity: 0.9; transform: rotate(-7deg); animation: bk-rs-ink 520ms 200ms steps(1, end) backwards; }
+.bk-rubber-stamp[data-state="failed"] .bk-rs-ink { --bk-a: #6b6b70; }
+@keyframes bk-rs-ink { from { opacity: 0; } }
+
+/* The stamp: a wooden knob and block on red rubber, standing above the spot. */
+.bk-rs-stamp { position: absolute; right: 0.95em; top: 0; width: 4.3em; height: 4.6em; display: grid; justify-items: center; transform-origin: 50% 100%; transition: transform 260ms var(--bk-ease-lift); pointer-events: none; }
+.bk-rs-knob { width: 2em; height: 1.55em; border-radius: 50% 50% 45% 45%; background: radial-gradient(circle at 35% 30%, #e3b27d, #b77a43 55%, #7f4f24); box-shadow: inset 0 -0.15em 0.2em rgba(0, 0, 0, 0.25); }
+.bk-rs-neck { width: 0.75em; height: 1em; margin-top: -0.15em; background: linear-gradient(90deg, #7f4f24, #c48a52 45%, #8b5a2b); }
+.bk-rs-block { width: 4.2em; height: 1.35em; border-radius: 0.25em 0.25em 0.1em 0.1em; background: linear-gradient(#d39a62, #a66b35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0.12em 0.2em rgba(0, 0, 0, 0.25); }
+.bk-rs-rubber { width: 3.9em; height: 0.45em; border-radius: 0 0 0.15em 0.15em; background: color-mix(in srgb, var(--bk-a) 85%, black); }
+.bk-rs-button:hover .bk-rs-stamp { transform: translateY(-0.25em) rotate(-3deg); }
+/* The press: down onto the paper, a short squash, back up. */
+.bk-rs-stamp[data-pressed] { animation: bk-rs-press 560ms cubic-bezier(0.5, 0, 0.3, 1); }
+@keyframes bk-rs-press {
+  0% { transform: translateY(-0.3em) rotate(-3deg); }
+  35% { transform: translateY(2.95em) scale(1.04, 0.94); }
+  50% { transform: translateY(2.95em) scale(1, 1); }
+  100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-rs-button:hover .bk-rs-stamp { transform: none; }
+}
