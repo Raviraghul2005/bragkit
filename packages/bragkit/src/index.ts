@@ -178,6 +178,8 @@ export { FolderTabs } from "./exhibits/folder-tabs/FolderTabs";
 export type { FolderTabsProps, FolderTab } from "./exhibits/folder-tabs/FolderTabs";
 export { Telegraph } from "./exhibits/telegraph/Telegraph";
 export type { TelegraphProps, TelegraphLabels } from "./exhibits/telegraph/Telegraph";
+export { LabelMaker } from "./exhibits/label-maker/LabelMaker";
+export type { LabelMakerProps, LabelItem } from "./exhibits/label-maker/LabelMaker";
 // @exhibits-end
 
 

@@ -84,6 +84,7 @@ import { meta as circuitBreaker } from "./exhibits/circuit-breaker/meta";
 import { meta as waxSeal } from "./exhibits/wax-seal/meta";
 import { meta as folderTabs } from "./exhibits/folder-tabs/meta";
 import { meta as telegraph } from "./exhibits/telegraph/meta";
+import { meta as labelMaker } from "./exhibits/label-maker/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -172,6 +173,7 @@ const all: ExhibitMeta[] = [
   waxSeal,
   folderTabs,
   telegraph,
+  labelMaker,
   // @list-end
 ];
 
