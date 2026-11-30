@@ -166,6 +166,8 @@ export { Printout } from "./exhibits/printout/Printout";
 export type { PrintoutProps } from "./exhibits/printout/Printout";
 export { Padlock } from "./exhibits/padlock/Padlock";
 export type { PadlockProps, PadlockLabels } from "./exhibits/padlock/Padlock";
+export { WallCalendar } from "./exhibits/wall-calendar/WallCalendar";
+export type { WallCalendarProps, WallCalendarLabels } from "./exhibits/wall-calendar/WallCalendar";
 // @exhibits-end
 
 

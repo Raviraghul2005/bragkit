@@ -1,0 +1,32 @@
+import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+
+export const meta: ExhibitMeta = {
+  number: "084",
+  slug: "wall-calendar",
+  name: "Wall Calendar",
+  component: "WallCalendar",
+  category: "forms",
+  useFor: ["Date pickers in forms", "Booking a day", "Choosing a delivery date", "Picking an event date"],
+  summary: "A date picker as a wall calendar on a nail.",
+  object: "A month-to-a-page wall calendar hanging from a nail on wire rings.",
+  moment: "Choose a day and a marker circle is drawn round it by hand. Change month and the page flips over the rings.",
+  how: 'A grid of real buttons, each named with its full date. Arrow keys move a day or a week, Page Up and Down a month, Home and End to the ends of the week. min and max switch off days outside them. Month and day names come from locale; weekStartsOn picks Monday or Sunday. Days are plain "YYYY-MM-DD" strings, so time zones never shift them. A hidden input sends the day under name. Today is only marked once the page is in the browser.',
+  props: {
+    label: { type: "string", default: "Choose a date", description: "The calendar's name." },
+    value: { type: "string", placeholder: "2026-06-12", description: "The chosen day." },
+    defaultValue: { type: "string", placeholder: "2026-06-12", description: "The day chosen at the start." },
+    month: { type: "string", placeholder: "2026-06", description: "The month shown first when nothing is chosen." },
+    min: { type: "string", placeholder: "2026-06-01", description: "The earliest day." },
+    max: { type: "string", placeholder: "2026-12-31", description: "The latest day." },
+    locale: { type: "string", default: "en-GB", description: "Month and day names." },
+    weekStartsOn: { type: "number", default: 1, min: 0, max: 1, step: 1, description: "1 starts weeks on Monday, 0 on Sunday." },
+    name: { type: "string", placeholder: "date", description: "The field name in a form." },
+    disabled: { type: "boolean", default: false, description: "Can't be changed." },
+    tone: toneProp("plain", "the marker and the header line"),
+    onChange: { type: "function", shape: "(value: string) => void", description: "Called with the chosen day, YYYY-MM-DD." },
+    labels: labelsProp("Partial<WallCalendarLabels>", { previous: "Previous month", next: "Next month" }),
+  },
+  example: { defaultValue: "2026-06-12" },
+  live: false,
+  client: true,
+};

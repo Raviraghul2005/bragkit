@@ -78,6 +78,7 @@ import { meta as serviceBell } from "./exhibits/service-bell/meta";
 import { meta as tickerTape } from "./exhibits/ticker-tape/meta";
 import { meta as printout } from "./exhibits/printout/meta";
 import { meta as padlock } from "./exhibits/padlock/meta";
+import { meta as wallCalendar } from "./exhibits/wall-calendar/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -160,6 +161,7 @@ const all: ExhibitMeta[] = [
   tickerTape,
   printout,
   padlock,
+  wallCalendar,
   // @list-end
 ];
 

@@ -1,0 +1,40 @@
+/* No. 084 Wall Calendar: a date picker on a nail. The chosen day gets a marker circle; months flip over. */
+.bk-wall-calendar { position: relative; display: inline-grid; justify-items: center; width: 18em; padding-top: 0.6em; }
+.bk-wall-calendar[data-tone="plain"] { --bk-a: var(--bk-accent, #d1342f); }
+.bk-wall-calendar:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The nail and the wire rings the pages hang on. */
+.bk-wc-nail { position: absolute; left: 50%; top: 0; z-index: 3; width: 0.55em; height: 0.55em; margin-left: -0.275em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3f3f3, #8a8d93 70%); box-shadow: 0 0.1em 0.15em rgba(0, 0, 0, 0.4); }
+.bk-wc-rings { position: absolute; left: 1.2em; right: 1.2em; top: 0.65em; z-index: 3; height: 1.1em; background: radial-gradient(ellipse 0.18em 0.55em at 50% 50%, transparent 0.12em, #5d6168 0.13em 0.2em, transparent 0.21em) 0 0 / 1.2em 100% repeat-x; }
+
+.bk-wc-page { width: 100%; padding: 1.15em 0.8em 0.8em; border-radius: calc(var(--bk-radius) * 0.3); background: linear-gradient(#ffffff, #f6f4ef); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.7em 1.2em -0.6em var(--bk-shade), 0 1.6em 2.4em -1.6em var(--bk-shade), 0.12em 0.2em 0 -0.05em #e9e5db, 0.22em 0.38em 0 -0.1em #ded9cd; color: #24211c; perspective: 40em; }
+.bk-wc-head { display: grid; grid-template-columns: 2.75em 1fr 2.75em; align-items: center; margin-bottom: 0.4em; border-bottom: 2px solid var(--bk-a); }
+.bk-wc-month { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.05em; letter-spacing: -0.01em; text-align: center; text-transform: capitalize; }
+.bk-wc-arrow { display: grid; place-items: center; width: 2.75em; height: 2.75em; border-radius: 50%; color: #4a463e; }
+.bk-wc-arrow:hover { background: rgba(0, 0, 0, 0.05); }
+.bk-wc-arrow:disabled { opacity: 0.4; cursor: default; }
+.bk-wc-arrow svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The month's sheet: it flips over the rings when the month changes. */
+.bk-wc-sheet { transform-origin: 50% 0; }
+.bk-wc-sheet[data-flip="1"] { animation: bk-wc-next 420ms var(--bk-ease-settle); }
+.bk-wc-sheet[data-flip="-1"] { animation: bk-wc-back 420ms var(--bk-ease-settle); }
+@keyframes bk-wc-next { from { transform: rotateX(-80deg); opacity: 0.4; } }
+@keyframes bk-wc-back { from { transform: rotateX(80deg); opacity: 0.4; } }
+.bk-wc-week { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 0.15em; }
+.bk-wc-week span { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 600; letter-spacing: 0.08em; text-align: center; text-transform: uppercase; color: #77715f; }
+.bk-wc-grid { display: grid; }
+.bk-wc-row { display: grid; grid-template-columns: repeat(7, 1fr); }
+.bk-wc-row > span { display: grid; place-items: center; }
+.bk-wc-off { height: 2.3em; }
+.bk-wc-day { position: relative; display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; font-family: var(--bk-font-sans); font-size: 0.875em; font-weight: 500; font-variant-numeric: tabular-nums; color: inherit; }
+.bk-wc-day:hover:not(:disabled) { background: rgba(0, 0, 0, 0.05); }
+.bk-wc-day:disabled { color: #b5b0a3; cursor: default; }
+.bk-wc-day[data-today] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.bk-wc-day:focus-visible { outline: 2px solid var(--bk-focus, #24211c); outline-offset: 0; }
+.bk-wc-day[data-chosen] { font-weight: 700; color: color-mix(in srgb, var(--bk-a) 85%, #24211c); }
+/* The marker circle, drawn by hand round the chosen day. */
+.bk-wc-ring { position: absolute; inset: -0.32em; width: calc(100% + 0.64em); height: calc(100% + 0.64em); pointer-events: none; }
+.bk-wc-ring path { fill: none; stroke: var(--bk-a); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 120; stroke-dashoffset: 0; opacity: 0.9; animation: bk-wc-draw 520ms ease-out backwards; }
+@keyframes bk-wc-draw { from { stroke-dashoffset: 120; } }
+.bk-wall-calendar[data-disabled] { opacity: 0.6; }
