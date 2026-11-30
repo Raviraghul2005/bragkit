@@ -1,0 +1,39 @@
+/* No. 031 RSVP Card: a printed invitation. Choosing an answer presses a rubber stamp onto it. */
+.bk-rsvp-card { --bk-rv-top: #fffdf7; --bk-rv-bot: #f5f0e4; display: inline-block; width: 18em; color: var(--bk-on-case); }
+.bk-rsvp-card[data-tone="plain"] { --bk-a: var(--bk-accent, #b42318); }
+.bk-rsvp-card:not([data-tone="plain"]) { --bk-rv-top: var(--bk-t-top); --bk-rv-bot: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-rsvp-card[data-tone="cobalt"] { color: var(--bk-on-cobalt); --bk-a: var(--bk-accent, #ffffff); }
+
+/* Heavy card stock with a thin printed border inset from the edge. */
+.bk-rv-card { position: relative; display: grid; justify-items: center; gap: 0.45em; padding: 1.6em 1.3em 1.3em; border-radius: calc(var(--bk-radius) * 0.25); background: linear-gradient(var(--bk-rv-top), var(--bk-rv-bot)); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.7em 1.2em -0.7em var(--bk-shade), 0 1.8em 2.4em -1.6em var(--bk-shade); text-align: center; overflow: hidden; }
+.bk-rsvp-card:not([data-tone="plain"]) .bk-rv-card { box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 0.7em 1.2em -0.7em var(--bk-t-shade), 0 1.8em 2.4em -1.6em var(--bk-t-shade); }
+.bk-rv-card::before { content: ""; position: absolute; inset: 0.55em; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: calc(var(--bk-radius) * 0.15); pointer-events: none; }
+
+.bk-rv-invited { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+.bk-rv-title { margin: 0.1em 0 0; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.6em * var(--bk-rv-fit, 1)); line-height: 1.05; letter-spacing: -0.02em; color: inherit; }
+.bk-rv-when { display: grid; gap: 0.1em; margin: 0; font-size: 0.875em; line-height: 1.35; opacity: 0.85; }
+.bk-rv-rule { width: 2.4em; height: 1px; margin: 0.35em 0 0.15em; background: currentColor; opacity: 0.3; }
+.bk-rv-ask { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+
+/* The printed answers: a box to mark and the word. The radio itself sits over the whole row. */
+.bk-rv-reply { position: relative; display: grid; width: 100%; padding-left: 0.4em; }
+.bk-rv-options { display: grid; justify-items: start; }
+.bk-rv-option { position: relative; display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75em; padding: 0 0.35em; border-radius: 0.4em; cursor: pointer; }
+.bk-rv-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.bk-rv-option:has(input:focus-visible) { outline: 2px solid var(--bk-focus, currentColor); outline-offset: 1px; }
+.bk-rv-box { position: relative; width: 1.05em; height: 1.05em; border: 1.5px solid currentColor; border-radius: 0.15em; opacity: 0.75; }
+/* A pen tick in the chosen box. */
+.bk-rv-box::after { content: ""; position: absolute; left: 0.22em; top: -0.12em; width: 0.42em; height: 0.8em; border: solid var(--bk-a); border-width: 0 0.16em 0.16em 0; transform: rotate(40deg) scale(0); transform-origin: 60% 80%; transition: transform 220ms var(--bk-ease-lift); }
+.bk-rv-option:has(input:checked) .bk-rv-box { opacity: 1; }
+.bk-rv-option:has(input:checked) .bk-rv-box::after { transform: rotate(40deg) scale(1); }
+.bk-rv-label { font-size: 0.875em; font-weight: 500; }
+.bk-rsvp-card[data-disabled] .bk-rv-option { cursor: default; opacity: 0.55; }
+
+/* The stamp, pressed on crooked in the top corner, in the accent's ink. */
+.bk-rv-stamp { position: absolute; right: 0.1em; top: 50%; z-index: 1; margin-top: -1em; transform: rotate(-12deg); pointer-events: none; }
+.bk-rv-stamp > span { display: block; padding: 0.3em 0.55em; border: 0.17em solid var(--bk-a); border-radius: 0.3em; box-shadow: inset 0 0 0 0.12em color-mix(in srgb, var(--bk-a) 0%, transparent), inset 0 0 0 0.24em var(--bk-a); font-family: var(--bk-font-mono); font-size: calc(0.8125em * var(--bk-rv-sfit, 1)); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; color: var(--bk-a); opacity: 0.88; }
+.bk-rv-stamp[data-fresh] { animation: bk-rv-thump 420ms cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
+@keyframes bk-rv-thump {
+  from { transform: rotate(-4deg) scale(1.9); opacity: 0; }
+  55% { transform: rotate(-13deg) scale(0.94); opacity: 1; }
+}

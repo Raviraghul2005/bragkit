@@ -46,6 +46,7 @@ import { meta as shoppingBag } from "./exhibits/shopping-bag/meta";
 import { meta as ratingKnob } from "./exhibits/rating-knob/meta";
 import { meta as goalThermometer } from "./exhibits/goal-thermometer/meta";
 import { meta as scratchCard } from "./exhibits/scratch-card/meta";
+import { meta as rsvpCard } from "./exhibits/rsvp-card/meta";
 // @imports-end
 
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
@@ -96,6 +97,7 @@ const all: ExhibitMeta[] = [
   ratingKnob,
   goalThermometer,
   scratchCard,
+  rsvpCard,
   // @list-end
 ];
 

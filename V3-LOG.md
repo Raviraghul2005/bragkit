@@ -111,3 +111,4 @@ Scores: the 8 questions in `COLLECTION.md` (1–8), question 9 from `EXPANSION.m
 | No. | Component | Category | Scores (1–10) | Notes |
 |---|---|---|---|---|
 | 026 | Scratch Card | Shop | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 4.5 | The silver is a canvas; a CSS panel of the same size shows until it paints, so nothing jumps. A button scratches it all off for keyboards. |
+| 031 | RSVP Card | Forms | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 4 | Real radio buttons. First round put the stamp over "You're invited"; the answers are now a list and the stamp lands beside them. The stamp only thumps when the visitor chooses, not on load. Shared `.bk-inked` mask in `base.css` for stamped ink. |

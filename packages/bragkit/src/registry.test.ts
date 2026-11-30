@@ -19,7 +19,7 @@ describe("the registry", () => {
 
   it("names a real export and a stylesheet for every exhibit", () => {
     for (const meta of registry) {
-      expect(typeof (bragkit as Record<string, unknown>)[meta.component], meta.component).toBe("function");
+      expect(["function", "object"], meta.component).toContain(typeof (bragkit as Record<string, unknown>)[meta.component]);
       expect(styles, meta.slug).toContain(`./exhibits/${meta.slug}/${meta.slug}.css`);
     }
   });

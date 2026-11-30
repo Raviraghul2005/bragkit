@@ -1,0 +1,31 @@
+import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+
+export const meta: ExhibitMeta = {
+  number: "031",
+  slug: "rsvp-card",
+  name: "RSVP Card",
+  component: "RsvpCard",
+  category: "forms",
+  useFor: ["Event and party replies", "Meetup sign-ups", "Wedding sites", "Yes / maybe / no questions"],
+  summary: "An invitation you answer by stamping it.",
+  object: "A printed invitation on heavy card, with tick boxes for the reply.",
+  moment: "Choose an answer: the pen tick goes in the box and a rubber stamp thumps down on the card, crooked, in ink.",
+  how: "The answers are real radio buttons, so arrow keys move between them and a plain form sends the chosen value under name. Pass value to control it or defaultValue to start it; onChange gets the value. The ref reaches each radio button, so form libraries can register it.",
+  props: {
+    title: { type: "string", default: "Summer party", description: "The event." },
+    date: { type: "string", placeholder: "Fri 12 June, 7pm", description: "When, as printed." },
+    place: { type: "string", placeholder: "The Old Mill", description: "Where." },
+    value: { type: "enum", options: ["", "yes", "maybe", "no"], description: "The chosen answer." },
+    options: { type: "json", shape: "{ value: string; label: string; stamp?: string }[]", default: [{ value: "yes", label: "Accept", stamp: "Attending" }, { value: "maybe", label: "Maybe", stamp: "Maybe" }, { value: "no", label: "Decline", stamp: "Regrets" }], description: "The answers, and the word each one stamps." },
+    name: { type: "string", placeholder: "rsvp", description: "The field name in a form." },
+    required: { type: "boolean", default: false, description: "The form will not send without an answer." },
+    disabled: { type: "boolean", default: false, description: "The answer cannot be changed." },
+    level: { type: "number", default: 2, min: 1, max: 6, step: 1, description: "The title's heading level." },
+    tone: toneProp("plain", "the card"),
+    onChange: { type: "function", shape: "(value: string) => void", description: "Called with the chosen value." },
+    labels: labelsProp("Partial<RsvpCardLabels>", { invited: "You're invited", ask: "Kindly reply" }),
+  },
+  example: { title: "Launch party", date: "Fri 12 June, 7pm", place: "The Old Mill, Leeds", value: "yes" },
+  live: false,
+  client: true,
+};
