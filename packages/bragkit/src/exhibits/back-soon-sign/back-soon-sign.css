@@ -1,0 +1,44 @@
+/* No. 048 Back Soon Sign: a cardboard sign on a string, with a clock showing when you will be back. */
+.bk-back-soon-sign { display: inline-grid; justify-items: center; width: 15em; color: #1f1f22; }
+.bk-back-soon-sign[data-tone="plain"] { --bk-a: var(--bk-accent, #c8322b); }
+.bk-back-soon-sign:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+
+/* The hook on the door and the string the sign hangs from. */
+.bk-bs-hook { position: relative; z-index: 2; width: 0.8em; height: 0.8em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3f3f3, #9a9aa0 60%, #5c5c62); box-shadow: 0 0.15em 0.25em rgba(0, 0, 0, 0.35); }
+.bk-bs-sign { position: relative; display: grid; justify-items: center; gap: 0.45em; width: 100%; margin-top: 2.2em; padding: 0.95em 1em 1.1em; border-radius: calc(var(--bk-radius) * 0.4); background: linear-gradient(#fbfaf6, #efede6); box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.12), 0 0.9em 1.4em -0.8em var(--bk-shade), 0 2em 2.6em -1.8em var(--bk-shade); transform-origin: 50% -2.4em; text-align: center; }
+.bk-bs-string { position: absolute; left: 50%; top: -2.6em; width: 7em; height: 2.75em; margin-left: -3.5em; pointer-events: none; background: linear-gradient(to top left, transparent calc(50% - 0.06em), #6b5a45 calc(50% - 0.06em) calc(50% + 0.06em), transparent calc(50% + 0.06em)) left / 50% 100% no-repeat, linear-gradient(to top right, transparent calc(50% - 0.06em), #6b5a45 calc(50% - 0.06em) calc(50% + 0.06em), transparent calc(50% + 0.06em)) right / 50% 100% no-repeat; }
+.bk-bs-string::before,
+.bk-bs-string::after { content: ""; position: absolute; bottom: -0.05em; width: 0.45em; height: 0.45em; border-radius: 50%; background: #d8d6cf; box-shadow: inset 0 0 0 0.1em #9b978c; }
+.bk-bs-string::before { left: -0.2em; }
+.bk-bs-string::after { right: -0.2em; }
+.bk-back-soon-sign:hover .bk-bs-sign { animation: bk-bs-sway 1.6s ease-in-out; }
+@keyframes bk-bs-sway {
+  25% { transform: rotate(2.2deg); }
+  60% { transform: rotate(-1.4deg); }
+  85% { transform: rotate(0.5deg); }
+}
+
+.bk-bs-title { margin: 0; padding: 0.2em 0.6em; border-radius: 0.2em; background: var(--bk-a); color: #ffffff; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.4em * var(--bk-bs-fit, 1)); line-height: 1.1; letter-spacing: 0.02em; text-transform: uppercase; }
+.bk-bs-will { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #55555c; }
+
+/* The printed clock face with two cardboard hands on a rivet. */
+.bk-bs-clock { position: relative; width: 8.4em; height: 8.4em; border-radius: 50%; background: radial-gradient(circle, #ffffff 0 62%, #f1efe8 63%); box-shadow: inset 0 0 0 0.18em #1f1f22, inset 0 0.25em 0.4em rgba(0, 0, 0, 0.08); }
+.bk-bs-clock i { position: absolute; left: 50%; top: 50%; width: 0.12em; height: 0.45em; margin-left: -0.06em; background: #1f1f22; transform: rotate(var(--bk-bs-t)) translateY(-3.65em); transform-origin: 50% 0; }
+.bk-bs-clock b { position: absolute; font-family: var(--bk-font-sans); font-size: 0.8em; font-weight: 700; line-height: 1; }
+.bk-bs-clock b[data-n="12"] { left: 50%; top: 0.85em; transform: translateX(-50%); }
+.bk-bs-clock b[data-n="3"] { right: 0.95em; top: 50%; transform: translateY(-50%); }
+.bk-bs-clock b[data-n="6"] { left: 50%; bottom: 0.85em; transform: translateX(-50%); }
+.bk-bs-clock b[data-n="9"] { left: 0.95em; top: 50%; transform: translateY(-50%); }
+.bk-bs-hour,
+.bk-bs-minute { position: absolute; left: 50%; bottom: 50%; border-radius: 0.3em 0.3em 0.1em 0.1em; background: #1f1f22; transform-origin: 50% 100%; box-shadow: 0.08em 0.12em 0.15em rgba(0, 0, 0, 0.25); }
+.bk-bs-hour { width: 0.42em; height: 2.2em; margin-left: -0.21em; transform: rotate(var(--bk-bs-h)); }
+.bk-bs-minute { width: 0.3em; height: 3.2em; margin-left: -0.15em; background: var(--bk-a); transform: rotate(var(--bk-bs-m)); }
+.bk-bs-rivet { position: absolute; left: 50%; top: 50%; width: 0.6em; height: 0.6em; margin: -0.3em 0 0 -0.3em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3f3f3, #8d8d93 70%); }
+/* When it comes into view the hands sweep round from twelve to the time. */
+.bk-back-soon-sign[data-phase="run"] .bk-bs-hour { animation: bk-bs-hour 1.4s 0.2s var(--bk-ease-settle) backwards; }
+.bk-back-soon-sign[data-phase="run"] .bk-bs-minute { animation: bk-bs-minute 1.4s 0.2s var(--bk-ease-settle) backwards; }
+@keyframes bk-bs-hour { from { transform: rotate(calc(var(--bk-bs-h) - 360deg)); } }
+@keyframes bk-bs-minute { from { transform: rotate(calc(var(--bk-bs-m) - 1080deg)); } }
+
+.bk-bs-time { font-family: var(--bk-font-mono); font-size: 1.05em; font-weight: 600; letter-spacing: 0.04em; }
+.bk-bs-note { margin: 0; font-size: 0.8125em; line-height: 1.35; color: #55555c; }

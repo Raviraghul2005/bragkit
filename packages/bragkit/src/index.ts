@@ -112,6 +112,8 @@ export { PassportStamps } from "./exhibits/passport-stamps/PassportStamps";
 export type { PassportStampsProps, PassportStampsLabels, PassportStamp } from "./exhibits/passport-stamps/PassportStamps";
 export { WalkieTalkie } from "./exhibits/walkie-talkie/WalkieTalkie";
 export type { WalkieTalkieProps, WalkieTalkieLabels } from "./exhibits/walkie-talkie/WalkieTalkie";
+export { BackSoonSign } from "./exhibits/back-soon-sign/BackSoonSign";
+export type { BackSoonSignProps, BackSoonSignLabels } from "./exhibits/back-soon-sign/BackSoonSign";
 // @exhibits-end
 
 

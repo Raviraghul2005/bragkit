@@ -104,6 +104,9 @@ Need / Wow / Ours, 1 to 5 each. Under 9 is skipped. The full list with objects a
 
 - **Recategorise first, not fourth.** The brief's order puts recategorising after the new set, but every new component's `meta.ts` names its category, so the categories have to exist first. Done before the 11 leftovers.
 
+- **More memory for the type files.** At 51 entries tsup's type build ran out of memory. `packages/bragkit/scripts/tsup.mjs` runs tsup with an 8 GB heap; `build`, `sizes` and `scripts/check.sh` use it.
+- **Form controls forward their ref** with `forwardRef` (React 18 and 19 both), so the registry test now accepts a component that is an object as well as a function.
+
 ## Components
 
 Scores: the 8 questions in `COLLECTION.md` (1–8), question 9 from `EXPANSION.md` (a stranger's site), then question 10 from `V3.md` (would someone post a 5-second clip of it). Each checked on `/sheet/<slug>`: three scales, light and dark, two other sites (another font, accent and radius), a 320px column.
@@ -116,3 +119,4 @@ Scores: the 8 questions in `COLLECTION.md` (1–8), question 9 from `EXPANSION.m
 | 038 | Menu Board | Landing | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 4 | One redesign round: on another site with a dark accent the featured row and the chosen tab were hard to read on the black felt. Featured letters are now the accent mixed with white, and the chosen tab is a cream peg with an accent dot. Prices are announced politely when they change. |
 | 040 | Passport Stamps | Events | 5 5 4.5 4.5 4.5 5 5 4.5 4.5 4.5 | Four stamp shapes and three inks (navy, red, green), the object's own; setting --bk-accent stamps them all in one colour, so a brand can keep one accent. Tilt is fixed per position, so server and browser agree. |
 | 047 | Walkie-Talkie | AI apps | 4.5 4.5 4.5 4.5 4.5 5 5 4 4 4.5 | Round one was too wide and short, more radio than handset; now taller and narrower. A faint rim keeps the graphite body visible on a black page. It lets go when the pointer is lost or the window blurs, so the key never sticks. Records nothing itself. |
+| 048 | Back Soon Sign | Feedback and status | 4.5 4.5 4.5 4.5 4.5 5 5 4.5 4.5 4 | The string first crossed into an X; now it peaks at the hook. Hands sweep from twelve on view; the time is read as text. |

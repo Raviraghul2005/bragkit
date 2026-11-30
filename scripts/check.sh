@@ -9,7 +9,7 @@ echo "$out" | grep -E "Tests " || true
 if echo "$out" | grep -q "FAIL"; then echo "$out" | grep -E "FAIL|×"; exit 1; fi
 if curl -s -o /dev/null --max-time 2 http://localhost:3000/; then
   # A running `npm run dev` keeps the JavaScript fresh; only the type files need writing.
-  (cd packages/bragkit && BK_NO_CLEAN=1 npx tsup --dts-only > /dev/null 2>&1)
+  (cd packages/bragkit && BK_NO_CLEAN=1 node scripts/tsup.mjs --dts-only > /dev/null 2>&1)
 else
   npm run build:pkg --silent > /dev/null
 fi
