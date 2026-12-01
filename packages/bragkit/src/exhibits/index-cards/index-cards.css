@@ -18,3 +18,17 @@
 .bk-index-cards[data-arrived] .bk-ic-text { animation: bk-ic-write 600ms calc(var(--bk-ic-i) * 160ms) steps(14, end) backwards; }
 .bk-index-cards[data-arrived] .bk-ic-text { animation-delay: calc(var(--bk-ic-i) * 160ms + 200ms); }
 @keyframes bk-ic-write { from { clip-path: inset(0 100% 0 0); } }
+
+/* Subtle (the default): the skeleton every site uses, on the site's own surface: clear grey blocks
+   with a shimmer, and one red rule along the top of each card as the index-card detail. */
+.bk-index-cards:not([data-finish="full"]) .bk-ic-card { border: 1px solid var(--bk-hairline); border-radius: calc(var(--bk-radius) * 0.9); background: linear-gradient(var(--bk-paint), var(--bk-paint)) 0 0 / 100% 2px no-repeat, var(--bk-plinth); box-shadow: 0 1px 2px color-mix(in srgb, var(--bk-shade) 35%, transparent); color: var(--bk-ink); padding: 0.9em 1em 1em; }
+.bk-index-cards:not([data-finish="full"]) .bk-ic-text { color: var(--bk-ink-soft); }
+.bk-index-cards:not([data-finish="full"]) .bk-ic-pencil { height: 0.7em; border-radius: 0.35em; background: linear-gradient(90deg, color-mix(in srgb, var(--bk-ink) 8%, transparent), color-mix(in srgb, var(--bk-ink) 16%, transparent) 40%, color-mix(in srgb, var(--bk-ink) 8%, transparent) 80%) 0 0 / 300% 100%; }
+.bk-index-cards:not([data-finish="full"]) .bk-ic-pencil[data-w="title"] { height: 0.95em; }
+.bk-ic-pencil[data-w="media"] { width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 0 0 0.4em; border-radius: calc(var(--bk-radius) * 0.5); }
+.bk-index-cards:not([data-finish="full"]) .bk-ic-pencil[data-w="media"] { height: auto; }
+.bk-index-cards { width: 100%; max-width: 48em; }
+.bk-ic-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); }
+
+/* The ruled cards (full) are paper in both themes. */
+.bk-index-cards[data-finish="full"] { --bk-dark: 0; }

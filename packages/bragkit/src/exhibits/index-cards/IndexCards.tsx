@@ -29,19 +29,25 @@ export interface IndexCardsProps extends BaseProps, ToneProps {
   loading?: boolean;
   /** How many blank cards to show while loading. Default: the number of cards, or 3. */
   count?: number;
+  /** How many text lines each blank card shows. Default 2. */
+  lines?: number;
+  /** A picture block at the top of each card, as in a grid of posts or products. */
+  media?: boolean;
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<IndexCardsLabels>;
 }
 
 /**
- * No. 099 · Index Cards. A loading state (a skeleton) as blank ruled index cards with pencil lines
- * where the words will go. When the data arrives the words are written in, card after card.
+ * No. 099 · Index Cards. A loading skeleton: grey blocks in the shape of the cards to come, with a
+ * soft shimmer, then the cards themselves. The finish is an index card: a red rule along the top,
+ * and when the data arrives the words are written in, card after card. `finish="full"` is ruled
+ * index cards with pencil lines.
  *
  * ```tsx
  * <IndexCards loading={!posts} cards={posts?.map((p) => ({ title: p.title, text: p.summary }))} />
  * ```
  */
-export function IndexCards({ cards = CARDS, loading = false, count, tone = "plain", labels, ...base }: IndexCardsProps) {
+export function IndexCards({ cards = CARDS, loading = false, count, lines = 2, media = false, tone = "plain", labels, ...base }: IndexCardsProps) {
   const say = words(LABELS, labels);
   const was = useRef(loading);
   const [arrived, setArrived] = useState(false);
@@ -49,6 +55,7 @@ export function IndexCards({ cards = CARDS, loading = false, count, tone = "plai
     if (was.current && !loading) setArrived(true);
     was.current = loading;
   }, [loading]);
+  const rows = Math.max(0, Math.min(8, Math.round(lines)));
   const n = loading ? Math.max(1, count ?? (cards.length || 3)) : cards.length;
 
   return (
@@ -65,9 +72,11 @@ export function IndexCards({ cards = CARDS, loading = false, count, tone = "plai
             <li key={i} className="bk-ic-card" style={{ "--bk-ic-i": i } as BragStyle} aria-hidden={loading || undefined}>
               {loading || !c ? (
                 <>
+                  {media ? <span className="bk-ic-pencil" data-w="media" /> : null}
                   <span className="bk-ic-pencil" data-w="title" />
-                  <span className="bk-ic-pencil" />
-                  <span className="bk-ic-pencil" data-w="short" />
+                  {Array.from({ length: rows }, (_, k) => (
+                    <span key={k} className="bk-ic-pencil" data-w={k === rows - 1 ? "short" : undefined} />
+                  ))}
                 </>
               ) : (
                 <>

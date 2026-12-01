@@ -25,3 +25,12 @@
 
 /* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
 .bk-magnifier { --bk-dark: 0; }
+
+/* Subtle (the default): the glass is the search icon, at rest at the left of the field. As you type
+   it glides along to sit just after your words, so it never covers them. finish="full" is the big
+   lens that lies over the last letters and shows them larger. */
+.bk-magnifier:not([data-finish="full"]) { --bk-mg-pad: 2.5em; padding-bottom: 0.2em; }
+.bk-magnifier:not([data-finish="full"]) .bk-mg-glass { top: 0.86em; left: calc(var(--bk-mg-pad) + var(--bk-mg-at) + 0.35em); transform: scale(0.42); transform-origin: 0 0; }
+.bk-magnifier:not([data-finish="full"])[data-empty] .bk-mg-glass { left: 0.8em; }
+.bk-magnifier:not([data-finish="full"]) .bk-mg-zoom { display: none; }
+.bk-magnifier:not([data-finish="full"]) .bk-mg-lens { box-shadow: inset 0 0 0 0.3em var(--bk-paint), 0 0.15em 0.3em rgba(0, 0, 0, 0.2); }

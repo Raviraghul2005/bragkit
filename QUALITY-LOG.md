@@ -362,6 +362,12 @@ A second opinion from axe-core (`scripts/qa-axe-contrast.mjs`, which reads real 
 - **After** (`qa/after/folder-tabs-subtle.png`): subtle uses the site's surfaces and keeps the folder-tab shape: the active tab joins its panel like the front folder, with a line of the accent along its top; the others sit behind in a soft grey. Full keeps the manila folders. Arrow keys, Home and End were already right (the tablist pattern).
 - **Colour**: no axe contrast problems.
 
+### Magnifier (search) and Index Cards (skeleton) — fixed
+
+- **Magnifier**: the lens lay over the last letters you typed. Subtle now shows the glass as the search icon at the left of the field; as you type it glides along to sit just after your words, so it never covers them (`qa/after/magnifier-subtle.png`). Full keeps the big lens that shows the last letters larger.
+- **Index Cards** (the one clear 5-second failure: "two blank lined notebook pages, no idea"): subtle is now the skeleton every site uses — plain cards, clear grey blocks with a shimmer, optional picture block (`media`) and line count (`lines`) — with one red rule along the top as the index-card detail (`qa/after/index-cards-subtle.png`). Full keeps the ruled cards with pencil lines.
+- **Colour**: no axe contrast problems.
+
 ### End-to-end tests (set up 1 Dec)
 
 `npm run test:e2e` runs Playwright on Chromium, Firefox and WebKit against `/qa/e2e/<slug>`, a test bench that shows one component, writes every callback it calls into a list, and (with `form=1`) puts it in a plain form and writes out what the form submits. `npm run test:visual` compares screenshots (Chromium). `e2e/every-component.spec.ts` checks every component: no console errors or warnings, no serious or critical axe problems in light and dark, no sideways scroll at 320, 390, 768, 1280 and 1920 wide, and still visible with reduced motion. Each component's own spec is the real-person script (`e2e/menu-board.spec.ts`: switch to yearly, see the saving, choose Pro, `onSelect` gets "pro" and "yearly"; the same by keyboard; screen-reader names; long German words at 320px; right to left).
@@ -391,3 +397,4 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 14. Fortune Cookie (cookie banner) fixed: done 1 Dec.
 15. Mailbox (newsletter) fixed: done 1 Dec.
 16. Folder Tabs (tabs) fixed: done 1 Dec.
+17. Magnifier (search) and Index Cards (skeleton) fixed: done 1 Dec.
