@@ -341,6 +341,14 @@ A second opinion from axe-core (`scripts/qa-axe-contrast.mjs`, which reads real 
 - **Colour**: axe finds no contrast problems in 13 colours, light and dark. The faint text axe reported before was my test page's own caption style leaking onto the component's captions; fixed in the test page.
 - **Tests**: 10 unit.
 
+### Fortune Cookie (cookie banner) — fixed
+
+- **Before**: a card with a big cookie, Decline (outlined) and Accept (filled black): not equally prominent; no settings by purpose; the choice not remembered; placed by hand.
+- **After** (`qa/after/fortune-cookie-subtle.png`, `-settings.png`, `-full.png`): the message and policy link, Decline and Accept as identical buttons side by side (the browser test checks they are the same size), Settings opening a switch per purpose (necessary always on, analytics, marketing, or your own), Save choices. The choice is saved under `remember` and the banner shows nothing next time; `readConsent(key)` reads it for your scripts. `position` puts it in a bottom bar or corner. The object: a small fortune cookie beside the words that cracks on any choice, and the fortune replaces the message. Full makes the cookie the centrepiece with the paper slip.
+- **Options**: `categories`, `remember`, `position`, `onChoice(accepted, choices)`, `onDone`, `readFor`, `policyHref`, `finish`, `labels` (10).
+- **Colour**: no axe contrast problems. Score 5 (before 4).
+- **Tests**: 9 unit, 3 real-person (equal buttons, settings by purpose, remembered across a reload).
+
 ### End-to-end tests (set up 1 Dec)
 
 `npm run test:e2e` runs Playwright on Chromium, Firefox and WebKit against `/qa/e2e/<slug>`, a test bench that shows one component, writes every callback it calls into a list, and (with `form=1`) puts it in a plain form and writes out what the form submits. `npm run test:visual` compares screenshots (Chromium). `e2e/every-component.spec.ts` checks every component: no console errors or warnings, no serious or critical axe problems in light and dark, no sideways scroll at 320, 390, 768, 1280 and 1920 wide, and still visible with reduced motion. Each component's own spec is the real-person script (`e2e/menu-board.spec.ts`: switch to yearly, see the saving, choose Pro, `onSelect` gets "pro" and "yearly"; the same by keyboard; screen-reader names; long German words at 320px; right to left).
@@ -367,3 +375,4 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 11. Merges (5) and the retirement (1); Paper Plane fixed as the toast: done 1 Dec.
 12. Colour pass: every component passes axe contrast in 13 colours, light and dark: done 1 Dec.
 13. Cork Board (testimonials) fixed: done 1 Dec.
+14. Fortune Cookie (cookie banner) fixed: done 1 Dec.

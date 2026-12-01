@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "067",
@@ -7,17 +7,29 @@ export const meta: ExhibitMeta = {
   component: "FortuneCookie",
   category: "landing",
   useFor: ["Cookie consent banners", "A privacy notice", "A welcome message with a choice", "Small yes / no questions"],
-  summary: "A cookie consent card that cracks open a fortune cookie.",
-  object: "A golden fortune cookie with a paper fortune folded inside it.",
-  moment:
-    "Accept or decline: either way the cookie cracks in two, the halves fall apart, and a paper fortune unrolls between them with a line for the choice you made.",
-  how: "Two real buttons of the same size, so declining is as easy as accepting. onChoice gets true or false at once: save the choice there. onDone comes about two seconds later, after the fortune has been read: hide the banner there. The fortune is announced to screen readers. Put it in a fixed corner of your page yourself.",
+  summary: "A cookie banner: Accept and Decline the same size, Settings by purpose, the choice remembered.",
+  object: "A golden fortune cookie with a paper fortune inside. Small beside the words in the subtle finish; the centrepiece of the card in full.",
+  moment: "Accept, decline or save your choices: either way the cookie cracks in two and the fortune for that choice comes out.",
+  how: "Decline and Accept are real buttons of the same size and weight, so declining is as easy as accepting (as the EDPB, the CNIL and the ICO ask). Settings opens a switch for each purpose; necessary is always on. onChoice gets the choice and the purposes allowed at once: load your scripts there. The choice is saved in the browser under remember (\"bk-consent\"), and next time nothing shows; readConsent(key) reads it. onDone comes after the fortune has been read. position fixes it to the bottom of the window or a bottom corner.",
   props: {
     message: { type: "string", default: "We use cookies to see how the site is used.", description: "The message." },
     policyHref: { type: "string", placeholder: "/cookies", description: "A link to your cookie policy." },
+    categories: {
+      type: "json",
+      shape: "{ id: string; label: string; description?: string; required?: boolean }[]",
+      default: [
+        { id: "necessary", label: "Necessary", description: "Sign-in, your basket and this choice.", required: true },
+        { id: "analytics", label: "Analytics", description: "How the site is used, so we can improve it." },
+        { id: "marketing", label: "Marketing", description: "Ads that match what you looked at." },
+      ],
+      description: "The purposes under Settings. [] hides Settings.",
+    },
+    remember: { type: "string", default: "bk-consent", description: "Where the choice is saved in the browser. false keeps nothing." },
+    position: { type: "enum", options: ["inline", "bottom", "bottom-left", "bottom-right"], default: "inline", description: "inline, a bar along the bottom of the window, or a bottom corner." },
     readFor: { type: "number", default: 2200, min: 0, max: 8000, step: 100, description: "How long the fortune shows before onDone, in ms." },
-    tone: toneProp("plain", "the card"),
-    onChoice: { type: "function", shape: "(accepted: boolean) => void", description: "Called at once with the choice." },
+    finish: finishProp("the cookie is the centrepiece of the card, and the fortune unrolls on a paper slip."),
+    tone: toneProp("plain", "the switches that are on"),
+    onChoice: { type: "function", shape: "(accepted: boolean, choices: Record<string, boolean>) => void", description: "Called at once with the choice and the purposes allowed." },
     onDone: { type: "function", shape: "() => void", description: "Called when the fortune has been read." },
     labels: labelsProp("Partial<FortuneCookieLabels>", {
       region: "Cookie consent",
@@ -26,9 +38,13 @@ export const meta: ExhibitMeta = {
       more: "Read more",
       accepted: "Thank you. A sweet visit is ahead of you.",
       declined: "Only the cookies the site needs, then.",
+      settings: "Settings",
+      save: "Save choices",
+      saved: "Your choices are saved.",
+      always: "Always on",
     }),
   },
-  example: { message: "We use cookies to see how the site is used.", policyHref: "#" },
+  example: { message: "We use cookies to see how the site is used.", policyHref: "#", remember: false },
   live: false,
   client: true,
 };

@@ -106,7 +106,7 @@ export function BuildDemo() {
 
       {cookie ? (
         <div className="bp-cookie">
-          <FortuneCookie message="Crumb uses one cookie to remember your basket." onDone={() => setCookie(false)} />
+          <FortuneCookie message="Crumb uses one cookie to remember your basket." remember={false} onDone={() => setCookie(false)} />
           <Made slug="fortune-cookie" name="Fortune Cookie" />
         </div>
       ) : null}
