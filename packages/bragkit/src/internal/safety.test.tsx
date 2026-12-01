@@ -7,7 +7,7 @@ import { PriceTag } from "../exhibits/price-tag/PriceTag";
 import { ProgressJar } from "../exhibits/progress-jar/ProgressJar";
 import { Receipt } from "../exhibits/receipt/Receipt";
 import { RecordPlayer } from "../exhibits/record-player/RecordPlayer";
-import { StickyNote } from "../exhibits/sticky-note/StickyNote";
+import { PaperPlane } from "../exhibits/paper-plane/PaperPlane";
 import { cssUrl, fit, money, safeHref, safeSrc } from "./base";
 import { html } from "./testing";
 
@@ -35,7 +35,7 @@ describe("link and image addresses", () => {
   it("never renders an unsafe link in a component", () => {
     const poster = html(MissingPoster, { links: [{ label: "Home", href: "javascript:alert(1)" }] });
     expect(poster).not.toContain("javascript:");
-    const note = html(StickyNote, { action: { label: "Open", href: "javascript:alert(1)" } });
+    const note = html(PaperPlane, { action: { label: "Open", href: "javascript:alert(1)" } });
     expect(note).not.toContain("javascript:");
     const tag = html(PriceTag, { href: "javascript:alert(1)" });
     expect(tag).not.toContain("javascript:");

@@ -298,6 +298,31 @@ These are less fixed by convention, so the shape follows the real object they sh
 - **Colour**: 0 contrast failures, both finishes (the flap's engraving was 4.36:1 and was darkened). Score 5 (before 2: the whole door took the colour and the status line failed).
 - **Tests**: 10 unit, 4 real-person (limits shown, choose two and remove one, wrong type and too large explained, drop a file, the form sends only what is listed).
 
+### Merges and the retirement (1 Dec)
+
+Moved to `packages/bragkit/src/retired/` with their code (see its README), taken out of the exports, the registry and the stylesheet; their pages redirect to the component that does the job. Numbers never reused.
+
+| Component | Now | Why |
+|---|---|---|
+| Vending Machine (066) | merged into Menu Board | A pricing table must let visitors compare plans side by side. |
+| Sticky Note (043) | merged into Paper Plane | Both were toasts. Its action button and staying until closed moved into Paper Plane. |
+| Kettle (050) | merged into Hourglass | Both were loading indicators; the hourglass reads as loading at a glance. |
+| Cassette (053) | merged into Record Player | Both were audio players with play and pause. |
+| Rating Knob (046) | merged into Star Stickers | People rate with stars; a knob has to be learnt. |
+| Luggage Tag (041) | retired | No job a real site has: a trip is a Boarding Pass, a contact card is a Postcard. |
+
+95 components became 89.
+
+### Paper Plane (toast) — fixed, with Sticky Note merged in
+
+- **Before**: a cream note with a coloured edge, no icon, no action, staying forever by default; the title took the accent and failed contrast in 5 light colours and every dark one.
+- **After** (`qa/after/paper-plane-subtle.png`, `-full-error.png`): a toast card with an icon by `kind` (info, success, warning, error), title, message, an optional `action` (Undo, View: a button or a link), a close button; it closes itself after 5 seconds and pauses while pointed at or focused; one with an action or an error stays until closed (WCAG 2.2.1); errors are read at once (role alert); `position` fixes it to a corner. It never takes focus. The plane still flies in and the note unfolds; the folds stay faintly in the paper. Full is cream writing paper with the folds pressed in and a painted edge.
+- **Colour**: 0 contrast failures, both finishes. Score 5 (before 2).
+- **Tests**: 10 unit, 3 real-person (closes by itself but waits while pointed at; a toast with Undo stays and closes with Dismiss; does not take focus).
+- **Left**: stacking several toasts needs a container; today each toast with a position sits in the same corner. Noted for later.
+
+The contrast checker was improved again: on layered paper (fold lines over a colour) it now samples only the solid layers. The six rebuilds were re-checked with it: all still 0 failures.
+
 ### End-to-end tests (set up 1 Dec)
 
 `npm run test:e2e` runs Playwright on Chromium, Firefox and WebKit against `/qa/e2e/<slug>`, a test bench that shows one component, writes every callback it calls into a list, and (with `form=1`) puts it in a plain form and writes out what the form submits. `npm run test:visual` compares screenshots (Chromium). `e2e/every-component.spec.ts` checks every component: no console errors or warnings, no serious or critical axe problems in light and dark, no sideways scroll at 320, 390, 768, 1280 and 1920 wide, and still visible with reduced motion. Each component's own spec is the real-person script (`e2e/menu-board.spec.ts`: switch to yearly, see the saving, choose Pro, `onSelect` gets "pro" and "yearly"; the same by keyboard; screen-reader names; long German words at 320px; right to left).
@@ -321,3 +346,4 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 8. Tally Counter (number stepper) rebuilt: done 1 Dec.
 9. Telegraph (AI chat input) rebuilt: done 1 Dec.
 10. Mail Slot (file upload) rebuilt: done 1 Dec. All six rebuilds are done.
+11. Merges (5) and the retirement (1); Paper Plane fixed as the toast: done 1 Dec.

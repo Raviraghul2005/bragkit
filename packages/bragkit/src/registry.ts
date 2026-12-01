@@ -21,11 +21,9 @@ import { meta as admissionTicket } from "./exhibits/admission-ticket/meta";
 import { meta as receipt } from "./exhibits/receipt/meta";
 import { meta as priceTag } from "./exhibits/price-tag/meta";
 import { meta as boardingPass } from "./exhibits/boarding-pass/meta";
-import { meta as stickyNote } from "./exhibits/sticky-note/meta";
 import { meta as envelope } from "./exhibits/envelope/meta";
 import { meta as clipboard } from "./exhibits/clipboard/meta";
 import { meta as missingPoster } from "./exhibits/missing-poster/meta";
-import { meta as cassette } from "./exhibits/cassette/meta";
 import { meta as gauge } from "./exhibits/gauge/meta";
 import { meta as tallyCounter } from "./exhibits/tally-counter/meta";
 import { meta as typewriter } from "./exhibits/typewriter/meta";
@@ -35,15 +33,12 @@ import { meta as bankCard } from "./exhibits/bank-card/meta";
 import { meta as countdownClock } from "./exhibits/countdown-clock/meta";
 import { meta as nameBadge } from "./exhibits/name-badge/meta";
 import { meta as scheduleBoard } from "./exhibits/schedule-board/meta";
-import { meta as luggageTag } from "./exhibits/luggage-tag/meta";
 import { meta as mapPin } from "./exhibits/map-pin/meta";
-import { meta as kettle } from "./exhibits/kettle/meta";
 import { meta as emptyBox } from "./exhibits/empty-box/meta";
 import { meta as badgeBoard } from "./exhibits/badge-board/meta";
 import { meta as achievementMedal } from "./exhibits/achievement-medal/meta";
 import { meta as progressJar } from "./exhibits/progress-jar/meta";
 import { meta as shoppingBag } from "./exhibits/shopping-bag/meta";
-import { meta as ratingKnob } from "./exhibits/rating-knob/meta";
 import { meta as goalThermometer } from "./exhibits/goal-thermometer/meta";
 import { meta as scratchCard } from "./exhibits/scratch-card/meta";
 import { meta as rsvpCard } from "./exhibits/rsvp-card/meta";
@@ -120,11 +115,9 @@ const all: ExhibitMeta[] = [
   receipt,
   priceTag,
   boardingPass,
-  stickyNote,
   envelope,
   clipboard,
   missingPoster,
-  cassette,
   gauge,
   tallyCounter,
   typewriter,
@@ -134,15 +127,12 @@ const all: ExhibitMeta[] = [
   countdownClock,
   nameBadge,
   scheduleBoard,
-  luggageTag,
   mapPin,
-  kettle,
   emptyBox,
   badgeBoard,
   achievementMedal,
   progressJar,
   shoppingBag,
-  ratingKnob,
   goalThermometer,
   scratchCard,
   rsvpCard,

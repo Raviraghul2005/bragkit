@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
       { source: "/components/messages", destination: "/components/status", permanent: true },
       // The quality pass (QUALITY-LOG.md) merged or retired some components. Their pages go to the one that does the job.
       { source: "/components/vending-machine", destination: "/components/menu-board", permanent: true },
+      { source: "/components/luggage-tag", destination: "/components/boarding-pass", permanent: true },
+      { source: "/components/rating-knob", destination: "/components/star-stickers", permanent: true },
+      { source: "/components/cassette", destination: "/components/record-player", permanent: true },
+      { source: "/components/kettle", destination: "/components/hourglass", permanent: true },
+      { source: "/components/sticky-note", destination: "/components/paper-plane", permanent: true },
     ];
   },
 };

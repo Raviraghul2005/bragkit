@@ -23,11 +23,9 @@
 @import "./exhibits/receipt/receipt.css";
 @import "./exhibits/price-tag/price-tag.css";
 @import "./exhibits/boarding-pass/boarding-pass.css";
-@import "./exhibits/sticky-note/sticky-note.css";
 @import "./exhibits/envelope/envelope.css";
 @import "./exhibits/clipboard/clipboard.css";
 @import "./exhibits/missing-poster/missing-poster.css";
-@import "./exhibits/cassette/cassette.css";
 @import "./exhibits/gauge/gauge.css";
 @import "./exhibits/tally-counter/tally-counter.css";
 @import "./exhibits/typewriter/typewriter.css";
@@ -37,15 +35,12 @@
 @import "./exhibits/countdown-clock/countdown-clock.css";
 @import "./exhibits/name-badge/name-badge.css";
 @import "./exhibits/schedule-board/schedule-board.css";
-@import "./exhibits/luggage-tag/luggage-tag.css";
 @import "./exhibits/map-pin/map-pin.css";
-@import "./exhibits/kettle/kettle.css";
 @import "./exhibits/empty-box/empty-box.css";
 @import "./exhibits/badge-board/badge-board.css";
 @import "./exhibits/achievement-medal/achievement-medal.css";
 @import "./exhibits/progress-jar/progress-jar.css";
 @import "./exhibits/shopping-bag/shopping-bag.css";
-@import "./exhibits/rating-knob/rating-knob.css";
 @import "./exhibits/goal-thermometer/goal-thermometer.css";
 @import "./exhibits/scratch-card/scratch-card.css";
 @import "./exhibits/rsvp-card/rsvp-card.css";

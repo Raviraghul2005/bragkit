@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "069",
@@ -7,22 +7,26 @@ export const meta: ExhibitMeta = {
   component: "PaperPlane",
   category: "status",
   useFor: ["Toasts and notifications", '"Message sent" confirmations', "Saved and published notices", "Errors that need a moment of attention"],
-  summary: "A toast that flies in as a paper plane and unfolds into a note.",
+  summary: "A toast: icon, message, an optional action and a close button; it arrives as a paper plane.",
   object: "A folded paper plane that opens out into a note, creases and all.",
   moment:
     "It glides in from the top left, lands, and unfolds into the note with the fold lines still in the paper. Dismissed, the note folds back into a plane and flies up and away.",
-  how: "Render it where your toasts go, in a fixed corner of the page. It is a status message (or an alert with urgency assertive), so screen readers read it. The close button calls onClose; set open false to send it away from your own code; duration closes it by itself, and pointing at it or focusing it pauses that. With reduced motion it simply appears and goes.",
+  how: "Render it while it should show; position puts it in a corner of the window (inline leaves it where you put it). It is a status message (an alert for errors), so screen readers read it, and it never takes focus. It closes itself after duration (5 seconds), pausing while pointed at or focused; a toast with an action or an error stays until closed. The close button calls onClose; set open false to send it away. With reduced motion it simply appears and goes.",
   props: {
     title: { type: "string", placeholder: "Message sent", description: "Bold, at the top." },
     message: { type: "string", default: "Your message is on its way.", description: "The note's text." },
     open: { type: "boolean", default: true, description: "Shown. False folds it up and flies it off." },
-    duration: { type: "number", default: 0, min: 0, max: 10000, step: 500, description: "Close by itself after this many ms. 0 stays." },
-    urgency: { type: "enum", options: ["polite", "assertive"], default: "polite", description: "How screen readers announce it." },
-    tone: toneProp("plain", "the edge of the note"),
+    kind: { type: "enum", options: ["info", "success", "warning", "error"], default: "success", description: "Sets the icon. Errors are read at once and stay until closed." },
+    action: { type: "json", shape: "{ label: string; onClick?: () => void; href?: string }", description: "A button on the toast, such as Undo. A toast with an action stays until closed." },
+    position: { type: "enum", options: ["inline", "top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"], default: "inline", description: "inline sits where you put it; the others fix it to that corner of the window." },
+    duration: { type: "number", default: 5000, min: 0, max: 10000, step: 500, description: "Close by itself after this many ms (paused while pointed at or focused). 0 stays." },
+    urgency: { type: "enum", options: ["polite", "assertive"], description: "How screen readers announce it. Default: assertive for errors." },
+    finish: finishProp("cream writing paper with the folds pressed in, a painted edge, and a bigger plane."),
+    tone: toneProp("plain", "the info icon, the action, and the paper's edge (full)"),
     onClose: { type: "function", shape: "() => void", description: "Called when it is dismissed or closes itself." },
     labels: labelsProp("Partial<PaperPlaneLabels>", { close: "Dismiss" }),
   },
-  example: { title: "Message sent", message: "We'll reply within a day." },
+  example: { title: "Message sent", message: "We'll reply within a day.", action: { label: "View message", href: "#" } },
   live: false,
   client: true,
 };

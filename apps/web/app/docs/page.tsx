@@ -64,7 +64,7 @@ const dataCode = `// It keeps its own state and tells you,
 
 // Or you hold the state and it follows.
 const [playing, setPlaying] = useState(false)
-<Cassette
+<RecordPlayer
   playing={playing}
   onToggle={setPlaying}
   progress={time / length}

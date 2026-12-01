@@ -16,7 +16,7 @@ const cases: Record<string, { pick: string; also?: string; colour: string; size:
   shop: { pick: "price-tag", colour: "c-li", size: "third", scale: 0.85 },
   events: { pick: "admission-ticket", colour: "c-mi", size: "third", scale: 0.62 },
   data: { pick: "flap-stats", colour: "c-ro", size: "third", scale: 0.62 },
-  media: { pick: "cassette", colour: "c-ap", size: "half", scale: 0.62 },
+  media: { pick: "record-player", colour: "c-ap", size: "half", scale: 0.62 },
   personal: { pick: "open-for-work", also: "calling-cards", colour: "c-li", size: "half", scale: 0.8 },
 };
 const order = Object.keys(cases);
