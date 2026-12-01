@@ -20,7 +20,7 @@
 .bk-bl-dish { position: absolute; left: 0; right: 0; top: 5.9em; height: 1.1em; display: flex; flex-wrap: wrap-reverse; justify-content: center; align-content: flex-start; gap: 0.12em; padding: 0 0.6em; border-radius: 0 0 2.6em 2.6em / 0 0 1.1em 1.1em; background: linear-gradient(#e9ecef, #9aa0a8); box-shadow: inset 0 0.12em 0 rgba(255, 255, 255, 0.7), 0 0.25em 0.4em -0.1em var(--bk-shade); }
 /* The weights sit in the dish, stacked upward. */
 .bk-bl-dish i { width: 1.2em; height: 0.95em; margin-top: -0.75em; border-radius: 0.2em 0.2em 0.1em 0.1em; background: linear-gradient(#c7cbd1, #8e939b); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0.08em 0.1em rgba(0, 0, 0, 0.3); }
-.bk-bl-pan[data-heavier] .bk-bl-dish i { background: linear-gradient(color-mix(in srgb, var(--bk-a) 70%, white), var(--bk-a)); }
+.bk-bl-pan[data-heavier] .bk-bl-dish i { background: linear-gradient(color-mix(in srgb, var(--bk-paint) 70%, white), var(--bk-paint)); }
 
 /* When it comes into view the beam starts level, then tips and settles with a little swing. */
 .bk-balance-scale[data-phase="run"] .bk-bl-beam,
@@ -31,4 +31,4 @@
 .bk-bl-read div { display: grid; gap: 0.15em; }
 .bk-bl-read dt { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bk-fg-soft); }
 .bk-bl-read dd { margin: 0; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.35em; letter-spacing: -0.02em; color: var(--bk-fg); }
-.bk-bl-read div[data-heavier] dd { color: color-mix(in srgb, var(--bk-a) 78%, var(--bk-fg)); }
+.bk-bl-read div[data-heavier] dd { color: color-mix(in srgb, var(--bk-a-text) 78%, var(--bk-fg)); }

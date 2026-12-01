@@ -25,3 +25,6 @@
   .bk-ck-card:hover .bk-ck-pin,
   .bk-ck-card:focus-visible .bk-ck-pin { transform: none; }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-cork-board { --bk-dark: 0; }

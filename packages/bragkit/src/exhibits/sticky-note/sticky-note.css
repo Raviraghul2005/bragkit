@@ -16,7 +16,7 @@
 .bk-sn-message > :first-child { margin-top: 0; }
 .bk-sn-message > :last-child { margin-bottom: 0; }
 
-.bk-sn-action { justify-self: start; margin-top: 0.35em; padding: 0.35em 0; color: var(--bk-a); font-size: 0.8125em; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.bk-sn-action { justify-self: start; margin-top: 0.35em; padding: 0.35em 0; color: var(--bk-a-text); font-size: 0.8125em; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .bk-sticky-note:not([data-tone="plain"]) .bk-sn-action { color: inherit; }
 
 .bk-sn-close { position: absolute; top: 0.45em; right: 0.45em; display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; color: inherit; opacity: 0.6; transition: opacity var(--bk-dur-press), background-color var(--bk-dur-press); }
@@ -34,3 +34,6 @@
 @keyframes bk-sn-peel {
   to { opacity: 0; transform: rotate(calc(var(--bk-sn-tilt, -1.5deg) + 14deg)) translate(1.2em, -1.6em) scale(0.96); }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-sticky-note { --bk-dark: 0; }

@@ -5,9 +5,9 @@
 
 .bk-lm-item { display: grid; justify-items: start; gap: 0.3em; }
 /* The tape: glossy plastic in the accent, with angled cut ends and a slight shine. */
-.bk-lm-tape { position: relative; display: inline-block; max-width: 100%; padding: 0.32em 0.9em 0.3em; background: linear-gradient(rgba(255, 255, 255, 0.22), transparent 40%, rgba(0, 0, 0, 0.12)), var(--bk-a); clip-path: polygon(0.35em 0, 100% 0, calc(100% - 0.35em) 100%, 0 100%); transform: rotate(var(--bk-lm-tilt)); filter: drop-shadow(0 0.15em 0.15em rgba(0, 0, 0, 0.25)); }
+.bk-lm-tape { position: relative; display: inline-block; max-width: 100%; padding: 0.32em 0.9em 0.3em; background: linear-gradient(rgba(255, 255, 255, 0.22), transparent 40%, rgba(0, 0, 0, 0.12)), var(--bk-paint); clip-path: polygon(0.35em 0, 100% 0, calc(100% - 0.35em) 100%, 0 100%); transform: rotate(var(--bk-lm-tilt)); filter: drop-shadow(0 0.15em 0.15em rgba(0, 0, 0, 0.25)); }
 /* The letters: pressed up from behind, so they are pale and raised, with a soft edge. */
-.bk-lm-letters { display: block; font-family: var(--bk-font-mono); font-size: 0.9375em; font-weight: 700; letter-spacing: 0.12em; line-height: 1.3; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--bk-a) 15%, white); text-shadow: 0 -0.04em 0 rgba(0, 0, 0, 0.35), 0 0.05em 0 rgba(255, 255, 255, 0.25); }
+.bk-lm-letters { display: block; font-family: var(--bk-font-mono); font-size: 0.9375em; font-weight: 700; letter-spacing: 0.12em; line-height: 1.3; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--bk-a-text) 15%, white); text-shadow: 0 -0.04em 0 rgba(0, 0, 0, 0.35), 0 0.05em 0 rgba(255, 255, 255, 0.25); }
 .bk-lm-note { padding-left: 0.4em; font-size: 0.875em; line-height: 1.4; color: var(--bk-ink-soft); }
 
 /* When the list comes into view the labels punch in: the tape feeds out and the letters press in, one by one. */

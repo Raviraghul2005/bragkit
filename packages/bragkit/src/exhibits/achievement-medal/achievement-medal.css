@@ -11,7 +11,7 @@
 
 /* The ribbon: two tails in the accent colour with a thin stripe, meeting at the ring. */
 .bk-am-ribbon { position: relative; width: 4.4em; height: 4em; }
-.bk-am-tail { position: absolute; top: 0; width: 2.1em; height: 4.2em; background: linear-gradient(90deg, transparent 38%, rgba(255, 255, 255, 0.85) 38% 46%, transparent 46% 54%, rgba(255, 255, 255, 0.85) 54% 62%, transparent 62%), var(--bk-a); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), inset 0 -0.6em 0.8em -0.4em rgba(0, 0, 0, 0.25); }
+.bk-am-tail { position: absolute; top: 0; width: 2.1em; height: 4.2em; background: linear-gradient(90deg, transparent 38%, rgba(255, 255, 255, 0.85) 38% 46%, transparent 46% 54%, rgba(255, 255, 255, 0.85) 54% 62%, transparent 62%), var(--bk-paint); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), inset 0 -0.6em 0.8em -0.4em rgba(0, 0, 0, 0.25); }
 .bk-am-tail-l { left: 0.1em; transform: skewX(14deg); transform-origin: 100% 100%; }
 .bk-am-tail-r { right: 0.1em; transform: skewX(-14deg); transform-origin: 0 100%; }
 .bk-achievement-medal:not([data-unlocked]) .bk-am-tail { filter: grayscale(1) brightness(1.1); opacity: 0.65; }

@@ -1,5 +1,5 @@
 /* No. 016 Signature: a signed slip of paper. The ink writes itself when the slip comes into view. */
-.bk-signature { --bk-sg-ink: var(--bk-a); display: inline-block; width: 18em; }
+.bk-signature { --bk-sg-ink: var(--bk-a-print); display: inline-block; width: 18em; }
 /* The paper stays light in the dark theme, so plain ink stays dark. */
 .bk-signature[data-tone="plain"] { --bk-sg-ink: var(--bk-accent, var(--bk-on-case)); }
 
@@ -26,3 +26,6 @@
 .bk-sg-x { font-size: 0.8125em; line-height: 0.9; }
 .bk-sg-rule { flex: 1; height: 1px; background: currentColor; opacity: 0.45; }
 .bk-sg-caption { display: flex; justify-content: space-between; gap: 1em; margin-top: 0.55em; font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bk-on-case-soft); }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-signature { --bk-dark: 0; }

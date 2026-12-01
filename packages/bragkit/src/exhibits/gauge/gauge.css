@@ -12,14 +12,14 @@
 .bk-gg-bezel::after { content: ""; position: absolute; inset: 0.7em; border-radius: 50%; background: linear-gradient(165deg, rgba(255, 255, 255, 0.4), transparent 40%); pointer-events: none; }
 
 .bk-gg-rim { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: 0.5; }
-.bk-gg-zone { fill: none; stroke: var(--bk-a); stroke-width: 8; opacity: 0.85; }
+.bk-gg-zone { fill: none; stroke: var(--bk-a-text); stroke-width: 8; opacity: 0.85; }
 .bk-gg-minor { stroke: currentColor; stroke-width: 1; opacity: 0.45; }
 .bk-gg-major { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .bk-gg-num { fill: currentColor; font-family: var(--bk-font-mono); font-size: 11px; font-weight: 500; text-anchor: middle; opacity: 0.8; }
 .bk-gg-label { fill: currentColor; font-family: var(--bk-font-mono); font-size: calc(9px * var(--bk-gg-fit, 1)); font-weight: 500; letter-spacing: 0.12em; text-anchor: middle; text-transform: uppercase; opacity: 0.6; }
 
 /* The needle springs to its angle: on view from the start of the scale, and to every new value. */
-.bk-gg-needle { fill: var(--bk-a); transform-origin: 100px 100px; transform: rotate(var(--bk-gg-a)); transition: transform 1100ms var(--bk-ease-lift); filter: drop-shadow(0 1.5px 1.2px rgba(0, 0, 0, 0.3)); }
+.bk-gg-needle { fill: var(--bk-a-text); transform-origin: 100px 100px; transform: rotate(var(--bk-gg-a)); transition: transform 1100ms var(--bk-ease-lift); filter: drop-shadow(0 1.5px 1.2px rgba(0, 0, 0, 0.3)); }
 .bk-gauge[data-phase="run"] .bk-gg-needle { animation: bk-gg-swing 1600ms backwards; }
 @keyframes bk-gg-swing {
   0% { transform: rotate(-120deg); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
@@ -32,3 +32,6 @@
 
 .bk-gg-readout { position: absolute; left: 0; right: 0; bottom: 22%; display: flex; align-items: baseline; justify-content: center; gap: 0.2em; font-family: var(--bk-font-mono); font-size: 1.05em; font-weight: 500; letter-spacing: -0.02em; pointer-events: none; }
 .bk-gg-readout small { font-size: 0.62em; letter-spacing: 0.04em; opacity: 0.66; }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-gauge { --bk-dark: 0; }

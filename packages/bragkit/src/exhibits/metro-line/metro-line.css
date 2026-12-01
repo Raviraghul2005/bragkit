@@ -5,20 +5,20 @@
 
 .bk-ml-map { position: relative; height: 5.6em; }
 /* The line: thick and in the accent where the train has been, pale where it is still going. */
-.bk-ml-track { position: absolute; left: 0; right: 0; top: 1.5em; height: 0.5em; margin-top: -0.25em; border-radius: 0.25em; background: color-mix(in srgb, var(--bk-a) 22%, var(--bk-wall-alt, #f4f4f5)); }
-.bk-ml-done { position: absolute; left: 0; top: 0; bottom: 0; width: var(--bk-ml-at); border-radius: inherit; background: var(--bk-a); transition: width 900ms cubic-bezier(0.55, 0, 0.25, 1); }
+.bk-ml-track { position: absolute; left: 0; right: 0; top: 1.5em; height: 0.5em; margin-top: -0.25em; border-radius: 0.25em; background: color-mix(in srgb, var(--bk-paint) 22%, var(--bk-wall-alt, #f4f4f5)); }
+.bk-ml-done { position: absolute; left: 0; top: 0; bottom: 0; width: var(--bk-ml-at); border-radius: inherit; background: var(--bk-paint); transition: width 900ms cubic-bezier(0.55, 0, 0.25, 1); }
 
 /* The stations: white rings on the line, filled when passed. */
 .bk-ml-stops { position: absolute; inset: 0; }
 .bk-ml-stop { position: absolute; top: 0; display: grid; justify-items: center; width: 5.4em; margin-left: -2.7em; text-align: center; }
 .bk-ml-go { display: grid; justify-items: center; width: 100%; min-height: 2.75em; border-radius: 0.4em; cursor: pointer; }
 .bk-ml-go:hover .bk-ml-name { text-decoration: underline; text-underline-offset: 0.15em; }
-.bk-ml-dot { position: relative; z-index: 1; width: 1.35em; height: 1.35em; margin-top: 0.825em; border-radius: 50%; background: var(--bk-plinth, #ffffff); box-shadow: inset 0 0 0 0.26em var(--bk-a), 0 0.08em 0.15em rgba(0, 0, 0, 0.2); transition: background 300ms 600ms; }
-.bk-ml-stop[data-state="next"] .bk-ml-dot { box-shadow: inset 0 0 0 0.26em color-mix(in srgb, var(--bk-a) 35%, var(--bk-wall-alt, #f4f4f5)); }
+.bk-ml-dot { position: relative; z-index: 1; width: 1.35em; height: 1.35em; margin-top: 0.825em; border-radius: 50%; background: var(--bk-plinth, #ffffff); box-shadow: inset 0 0 0 0.26em var(--bk-paint), 0 0.08em 0.15em rgba(0, 0, 0, 0.2); transition: background 300ms 600ms; }
+.bk-ml-stop[data-state="next"] .bk-ml-dot { box-shadow: inset 0 0 0 0.26em color-mix(in srgb, var(--bk-paint) 35%, var(--bk-wall-alt, #f4f4f5)); }
 .bk-ml-name { margin-top: 1.55em; font-size: 0.75em; font-weight: 500; line-height: 1.25; color: var(--bk-ink); }
 .bk-ml-stop[data-state="next"] .bk-ml-name { color: var(--bk-ink-soft); }
 .bk-ml-stop[data-state="here"] .bk-ml-name { font-weight: 700; }
 
 /* The train: a short white carriage with windows. It runs to the current station and stops with a little lurch. */
-.bk-ml-train { position: absolute; left: var(--bk-ml-at); top: 1.5em; z-index: 2; display: flex; gap: 0.16em; align-items: center; justify-content: center; width: 2.6em; height: 1.25em; margin: -1.62em 0 0 -1.3em; border-radius: 0.6em 0.6em 0.3em 0.3em; background: linear-gradient(#ffffff, #e8e9ec); box-shadow: inset 0 -0.18em 0 var(--bk-a), 0 0.15em 0.3em rgba(0, 0, 0, 0.3); transition: left 900ms cubic-bezier(0.55, 0, 0.25, 1); }
+.bk-ml-train { position: absolute; left: var(--bk-ml-at); top: 1.5em; z-index: 2; display: flex; gap: 0.16em; align-items: center; justify-content: center; width: 2.6em; height: 1.25em; margin: -1.62em 0 0 -1.3em; border-radius: 0.6em 0.6em 0.3em 0.3em; background: linear-gradient(#ffffff, #e8e9ec); box-shadow: inset 0 -0.18em 0 var(--bk-paint), 0 0.15em 0.3em rgba(0, 0, 0, 0.3); transition: left 900ms cubic-bezier(0.55, 0, 0.25, 1); }
 .bk-ml-train i { width: 0.46em; height: 0.4em; margin-top: -0.12em; border-radius: 0.12em; background: #2b3340; }

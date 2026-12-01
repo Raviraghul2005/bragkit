@@ -39,7 +39,7 @@
 .bk-tk-stub:focus-visible { outline-offset: -4px; }
 
 .bk-tk-admit { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; opacity: 0.72; }
-.bk-tk-seat { display: grid; justify-items: center; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.25em * var(--bk-tk-fit, 1)); max-width: 100%; text-align: center; line-height: 1; letter-spacing: -0.02em; color: var(--bk-a); }
+.bk-tk-seat { display: grid; justify-items: center; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.25em * var(--bk-tk-fit, 1)); max-width: 100%; text-align: center; line-height: 1; letter-spacing: -0.02em; color: var(--bk-a-text); }
 .bk-admission-ticket:not([data-tone="plain"]) .bk-tk-seat { color: inherit; }
 .bk-tk-seat small { margin-bottom: 0.3em; font-family: var(--bk-font-mono); font-stretch: normal; font-size: 0.42em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bk-on-case); opacity: 0.6; }
 .bk-admission-ticket[data-tone="cobalt"] .bk-tk-seat small { color: inherit; }
@@ -66,3 +66,6 @@
 .bk-admission-ticket[data-variant="compact"] .bk-tk-ticket { grid-template-columns: minmax(0, 1fr); }
 .bk-admission-ticket[data-variant="compact"] .bk-tk-main { display: none; }
 .bk-admission-ticket[data-variant="compact"] .bk-tk-stub { border-radius: calc(var(--bk-radius) * 0.55); }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-admission-ticket { --bk-dark: 0; }

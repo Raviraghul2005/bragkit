@@ -17,8 +17,11 @@
 /* The glass: a ring with a handle, lying over the end of the text. It slides as you type. */
 .bk-mg-glass { position: absolute; left: calc(var(--bk-mg-pad) + var(--bk-mg-at) - 1.4em); top: 0; width: 3em; height: 3em; pointer-events: none; transition: left 260ms var(--bk-ease-lift); }
 .bk-magnifier[data-empty] .bk-mg-glass { left: calc(100% - 3.6em); }
-.bk-mg-lens { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #f4f8fa 55%, #e7eef2); box-shadow: inset 0 0 0 0.3em var(--bk-a), inset 0 0 0 0.38em rgba(255, 255, 255, 0.35), 0 0.3em 0.5em rgba(0, 0, 0, 0.25); }
+.bk-mg-lens { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #f4f8fa 55%, #e7eef2); box-shadow: inset 0 0 0 0.3em var(--bk-paint), inset 0 0 0 0.38em rgba(255, 255, 255, 0.35), 0 0.3em 0.5em rgba(0, 0, 0, 0.25); }
 /* Under the lens, the letters it lies over, larger. */
 .bk-mg-zoom { position: absolute; right: 1.5em; top: 50%; color: #1d1d20; white-space: pre; transform: translateY(-50%) scale(1.55); transform-origin: 100% 50%; opacity: 0.9; }
 .bk-magnifier[data-empty] .bk-mg-zoom { color: #75736c; }
-.bk-mg-handle { position: absolute; left: 2.35em; top: 2.25em; width: 0.62em; height: 1.9em; border-radius: 0.31em; background: linear-gradient(90deg, color-mix(in srgb, var(--bk-a) 70%, black), color-mix(in srgb, var(--bk-a) 75%, white) 45%, var(--bk-a)); transform: rotate(-45deg); transform-origin: 50% 0; box-shadow: 0 0.2em 0.3em rgba(0, 0, 0, 0.25); }
+.bk-mg-handle { position: absolute; left: 2.35em; top: 2.25em; width: 0.62em; height: 1.9em; border-radius: 0.31em; background: linear-gradient(90deg, color-mix(in srgb, var(--bk-paint) 70%, black), color-mix(in srgb, var(--bk-paint) 75%, white) 45%, var(--bk-paint)); transform: rotate(-45deg); transform-origin: 50% 0; box-shadow: 0 0.2em 0.3em rgba(0, 0, 0, 0.25); }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-magnifier { --bk-dark: 0; }

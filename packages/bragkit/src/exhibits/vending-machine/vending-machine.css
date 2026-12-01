@@ -4,9 +4,9 @@
 .bk-vending-machine:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
 
 /* The cabinet, painted in the accent. */
-.bk-vm-body { display: grid; gap: 0.7em; padding: 0.75em; border-radius: calc(var(--bk-radius) * 1.1) calc(var(--bk-radius) * 1.1) calc(var(--bk-radius) * 0.5) calc(var(--bk-radius) * 0.5); background: linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 8%, transparent 92%, rgba(0, 0, 0, 0.18)), linear-gradient(color-mix(in srgb, var(--bk-a) 85%, white), var(--bk-a) 35%, color-mix(in srgb, var(--bk-a) 75%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1.1em 1.6em -0.9em var(--bk-shade), 0 2.4em 3em -2em var(--bk-shade); }
+.bk-vm-body { display: grid; gap: 0.7em; padding: 0.75em; border-radius: calc(var(--bk-radius) * 1.1) calc(var(--bk-radius) * 1.1) calc(var(--bk-radius) * 0.5) calc(var(--bk-radius) * 0.5); background: linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 8%, transparent 92%, rgba(0, 0, 0, 0.18)), linear-gradient(color-mix(in srgb, var(--bk-paint) 85%, white), var(--bk-paint) 35%, color-mix(in srgb, var(--bk-paint) 75%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1.1em 1.6em -0.9em var(--bk-shade), 0 2.4em 3em -2em var(--bk-shade); }
 /* A lit sign across the top. */
-.bk-vm-sign { justify-self: stretch; padding: 0.35em; border-radius: calc(var(--bk-radius) * 0.4); background: linear-gradient(#ffffff, #eef1f8); color: color-mix(in srgb, var(--bk-a) 80%, black); font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 0.875em; letter-spacing: 0.18em; text-align: center; text-transform: uppercase; box-shadow: inset 0 -0.15em 0 rgba(0, 0, 0, 0.08), 0 0 0.8em rgba(255, 255, 255, 0.35); }
+.bk-vm-sign { justify-self: stretch; padding: 0.35em; border-radius: calc(var(--bk-radius) * 0.4); background: linear-gradient(#ffffff, #eef1f8); color: color-mix(in srgb, var(--bk-a-text) 80%, black); font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 0.875em; letter-spacing: 0.18em; text-align: center; text-transform: uppercase; box-shadow: inset 0 -0.15em 0 rgba(0, 0, 0, 0.08), 0 0 0.8em rgba(255, 255, 255, 0.35); }
 
 /* The glass front and the dark inside, with one coil per plan. */
 .bk-vm-glass { position: relative; display: grid; grid-template-columns: repeat(var(--bk-vm-n), 1fr); gap: 0.4em; padding: 0.8em 0.55em 0.55em; border-radius: calc(var(--bk-radius) * 0.45); background: linear-gradient(#24272e, #15171b); box-shadow: inset 0 0.2em 0.5em rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.2); overflow: hidden; }
@@ -16,7 +16,7 @@
 .bk-vm-slot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; z-index: 2; }
 /* The packet on the coil, with the plan's name on its label. */
 .bk-vm-item,
-.bk-vm-fall { display: grid; place-items: center; width: 84%; height: 3.5em; padding: 0.3em; border-radius: 0.35em 0.35em 0.2em 0.2em; background: linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.12)), linear-gradient(#fbfaf7, #e9e6df); box-shadow: inset 0 0.5em 0 -0.25em var(--bk-a), 0 0.15em 0.3em rgba(0, 0, 0, 0.5); color: #1f2128; }
+.bk-vm-fall { display: grid; place-items: center; width: 84%; height: 3.5em; padding: 0.3em; border-radius: 0.35em 0.35em 0.2em 0.2em; background: linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.12)), linear-gradient(#fbfaf7, #e9e6df); box-shadow: inset 0 0.5em 0 -0.25em var(--bk-paint), 0 0.15em 0.3em rgba(0, 0, 0, 0.5); color: #1f2128; }
 .bk-vm-item span,
 .bk-vm-fall span { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(0.8125em * var(--bk-vm-fit, 1)); line-height: 1.05; text-align: center; }
 .bk-vm-slot:hover .bk-vm-item { transform: translateY(-0.1em); }
@@ -55,10 +55,13 @@
 .bk-vm-card-head small { font-size: 0.7em; font-weight: 500; opacity: 0.7; }
 .bk-vm-features { display: grid; gap: 0.25em; font-size: 0.8125em; line-height: 1.3; color: #444851; }
 .bk-vm-features li { position: relative; padding-left: 1.2em; }
-.bk-vm-features li::before { content: ""; position: absolute; left: 0.1em; top: 0.25em; width: 0.35em; height: 0.6em; border: solid var(--bk-a); border-width: 0 0.13em 0.13em 0; transform: rotate(40deg); }
+.bk-vm-features li::before { content: ""; position: absolute; left: 0.1em; top: 0.25em; width: 0.35em; height: 0.6em; border: solid var(--bk-paint); border-width: 0 0.13em 0.13em 0; transform: rotate(40deg); }
 .bk-vm-cta { display: grid; place-items: center; min-height: 2.75em; border-radius: calc(var(--bk-radius) * 0.6); background: #1f2128; color: #ffffff; font-size: 0.875em; font-weight: 500; text-align: center; transition: transform var(--bk-dur-press); }
 .bk-vm-cta:active { transform: translateY(1px); }
 
 @media (prefers-reduced-motion: reduce) {
   .bk-vm-slot:hover .bk-vm-item { transform: none; }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-vending-machine { --bk-dark: 0; }

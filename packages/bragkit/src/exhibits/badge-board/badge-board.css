@@ -20,8 +20,11 @@
 .bk-bb-face svg { width: 1.45em; height: 1.45em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.32; }
 
 /* Earned: enamel in a metal rim, standing on its post with a shadow on the felt. */
-.bk-bb-pin[data-earned] .bk-bb-face { background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.55), transparent 32%), radial-gradient(circle, var(--bk-bb-enamel, var(--bk-a)) 58%, color-mix(in srgb, var(--bk-bb-enamel, var(--bk-a)) 65%, #000) 100%); box-shadow: 0 0 0 0.16em #d9d9de, 0 0 0 0.22em #8b8b93, 0 0.3em 0.45em rgba(0, 0, 0, 0.45); }
+.bk-bb-pin[data-earned] .bk-bb-face { background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.55), transparent 32%), radial-gradient(circle, var(--bk-bb-enamel, var(--bk-paint)) 58%, color-mix(in srgb, var(--bk-bb-enamel, var(--bk-paint)) 65%, #000) 100%); box-shadow: 0 0 0 0.16em #d9d9de, 0 0 0 0.22em #8b8b93, 0 0.3em 0.45em rgba(0, 0, 0, 0.45); }
 .bk-bb-pin[data-earned] .bk-bb-face svg { stroke: #ffffff; opacity: 1; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25)); }
 .bk-bb-pin[data-earned]:hover .bk-bb-face,
 .bk-bb-pin[data-earned]:focus-visible .bk-bb-face { animation: bk-bb-wiggle 620ms var(--bk-ease-settle); }
 @keyframes bk-bb-wiggle { 0% { transform: rotate(0); } 20% { transform: rotate(-12deg) translateY(-0.1em); } 45% { transform: rotate(8deg); } 70% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-badge-board { --bk-dark: 0; }

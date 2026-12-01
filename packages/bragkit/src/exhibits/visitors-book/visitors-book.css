@@ -2,7 +2,7 @@
 .bk-visitors-book { --bk-vb-row: 3.25em; display: grid; gap: 0.9em; width: 18em; }
 
 /* The cover shows as a thin edge around the pages. */
-.bk-vb-book { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 0.3em 0.34em 0.36em; border-radius: calc(var(--bk-radius) * 0.667); perspective: 60em; background: linear-gradient(color-mix(in srgb, var(--bk-a) 88%, #fff), color-mix(in srgb, var(--bk-a) 82%, #000)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2), 0 1.2em 1.8em -0.9em var(--bk-shade), 0 2.6em 3.2em -1.9em var(--bk-shade); }
+.bk-vb-book { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 0.3em 0.34em 0.36em; border-radius: calc(var(--bk-radius) * 0.667); perspective: 60em; background: linear-gradient(color-mix(in srgb, var(--bk-paint) 88%, #fff), color-mix(in srgb, var(--bk-paint) 82%, #000)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2), 0 1.2em 1.8em -0.9em var(--bk-shade), 0 2.6em 3.2em -1.9em var(--bk-shade); }
 .bk-visitors-book[data-tone="plain"] .bk-vb-book { background: linear-gradient(var(--bk-night-top), var(--bk-night)); }
 
 /* Ruled paper, darker toward the gutter where the pages curve down into the spine. */
@@ -28,7 +28,7 @@
 @keyframes bk-vb-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 .bk-vb-empty { position: absolute; left: 0; width: 50%; top: 42%; padding: 0 0.8em; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.1em; line-height: 1.15; text-align: center; color: var(--bk-on-case-soft); }
-.bk-vb-ribbon { position: absolute; z-index: 2; left: calc(50% + 0.28em); top: 0.1em; bottom: -0.75em; width: 0.42em; background: linear-gradient(90deg, var(--bk-a), color-mix(in srgb, var(--bk-a) 78%, #000)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.3em), 0 100%); box-shadow: 1px 0 1px rgba(0, 0, 0, 0.2); }
+.bk-vb-ribbon { position: absolute; z-index: 2; left: calc(50% + 0.28em); top: 0.1em; bottom: -0.75em; width: 0.42em; background: linear-gradient(90deg, var(--bk-paint), color-mix(in srgb, var(--bk-paint) 78%, #000)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.3em), 0 100%); box-shadow: 1px 0 1px rgba(0, 0, 0, 0.2); }
 .bk-visitors-book[data-tone="plain"] .bk-vb-ribbon { background: linear-gradient(90deg, var(--bk-rose-deep), #a82c5c); }
 
 /* The page that turns. It lifts off one side with its signatures on the front, swings over the
@@ -61,3 +61,6 @@
 .bk-vb-form input:focus-visible { outline: none; border-bottom-color: var(--bk-ink); box-shadow: 0 1px 0 var(--bk-ink); }
 .bk-vb-sign { height: 2.3em; padding: 0 1em; border-radius: calc(var(--bk-radius) * 0.85); background: linear-gradient(var(--bk-lacquer-top), var(--bk-lacquer)); color: var(--bk-on-lacquer); font-size: 0.8125em; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.22), 0 0.5em 1em -0.5em rgba(0, 0, 0, 0.4); transition: transform var(--bk-dur-press); }
 .bk-vb-sign:active { transform: translateY(1px); }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-visitors-book { --bk-dark: 0; }

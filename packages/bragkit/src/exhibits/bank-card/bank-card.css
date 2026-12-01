@@ -41,3 +41,6 @@
   .bk-bc-turn { transform: none; }
   .bk-bank-card[data-side="back"] .bk-bc-turn { transform: rotateY(180deg); }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-bank-card { --bk-dark: 0; }

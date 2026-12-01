@@ -12,7 +12,7 @@
 .bk-mp-tape-l { left: -0.6em; transform: rotate(-32deg); }
 .bk-mp-tape-r { right: -0.6em; transform: rotate(28deg); }
 
-.bk-mp-caption { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.9em; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bk-a); }
+.bk-mp-caption { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.9em; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bk-a-text); }
 .bk-missing-poster:not([data-tone="plain"]) .bk-mp-caption { color: inherit; }
 .bk-mp-title { margin: 0.2em 0 0; font-family: var(--bk-font-sans); font-size: 1.125em; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: inherit; }
 .bk-mp-message { margin: 0; max-width: 13em; font-size: 0.8125em; line-height: 1.45; opacity: 0.8; }
@@ -39,3 +39,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bk-mp-strip:hover, .bk-mp-strip:focus-visible { transform: none; }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-missing-poster { --bk-dark: 0; }

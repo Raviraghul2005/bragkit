@@ -24,11 +24,11 @@
 .bk-hg-bulb[data-end="top"] { top: 0; clip-path: polygon(0 0, 100% 0, 100% 16%, 56% 96%, 56% 100%, 44% 100%, 44% 96%, 0 16%); }
 .bk-hg-bulb[data-end="bottom"] { bottom: 0; clip-path: polygon(44% 0, 56% 0, 56% 4%, 100% 84%, 100% 100%, 0 100%, 0 84%, 44% 4%); }
 .bk-hg-sand,
-.bk-hg-pile { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(color-mix(in srgb, var(--bk-a) 80%, white), var(--bk-a)); }
+.bk-hg-pile { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(color-mix(in srgb, var(--bk-paint) 80%, white), var(--bk-paint)); }
 /* The sand left on top and the pile below follow progress. */
 .bk-hg-sand { height: calc((1 - var(--bk-hg-p)) * 82%); }
 .bk-hg-pile { height: calc(var(--bk-hg-p) * 70%); clip-path: polygon(0 100%, 0 45%, 50% 0, 100% 45%, 100% 100%); transform-origin: 50% 100%; }
-.bk-hg-stream { position: absolute; left: 50%; top: 48%; width: 0.12em; height: 45%; margin-left: -0.06em; background: var(--bk-a); opacity: 0; }
+.bk-hg-stream { position: absolute; left: 50%; top: 48%; width: 0.12em; height: 45%; margin-left: -0.06em; background: var(--bk-paint); opacity: 0; }
 .bk-hourglass[data-mode="progress"] .bk-hg-stream { opacity: calc(min(1, var(--bk-hg-p) * 100) * min(1, (1 - var(--bk-hg-p)) * 100)); }
 /* Running on its own: the sand empties and the pile grows, then the whole glass turns over. */
 .bk-hourglass[data-mode="loop"] .bk-hg-sand { animation: bk-hg-empty var(--bk-hg-dur) linear infinite; }

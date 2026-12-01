@@ -27,3 +27,6 @@
   from { transform: scale(1.8) rotate(6deg); opacity: 0; }
   60% { transform: scale(0.95); opacity: 0.9; }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-passport-stamps { --bk-dark: 0; }

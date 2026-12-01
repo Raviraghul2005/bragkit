@@ -35,8 +35,11 @@
 .bk-rc-sums > div { display: flex; justify-content: space-between; gap: 1em; }
 .bk-rc-sums dt { opacity: 0.72; }
 .bk-rc-sums dd { margin: 0; }
-.bk-rc-total { margin-top: 0.3em; font-size: 1.2em; font-weight: 500; color: var(--bk-a); }
+.bk-rc-total { margin-top: 0.3em; font-size: 1.2em; font-weight: 500; color: var(--bk-a-text); }
 .bk-receipt:not([data-tone="plain"]) .bk-rc-total { color: var(--bk-rc-ink); }
 .bk-rc-total dt { opacity: 1; text-transform: uppercase; letter-spacing: 0.06em; }
 
 .bk-rc-foot { justify-self: center; padding-top: 0.2em; font-size: 0.85em; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.72; }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-receipt { --bk-dark: 0; }

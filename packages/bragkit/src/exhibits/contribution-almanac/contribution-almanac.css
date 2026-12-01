@@ -87,3 +87,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bk-ca-days > .bk-ca-d[data-k]:hover { transform: none; }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-contribution-almanac { --bk-dark: 0; }

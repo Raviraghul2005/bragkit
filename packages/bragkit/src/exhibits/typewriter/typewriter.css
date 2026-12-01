@@ -26,3 +26,6 @@
 .bk-tw-guide { position: absolute; top: 1.55em; left: 50%; width: 1.3em; height: 0.75em; margin-left: -0.65em; background: linear-gradient(#f4f4f5, #a1a1aa); clip-path: polygon(0 0, 100% 0, 60% 100%, 40% 100%); }
 .bk-tw-body { position: absolute; z-index: -1; top: 1.3em; left: 0.9em; right: 0.9em; bottom: 0; border-radius: 0.5em 0.5em calc(var(--bk-radius) * 0.9) calc(var(--bk-radius) * 0.9); background: radial-gradient(circle, #5b5b63 0 0.3em, #1f1f23 0.32em 0.4em, transparent 0.42em) 0.75em calc(100% - 0.45em) / 1.02em 1.02em repeat-x, radial-gradient(circle, #5b5b63 0 0.3em, #1f1f23 0.32em 0.4em, transparent 0.42em) 1.26em calc(100% - 1.4em) / 1.02em 1.02em repeat-x, linear-gradient(var(--bk-tw-body-top), var(--bk-tw-body)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.4em -0.7em var(--bk-shade), 0 2em 2.6em -1.6em var(--bk-shade); }
 .bk-typewriter:not([data-tone="plain"]) .bk-tw-body { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 2px rgba(0, 0, 0, 0.2), 0 1em 1.4em -0.7em var(--bk-t-shade), 0 2em 2.6em -1.6em var(--bk-t-shade); }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-typewriter { --bk-dark: 0; }

@@ -30,15 +30,18 @@
 a.bk-pt-tag:focus-visible { outline: none; }
 a.bk-pt-tag:focus-visible .bk-pt-price { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 
-.bk-pt-sale { padding: 0.25em 0.6em; border-radius: 0.3em; background: var(--bk-a); color: #fff; font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+.bk-pt-sale { padding: 0.25em 0.6em; border-radius: 0.3em; background: var(--bk-paint); color: var(--bk-on-paint); font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
 .bk-price-tag:not([data-tone="plain"]) .bk-pt-sale { background: var(--bk-on-case); color: var(--bk-pt-top); }
 .bk-price-tag[data-tone="cobalt"] .bk-pt-sale { background: #fff; color: var(--bk-cobalt); }
 .bk-pt-label { margin-top: 0.15em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.72; }
 .bk-pt-price { display: grid; justify-items: center; gap: 0.1em; margin-top: 0.25em; }
 .bk-pt-now { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.9em * var(--bk-pt-fit, 1)); line-height: 1; letter-spacing: -0.03em; }
-.bk-price-tag[data-sale] .bk-pt-now { color: var(--bk-a); }
+.bk-price-tag[data-sale] .bk-pt-now { color: var(--bk-a-text); }
 .bk-price-tag:not([data-tone="plain"])[data-sale] .bk-pt-now { color: inherit; }
 .bk-pt-was { position: relative; font-family: var(--bk-font-mono); font-size: 0.8125em; text-decoration: none; opacity: 0.6; }
 /* The old price is crossed out by hand: one slightly slanted line. */
 .bk-pt-was::after { content: ""; position: absolute; left: -0.2em; right: -0.2em; top: 52%; height: 1.5px; background: currentColor; transform: rotate(-8deg); }
 .bk-pt-note { margin-top: auto; padding-top: 0.55em; font-size: 0.6875em; line-height: 1.3; opacity: 0.75; }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-price-tag { --bk-dark: 0; }

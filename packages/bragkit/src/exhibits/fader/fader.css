@@ -8,11 +8,11 @@
 .bk-fd-head { display: flex; align-items: center; justify-content: space-between; gap: 0.8em; }
 .bk-fd-label { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #c9c9c5; }
 /* A small LED readout. */
-.bk-fd-led { min-width: 3.6em; padding: 0.2em 0.45em; border-radius: 0.25em; background: #0d0e10; box-shadow: inset 0 0.08em 0.2em rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.07); color: var(--bk-a); font-family: var(--bk-font-mono); font-size: 0.8125em; font-weight: 600; letter-spacing: 0.06em; text-align: right; text-shadow: 0 0 0.4em color-mix(in srgb, var(--bk-a) 70%, transparent); }
+.bk-fd-led { min-width: 3.6em; padding: 0.2em 0.45em; border-radius: 0.25em; background: #0d0e10; box-shadow: inset 0 0.08em 0.2em rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.07); color: var(--bk-a-text); font-family: var(--bk-font-mono); font-size: 0.8125em; font-weight: 600; letter-spacing: 0.06em; text-align: right; text-shadow: 0 0 0.4em color-mix(in srgb, var(--bk-a) 70%, transparent); }
 
 .bk-fd-track { position: relative; display: block; height: 3em; margin: 0 calc(var(--bk-fd-cap-w) / 2); }
 .bk-fd-slot { position: absolute; left: 0; right: 0; top: 50%; height: 0.36em; margin-top: -0.18em; border-radius: 0.18em; background: #08090a; box-shadow: inset 0 0.08em 0.12em rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08); overflow: hidden; }
-.bk-fd-level { position: absolute; inset: 0.1em auto 0.1em 0.1em; width: calc(var(--bk-fd-share) * 100%); border-radius: 0.1em; background: var(--bk-a); opacity: 0.75; transition: width 140ms ease-out; }
+.bk-fd-level { position: absolute; inset: 0.1em auto 0.1em 0.1em; width: calc(var(--bk-fd-share) * 100%); border-radius: 0.1em; background: var(--bk-paint); opacity: 0.75; transition: width 140ms ease-out; }
 /* The printed scale under the slot. */
 .bk-fd-scale { position: absolute; left: 0; right: 0; top: 0.1em; display: flex; justify-content: space-between; height: 0.55em; }
 .bk-fd-scale i { width: 1px; height: 0.35em; background: rgba(230, 230, 227, 0.4); }
@@ -31,3 +31,6 @@
 .bk-fader[data-disabled] { opacity: 0.6; }
 
 .bk-fd-ends { display: flex; justify-content: space-between; font-family: var(--bk-font-mono); font-size: 0.625em; letter-spacing: 0.06em; color: rgba(230, 230, 227, 0.6); }
+
+/* Colour system: this object is dark in both themes, so its tinted colours are worked out for a dark surface. */
+.bk-fader { --bk-dark: 1; }

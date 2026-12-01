@@ -27,7 +27,7 @@
 }
 .bk-sb-waves { position: absolute; left: 50%; top: 0.3em; width: 0; height: 0; }
 .bk-sb-waves::before,
-.bk-sb-waves::after { content: ""; position: absolute; left: -3.2em; top: -1.6em; width: 6.4em; height: 3.6em; border: 0.14em solid var(--bk-a); border-color: var(--bk-a) transparent transparent; border-radius: 50%; opacity: 0; }
+.bk-sb-waves::after { content: ""; position: absolute; left: -3.2em; top: -1.6em; width: 6.4em; height: 3.6em; border: 0.14em solid var(--bk-paint); border-color: var(--bk-paint) transparent transparent; border-radius: 50%; opacity: 0; }
 .bk-sb-bell[data-ring] .bk-sb-waves::before { animation: bk-sb-wave 700ms 100ms ease-out; }
 .bk-sb-bell[data-ring] .bk-sb-waves::after { animation: bk-sb-wave 700ms 280ms ease-out; }
 @keyframes bk-sb-wave {
@@ -36,5 +36,8 @@
 }
 
 /* The count: a small tag in the accent that flips over to each new number. */
-.bk-sb-tag { position: absolute; right: 0; top: 0.2em; z-index: 2; min-width: 1.7em; height: 1.7em; padding: 0 0.4em; border-radius: 0.85em; display: grid; place-items: center; background: var(--bk-a); color: #ffffff; font-family: var(--bk-font-mono); font-size: 0.875em; font-weight: 700; box-shadow: 0 0 0 0.14em var(--bk-wall, #ffffff), 0 0.15em 0.3em rgba(0, 0, 0, 0.3); animation: bk-sb-flip 420ms var(--bk-ease-lift); }
+.bk-sb-tag { position: absolute; right: 0; top: 0.2em; z-index: 2; min-width: 1.7em; height: 1.7em; padding: 0 0.4em; border-radius: 0.85em; display: grid; place-items: center; background: var(--bk-paint); color: var(--bk-on-paint); font-family: var(--bk-font-mono); font-size: 0.875em; font-weight: 700; box-shadow: 0 0 0 0.14em var(--bk-wall, #ffffff), 0 0.15em 0.3em rgba(0, 0, 0, 0.3); animation: bk-sb-flip 420ms var(--bk-ease-lift); }
 @keyframes bk-sb-flip { from { transform: rotateX(90deg) scale(0.8); } }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-service-bell { --bk-dark: 0; }

@@ -5,6 +5,12 @@ export type Tone = "apricot" | "lilac" | "mint" | "rose" | "cobalt" | "plain";
 export type Theme = "light" | "dark" | "auto";
 /** A different layout of the same object. Only some components have one; their docs say what it changes. */
 export type Variant = "full" | "compact";
+/**
+ * How much of the real object shows. `subtle` (the default) is the convention-first version that
+ * fits any site: light surfaces, readable text, shallow shadows, the object in small touches.
+ * `full` is the showpiece, for portfolios and landing heroes. Both do the whole job.
+ */
+export type Finish = "subtle" | "full";
 
 /** Inline styles, plus any CSS variable such as `--bk-accent`. */
 export type BragStyle = CSSProperties & { [variable: `--${string}`]: string | number | undefined };
@@ -20,6 +26,8 @@ export interface BaseProps {
   className?: string;
   style?: BragStyle;
   id?: string;
+  /** `subtle` (default) fits any site; `full` shows more of the real object. Both do the whole job. */
+  finish?: Finish;
 }
 
 export interface ToneProps {
@@ -39,6 +47,7 @@ export function root(name: string, props: BaseProps & ToneProps, extra?: string)
     style: props.style,
     "data-tone": props.tone,
     "data-bk-theme": props.theme,
+    "data-finish": props.finish ?? "subtle",
   };
 }
 

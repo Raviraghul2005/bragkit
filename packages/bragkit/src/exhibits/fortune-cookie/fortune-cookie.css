@@ -22,7 +22,7 @@
 }
 
 /* The fortune: hidden inside until it cracks, then unrolled across the middle. */
-.bk-fc-slip { position: absolute; left: 50%; top: 0.7em; z-index: 1; display: grid; gap: 0.25em; width: 12.5em; margin-left: -6.25em; padding: 0.5em 0.7em; background: #fffdf8; color: var(--bk-a); box-shadow: 0 0.2em 0.4em rgba(0, 0, 0, 0.18); font-size: 0.875em; line-height: 1.3; transform: scaleX(0); opacity: 0; transition: transform 520ms 240ms var(--bk-ease-settle), opacity 120ms 240ms; }
+.bk-fc-slip { position: absolute; left: 50%; top: 0.7em; z-index: 1; display: grid; gap: 0.25em; width: 12.5em; margin-left: -6.25em; padding: 0.5em 0.7em; background: #fffdf8; color: var(--bk-a-text); box-shadow: 0 0.2em 0.4em rgba(0, 0, 0, 0.18); font-size: 0.875em; line-height: 1.3; transform: scaleX(0); opacity: 0; transition: transform 520ms 240ms var(--bk-ease-settle), opacity 120ms 240ms; }
 .bk-fc-slip span { font-family: var(--bk-font-mono); font-size: 0.8125em; font-weight: 500; letter-spacing: 0.01em; }
 .bk-fc-slip small { font-family: var(--bk-font-mono); font-size: 0.625em; letter-spacing: 0.12em; opacity: 0.75; }
 .bk-fortune-cookie[data-cracked] .bk-fc-slip { transform: none; opacity: 1; }

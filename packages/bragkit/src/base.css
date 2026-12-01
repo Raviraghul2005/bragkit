@@ -35,6 +35,70 @@
 
 /* Size: one variable. --bk-scale: 0.8 is smaller, 1.25 bigger. Every length inside is in em. */
 
+/* The colour system. One colour in (--bk-accent, or the tone's deep colour), a full set out.
+   Each part of an object is one of three kinds:
+     painted  takes the colour: buttons, badges, the active state. Use --bk-paint, -hi, -lo,
+              -edge, with --bk-on-paint for the words on it (dark or light, whichever reads).
+     material stays real: brass, paper, steel, glass, wood. It does not use these at all.
+     tinted   a little of the colour: --bk-a-soft (a background wash), --bk-a-line (a border),
+              --bk-a-glow (a tinted shadow), --bk-a-text (the colour as words on the room),
+              --bk-a-print (the colour as ink on paper and other light materials).
+   Made in OKLCH so every colour gets even steps. The painted lightness keeps out of the narrow
+   band where neither black nor white words reach 4.5:1, chroma is capped so bright colours do not
+   look neon, and the dark theme lifts very dark colours and turns the edge into a light rim.
+   A part that is light in both themes (paper) or dark in both (a night board) adds
+   .bk-on-light or .bk-on-dark, so its tinted colours are worked out for that surface. */
+.bk,
+.bk-on-light,
+.bk-on-dark {
+  --bk-paint: var(--bk-a);
+  --bk-paint-hi: color-mix(in srgb, var(--bk-a), #fff 20%);
+  --bk-paint-lo: color-mix(in srgb, var(--bk-a), #000 14%);
+  --bk-paint-edge: color-mix(in srgb, var(--bk-a), #000 22%);
+  --bk-on-paint: #fff;
+  --bk-a-text: var(--bk-a);
+  --bk-a-print: var(--bk-a);
+  --bk-a-soft: color-mix(in srgb, var(--bk-a) 10%, transparent);
+  --bk-a-line: color-mix(in srgb, var(--bk-a) 40%, transparent);
+  --bk-a-glow: color-mix(in srgb, var(--bk-a) 30%, transparent);
+}
+.bk-on-light { --bk-dark: 0; }
+.bk-on-dark { --bk-dark: 1; }
+@supports (color: oklch(from red l c h)) {
+  .bk,
+  .bk-on-light,
+  .bk-on-dark {
+    /* Lightness pushed to 0.56 or below (light words) or 0.66 or above (dark words). */
+    --bk-paint-base: oklch(
+      from var(--bk-a) calc((1 - clamp(0, (l - 0.61) * 1000, 1)) * min(l, 0.56) + clamp(0, (l - 0.61) * 1000, 1) * max(l, 0.66)) min(c, 0.18) h
+    );
+    /* In the dark, very dark colours are lifted so they still show, and bright ones calmed a little. */
+    --bk-paint: oklch(from var(--bk-paint-base) max(l, calc(var(--bk-dark, 0) * 0.36)) calc(c * (1 - var(--bk-dark, 0) * 0.08)) h);
+    --bk-paint-hi: oklch(from var(--bk-paint) min(calc(l + 0.07), 0.99) calc(c * 0.94) h);
+    --bk-paint-lo: oklch(from var(--bk-paint) max(calc(l - 0.07), 0.08) c h);
+    /* A darker outline in the light (so near-white shows), a lighter rim in the dark (so near-black shows). */
+    --bk-paint-edge: oklch(from var(--bk-paint) clamp(0.1, calc(l - 0.15 + var(--bk-dark, 0) * 0.3), 0.97) c h);
+    --bk-on-paint: oklch(from var(--bk-paint) clamp(0.19, (0.61 - l) * 1000, 0.995) min(c, 0.025) h);
+    /* As words: dark enough to read on white, light enough to read on the dark room. */
+    --bk-a-text: oklch(
+      from var(--bk-a) calc((1 - var(--bk-dark, 0)) * min(l, 0.5) + var(--bk-dark, 0) * max(l, 0.76)) min(c, 0.2) h
+    );
+    /* As ink on paper, which is light in both themes. */
+    --bk-a-print: oklch(from var(--bk-a) min(l, 0.48) min(c, 0.2) h);
+    --bk-a-soft: oklch(from var(--bk-a) calc(0.965 - var(--bk-dark, 0) * 0.71) min(calc(c * 0.3), 0.04) h);
+    --bk-a-line: oklch(from var(--bk-a) calc(0.86 - var(--bk-dark, 0) * 0.46) min(calc(c * 0.55), 0.1) h);
+    --bk-a-glow: oklch(from var(--bk-a) 0.5 min(c, 0.16) h / calc(0.26 + var(--bk-dark, 0) * 0.14));
+  }
+}
+
+/* Two finishes. subtle (the default) fits any site: shallow shadows and the object in small
+   touches. full is the showpiece, for portfolios and heroes. Components add their own rules
+   under [data-finish="full"]; these shared ones keep subtle objects from floating. */
+.bk[data-finish="subtle"]:not([data-finish="full"] *) {
+  --bk-shadow-object: inset 0 1px 0 var(--bk-rim), 0 1px 2px color-mix(in srgb, var(--bk-shade) 30%, transparent), 0 6px 14px -8px var(--bk-shade);
+  --bk-shadow-paper: 0 1px 1px color-mix(in srgb, var(--bk-shade) 35%, transparent), 0 4px 10px -6px var(--bk-shade);
+}
+
 .bk[data-tone="apricot"] { --bk-t-top: var(--bk-apricot-top); --bk-t: var(--bk-apricot); --bk-t-shade: var(--bk-apricot-shade); --bk-t-deep: var(--bk-apricot-deep); }
 .bk[data-tone="lilac"] { --bk-t-top: var(--bk-lilac-top); --bk-t: var(--bk-lilac); --bk-t-shade: var(--bk-lilac-shade); --bk-t-deep: var(--bk-lilac-deep); }
 .bk[data-tone="mint"] { --bk-t-top: var(--bk-mint-top); --bk-t: var(--bk-mint); --bk-t-shade: var(--bk-mint-shade); --bk-t-deep: var(--bk-mint-deep); }

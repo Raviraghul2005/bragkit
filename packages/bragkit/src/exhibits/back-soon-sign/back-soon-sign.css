@@ -18,7 +18,7 @@
   85% { transform: rotate(0.5deg); }
 }
 
-.bk-bs-title { margin: 0; padding: 0.2em 0.6em; border-radius: 0.2em; background: var(--bk-a); color: #ffffff; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.4em * var(--bk-bs-fit, 1)); line-height: 1.1; letter-spacing: 0.02em; text-transform: uppercase; }
+.bk-bs-title { margin: 0; padding: 0.2em 0.6em; border-radius: 0.2em; background: var(--bk-paint); color: var(--bk-on-paint); font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.4em * var(--bk-bs-fit, 1)); line-height: 1.1; letter-spacing: 0.02em; text-transform: uppercase; }
 .bk-bs-will { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #55555c; }
 
 /* The printed clock face with two cardboard hands on a rivet. */
@@ -32,7 +32,7 @@
 .bk-bs-hour,
 .bk-bs-minute { position: absolute; left: 50%; bottom: 50%; border-radius: 0.3em 0.3em 0.1em 0.1em; background: #1f1f22; transform-origin: 50% 100%; box-shadow: 0.08em 0.12em 0.15em rgba(0, 0, 0, 0.25); }
 .bk-bs-hour { width: 0.42em; height: 2.2em; margin-left: -0.21em; transform: rotate(var(--bk-bs-h)); }
-.bk-bs-minute { width: 0.3em; height: 3.2em; margin-left: -0.15em; background: var(--bk-a); transform: rotate(var(--bk-bs-m)); }
+.bk-bs-minute { width: 0.3em; height: 3.2em; margin-left: -0.15em; background: var(--bk-paint); transform: rotate(var(--bk-bs-m)); }
 .bk-bs-rivet { position: absolute; left: 50%; top: 50%; width: 0.6em; height: 0.6em; margin: -0.3em 0 0 -0.3em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3f3f3, #8d8d93 70%); }
 /* When it comes into view the hands sweep round from twelve to the time. */
 .bk-back-soon-sign[data-phase="run"] .bk-bs-hour { animation: bk-bs-hour 1.4s 0.2s var(--bk-ease-settle) backwards; }
@@ -42,3 +42,6 @@
 
 .bk-bs-time { font-family: var(--bk-font-mono); font-size: 1.05em; font-weight: 600; letter-spacing: 0.04em; }
 .bk-bs-note { margin: 0; font-size: 0.8125em; line-height: 1.35; color: #55555c; }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-back-soon-sign { --bk-dark: 0; }

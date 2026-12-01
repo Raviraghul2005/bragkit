@@ -12,12 +12,12 @@
 .bk-ws-button:hover .bk-ws-outline { transform: scale(1.12); }
 
 /* The wax: an uneven puddle in the accent with a heart pressed into the middle. */
-.bk-ws-wax { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%; background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--bk-a) 65%, white), var(--bk-a) 48%, color-mix(in srgb, var(--bk-a) 65%, black)); box-shadow: inset 0 0.12em 0.15em rgba(255, 255, 255, 0.35), inset 0 -0.2em 0.3em rgba(0, 0, 0, 0.35), 0 0.2em 0.3em rgba(0, 0, 0, 0.3); opacity: 0; transform: scale(0.4); }
+.bk-ws-wax { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%; background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--bk-paint) 65%, white), var(--bk-paint) 48%, color-mix(in srgb, var(--bk-paint) 65%, black)); box-shadow: inset 0 0.12em 0.15em rgba(255, 255, 255, 0.35), inset 0 -0.2em 0.3em rgba(0, 0, 0, 0.35), 0 0.2em 0.3em rgba(0, 0, 0, 0.3); opacity: 0; transform: scale(0.4); }
 .bk-wax-seal[data-on] .bk-ws-wax { opacity: 1; transform: none; }
-.bk-ws-drip { position: absolute; right: -0.18em; bottom: 0.5em; width: 0.8em; height: 0.7em; border-radius: 50% 60% 55% 45%; background: color-mix(in srgb, var(--bk-a) 85%, black); }
+.bk-ws-drip { position: absolute; right: -0.18em; bottom: 0.5em; width: 0.8em; height: 0.7em; border-radius: 50% 60% 55% 45%; background: color-mix(in srgb, var(--bk-paint) 85%, black); }
 /* The pressed ring and heart: lower than the wax round them. */
-.bk-ws-face { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: radial-gradient(circle at 60% 65%, color-mix(in srgb, var(--bk-a) 80%, white), var(--bk-a) 55%); box-shadow: inset 0 0.15em 0.2em rgba(0, 0, 0, 0.45), inset 0 -0.1em 0.12em rgba(255, 255, 255, 0.25); }
-.bk-ws-face svg { width: 1.25em; height: 1.25em; fill: color-mix(in srgb, var(--bk-a) 70%, black); filter: drop-shadow(0 -0.06em 0 rgba(0, 0, 0, 0.4)) drop-shadow(0 0.06em 0 rgba(255, 255, 255, 0.3)); }
+.bk-ws-face { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: radial-gradient(circle at 60% 65%, color-mix(in srgb, var(--bk-paint) 80%, white), var(--bk-paint) 55%); box-shadow: inset 0 0.15em 0.2em rgba(0, 0, 0, 0.45), inset 0 -0.1em 0.12em rgba(255, 255, 255, 0.25); }
+.bk-ws-face svg { width: 1.25em; height: 1.25em; fill: color-mix(in srgb, var(--bk-a-text) 70%, black); filter: drop-shadow(0 -0.06em 0 rgba(0, 0, 0, 0.4)) drop-shadow(0 0.06em 0 rgba(255, 255, 255, 0.3)); }
 /* Pressed: the wax squashes out from under the seal and settles. */
 .bk-wax-seal[data-fresh][data-on] .bk-ws-wax { animation: bk-ws-press 520ms cubic-bezier(0.3, 1.5, 0.5, 1); }
 @keyframes bk-ws-press {
@@ -36,3 +36,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bk-ws-button:hover .bk-ws-outline { transform: none; }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-wax-seal { --bk-dark: 0; }

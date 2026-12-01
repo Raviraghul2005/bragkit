@@ -4,9 +4,9 @@
 .bk-paper-plane:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
 
 /* The note: paper with the plane's creases still in it. */
-.bk-pp-note { position: relative; display: flex; align-items: flex-start; gap: 0.6em; padding: 0.9em 0.6em 0.95em 1.1em; border-radius: calc(var(--bk-radius) * 0.35); background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(60, 50, 30, 0.07) 50%, transparent calc(50% + 0.5px)), linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(60, 50, 30, 0.06) 50%, transparent calc(50% + 0.5px)), linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(60, 50, 30, 0.07) 50%, transparent calc(50% + 0.5px)), linear-gradient(#fffefb, #f6f2e8); box-shadow: inset 0.22em 0 0 var(--bk-a), 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.7em 1.2em -0.6em var(--bk-shade), 0 1.6em 2.2em -1.6em var(--bk-shade); color: #24211c; }
+.bk-pp-note { position: relative; display: flex; align-items: flex-start; gap: 0.6em; padding: 0.9em 0.6em 0.95em 1.1em; border-radius: calc(var(--bk-radius) * 0.35); background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(60, 50, 30, 0.07) 50%, transparent calc(50% + 0.5px)), linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(60, 50, 30, 0.06) 50%, transparent calc(50% + 0.5px)), linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(60, 50, 30, 0.07) 50%, transparent calc(50% + 0.5px)), linear-gradient(#fffefb, #f6f2e8); box-shadow: inset 0.22em 0 0 var(--bk-paint), 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.7em 1.2em -0.6em var(--bk-shade), 0 1.6em 2.2em -1.6em var(--bk-shade); color: #24211c; }
 .bk-pp-text { flex: 1; display: grid; gap: 0.25em; min-width: 0; padding-top: 0.15em; }
-.bk-pp-title { font-weight: 600; font-size: 0.9375em; line-height: 1.3; color: color-mix(in srgb, var(--bk-a) 70%, #24211c); }
+.bk-pp-title { font-weight: 600; font-size: 0.9375em; line-height: 1.3; color: color-mix(in srgb, var(--bk-a-text) 70%, #24211c); }
 .bk-pp-message { font-size: 0.875em; line-height: 1.4; color: #4a463e; }
 .bk-pp-close { flex: none; display: grid; place-items: center; width: 2.75em; height: 2.75em; margin: -0.6em -0.3em -0.6em 0; border-radius: 50%; color: #6a655b; transition: background 160ms; }
 .bk-pp-close:hover { background: rgba(0, 0, 0, 0.06); }

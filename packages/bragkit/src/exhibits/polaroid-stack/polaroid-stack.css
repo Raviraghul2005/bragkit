@@ -15,10 +15,10 @@
 
 /* Our own prints, for a photo with no picture: four small abstract scenes in the tone. */
 .bk-ps-art { position: absolute; inset: 0; background: linear-gradient(var(--bk-t-top), var(--bk-t)); }
-.bk-ps-art[data-art="0"] { background: radial-gradient(circle at 68% 34%, #fffdf2 0 9%, #ffe9a8 10% 13%, transparent 14%), radial-gradient(ellipse 70% 100% at 20% 100%, var(--bk-a) 0 52%, transparent 52.5%), radial-gradient(ellipse 70% 100% at 85% 100%, color-mix(in srgb, var(--bk-a) 55%, var(--bk-t)) 0 38%, transparent 38.5%), linear-gradient(var(--bk-t-top), var(--bk-t)); }
-.bk-ps-art[data-art="1"] { background: radial-gradient(circle at 0 100%, var(--bk-a) 0 34%, transparent 34.5%), radial-gradient(circle at 0 100%, color-mix(in srgb, var(--bk-a) 58%, var(--bk-t)) 0 58%, transparent 58.5%), radial-gradient(circle at 0 100%, color-mix(in srgb, var(--bk-a) 24%, var(--bk-t)) 0 82%, transparent 82.5%), linear-gradient(160deg, var(--bk-t-top), var(--bk-t)); }
-.bk-ps-art[data-art="2"] { background: linear-gradient(transparent 0 46%, color-mix(in srgb, var(--bk-a) 30%, var(--bk-t)) 46% 60%, color-mix(in srgb, var(--bk-a) 62%, var(--bk-t)) 60% 76%, var(--bk-a) 76%), radial-gradient(circle at 50% 46%, #fffdf2 0 16%, transparent 16.5%), linear-gradient(var(--bk-t-top), var(--bk-t)); }
-.bk-ps-art[data-art="3"] { background: radial-gradient(circle, var(--bk-a) 0 26%, transparent 27%) 0 0 / 25% 25%, linear-gradient(135deg, var(--bk-t-top), var(--bk-t)); }
+.bk-ps-art[data-art="0"] { background: radial-gradient(circle at 68% 34%, #fffdf2 0 9%, #ffe9a8 10% 13%, transparent 14%), radial-gradient(ellipse 70% 100% at 20% 100%, var(--bk-paint) 0 52%, transparent 52.5%), radial-gradient(ellipse 70% 100% at 85% 100%, color-mix(in srgb, var(--bk-paint) 55%, var(--bk-t)) 0 38%, transparent 38.5%), linear-gradient(var(--bk-t-top), var(--bk-t)); }
+.bk-ps-art[data-art="1"] { background: radial-gradient(circle at 0 100%, var(--bk-paint) 0 34%, transparent 34.5%), radial-gradient(circle at 0 100%, color-mix(in srgb, var(--bk-paint) 58%, var(--bk-t)) 0 58%, transparent 58.5%), radial-gradient(circle at 0 100%, color-mix(in srgb, var(--bk-paint) 24%, var(--bk-t)) 0 82%, transparent 82.5%), linear-gradient(160deg, var(--bk-t-top), var(--bk-t)); }
+.bk-ps-art[data-art="2"] { background: linear-gradient(transparent 0 46%, color-mix(in srgb, var(--bk-paint) 30%, var(--bk-t)) 46% 60%, color-mix(in srgb, var(--bk-paint) 62%, var(--bk-t)) 60% 76%, var(--bk-paint) 76%), radial-gradient(circle at 50% 46%, #fffdf2 0 16%, transparent 16.5%), linear-gradient(var(--bk-t-top), var(--bk-t)); }
+.bk-ps-art[data-art="3"] { background: radial-gradient(circle, var(--bk-paint) 0 26%, transparent 27%) 0 0 / 25% 25%, linear-gradient(135deg, var(--bk-t-top), var(--bk-t)); }
 
 /* One button over the whole pile deals the top print. */
 .bk-ps-deal { position: absolute; inset: -0.4em; z-index: calc(var(--bk-n) + 2); border-radius: calc(var(--bk-radius) * 0.4); }
@@ -34,3 +34,6 @@
 .bk-ps-count { font-family: var(--bk-font-mono); font-size: 0.6875em; color: var(--bk-ink-soft); font-variant-numeric: tabular-nums; }
 .bk-ps-open { font-size: 0.8125em; color: var(--bk-ink); text-decoration: underline; text-decoration-color: var(--bk-ink-faint); text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .bk-ps-open:hover { text-decoration-color: var(--bk-ink); }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-polaroid-stack { --bk-dark: 0; }

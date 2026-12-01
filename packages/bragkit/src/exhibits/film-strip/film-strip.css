@@ -30,3 +30,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bk-fs-frame[data-lit] { transform: none; }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-film-strip { --bk-dark: 0; }

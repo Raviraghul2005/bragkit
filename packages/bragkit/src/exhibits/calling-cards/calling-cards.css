@@ -11,7 +11,7 @@
 
 .bk-cc-card { position: relative; display: grid; align-content: space-between; width: 100%; height: 100%; padding: 0.7em 0.8em 0.65em 1.05em; overflow: hidden; border-radius: calc(var(--bk-radius) * 0.4); color: var(--bk-on-case); background: linear-gradient(var(--bk-paper), var(--bk-paper-shade)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(9, 9, 11, 0.06), var(--bk-shadow-paper); transition: transform var(--bk-dur-lift) var(--bk-ease-lift), box-shadow var(--bk-dur-lift); }
 /* A printed stripe down the edge, in the accent colour. */
-.bk-cc-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.28em; background: var(--bk-a); }
+.bk-cc-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.28em; background: var(--bk-paint); }
 /* The paper stays light in the dark theme, so a plain stripe stays dark. */
 .bk-calling-cards[data-tone="plain"] .bk-cc-card::before { background: var(--bk-accent, var(--bk-on-case)); }
 .bk-cc-label { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bk-on-case-soft); }
@@ -31,3 +31,6 @@
   .bk-cc-card:hover .bk-cc-arrow,
   .bk-cc-card:focus-visible .bk-cc-arrow { transform: none; }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-calling-cards { --bk-dark: 0; }

@@ -12,7 +12,7 @@
 .bk-rp-record { position: absolute; inset: 0.5em; display: grid; place-items: center; border-radius: 50%; background: repeating-radial-gradient(circle, #121214 0 0.06em, #1c1c1f 0.06em 0.12em), #141416; box-shadow: inset 0 0 0 0.25em #0c0c0d, inset 0 0 0 1.7em transparent; }
 .bk-record-player[data-playing] .bk-rp-record { animation: bk-rp-spin 1.8s linear infinite; }
 @keyframes bk-rp-spin { to { transform: rotate(360deg); } }
-.bk-rp-label { position: relative; display: grid; place-items: center; width: 3.4em; height: 3.4em; padding: 0.4em; border-radius: 50%; background: var(--bk-a) center / cover no-repeat; color: #1c1c1f; text-align: center; }
+.bk-rp-label { position: relative; display: grid; place-items: center; width: 3.4em; height: 3.4em; padding: 0.4em; border-radius: 50%; background: var(--bk-paint) center / cover no-repeat; color: #1c1c1f; text-align: center; }
 /* A mark on the label, so you can see it turn. */
 .bk-rp-label::after { content: ""; position: absolute; top: 0.25em; left: 50%; width: 0.18em; height: 0.5em; margin-left: -0.09em; border-radius: 0.1em; background: rgba(0, 0, 0, 0.35); }
 .bk-rp-label-title { max-width: 100%; overflow: hidden; font-family: var(--bk-font-mono); font-size: 0.4375em; font-weight: 500; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -45,3 +45,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bk-rp-start:active { transform: none; }
 }
+
+/* Colour system: this object is dark in both themes, so its tinted colours are worked out for a dark surface. */
+.bk-record-player { --bk-dark: 1; }

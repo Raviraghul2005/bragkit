@@ -4,13 +4,13 @@
 .bk-logbook:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
 
 /* The page: ruled, with a red margin line and the binding's shadow on the left. */
-.bk-lb2-page { padding: 1em 1.1em 1.2em 1.6em; border-radius: 0.2em calc(var(--bk-radius) * 0.4) calc(var(--bk-radius) * 0.4) 0.2em; background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), transparent 1em), linear-gradient(90deg, transparent 5.3em, color-mix(in srgb, var(--bk-a) 55%, transparent) 5.3em calc(5.3em + 1px), transparent calc(5.3em + 1px)), #fcfbf6; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.6em 1em -0.6em var(--bk-shade), 0 1.5em 2.2em -1.5em var(--bk-shade); color: #26231d; }
+.bk-lb2-page { padding: 1em 1.1em 1.2em 1.6em; border-radius: 0.2em calc(var(--bk-radius) * 0.4) calc(var(--bk-radius) * 0.4) 0.2em; background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), transparent 1em), linear-gradient(90deg, transparent 5.3em, color-mix(in srgb, var(--bk-paint) 55%, transparent) 5.3em calc(5.3em + 1px), transparent calc(5.3em + 1px)), #fcfbf6; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.6em 1em -0.6em var(--bk-shade), 0 1.5em 2.2em -1.5em var(--bk-shade); color: #26231d; }
 .bk-lb2-title { margin: 0 0 0.75em; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.15em; letter-spacing: -0.01em; color: inherit; }
 .bk-lb2-entries { display: grid; }
 .bk-lb2-entry { display: grid; grid-template-columns: 4.3em 1fr; gap: 0.9em; }
 .bk-lb2-date { font-family: var(--bk-font-mono); font-size: 0.75em; line-height: calc(1.6em / 0.75); color: #6c6557; white-space: nowrap; }
 .bk-lb2-body { min-width: 0; font-family: var(--bk-font-mono); }
-.bk-lb2-body strong { display: block; font-size: 0.875em; font-weight: 700; line-height: calc(1.6em / 0.875); color: color-mix(in srgb, var(--bk-a) 80%, #26231d); }
+.bk-lb2-body strong { display: block; font-size: 0.875em; font-weight: 700; line-height: calc(1.6em / 0.875); color: color-mix(in srgb, var(--bk-a-text) 80%, #26231d); }
 .bk-lb2-body ul { display: grid; }
 .bk-lb2-body li { position: relative; padding-left: 1em; font-size: 0.8125em; line-height: calc(1.6em / 0.8125); }
 .bk-lb2-body li::before { content: "–"; position: absolute; left: 0; color: #8a8273; }

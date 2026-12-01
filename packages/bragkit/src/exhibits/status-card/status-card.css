@@ -20,3 +20,6 @@
 .bk-sc-pct { color: var(--bk-sc-a); font-variant-numeric: tabular-nums; }
 .bk-sc-bar { height: 0.22em; margin-top: -0.25em; overflow: hidden; border-radius: calc(var(--bk-radius) * 1.333); background: rgba(255, 255, 255, 0.12); }
 .bk-sc-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--bk-sc-a); }
+
+/* Colour system: this object is dark in both themes, so its tinted colours are worked out for a dark surface. */
+.bk-status-card { --bk-dark: 1; }

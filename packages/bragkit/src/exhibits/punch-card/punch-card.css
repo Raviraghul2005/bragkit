@@ -18,7 +18,7 @@
 .bk-pc-holes { display: grid; grid-template-columns: repeat(var(--bk-pc-row), 1.7em); justify-content: space-between; gap: 0.7em 0.35em; }
 .bk-pc-slot { position: relative; width: 1.7em; height: 1.7em; }
 .bk-pc-hole { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, currentColor 34%, transparent); color: inherit; }
-.bk-pc-slot[data-reward] .bk-pc-hole { border: 1.5px solid var(--bk-a); color: var(--bk-a); }
+.bk-pc-slot[data-reward] .bk-pc-hole { border: 1.5px solid var(--bk-paint); color: var(--bk-a-text); }
 .bk-punch-card:not([data-tone="plain"]) .bk-pc-slot[data-reward] .bk-pc-hole { border-color: currentColor; color: inherit; }
 .bk-pc-n { font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; opacity: 0.55; }
 .bk-pc-star { width: 0.95em; height: 0.95em; fill: currentColor; }
@@ -38,10 +38,13 @@ button.bk-pc-hole:active { transform: scale(0.94); }
 
 .bk-pc-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; padding-top: 0.7em; border-top: 1px dashed color-mix(in srgb, currentColor 22%, transparent); }
 .bk-pc-reward { font-size: 0.8125em; line-height: 1.3; }
-.bk-punch-card[data-full] .bk-pc-reward { color: var(--bk-a); font-weight: 500; }
+.bk-punch-card[data-full] .bk-pc-reward { color: var(--bk-a-text); font-weight: 500; }
 .bk-punch-card:not([data-tone="plain"])[data-full] .bk-pc-reward { color: inherit; }
 .bk-pc-count { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.04em; opacity: 0.66; }
 
 @media (prefers-reduced-motion: reduce) {
   button.bk-pc-hole:hover, button.bk-pc-hole:active { transform: none; }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-punch-card { --bk-dark: 0; }

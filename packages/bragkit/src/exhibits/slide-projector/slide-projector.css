@@ -34,3 +34,6 @@
 .bk-sp-btn:active { transform: translateY(1px); }
 .bk-sp-btn:disabled { opacity: 0.5; cursor: default; }
 .bk-sp-btn svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-slide-projector { --bk-dark: 0; }

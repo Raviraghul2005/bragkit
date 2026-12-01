@@ -12,9 +12,9 @@
 
 /* Marbles sit in rows from the bottom, each row tucked into the one below. */
 .bk-pj-marbles { position: absolute; left: 50%; bottom: 0.55em; width: calc(var(--bk-pj-m) * 6.5); margin-left: calc(var(--bk-pj-m) * -3.25); height: 100%; }
-.bk-pj-marble { position: absolute; left: calc(var(--bk-pj-x) * var(--bk-pj-m)); bottom: calc(var(--bk-pj-y) * var(--bk-pj-m) * 0.88); width: var(--bk-pj-m); height: var(--bk-pj-m); border-radius: 50%; background: radial-gradient(circle at 33% 30%, rgba(255, 255, 255, 0.9) 0 12%, transparent 30%), radial-gradient(circle at 60% 65%, color-mix(in srgb, var(--bk-pj-c, var(--bk-a)) 100%, #fff 0%), color-mix(in srgb, var(--bk-pj-c, var(--bk-a)) 60%, #000)); box-shadow: 0 0.08em 0.12em rgba(0, 0, 0, 0.3); }
-.bk-pj-marble[data-shade="1"] { --bk-pj-c: color-mix(in srgb, var(--bk-a) 62%, #fff); }
-.bk-pj-marble[data-shade="2"] { --bk-pj-c: color-mix(in srgb, var(--bk-a) 75%, #000); }
+.bk-pj-marble { position: absolute; left: calc(var(--bk-pj-x) * var(--bk-pj-m)); bottom: calc(var(--bk-pj-y) * var(--bk-pj-m) * 0.88); width: var(--bk-pj-m); height: var(--bk-pj-m); border-radius: 50%; background: radial-gradient(circle at 33% 30%, rgba(255, 255, 255, 0.9) 0 12%, transparent 30%), radial-gradient(circle at 60% 65%, color-mix(in srgb, var(--bk-pj-c, var(--bk-paint)) 100%, #fff 0%), color-mix(in srgb, var(--bk-pj-c, var(--bk-paint)) 60%, #000)); box-shadow: 0 0.08em 0.12em rgba(0, 0, 0, 0.3); }
+.bk-pj-marble[data-shade="1"] { --bk-pj-c: color-mix(in srgb, var(--bk-paint) 62%, #fff); }
+.bk-pj-marble[data-shade="2"] { --bk-pj-c: color-mix(in srgb, var(--bk-paint) 75%, #000); }
 .bk-pj-marble[data-new] { animation: bk-pj-drop 760ms backwards; animation-delay: calc(var(--bk-pj-d) * 1ms); }
 @keyframes bk-pj-drop {
   0% { transform: translateY(-11em); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
@@ -28,3 +28,6 @@
 .bk-pj-label { position: absolute; left: 1.1em; right: 1.1em; top: 2.4em; display: grid; justify-items: center; gap: 0.15em; padding: 0.55em 0.4em; border-radius: 0.3em; background: linear-gradient(#fdfaf3, #f1ecdf); color: var(--bk-on-case); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); text-align: center; }
 .bk-pj-what { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
 .bk-pj-count { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1em; letter-spacing: -0.01em; }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-progress-jar { --bk-dark: 0; }

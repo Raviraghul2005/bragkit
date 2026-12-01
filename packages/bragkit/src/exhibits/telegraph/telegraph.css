@@ -6,12 +6,12 @@
 /* The telegram form: buff paper with a printed heading and ruled lines. */
 .bk-tg-form { position: relative; flex: 1; min-width: 0; display: grid; gap: 0.15em; padding: 0.55em 0.8em 1.3em; border-radius: calc(var(--bk-radius) * 0.35); background: linear-gradient(#f8f0da, #efe3c3); box-shadow: inset 0 0 0 1px rgba(110, 80, 30, 0.18), 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.6em 1em -0.6em var(--bk-shade), 0 1.4em 2em -1.4em var(--bk-shade); color: #3a2c14; }
 .bk-telegraph:has(.bk-tg-text:focus-visible) .bk-tg-form { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 2px; }
-.bk-tg-label { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: color-mix(in srgb, var(--bk-a) 80%, #3a2c14); }
+.bk-tg-label { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: color-mix(in srgb, var(--bk-a-text) 80%, #3a2c14); }
 .bk-tg-text { width: 100%; min-height: 3.2em; padding: 0; border: 0; background: repeating-linear-gradient(transparent 0 1.55em, rgba(110, 80, 30, 0.22) 1.55em calc(1.55em + 1px)); color: inherit; font-family: var(--bk-font-mono); font-size: max(16px, 0.9375em); line-height: 1.55em; resize: none; outline: none; }
 .bk-tg-text::placeholder { color: rgba(58, 44, 20, 0.5); }
 /* The wire along the bottom, where the message goes out in Morse. */
 .bk-tg-wire { position: absolute; left: 0.8em; right: 0.8em; bottom: 0.35em; height: 0.8em; overflow: hidden; }
-.bk-tg-code { display: block; font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 700; letter-spacing: 0.08em; white-space: pre; color: var(--bk-a); animation: bk-tg-tap 1.4s steps(28, end) forwards; }
+.bk-tg-code { display: block; font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 700; letter-spacing: 0.08em; white-space: pre; color: var(--bk-a-text); animation: bk-tg-tap 1.4s steps(28, end) forwards; }
 @keyframes bk-tg-tap {
   0% { clip-path: inset(0 100% 0 0); transform: none; opacity: 1; }
   70% { clip-path: inset(0 0 0 0); transform: none; opacity: 1; }
@@ -33,3 +33,6 @@
   0%, 30%, 60%, 100% { transform: rotate(-9deg); }
   15%, 45%, 75% { transform: rotate(0deg); }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-telegraph { --bk-dark: 0; }

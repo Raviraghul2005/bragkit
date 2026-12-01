@@ -101,3 +101,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bk-local-time:hover .bk-lt-orb { transform: none; }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-local-time { --bk-dark: 0; }

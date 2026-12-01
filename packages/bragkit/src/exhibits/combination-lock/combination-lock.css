@@ -9,7 +9,7 @@
 .bk-combination-lock[data-status="open"] .bk-cl-shackle { transform: translateY(-1.3em) rotate(-20deg); }
 
 /* The body, in the accent, and the window of rollers. */
-.bk-cl-body { position: relative; z-index: 1; padding: 1.5em 0.9em 1.3em; border-radius: calc(var(--bk-radius) * 1.1); background: radial-gradient(ellipse 70% 60% at 35% 0%, color-mix(in srgb, var(--bk-a) 60%, white), transparent 70%), linear-gradient(color-mix(in srgb, var(--bk-a) 85%, white), var(--bk-a) 45%, color-mix(in srgb, var(--bk-a) 75%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -0.25em 0.4em rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.6em -0.9em var(--bk-shade), 0 2.2em 3em -2em var(--bk-shade); }
+.bk-cl-body { position: relative; z-index: 1; padding: 1.5em 0.9em 1.3em; border-radius: calc(var(--bk-radius) * 1.1); background: radial-gradient(ellipse 70% 60% at 35% 0%, color-mix(in srgb, var(--bk-paint) 60%, white), transparent 70%), linear-gradient(color-mix(in srgb, var(--bk-paint) 85%, white), var(--bk-paint) 45%, color-mix(in srgb, var(--bk-paint) 75%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -0.25em 0.4em rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.6em -0.9em var(--bk-shade), 0 2.2em 3em -2em var(--bk-shade); }
 .bk-cl-body[data-shake] { animation: bk-cl-shake 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 @keyframes bk-cl-shake {
   15%, 85% { transform: translateX(-0.12em); }
@@ -32,3 +32,6 @@
 .bk-cl-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: transparent; caret-color: transparent; font-size: 16px; opacity: 0; cursor: text; }
 .bk-combination-lock[data-disabled] { opacity: 0.6; }
 .bk-combination-lock[data-disabled] .bk-cl-input { cursor: default; }
+
+/* Colour system: this object is dark in both themes, so its tinted colours are worked out for a dark surface. */
+.bk-combination-lock { --bk-dark: 1; }

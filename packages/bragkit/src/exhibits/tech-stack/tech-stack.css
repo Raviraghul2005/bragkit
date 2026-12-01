@@ -14,7 +14,7 @@
   max-width: 100%;
 }
 /* Coloured tones are anodised aluminium; plain is graphite. */
-.bk-tech-stack:not([data-tone="plain"]) { --bk-kb-top: color-mix(in srgb, var(--bk-a) 74%, #fff); --bk-kb-bot: color-mix(in srgb, var(--bk-a) 86%, #000); --bk-kb-cast: var(--bk-t-shade); }
+.bk-tech-stack:not([data-tone="plain"]) { --bk-kb-top: color-mix(in srgb, var(--bk-paint) 74%, #fff); --bk-kb-bot: color-mix(in srgb, var(--bk-paint) 86%, #000); --bk-kb-cast: var(--bk-t-shade); }
 
 /* The case. It is the containing block for the screen and everything shown on it. */
 .bk-kb-case { position: relative; padding: var(--bk-kb-case-pad); border-radius: calc(var(--bk-radius) * 1.333); background: linear-gradient(var(--bk-kb-top), var(--bk-kb-bot));
@@ -77,3 +77,6 @@ a.bk-kb-key:focus-visible { outline-color: #f4f1e8; outline-offset: 2px; }
   .bk-kb-keys > li:hover > .bk-kb-key,
   .bk-kb-key:focus-visible { transform: translateY(0.08em); }
 }
+
+/* Colour system: this object is dark in both themes, so its tinted colours are worked out for a dark surface. */
+.bk-tech-stack { --bk-dark: 1; }

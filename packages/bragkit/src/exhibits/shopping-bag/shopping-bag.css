@@ -13,7 +13,7 @@
 .bk-sb2-handle { position: absolute; left: 50%; top: 0.3em; width: 3.2em; height: 3.4em; margin-left: -1.6em; border: 0.28em solid color-mix(in srgb, var(--bk-sb2-bot) 55%, #6b6b70); border-bottom: 0; border-radius: 1.6em 1.6em 0 0; }
 
 /* The item that drops in: a small wrapped box. At rest it is already inside, out of sight. */
-.bk-sb2-item { position: absolute; left: 50%; top: 3.4em; width: 2.4em; height: 2em; margin-left: -1.2em; border-radius: 0.25em; background: linear-gradient(90deg, transparent 44%, rgba(255, 255, 255, 0.7) 44% 56%, transparent 56%), var(--bk-a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); opacity: 0; }
+.bk-sb2-item { position: absolute; left: 50%; top: 3.4em; width: 2.4em; height: 2em; margin-left: -1.2em; border-radius: 0.25em; background: linear-gradient(90deg, transparent 44%, rgba(255, 255, 255, 0.7) 44% 56%, transparent 56%), var(--bk-paint); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); opacity: 0; }
 .bk-shopping-bag[data-drop="a"] .bk-sb2-item { animation: bk-sb2-in-a 700ms cubic-bezier(0.5, 0, 0.9, 0.5); }
 .bk-shopping-bag[data-drop="b"] .bk-sb2-item { animation: bk-sb2-in-b 700ms cubic-bezier(0.5, 0, 0.9, 0.5); }
 @keyframes bk-sb2-in-a { 0% { opacity: 1; transform: translateY(-5em) rotate(-14deg); } 70% { opacity: 1; } 100% { opacity: 1; transform: translateY(1.6em) rotate(4deg); } }
@@ -30,7 +30,7 @@
 .bk-sb2-word { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.05em * var(--bk-sb2-fit, 1)); line-height: 1.05; text-align: center; letter-spacing: -0.01em; }
 
 /* The count: a round tag on a short string, tied to the handle. */
-.bk-sb2-tag { position: absolute; right: -0.4em; top: 1.6em; display: grid; place-items: center; min-width: 1.75em; height: 1.75em; padding: 0 0.4em; border-radius: 0.9em; background: var(--bk-a); color: #fff; font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); transform-origin: 30% -60%; }
+.bk-sb2-tag { position: absolute; right: -0.4em; top: 1.6em; display: grid; place-items: center; min-width: 1.75em; height: 1.75em; padding: 0 0.4em; border-radius: 0.9em; background: var(--bk-paint); color: var(--bk-on-paint); font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); transform-origin: 30% -60%; }
 .bk-shopping-bag:not([data-tone="plain"]) .bk-sb2-tag { color: #fff; }
 .bk-sb2-tag[data-empty] { background: var(--bk-sb2-top); color: var(--bk-on-case); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
 .bk-shopping-bag[data-drop="a"] .bk-sb2-tag { animation: bk-sb2-swing-a 1100ms var(--bk-ease-settle) 480ms; }
@@ -41,3 +41,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bk-sb2-button:hover, .bk-sb2-button:active { transform: none; }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-shopping-bag { --bk-dark: 0; }

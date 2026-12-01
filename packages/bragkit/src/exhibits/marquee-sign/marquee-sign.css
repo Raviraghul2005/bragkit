@@ -1,5 +1,5 @@
 /* No. 088 Marquee Sign: an announcement bar as a theatre marquee. The bulbs chase round the board. */
-.bk-marquee-sign { position: relative; display: block; width: 26em; max-width: 100%; padding: 0.7em; border-radius: calc(var(--bk-radius) * 0.6); background: linear-gradient(color-mix(in srgb, var(--bk-a) 85%, white), var(--bk-a) 50%, color-mix(in srgb, var(--bk-a) 75%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 2px rgba(0, 0, 0, 0.25), 0 0.9em 1.4em -0.8em var(--bk-shade), 0 2em 2.6em -1.8em var(--bk-shade); }
+.bk-marquee-sign { position: relative; display: block; width: 26em; max-width: 100%; padding: 0.7em; border-radius: calc(var(--bk-radius) * 0.6); background: linear-gradient(color-mix(in srgb, var(--bk-paint) 85%, white), var(--bk-paint) 50%, color-mix(in srgb, var(--bk-paint) 75%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 2px rgba(0, 0, 0, 0.25), 0 0.9em 1.4em -0.8em var(--bk-shade), 0 2em 2.6em -1.8em var(--bk-shade); }
 .bk-marquee-sign[data-tone="plain"] { --bk-a: var(--bk-accent, #b3202a); }
 .bk-marquee-sign:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
 
@@ -19,3 +19,6 @@ a.bk-mq-board:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
 .bk-mq-close { position: absolute; right: -0.6em; top: -0.6em; z-index: 1; display: grid; place-items: center; width: 2.75em; height: 2.75em; border-radius: 50%; }
 .bk-mq-close::before { content: ""; position: absolute; inset: 0.6em; border-radius: 50%; background: #151515; box-shadow: 0 0.15em 0.3em rgba(0, 0, 0, 0.35); }
 .bk-mq-close svg { position: relative; width: 0.8em; height: 0.8em; fill: none; stroke: #ffffff; stroke-width: 1.8; stroke-linecap: round; }
+
+/* Colour system: this object is dark in both themes, so its tinted colours are worked out for a dark surface. */
+.bk-marquee-sign { --bk-dark: 1; }

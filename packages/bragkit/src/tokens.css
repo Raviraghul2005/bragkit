@@ -4,6 +4,7 @@
 :root,
 [data-bk-theme="light"],
 [data-bk-theme="auto"] {
+  --bk-dark: 0;
   --bk-wall: #ffffff;
   --bk-wall-alt: #f4f4f5;
   --bk-plinth: #ffffff;
@@ -30,6 +31,7 @@
 
 [data-theme="dark"],
 [data-bk-theme="dark"] {
+  --bk-dark: 1;
   --bk-wall: #09090b;
   --bk-wall-alt: #121214;
   --bk-plinth: #1c1c1f;
@@ -56,7 +58,8 @@
 
 @media (prefers-color-scheme: dark) {
   [data-bk-theme="auto"] {
-    --bk-wall: #09090b;
+    --bk-dark: 1;
+  --bk-wall: #09090b;
     --bk-wall-alt: #121214;
     --bk-plinth: #1c1c1f;
     --bk-plinth-shade: #141416;

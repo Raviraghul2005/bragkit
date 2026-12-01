@@ -31,3 +31,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bk-sp-plate:hover .bk-shine { transform: translateX(-120%); }
 }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-stats-plaque { --bk-dark: 0; }

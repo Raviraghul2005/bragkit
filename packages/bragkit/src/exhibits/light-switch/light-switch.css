@@ -12,7 +12,7 @@
 .bk-light-switch[data-on] .bk-ls-rocker { background: linear-gradient(#e4e3de, #f2f1ed 48%, #ffffff 52%, #f6f5f1); transform: perspective(6em) rotateX(16deg); }
 /* The little lamp in the top of the rocker. */
 .bk-ls-lamp { position: absolute; left: 50%; top: 0.45em; width: 0.42em; height: 0.42em; margin-left: -0.21em; border-radius: 50%; background: #c9c7bf; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25); transition: background 140ms, box-shadow 140ms; }
-.bk-light-switch[data-on] .bk-ls-lamp { background: var(--bk-a); box-shadow: 0 0 0.35em var(--bk-a), 0 0 0.8em color-mix(in srgb, var(--bk-a) 60%, transparent); }
+.bk-light-switch[data-on] .bk-ls-lamp { background: var(--bk-paint); box-shadow: 0 0 0.35em var(--bk-paint), 0 0 0.8em color-mix(in srgb, var(--bk-paint) 60%, transparent); }
 
 /* The real switch covers the whole plate, so the plate is the target (at least 44 by 44 px). */
 .bk-ls-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }

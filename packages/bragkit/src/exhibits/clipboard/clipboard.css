@@ -15,7 +15,7 @@
 .bk-cb-head { display: grid; gap: 0.4em; padding-bottom: 0.65em; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
 .bk-cb-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; line-height: 1.1; letter-spacing: -0.015em; }
 .bk-cb-count { font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.66; }
-.bk-clipboard[data-all] .bk-cb-count { color: var(--bk-a); opacity: 1; }
+.bk-clipboard[data-all] .bk-cb-count { color: var(--bk-a-text); opacity: 1; }
 
 .bk-cb-list { display: grid; gap: 0.15em; }
 .bk-cb-item { position: relative; display: flex; align-items: flex-start; gap: 0.7em; padding: 0.42em 0.2em; border-radius: 0.4em; cursor: pointer; }
@@ -28,12 +28,15 @@
 /* A box drawn on the paper; the check is a pen stroke that draws itself. */
 .bk-cb-box { position: relative; flex: none; width: 1.25em; height: 1.25em; margin-top: 0.02em; border-radius: 0.2em; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); }
 .bk-cb-item input:focus-visible + .bk-cb-box { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 2px; }
-.bk-cb-box svg { position: absolute; left: -0.1em; top: -0.32em; width: 1.6em; height: 1.6em; fill: none; stroke: var(--bk-a); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 360ms var(--bk-ease-unveil); }
+.bk-cb-box svg { position: absolute; left: -0.1em; top: -0.32em; width: 1.6em; height: 1.6em; fill: none; stroke: var(--bk-a-text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 360ms var(--bk-ease-unveil); }
 [data-done] .bk-cb-box svg { stroke-dashoffset: 0; }
 
 .bk-cb-text { display: grid; gap: 0.15em; min-width: 0; }
 .bk-cb-label { font-size: 0.875em; line-height: 1.4; transition: opacity 300ms 200ms; }
-.bk-cb-label > span { background: linear-gradient(var(--bk-a), var(--bk-a)) 0 58% / 0% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 380ms var(--bk-ease-unveil) 200ms; }
+.bk-cb-label > span { background: linear-gradient(var(--bk-paint), var(--bk-paint)) 0 58% / 0% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 380ms var(--bk-ease-unveil) 200ms; }
 [data-done] .bk-cb-label { opacity: 0.6; }
 [data-done] .bk-cb-label > span { background-size: 100% 1.5px; }
 .bk-cb-note { font-size: 0.75em; line-height: 1.35; opacity: 0.66; }
+
+/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
+.bk-clipboard { --bk-dark: 0; }

@@ -8,12 +8,12 @@
 .bk-pb-stage { position: relative; width: 12em; height: 9.6em; }
 .bk-pb-pig { position: absolute; inset: 0.6em 0 0; z-index: 1; display: block; transform-origin: 50% 92%; }
 .bk-pb-pig svg { width: 100%; height: auto; }
-.bk-pb-body { fill: var(--bk-a); }
+.bk-pb-body { fill: var(--bk-a-text); }
 .bk-pb-ear,
-.bk-pb-snout { fill: color-mix(in srgb, var(--bk-a) 82%, #7a1f3a); }
-.bk-pb-leg { fill: color-mix(in srgb, var(--bk-a) 88%, #7a1f3a); }
-.bk-pb-far { fill: color-mix(in srgb, var(--bk-a) 70%, #3b0f1d); }
-.bk-pb-tail { fill: none; stroke: color-mix(in srgb, var(--bk-a) 80%, #7a1f3a); stroke-width: 4; stroke-linecap: round; }
+.bk-pb-snout { fill: color-mix(in srgb, var(--bk-a-text) 82%, #7a1f3a); }
+.bk-pb-leg { fill: color-mix(in srgb, var(--bk-a-text) 88%, #7a1f3a); }
+.bk-pb-far { fill: color-mix(in srgb, var(--bk-a-text) 70%, #3b0f1d); }
+.bk-pb-tail { fill: none; stroke: color-mix(in srgb, var(--bk-a-text) 80%, #7a1f3a); stroke-width: 4; stroke-linecap: round; }
 .bk-pb-nostril,
 .bk-pb-eye { fill: #3a1420; }
 .bk-pb-gloss { fill: #ffffff; opacity: 0.45; }
@@ -39,7 +39,7 @@
 .bk-pb-read { display: grid; justify-items: center; gap: 0.4em; width: 100%; }
 .bk-pb-amount { font-family: var(--bk-font-mono); font-size: 0.875em; font-weight: 500; letter-spacing: 0.02em; color: var(--bk-fg); }
 .bk-pb-bar { position: relative; width: 100%; height: 0.4em; border-radius: 99em; background: color-mix(in srgb, var(--bk-fg) 10%, transparent); overflow: hidden; }
-.bk-pb-bar span { position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--bk-a) 85%, var(--bk-fg)); transform: scaleX(var(--bk-pb-share)); transform-origin: left; transition: transform 600ms var(--bk-ease-settle); }
+.bk-pb-bar span { position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--bk-paint) 85%, var(--bk-fg)); transform: scaleX(var(--bk-pb-share)); transform-origin: left; transition: transform 600ms var(--bk-ease-settle); }
 
 .bk-pb-add { min-height: 2.75em; padding: 0 1.3em; border-radius: 99em; background: var(--bk-lacquer); color: var(--bk-on-lacquer); font-size: 0.875em; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0.3em 0.6em -0.3em var(--bk-shade); transition: transform var(--bk-dur-press); }
 .bk-pb-add:active { transform: translateY(1px); }

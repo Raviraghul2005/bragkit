@@ -1,0 +1,247 @@
+# Quality log
+
+The running record of the honest quality pass (brief: `QUALITY.md`). If a session stops, the next one starts with: "Read QUALITY.md and QUALITY-LOG.md, then continue where you stopped."
+
+Started 1 Dec 2026.
+
+## Where things stand
+
+See "Progress" at the bottom: what is done, what is next, in order.
+
+---
+
+## 1. Audit table (written before fixing anything)
+
+5-second test: every default component screenshotted alone (`qa/audit-before/`), renamed to a random id, and shown to fresh agents with no context in batches of 12, asked "What is this? What is it for? What would you click?". Raw answers: `qa/five-second-raw.txt`, matched to components in `qa/five-second-before.md`.
+Result codes: **pass** (right job, sure), **weak** (right job, unsure), **fail** (wrong job or no idea).
+
+Verdicts: **Keep** (polish only), **Fix** (missing parts or real problems), **Rebuild** (object-first: rebuild convention-first, object becomes the finish), **Merge** (too similar to another), **Retire**.
+
+| Component | Job | Missing must-haves (against its checklist below) | 5-sec | Verdict |
+|---|---|---|---|---|
+| Menu Board | Pricing | Buttons per plan, feature list, "Most popular", saving on the yearly switch, side-by-side cards; built-in "PRICING" heading; all caps; dark wood frame | pass | **Rebuild** (reference) |
+| Vending Machine | Pricing | Plans cannot be compared: only the chosen plan's features show; two clicks to choose | pass | **Merge** into Menu Board |
+| Filing Cabinet | FAQ | Tiny text at scale 1; whole cabinet painted in the accent; no question list look | pass | **Rebuild** |
+| Folder Tabs | Tabs | Tab labels tiny (7px) at scale 1; panel looks like a folder, not a page section | pass | **Fix** |
+| Paper Plane | Toast | Icon by type, action button, pause on hover, corner placement / stacking guidance | pass | **Fix** |
+| Sticky Note | Toast | Same job as Paper Plane | pass | **Merge** into Paper Plane |
+| Combination Lock | Code input | Box per digit look (reads as a padlock), error message, resend | weak | **Rebuild** |
+| Tally Counter | Number stepper | No visible minus and plus buttons; reads as a lock | weak | **Rebuild** |
+| Telegraph | Chat input | Send button (a lever is not read as send), growing box, Enter to send hint, attach, stop | weak | **Rebuild** |
+| Mail Slot | File upload | Big green door; limits not shown before choosing; file list with progress and remove | pass | **Rebuild** |
+| Envelope | Send / submit button | Reads as a picture, not a button | weak | **Fix** |
+| Light Switch | Switch | Fine | pass | Keep |
+| Pull Chain | Dark mode toggle | Visible "Dark mode" label (it is decoration at a glance) | weak | Fix |
+| Tick Box | Checkbox | Fine | pass | Keep |
+| Fader | Slider | Fine; whole fader dark | pass | Keep |
+| Preset Buttons | Radio choice | Fine | pass | Keep |
+| Gear Shift | Segmented control | Large dark panel for a two-way choice | pass | Fix |
+| Rating Knob | Rating | Same job as Star Stickers; a knob is not how people rate | pass | **Merge** into Star Stickers |
+| Star Stickers | Star rating | Half stars, read-only display with count | pass | Keep |
+| Radio Dial | Model picker | Model description visible (it is), options readable | pass | Keep |
+| Rolodex | Select | Does not read as a select: no list, no arrow | weak | **Fix** |
+| Padlock | Password + strength | Fine | pass | Keep |
+| Wall Calendar | Date picker | Fine as an inline calendar | pass | Keep |
+| Wax Seal | Like button | Fine | pass | Keep |
+| Magnifier | Search | The lens covers the typed text | pass | **Fix** |
+| Gift Tags | Tag input | Fine | pass | Keep |
+| RSVP Card | Event reply | Fine | pass | Keep |
+| Rubber Stamp | Copy button | The stamp floats apart from the code box | weak | Fix |
+| Take a Number | Waitlist signup | Machine is huge for an inline form; privacy line | pass | Fix |
+| Mailbox | Newsletter signup | Privacy line, error state; mailbox painted all over | pass | Fix |
+| Fortune Cookie | Cookie consent | Settings / manage choices; remember the choice; banner placement | pass | Fix |
+| Launch Button | Call to action | Reads as a toy; fine for launch pages only | pass | Keep |
+| Cork Board | Testimonials | Avatar, role and company layout, rating; heavy cork frame | pass | Fix |
+| Label Maker | Feature list | Icon per feature; all-caps dark labels | pass | Fix |
+| Logbook | Changelog | Fine | pass | Keep |
+| Marquee Sign | Announcement bar | A bar, not a sign; heavy red frame | pass | Fix |
+| Tape Measure | Progress bar | Body painted in the accent | pass | Fix |
+| Metro Line | Steps | Fine | pass | Keep |
+| Service Bell | Notification count | Ambiguous (cart? help?) | weak | Fix |
+| Hourglass | Loading | Fine | pass | Keep |
+| Kettle | Loading | Same job as Hourglass | weak | **Merge** into Hourglass |
+| Circuit Breaker | Error with retry | Retry button in words too | pass | Fix |
+| Index Cards | Skeleton loading | Not recognised at all | **fail** | **Fix** |
+| Caution Barrier | Alert banner | Heavy hazard stripes for a notice | pass | Fix |
+| Clipboard | Checklist | Fine | pass | Keep |
+| Empty Box | Empty state | Fine | pass | Keep |
+| Missing Poster | 404 | Fine | pass | Keep |
+| Back Soon Sign | Maintenance | Fine | pass | Keep |
+| Ticker Tape | AI "thinking" | Dome reads as a dartboard | weak | Fix |
+| Printout | Streamed AI answer | All-mono green-bar paper is hard to read | weak | Fix |
+| Typewriter | Typing text | Fine | weak | Keep |
+| Card Fan | Prompt suggestions | Cards cut off each other's text | pass | Fix |
+| Walkie-Talkie | Push to talk | Fine | pass | Keep |
+| Price Tag | Product price | Fine | pass | Keep |
+| Receipt | Order summary | Fine | pass | Keep |
+| Coupon | Discount code | Fine | pass | Keep |
+| Bank Card | Card display | Fine | weak | Keep |
+| Piggy Bank | Savings goal | Fine | pass | Keep |
+| Shopping Bag | Cart button | Fine | pass | Keep |
+| Punch Card | Loyalty card | Fine | pass | Keep |
+| Scratch Card | Promo reveal | Fine | pass | Keep |
+| Local Time | Your local time | Fine | pass | Keep |
+| Admission Ticket | Event ticket | Fine | pass | Keep |
+| Name Badge | Speaker / team card | Fine as a team card | weak | Keep |
+| Countdown Clock | Countdown | Fine | pass | Keep |
+| Schedule Board | Event agenda | Fine | pass | Keep |
+| Boarding Pass | Trip / booking | Fine | pass | Keep |
+| Passport Stamps | Places visited | Fine | weak | Keep |
+| Luggage Tag | (none found) | No job a real site has: not a trip card (Boarding Pass), not a contact card (Postcard) | weak | **Retire** |
+| Map Pin | Location | Fine | pass | Keep |
+| Stats Plaque | Key numbers | Fine | pass | Keep |
+| Head Count | Visitor counter | Fine | pass | Keep |
+| Badge Board | Achievements | Fine | pass | Keep |
+| Achievement Medal | One achievement | Fine | pass | Keep |
+| Progress Jar | Progress to a goal | Fine | weak | Keep |
+| Gauge | Meter | Fine | pass | Keep |
+| Flap Stats | Key numbers | Fine | pass | Keep |
+| Balance Scale | Before / after comparison | Fine | weak | Keep |
+| Goal Thermometer | Fundraising goal | Donate button slot | pass | Keep |
+| Now Playing | Listening now | Fine | pass | Keep |
+| Polaroid Stack | Projects | Fine | pass | Keep |
+| Cassette | Audio player | Same job as Record Player | pass | **Merge** into Record Player |
+| Record Player | Audio player | Fine | pass | Keep |
+| Film Strip | Gallery strip | Captions tiny | pass | Fix |
+| Slide Projector | Carousel | Fine | pass | Keep |
+| Status Card | What I'm building | All caps flap letters are slow to read | weak | Keep |
+| Tech Stack | Tools I use | Fine | pass | Keep |
+| Open For Work | Availability | Fine | pass | Keep |
+| Currently Reading | Reading now | Fine | pass | Keep |
+| Contribution Almanac | Activity graph | Fine | pass | Keep |
+| Calling Cards | Social links | Only the top link visible; reads as one card | weak | Fix |
+| Signature | Sign-off | Fine for a blog sign-off | weak | Keep |
+| Postcard | Contact card | "Where you are and how to reach you": the contact part is hidden on the back | weak | Fix |
+| Desk Setup | Uses page | Icons with no names; reads as decoration | weak | Fix |
+| Visitors' Book | Guestbook | Fine | pass | Keep |
+
+Totals: 6 Rebuild (Menu Board, Filing Cabinet, Combination Lock, Tally Counter, Telegraph, Mail Slot), 5 Merge, 1 Retire, about 25 Fix, the rest Keep. One clear 5-second failure (Index Cards), 24 weak.
+
+### The colour problem, in one look (before)
+
+`qa/colour-before/` holds every component in the 12 test colours, light and dark (24 full pages). Main problems, the same across components:
+
+1. **Whole objects painted in the accent.** Filing Cabinet, Mailbox, Take a Number, Vending Machine, Tape Measure: the whole body takes `--bk-accent`, so yellow becomes a toy, near-white loses its shape (white mailbox on a white page), brown becomes mud. Real objects are not one colour all over.
+2. **The accent used as text on light paper.** Paper Plane's title, Vending Machine's ticks, Menu Board's featured plan: yellow, lime, cyan and near-white become unreadable (well under 4.5:1). Near-white text disappears.
+3. **No text colour chosen for painted surfaces.** Buttons and badges keep white or black text whatever the paint, so yellow and near-white buttons carry white text.
+4. **Near-black disappears in the dark theme**, and near-white in the light theme: no edge or outline.
+5. **Very bright colours look neon** (lime, cyan, pink at full chroma on large areas).
+
+Per colour: red, blue, violet, green: fine on big areas, fine as text. Orange, pink: borderline as text. Yellow, lime, cyan: fail as text, garish on big areas. Brown: muddy on big areas, fine as text. Near-black: vanishes in dark. Near-white: vanishes in light, fails as text everywhere.
+
+---
+
+## 2. Research: what real websites do, per job
+
+Sources read this session (web search, 1 Dec 2026): Smashing Magazine's pricing page guide; Figma's pricing page best practices; Replo's review of 25 SaaS pricing pages (18 marked one plan, 16 of them second from the right; 18 showed yearly first); Better Launch's 20 pricing pages (Linear, Stripe, Carrd…); Kompassify, Curio, Wolfpixel and Growigami pricing anatomies; Twilio and Cloud Four on one-time-code inputs; the `input-otp` library (used by shadcn/ui); Chrome's Modern Web Guidance on toasts; accessibility.build on accessible toasts (WCAG 2.2.1); CNIL's formal notice on cookie banners, the EDPB's 2023 cookie banner report, the UK ICO's 2025 guidance; Eleken, Figr, Filestack and uxpatterns.dev on file upload; Cloudscape's prompt input and Vercel's AI Elements prompt input; EmbedSocial and uisections (197 real testimonial sections); MailerLite and involve.me on signup forms; and, as the reference for controls, the WAI-ARIA Authoring Practices patterns and the component lists of shadcn/ui, Radix, Headless UI, HeroUI and Tailwind UI. Portfolio pieces: the "now playing" widgets on developer portfolios (Henry Desroches, dev.to write-ups), /uses pages, GitHub's contribution graph.
+
+The checklists below are what nearly every good example has. Where one is my judgment rather than a source, it says so.
+
+### Landing page
+
+**Pricing** (Stripe, Linear, Vercel, Notion, Figma, Raycast, Framer, GitHub, shadcn blocks, Tailwind UI)
+- Must have: plan cards side by side (stacked on a phone); plan name; price with currency and period; one line on who it is for; feature list with ticks; one button per plan; one plan marked "Most popular" (usually the middle one), visibly, not just by colour; monthly / yearly switch with the saving written on the yearly side ("Save 20%").
+- Often has: an enterprise plan with "Contact sales" instead of a price; per-seat price ("per user / month"); the old price struck through; "billed yearly as $96" under the yearly price; a free plan; a footnote (taxes, trial); features inherited from the plan before ("Everything in Hobby, plus").
+- Mistakes: no button; the recommended plan only coloured; a saving you have to work out; hiding what is billed; making the free plan look broken; all-caps body.
+- On a page: its own section under a heading the site writes; 960–1200px wide with three cards; each card 280–380px wide, 420–560px tall.
+
+**FAQ** (Stripe, Linear, Vercel, Notion, shadcn Accordion, Radix, Headless UI Disclosure)
+- Must have: a list of questions in plain text, a chevron or plus, click to expand, answer below the question, keyboard (Enter / Space, tab order), one or many open, links allowed inside answers.
+- Often has: first item open, "Still have questions? Contact us" line, categories.
+- Mistakes: tiny text, answers that push the page in a jump, all questions open.
+- On a page: a section 640–800px wide, often two columns on desktop.
+
+**Testimonials** (Linear, Vercel, Raycast, Framer, 197 sections on uisections)
+- Must have: the quote; the person's name; role and company; an avatar (photo or initials); grid of cards or a single featured quote.
+- Often has: star rating, company logo, source ("via X"), a featured larger card.
+- Mistakes: anonymous quotes, auto-scrolling carousels, splitting the quote from the name.
+- On a page: a grid of 3 columns, cards 280–360px wide.
+
+**Newsletter signup** (Stripe Press, Vercel, Substack embeds, MailerLite guidance)
+- Must have: one email field with a visible label or placeholder, one button, a success state that replaces the form, an error state on the field, a privacy line ("No spam. Unsubscribe any time.").
+- Often has: a one-line promise of what you get and how often, a count of readers (only if true).
+- Mistakes: asking for more than the email, losing the typed email on an error.
+- On a page: inline in a footer or a section, 360–520px wide.
+
+**Waitlist signup**: as newsletter, plus a position in line or a "you're on the list" confirmation, and often a referral link.
+
+**Cookie consent** (CNIL, EDPB, ICO)
+- Must have: short text saying what cookies do, a link to the policy, Accept and Reject equally easy (same size, same weight, same screen), a way to choose by purpose (Settings), the choice remembered, no cookies set before the choice.
+- Often has: a settings panel with toggles by purpose (necessary always on).
+- Mistakes: Reject as a link, Accept twice, closing with an X that means accept.
+- On a page: a bar at the bottom or a card in a bottom corner, 320–420px for a card.
+
+**Tabs** (WAI-ARIA tabs, shadcn, Radix)
+- Must have: a tab row, the active tab clearly marked, arrow keys move between tabs, Home / End, panels linked to tabs.
+- Mistakes: tiny labels, tabs that look like buttons that navigate away.
+
+**Feature list**: icon, short title, one or two lines; a grid of 2–3 columns.
+
+**Changelog**: date, version, a title per release, a list of changes, optional tags (New, Fixed).
+
+**Announcement bar**: one line across the top of the page, a link, a close button; 40–48px tall.
+
+**Call to action**: one primary button with a short verb ("Start free"), sometimes a secondary link.
+
+### Forms and input
+
+**Code / OTP input** (input-otp, Twilio, Cloud Four, Stripe, GitHub)
+- Must have: one box per character; one real input underneath with `autocomplete="one-time-code"` and `inputmode="numeric"`; paste the whole code; typing moves to the next box; backspace goes back; an error state with a message; a label saying where the code was sent.
+- Often has: letters as well as digits; a "Resend code" link; auto-submit when complete; a separator in the middle (123 456).
+- On a page: centred in a narrow form, 280–360px.
+
+**File upload** (GitHub, Vercel, Notion, Linear, Uploadcare, Filestack)
+- Must have: click to choose and drag and drop; accepted types and size limit shown before choosing; a list of chosen files with name, size and remove; progress per file; errors per file with the reason.
+- Often has: image thumbnails, "or paste", retry.
+- Mistakes: limits shown only after failure, clearing files on a form error.
+
+**Select**: a closed button showing the value and an arrow, a list of options, arrow keys and type-ahead, Escape closes.
+
+**Search**: an input with a magnifier icon, placeholder, clear button, Enter searches; the typed text is never covered.
+
+**Tag input**: tags as chips with a remove button, type and Enter adds, Backspace removes the last.
+
+**Date picker**: an inline month grid or an input with a popover; today marked, selected day clear, arrows for months, min and max, locale.
+
+**Password + strength**: field with show/hide, a strength meter with words, the rules.
+
+**Star rating**: 5 stars, hover preview, keyboard arrows, read-only display with a count.
+
+**Copy button**: the text in a code box, a copy button beside it, "Copied" for a moment.
+
+**Like button**: heart and count, pressed state.
+
+**Send button**: a button with a verb, a loading and a sent state.
+
+### Controls
+
+**Switch** (WAI-ARIA switch, shadcn): label beside it, clear on/off, Space toggles, form value. **Checkbox**: box, label, description, indeterminate. **Slider**: track, thumb, value, min/max, steps, arrows and Page keys. **Radio / segmented choice**: options in a row, one active, arrow keys. **Number stepper** (shadcn, Stripe quantity, Shopify cart): a minus button, the number, a plus button, min and max, typing allowed. **Dark mode toggle**: a sun / moon icon or a switch, labelled for screen readers.
+
+### Feedback and status
+
+**Toast** (Sonner, Radix Toast, Chrome guidance)
+- Must have: corner position, icon by kind (success, error, info), a title and a short message, a close button, auto-hide that pauses on hover and focus, no timer when it carries an action or an error, `role="status"` (or `alert` for errors), no focus stealing.
+- Often has: an action button ("Undo"), stacking of several.
+
+**Progress bar**: a thin track, the fill, the value as a number, a label. **Steps**: numbered steps, done / current / next. **Loading**: a small spinner or bar, an optional label. **Skeleton**: grey blocks in the shape of the content, a shimmer, replaced by the content. **Empty state**: an illustration, a title, one line, one action. **Error with retry**: what went wrong, a Retry button. **Alert banner**: an icon, a title, a message, close. **404**: says the page is gone, links home. **Notification count**: a bell icon button with a red count badge.
+
+### AI apps
+
+**Chat input** (ChatGPT, Claude, Cloudscape, AI Elements): a text box that grows, a send button inside it (an arrow), Enter sends, Shift+Enter new line, disabled while sending with a stop button, optional attach and model picker. **Thinking**: a small animated line ("Thinking…"), the step it is on. **Streamed answer**: readable body text that appears as it streams, a copy button. **Suggestions**: 3–4 short cards or chips you click to fill the box. **Model picker**: the model name and a one-line description. **Push to talk**: a microphone button you hold, a listening state.
+
+### Shop, events, data, media, personal (portfolio)
+
+These are less fixed by convention, so the shape follows the real object they show on real sites: a price with an old price; a receipt with lines and a total; a coupon with a code and a copy button; a cart button with a count; a ticket with date, place and seat; a boarding pass with from / to, flight, gate, seat and a barcode; a countdown in days, hours, minutes, seconds; an agenda of times and titles; a stat row of big numbers with labels; a progress to goal with "x of y". On developer portfolios (from real ones): "now playing" is a small card with cover, title, artist and a progress line; "local time" is the time, city and a note; availability is a one-line badge with a link to contact; "currently reading" is a cover, title, author and progress; a "uses" page is a list of named items with links; social links are a row of named links; a contribution graph is GitHub's grid.
+
+---
+
+## 3. Decisions
+
+- **Order of work.** The brief asks for every phase on every component. That is about 90 components times seven phases; it will not all fit in one session. I am doing it in this order, so the work that helps every component lands first: (1) this audit; (2) the shared colour system and the `finish` prop in the base, which fixes the colour problems above in every component at once; (3) the pricing rebuild, done completely, as the reference; (4) the other rebuilds and merges, most common jobs first; (5) the fixes; (6) the test setup across all; (7) the website. Each component's line in the progress list says how far it has got.
+- **Merges keep one object.** A merge cannot keep two different objects inside one component without making a muddle, so the kept component takes the job and the other one moves to `packages/bragkit/src/retired/` with its code. The merged one's best idea is carried over where it fits.
+
+---
+
+## Progress
+
+1. Audit, research, anatomy: done 1 Dec.
