@@ -18,7 +18,7 @@ export const meta: ExhibitMeta = {
     from: { type: "string", placeholder: "Ada", description: "How the message is signed." },
     flipped: { type: "boolean", default: false, description: "Start with the back showing." },
     tone: toneProp("apricot", "the picture and the stamp"),
-    labels: labelsProp("Partial<PostcardLabels>", {"greeting": "Greetings from", "writeTo": "Write to me", "front": "Postcard from {place}. Turn it over.", "turn": "Turn the postcard over"}),
+    labels: labelsProp("Partial<PostcardLabels>", {"greeting": "Greetings from", "writeTo": "Write to me", "turn": "Turn the postcard over"}),
   },
   example: { place: "Lisbon", message: "Wish you were here. The wifi is fine and the custard tarts are better.", email: "ada@example.com", from: "Ada" },
   live: false,

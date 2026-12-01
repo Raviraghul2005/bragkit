@@ -86,7 +86,6 @@ export function BankCard({
         ref={card}
         type="button"
         className="bk-bc-card"
-        aria-label={`${issuer}, ${groups.join(" ").replace(/•+/g, "")}. ${say.turn}`}
         aria-pressed={back}
         onPointerMove={(e) => e.pointerType === "mouse" && tiltToward(e.currentTarget, e, 9)}
         onPointerLeave={(e) => untilt(e.currentTarget)}
@@ -97,10 +96,10 @@ export function BankCard({
         }}
       >
         <span className="bk-bc-turn">
-          <span className="bk-bc-face bk-bc-front" aria-hidden="true">
+          <span className="bk-bc-face bk-bc-front" aria-hidden={back || undefined}>
             <span className="bk-bc-issuer">{issuer}</span>
             <span className="bk-bc-chip" />
-            <svg className="bk-bc-wave" viewBox="0 0 24 24">
+            <svg className="bk-bc-wave" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M8.5 8.5a5 5 0 0 1 0 7M12 6a8.5 8.5 0 0 1 0 12M15.5 3.5a12 12 0 0 1 0 17" />
             </svg>
             <span className="bk-bc-number">
@@ -120,7 +119,7 @@ export function BankCard({
             </span>
             <span className="bk-bc-sheen" />
           </span>
-          <span className="bk-bc-face bk-bc-back" aria-hidden="true">
+          <span className="bk-bc-face bk-bc-back" aria-hidden={!back || undefined}>
             <span className="bk-bc-stripe" />
             <span className="bk-bc-sign">
               <span className="bk-bc-sign-strip" />
@@ -133,6 +132,7 @@ export function BankCard({
             <span className="bk-bc-sheen" />
           </span>
         </span>
+        <span className="bk-sr">{say.turn}</span>
       </button>
     </div>
   );

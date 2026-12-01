@@ -8,7 +8,7 @@ describeExhibit(AdmissionTicket, exhibit, import.meta.url, ["Spring Meetup", "12
 describe("AdmissionTicket", () => {
   it("is a stub button until torn", () => {
     const out = html(AdmissionTicket, {});
-    expect(out).toContain('aria-label="Tear off the stub"');
+    expect(out).toContain('<span class="bk-sr">Tear off the stub. </span>');
     expect(out).not.toContain("data-torn");
     const torn = html(AdmissionTicket, { torn: true });
     expect(torn).toContain("data-torn");

@@ -22,3 +22,7 @@ bragkit-handoff/
 
 # Launch clips: the recorder's scratch folder
 launch-media/.raw/
+
+# Playwright
+test-results/
+playwright-report/

@@ -7,14 +7,12 @@ import { root, type BaseProps, type ToneProps, words, fill } from "../../interna
 export interface PostcardLabels {
   greeting: string;
   writeTo: string;
-  front: string;
   turn: string;
 }
 
 const LABELS: PostcardLabels = {
   greeting: "Greetings from",
   writeTo: "Write to me",
-  front: "Postcard from {place}. Turn it over.",
   turn: "Turn the postcard over",
 };
 
@@ -63,15 +61,15 @@ export function Postcard({
           onClick={flip}
           tabIndex={back ? -1 : 0}
           aria-hidden={back}
-          aria-label={fill(say.front, { place })}
         >
           <span className="bk-pc-art" aria-hidden="true">
             <span className="bk-pc-sun" />
           </span>
-          <span className="bk-pc-words" aria-hidden="true">
+          <span className="bk-pc-words">
             <span className="bk-pc-greet">{say.greeting}</span>
             <span className="bk-pc-place">{place}</span>
           </span>
+          <span className="bk-sr">{`. ${say.turn}`}</span>
         </button>
 
         <div className="bk-pc-face bk-pc-back" aria-hidden={!back}>

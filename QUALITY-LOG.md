@@ -256,8 +256,28 @@ These are less fixed by convention, so the shape follows the real object they sh
 - **Side by side** with Linear's and Vercel's pricing rebuilt plainly: same parts in the same places; ours adds the struck monthly price and the yearly total under it, which Linear leaves out. A developer would pick it for a SaaS page.
 - **Merge**: Vending Machine moved to `packages/bragkit/src/retired/` (see its README); `/components/vending-machine` redirects here; the Build a page demo and the hero now use Menu Board.
 
+### Filing Cabinet (FAQ) — rebuilt
+
+- **Before**: a whole steel cabinet painted in the accent (a yellow cabinet in yellow), questions on small cards, tiny at scale 1; drawers only.
+- **After** (`qa/after/filing-cabinet-subtle.png`, `-full.png`, `-yellow-dark.png`): subtle is the list every FAQ uses — questions in plain text with hairlines between them, a chevron on the right, the answer below. The object is in the details: the chevron sits in a small steel drawer pull that turns and takes the accent when open, and the answer slides out from under its question like a drawer. Full keeps the cabinet, now in steel (warmed by a little of the accent), with the accent only on the card holder's edge and the folder tab.
+- **Options**: `items` (question, answer as any content, id), `defaultOpen` (index or list), `open` (controlled), `single`, `onToggle(index, open, id)`, `footer` ("Still have questions?"), `level`, `finish`. Up / Down / Home / End move between questions (the accordion pattern).
+- **Colour**: 0 contrast failures in 26 cases, both finishes. Score 5 (before 1: the whole body took the colour).
+- **Tests**: 10 unit tests (pattern, closed start, several open, controlled, links in answers and footer, 1 and 20 questions).
+
+### End-to-end tests (set up 1 Dec)
+
+`npm run test:e2e` runs Playwright on Chromium, Firefox and WebKit against `/qa/e2e/<slug>`, a test bench that shows one component, writes every callback it calls into a list, and (with `form=1`) puts it in a plain form and writes out what the form submits. `npm run test:visual` compares screenshots (Chromium). `e2e/every-component.spec.ts` checks every component: no console errors or warnings, no serious or critical axe problems in light and dark, no sideways scroll at 320, 390, 768, 1280 and 1920 wide, and still visible with reduced motion. Each component's own spec is the real-person script (`e2e/menu-board.spec.ts`: switch to yearly, see the saving, choose Pro, `onSelect` gets "pro" and "yearly"; the same by keyboard; screen-reader names; long German words at 320px; right to left).
+
+First run of the shared checks (Chromium): 735 passed, 17 failed.
+- Fixed: the site's own `Permissions-Policy` header named an obsolete feature (`interest-cohort`), so Chromium warned on every page. Removed.
+- Fixed: 9 components (Bank Card, Circuit Breaker, Coupon, Cassette, Luggage Tag, Open For Work, Postcard, Shopping Bag, Admission Ticket) had a screen-reader name that did not contain the words shown on them (WCAG 2.5.3, "label in name"). Each is now named by what it shows, with the action ("Turn the card over", "Tear off the stub") added as hidden text. Cassette and Luggage Tag are being merged / retired, so they were left.
+- Not a component bug: 5 signup components were wrapped by the bench in a second form. The bench now adds a form only when a test asks.
+- Still open: Polaroid Stack's small label is under 4.5:1 in dark; Balance Scale and Card Fan scroll sideways at 320px. They are on the Fix list.
+
 ## Progress
 
 1. Audit, research, anatomy: done 1 Dec.
 2. Shared colour system, `finish` prop, `/qa/colours`, contrast checker: done 1 Dec. (The checker was improved after the "before" run: striped backgrounds are now read by their main colour. `qa/contrast-before.json` is the run before that change, so a few "before" failures on striped surfaces may be false.)
 3. Menu Board (pricing) rebuilt; Vending Machine merged: done 1 Dec.
+4. End-to-end setup, label-in-name fixes in 7 components: done 1 Dec.
+5. Filing Cabinet (FAQ) rebuilt: done 1 Dec.

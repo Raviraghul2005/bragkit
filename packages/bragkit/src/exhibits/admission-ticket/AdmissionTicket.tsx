@@ -153,7 +153,6 @@ export function AdmissionTicket({
           className="bk-tk-stub"
           data-fell={fell || undefined}
           disabled={isTorn}
-          aria-label={say.tear}
           onPointerDown={down}
           onPointerMove={move}
           onPointerUp={up}
@@ -167,16 +166,17 @@ export function AdmissionTicket({
             tear();
           }}
         >
-          <span className="bk-tk-admit" aria-hidden="true">
+          <span className="bk-sr">{`${say.tear}. `}</span>
+          <span className="bk-tk-admit">
             {say.admit}
           </span>
           {seat ? (
-            <span className="bk-tk-seat" aria-hidden="true" style={{ "--bk-tk-fit": fit(seat, 4, 2) } as BragStyle}>
+            <span className="bk-tk-seat" style={{ "--bk-tk-fit": fit(seat, 4, 2) } as BragStyle}>
               <small>{say.seat}</small>
               {seat}
             </span>
           ) : null}
-          <span className="bk-tk-no" aria-hidden="true">
+          <span className="bk-tk-no">
             {fill(say.no, { number })}
           </span>
         </button>

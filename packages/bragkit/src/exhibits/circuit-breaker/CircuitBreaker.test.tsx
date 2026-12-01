@@ -8,7 +8,7 @@ describeExhibit(CircuitBreaker, exhibit, import.meta.url, ["Something went wrong
 describe("CircuitBreaker", () => {
   it("is a button that says it retries", () => {
     const out = html(CircuitBreaker);
-    expect(out).toContain('aria-label="Flip it back to try again"');
+    expect(out).toContain('aria-label="Tripped. Flip it back to try again"');
     expect(out).toContain('aria-pressed="false"');
     expect(out).toContain("Tripped");
   });

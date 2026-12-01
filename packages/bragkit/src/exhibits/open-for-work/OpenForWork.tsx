@@ -86,19 +86,19 @@ export function OpenForWork({
           type="button"
           className="bk-ofw-sign"
           onClick={flip}
-          aria-label={`${says}${showing && note ? `. ${note}` : ""}. ${say.turn}`}
         >
-          <span className="bk-ofw-face bk-ofw-open" aria-hidden="true">
+          <span className="bk-ofw-face bk-ofw-open" aria-hidden={!showing || undefined}>
             <span className="bk-ofw-small">{say.openSmall}</span>
             <span className="bk-ofw-word">{say.open}</span>
             <span className="bk-ofw-sub">{say.openSub}</span>
             {note ? <span className="bk-ofw-note">{note}</span> : null}
           </span>
-          <span className="bk-ofw-face bk-ofw-closed" aria-hidden="true">
+          <span className="bk-ofw-face bk-ofw-closed" aria-hidden={showing || undefined}>
             <span className="bk-ofw-small">{say.closedSmall}</span>
             <span className="bk-ofw-word">{say.closed}</span>
             <span className="bk-ofw-sub">{say.closedSub}</span>
           </span>
+          <span className="bk-sr">{`. ${say.turn}`}</span>
         </button>
       </div>
       <div className="bk-ofw-foot">

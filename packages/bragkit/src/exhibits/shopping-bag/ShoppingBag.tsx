@@ -7,9 +7,11 @@ import { fill, fit, root, safeHref, words, type BaseProps, type ToneProps, type 
 export interface ShoppingBagLabels {
   /** The bag's name for screen readers. `{count}` is filled in. */
   bag: string;
+  /** After the count on the button, for screen readers: "2 items". */
+  items: string;
 }
 
-const LABELS: ShoppingBagLabels = { bag: "Bag, {count} items" };
+const LABELS: ShoppingBagLabels = { bag: "Bag, {count} items", items: "items" };
 
 export interface ShoppingBagProps extends BaseProps, ToneProps {
   /** How many items are in the bag. When it goes up, an item drops in. Default 2. */
@@ -49,14 +51,16 @@ export function ShoppingBag({ count = 2, label = "Bag", href, onClick, tone = "p
     <>
       <span className="bk-sb2-handle" aria-hidden="true" />
       <span className="bk-sb2-item" aria-hidden="true" />
-      <span className="bk-sb2-bag" aria-hidden="true">
+      <span className="bk-sb2-bag">
         <span className="bk-sb2-fold" />
         <span className="bk-sb2-word" style={{ "--bk-sb2-fit": fit(label, 6, 2) } as BragStyle}>
           {label}
         </span>
       </span>
-      <span className="bk-sb2-tag" aria-hidden="true" data-empty={n === 0 || undefined}>
+      <span className="bk-sb2-tag" data-empty={n === 0 || undefined}>
+        <span className="bk-sr"> </span>
         {shown}
+        <span className="bk-sr">{` ${fill(say.items, { count: n })}`}</span>
       </span>
     </>
   );
@@ -65,11 +69,11 @@ export function ShoppingBag({ count = 2, label = "Bag", href, onClick, tone = "p
   return (
     <div {...root("shopping-bag", { ...base, tone })} data-drop={drop}>
       {href ? (
-        <a className="bk-sb2-button" href={safeHref(href)} aria-label={name} onClick={onClick}>
+        <a className="bk-sb2-button" href={safeHref(href)} onClick={onClick}>
           {body}
         </a>
       ) : (
-        <button type="button" className="bk-sb2-button" aria-label={name} onClick={onClick}>
+        <button type="button" className="bk-sb2-button" onClick={onClick}>
           {body}
         </button>
       )}

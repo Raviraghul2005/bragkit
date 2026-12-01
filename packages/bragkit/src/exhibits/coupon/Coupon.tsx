@@ -120,7 +120,8 @@ export function Coupon({
           </svg>
         </span>
       </span>
-      <button type="button" className="bk-cp-coupon" onClick={press} aria-label={fill(say.copy, { code })}>
+      <button type="button" className="bk-cp-coupon" onClick={press}>
+        <span className="bk-sr">{fill(say.copy, { code })}. </span>
         <span className="bk-cp-offer" style={{ "--bk-cp-fit": fit(offer, 9, 2) } as BragStyle}>
           {offer}
         </span>

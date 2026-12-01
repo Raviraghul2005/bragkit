@@ -1,36 +1,61 @@
-/* No. 077 Filing Cabinet: an FAQ as a steel filing cabinet. Each question is a drawer that slides out. */
-.bk-filing-cabinet { display: block; width: 100%; max-width: 34em; min-width: 0; }
-.bk-filing-cabinet[data-tone="plain"] { --bk-a: var(--bk-accent, #6b7a6f); }
-.bk-filing-cabinet:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+/* No. 077 Filing Cabinet: an FAQ. A list of questions that open; each answer slides out like a
+   drawer, and the chevron sits in a little steel drawer pull.
+   Painted: the open question's pull and the folder tab.  Material: steel, the paper card, the
+   manila folder (full finish).  Tinted: the open answer's edge, the focus. */
+.bk-filing-cabinet { display: block; width: 100%; max-width: 44em; min-width: 0; color: var(--bk-ink); }
 
-/* The cabinet: painted steel in the accent, lit from above. */
-.bk-fi-body { display: grid; gap: 0.45em; padding: 0.55em; border-radius: calc(var(--bk-radius) * 0.6) calc(var(--bk-radius) * 0.6) 0.25em 0.25em; background: linear-gradient(color-mix(in srgb, var(--bk-paint) 85%, white), var(--bk-paint) 40%, color-mix(in srgb, var(--bk-paint) 80%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.5em -0.9em var(--bk-shade), 0 2.2em 2.8em -2em var(--bk-shade); }
-.bk-fi-feet { display: block; height: 0.45em; margin: 0 1.2em; background: linear-gradient(90deg, #2a2b2e 0 1.4em, transparent 1.4em calc(100% - 1.4em), #2a2b2e calc(100% - 1.4em)); }
-
+/* Subtle: a plain list with hairlines between the questions. */
+.bk-fi-body { display: grid; border-top: 1px solid var(--bk-hairline); }
+.bk-fi-drawer { border-bottom: 1px solid var(--bk-hairline); }
 .bk-fi-q { margin: 0; font: inherit; }
-/* A drawer front: a raised panel with a card holder for the question and a pull handle. */
-.bk-fi-front { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.8em; width: 100%; min-height: 3.4em; padding: 0.55em 0.9em; border-radius: calc(var(--bk-radius) * 0.35); background: linear-gradient(color-mix(in srgb, var(--bk-paint) 75%, white), color-mix(in srgb, var(--bk-paint) 92%, white) 60%, var(--bk-paint)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -0.15em 0 rgba(0, 0, 0, 0.15), 0 0.12em 0.2em rgba(0, 0, 0, 0.25); text-align: left; transition: transform 380ms var(--bk-ease-lift), box-shadow 380ms; }
-.bk-fi-front:hover { transform: translateY(-0.06em); }
-.bk-fi-front:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
-/* Pulled out, the drawer front comes toward you: a little bigger, a deeper shadow. */
-.bk-fi-drawer[data-open] .bk-fi-front { transform: translateY(0.12em) scale(1.012); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -0.15em 0 rgba(0, 0, 0, 0.15), 0 0.5em 0.7em -0.2em rgba(0, 0, 0, 0.45); }
-/* The card holder: a little steel frame with the question on a paper card. */
-.bk-fi-holder { display: block; padding: 0.35em 0.6em; border-radius: 0.2em; background: #fbf9f3; box-shadow: 0 0 0 0.16em #c7ccd2, 0 0 0 0.2em rgba(0, 0, 0, 0.2), inset 0 0.1em 0.15em rgba(0, 0, 0, 0.08); color: #24221d; font-weight: 500; font-size: 0.9375em; line-height: 1.3; }
-.bk-fi-handle { position: relative; width: 3.4em; height: 1.1em; border-radius: 0.55em; background: linear-gradient(#f3f4f6, #a6abb2); box-shadow: inset 0 1px 0 #ffffff, 0 0.15em 0.25em rgba(0, 0, 0, 0.4); }
-.bk-fi-handle::after { content: ""; position: absolute; inset: 0.32em 0.5em; border-radius: 0.3em; background: rgba(0, 0, 0, 0.35); }
+.bk-fi-front { display: flex; align-items: center; justify-content: space-between; gap: 1em; width: 100%; min-height: 3.5em; padding: 0.9em 0.15em; text-align: left; font-size: 1em; font-weight: 500; line-height: 1.4; color: var(--bk-ink); cursor: pointer; }
+.bk-fi-front:focus-visible { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 2px; border-radius: calc(var(--bk-radius) * 0.4); }
+.bk-fi-holder { min-width: 0; }
+/* The drawer pull: a small steel cup round the chevron. Open, it turns and takes the accent. */
+.bk-fi-handle { flex: none; display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; background: linear-gradient(#fdfdfd, #e6e8eb); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.12); color: var(--bk-ink-soft); transition: transform 300ms var(--bk-ease-settle), background 200ms, color 200ms; }
+.bk-fi-handle svg { width: 1em; height: 1em; }
+.bk-fi-front:hover .bk-fi-handle { color: var(--bk-ink); }
+.bk-fi-drawer[data-open] .bk-fi-handle { transform: rotate(180deg); background: linear-gradient(var(--bk-paint-lo), var(--bk-paint-hi)); box-shadow: inset 0 0 0 1px var(--bk-paint-edge), 0 1px 2px var(--bk-a-glow); color: var(--bk-on-paint); }
+[data-theme="dark"] .bk-filing-cabinet .bk-fi-drawer:not([data-open]) .bk-fi-handle,
+.bk-filing-cabinet[data-bk-theme="dark"] .bk-fi-drawer:not([data-open]) .bk-fi-handle { background: linear-gradient(#3a3b40, #26272b); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
 
-/* The inside of the drawer: a dark box with the answer filed in a folder. */
-.bk-fi-inside { margin: 0.1em 0.5em 0.2em; padding: 0.55em 0.55em 0.6em; border-radius: 0 0 0.35em 0.35em; background: linear-gradient(#1f2022, #2d2e31); box-shadow: inset 0 0.4em 0.5em rgba(0, 0, 0, 0.65); }
+/* The answer slides out from under its question, like a drawer. */
+.bk-fi-inside { padding: 0 2.9em 1.1em 0.15em; }
 .bk-fi-inside[hidden] { display: none; }
-.bk-filing-cabinet[data-moved] .bk-fi-drawer[data-open] .bk-fi-inside { animation: bk-fi-slide 460ms var(--bk-ease-settle); }
-@keyframes bk-fi-slide { from { clip-path: inset(0 0 100% 0); transform: translateY(-0.6em); } }
-.bk-fi-folder { position: relative; padding: 0.75em 0.9em 0.8em; border-radius: 0.25em; background: linear-gradient(#f4e4bd, #ead6a6); color: #2d2717; font-size: 0.875em; line-height: 1.5; box-shadow: 0 -0.12em 0 rgba(255, 255, 255, 0.4) inset; }
-.bk-fi-tab { position: absolute; left: 0.9em; top: -0.55em; width: 3.4em; height: 0.6em; border-radius: 0.25em 0.25em 0 0; background: #f4e4bd; }
+.bk-filing-cabinet[data-moved] .bk-fi-drawer[data-open] .bk-fi-inside { animation: bk-fi-slide 420ms var(--bk-ease-settle); }
+@keyframes bk-fi-slide { from { clip-path: inset(0 0 100% 0); transform: translateY(-0.5em); opacity: 0; } }
+.bk-fi-folder { font-size: 0.9375em; line-height: 1.6; color: var(--bk-ink-soft); }
+.bk-fi-tab { display: none; }
 .bk-fi-answer > :first-child { margin-top: 0; }
 .bk-fi-answer > :last-child { margin-bottom: 0; }
-.bk-fi-answer a { color: inherit; text-decoration: underline; }
+.bk-fi-answer a { color: var(--bk-a-text); text-decoration: underline; text-underline-offset: 0.15em; }
+.bk-fi-feet { display: none; }
+.bk-fi-footer { margin-top: 1.25em; font-size: 0.9375em; color: var(--bk-ink-soft); }
+.bk-fi-footer a { color: var(--bk-a-text); text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* finish="full": a steel filing cabinet with a drawer for each question. The steel is steel,
+   warmed by a little of the accent; each question sits on a paper card in a holder, and the
+   answer is filed in a manila folder inside the drawer. The same in both themes. */
+.bk-filing-cabinet[data-finish="full"] { --bk-dark: 0; --bk-fi-steel: color-mix(in oklab, #8a9099 82%, var(--bk-paint)); max-width: 34em; }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-body { gap: 0.45em; padding: 0.55em; border: 0; border-radius: calc(var(--bk-radius) * 0.6) calc(var(--bk-radius) * 0.6) 0.25em 0.25em; background: linear-gradient(color-mix(in srgb, var(--bk-fi-steel) 80%, white), var(--bk-fi-steel) 40%, color-mix(in srgb, var(--bk-fi-steel) 80%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.5em -0.9em var(--bk-shade); }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-drawer { border: 0; }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-front { min-height: 3.4em; padding: 0.55em 0.9em; border-radius: calc(var(--bk-radius) * 0.35); background: linear-gradient(color-mix(in srgb, var(--bk-fi-steel) 70%, white), color-mix(in srgb, var(--bk-fi-steel) 90%, white) 60%, var(--bk-fi-steel)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -0.15em 0 rgba(0, 0, 0, 0.12), 0 0.15em 0.25em rgba(0, 0, 0, 0.25); transition: transform 300ms var(--bk-ease-lift), box-shadow 300ms; }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-front:hover { transform: translateY(-0.06em); }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-front:focus-visible { outline-color: #ffffff; }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-drawer[data-open] .bk-fi-front { transform: translateY(0.12em) scale(1.012); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -0.15em 0 rgba(0, 0, 0, 0.15), 0 0.5em 0.7em -0.2em rgba(0, 0, 0, 0.45); }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-holder { display: block; padding: 0.35em 0.6em; border-radius: 0.2em; background: #fbf9f3; box-shadow: 0 0 0 0.16em #c7ccd2, 0 0 0 0.2em rgba(0, 0, 0, 0.2), inset 0 0.1em 0.15em rgba(0, 0, 0, 0.08), inset 0.25em 0 0 var(--bk-paint); color: #24221d; font-size: 0.9375em; line-height: 1.3; }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-handle,
+.bk-filing-cabinet[data-finish="full"] .bk-fi-drawer[data-open] .bk-fi-handle { width: 3.4em; height: 1.1em; border-radius: 0.55em; transform: none; background: linear-gradient(#f3f4f6, #a6abb2); box-shadow: inset 0 1px 0 #ffffff, 0 0.15em 0.25em rgba(0, 0, 0, 0.4); color: transparent; }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-inside { margin: 0.1em 0.5em 0.2em; padding: 0.55em 0.55em 0.6em; border-radius: 0 0 0.35em 0.35em; background: linear-gradient(#1f2022, #2d2e31); box-shadow: inset 0 0.4em 0.5em rgba(0, 0, 0, 0.65); }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-folder { position: relative; padding: 0.75em 0.9em 0.8em; border-radius: 0.25em; background: linear-gradient(#f4e4bd, #ead6a6); color: #2d2717; font-size: 0.875em; line-height: 1.5; box-shadow: 0 -0.12em 0 rgba(255, 255, 255, 0.4) inset; }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-tab { display: block; position: absolute; left: 0.9em; top: -0.55em; width: 3.4em; height: 0.6em; border-radius: 0.25em 0.25em 0 0; background: #f4e4bd; box-shadow: inset 0 0.18em 0 var(--bk-paint); }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-answer a { color: inherit; }
+.bk-filing-cabinet[data-finish="full"] .bk-fi-feet { display: block; height: 0.45em; margin: 0 1.2em; background: linear-gradient(90deg, #2a2b2e 0 1.4em, transparent 1.4em calc(100% - 1.4em), #2a2b2e calc(100% - 1.4em)); }
 
 @media (prefers-reduced-motion: reduce) {
-  .bk-fi-front:hover,
-  .bk-fi-drawer[data-open] .bk-fi-front { transform: none; }
+  .bk-fi-handle,
+  .bk-filing-cabinet[data-finish="full"] .bk-fi-front:hover,
+  .bk-filing-cabinet[data-finish="full"] .bk-fi-drawer[data-open] .bk-fi-front { transition: none; }
+  .bk-filing-cabinet[data-finish="full"] .bk-fi-front:hover,
+  .bk-filing-cabinet[data-finish="full"] .bk-fi-drawer[data-open] .bk-fi-front { transform: none; }
 }

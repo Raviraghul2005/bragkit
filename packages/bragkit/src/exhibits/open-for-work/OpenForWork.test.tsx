@@ -10,13 +10,14 @@ describe("OpenForWork", () => {
     const out = html(OpenForWork);
     expect(out).toContain('data-side="open"');
     expect(out).toContain("<button");
-    expect(out).toContain("Open for work. Turn the sign over.");
+    expect(out).toContain("Open</span><span class=\"bk-ofw-sub\">for work");
+    expect(out).toContain(". Turn the sign over.");
   });
 
   it("shows the closed side and hides the link when closed", () => {
     const out = html(OpenForWork, { open: false, href: "mailto:a@b.c" });
     expect(out).toContain('data-side="closed"');
-    expect(out).toContain("Closed for now. Turn the sign over.");
+    expect(out).toMatch(/bk-ofw-open" aria-hidden="true"/);
     expect(out).not.toContain("mailto:");
   });
 

@@ -17,7 +17,7 @@ export const meta: ExhibitMeta = {
     href: { type: "string", placeholder: "/cart", description: "Makes the bag a link to your cart." },
     tone: toneProp("plain", "the bag"),
     onClick: { type: "function", shape: "() => void", description: "Called when the bag is pressed." },
-    labels: labelsProp("Partial<ShoppingBagLabels>", { bag: "Bag, {count} items" }),
+    labels: labelsProp("Partial<ShoppingBagLabels>", { bag: "Bag, {count} items", items: "items" }),
   },
   example: { count: 2, label: "Bag" },
   live: false,

@@ -13,9 +13,15 @@
     "dev": "concurrently -k -n pkg,web -c yellow,blue \"npm run dev -w bragkit\" \"npm run dev -w web\"",
     "build": "npm run build -w bragkit && npm run build -w web",
     "build:pkg": "npm run build -w bragkit",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test -w bragkit",
+    "test:e2e": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:visual": "playwright test --project=visual",
+    "test:visual:update": "playwright test --project=visual --update-snapshots"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
     "concurrently": "^9.2.1",
     "playwright-core": "^1.65.1"
   }

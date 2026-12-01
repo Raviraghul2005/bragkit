@@ -70,7 +70,7 @@ export const CircuitBreaker = forwardRef<HTMLButtonElement, CircuitBreakerProps>
             ref={ref}
             type="button"
             className="bk-cb2-switch"
-            aria-label={state === "tripped" ? say.retry : state === "retrying" ? say.retrying : say.on}
+            aria-label={state === "tripped" ? `${say.tripped}. ${say.retry}` : state === "retrying" ? say.retrying : say.on}
             aria-pressed={up}
             disabled={state === "retrying"}
             onClick={() => {
