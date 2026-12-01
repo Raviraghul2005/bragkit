@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, toneProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "095",
@@ -7,22 +7,26 @@ export const meta: ExhibitMeta = {
   component: "CorkBoard",
   category: "landing",
   useFor: ["Testimonials on a landing page", "Reviews and quotes", "Notes from a team or a class", "Ideas on a project page"],
-  summary: "Testimonials as notes pinned to a cork board.",
-  object: "A framed cork board with notes on different papers, each held by a coloured push pin.",
-  moment: "Point at a note, or move to it with Tab, and it lifts off its pin toward you, straightens and casts a deeper shadow.",
-  how: "A named section with a list of figures: each quote is a blockquote with its author in the figcaption, so screen readers read who said what. Notes cycle through six papers and pins and wrap into as many columns as fit. A server component: no script. Use real quotes only; the demo's are made up, about an invented bakery.",
+  summary: "Testimonials: the quote, a photo or initials, name, role and company, and an optional star rating.",
+  object: "A cork board. In the subtle finish each card hangs from a coloured push pin and lifts off it when pointed at; in full the cards are coloured papers pinned a little crooked to a framed cork board.",
+  moment: "Point at a card: it lifts off its pin toward you, and the pin rises with it.",
+  how: "A named section with a list of figures: each quote is a blockquote with its author in the figcaption, so screen readers read who said what; stars are read as \"5 out of 5\". Without an avatar the card shows initials. href makes the name a link to the source. layout single shows the first quote large. A server component: no script. Use real quotes only; the demo's are made up, about an invented bakery.",
   props: {
     notes: {
       type: "json",
-      shape: "{ quote: string; name: string; role?: string }[]",
+      shape: "{ quote: string; name: string; role?: string; company?: string; avatar?: string; rating?: number; href?: string }[]",
       default: [
-        { quote: "The sourdough is worth the queue. Every single Saturday.", name: "Sam", role: "Regular since 2021" },
-        { quote: "They remembered my order after one visit.", name: "Priya", role: "Lives round the corner" },
+        { quote: "The sourdough is worth the queue. Every single Saturday.", name: "Sam Okafor", role: "Regular since 2021", rating: 5 },
+        { quote: "They remembered my order after one visit. Small thing, made my week.", name: "Priya Shah", role: "Lives round the corner", rating: 5 },
+        { quote: "Best cardamom bun I have had outside Stockholm.", name: "Tom Lindqvist", role: "Visiting", rating: 4 },
       ],
-      description: "The notes, in reading order.",
+      description: "The testimonials, in reading order.",
     },
     label: { type: "string", default: "What people say", description: "A name for the board, for screen readers." },
-    tone: toneProp("plain", "nothing: the papers and pins are their own colours"),
+    layout: { type: "enum", options: ["grid", "single"], default: "grid", description: "grid: as many columns as fit. single: the first quote, large." },
+    level: { type: "number", min: 2, max: 6, step: 1, description: "Make each name a heading at this level. Default: not headings." },
+    finish: finishProp("coloured papers pinned a little crooked to a framed cork board."),
+    tone: toneProp("plain", "the initials' circle"),
   },
   example: {},
   live: false,

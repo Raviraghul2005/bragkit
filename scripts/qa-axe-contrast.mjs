@@ -14,7 +14,7 @@ for (const t of ["light", "dark"])
     for (const v of r.violations)
       for (const n of v.nodes) {
         const slug = await p.locator(n.target[0]).first().evaluate((el) => el.closest(".qa-cell")?.dataset.slug).catch(() => "?");
-        (out[slug] ??= new Set()).add(`${t}-${c || "default"}: ${n.any[0]?.message?.slice(0, 110)}`);
+        (out[slug] ??= new Set()).add(`${t}-${c || "default"}: ${n.target.join(" ").slice(-60)} ${n.any[0]?.message?.slice(0, 110)}`);
       }
   }
 await b.close();
