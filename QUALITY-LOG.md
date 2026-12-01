@@ -281,6 +281,15 @@ These are less fixed by convention, so the shape follows the real object they sh
 - **Colour**: 0 contrast failures, both finishes. Score 5 (before 4).
 - **Tests**: 12 unit, 3 real-person (plus and minus stop at the ends, typing and keys clamp to max, value in a plain form).
 
+### Telegraph (AI chat input) — rebuilt
+
+- **Before**: a buff telegram form with a telegraph key beside it; testers saw "a text box with an odd lever, probably send", unsure. No growing box, no stop, no attach.
+- **After** (`qa/after/telegraph-subtle.png`, `-full.png`): the prompt box of an AI app — a rounded box that grows as you type up to `maxRows`, a round painted send button with an arrow inside it, Enter sends and Shift + Enter makes a new line (shown as a hint under the box), Stop while `busy`, an optional attach button, a `toolbar` slot for a model picker, a count near `maxLength`. The object: sending taps the message out in dots and dashes along the bottom edge. Full is the telegram form with the telegraph key as the send button.
+- **Options**: `busy`, `onStop`, `onAttach`, `toolbar`, `maxRows`, `maxLength`, `autoFocus` added to `value` / `defaultValue` / `onChange` / `onSend` / `name` / `disabled` / `required`; `labels` (7).
+- **Bug found by the real-person test and fixed**: `onAttach` was called with the click event; it is now called with nothing.
+- **Colour**: 0 contrast failures, both finishes. Score 5 (before 3).
+- **Tests**: 10 unit, 3 real-person (Shift + Enter grows the box, Enter sends the two lines and clears; busy blocks sending and Stop calls onStop; attach).
+
 ### End-to-end tests (set up 1 Dec)
 
 `npm run test:e2e` runs Playwright on Chromium, Firefox and WebKit against `/qa/e2e/<slug>`, a test bench that shows one component, writes every callback it calls into a list, and (with `form=1`) puts it in a plain form and writes out what the form submits. `npm run test:visual` compares screenshots (Chromium). `e2e/every-component.spec.ts` checks every component: no console errors or warnings, no serious or critical axe problems in light and dark, no sideways scroll at 320, 390, 768, 1280 and 1920 wide, and still visible with reduced motion. Each component's own spec is the real-person script (`e2e/menu-board.spec.ts`: switch to yearly, see the saving, choose Pro, `onSelect` gets "pro" and "yearly"; the same by keyboard; screen-reader names; long German words at 320px; right to left).
@@ -302,3 +311,4 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 6. GitHub Actions workflow (unit + e2e on three browsers): done 1 Dec.
 7. Combination Lock (code input) rebuilt: done 1 Dec.
 8. Tally Counter (number stepper) rebuilt: done 1 Dec.
+9. Telegraph (AI chat input) rebuilt: done 1 Dec.

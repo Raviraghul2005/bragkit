@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "091",
@@ -7,21 +7,26 @@ export const meta: ExhibitMeta = {
   component: "Telegraph",
   category: "ai",
   useFor: ["The message box of an AI chat", "Comment and reply boxes", "Support chat", "Quick notes to a team"],
-  summary: "A chat input as a telegram form and a telegraph key.",
-  object: "A buff telegram form with ruled lines, and a telegraph key: a black knob on a steel lever over a wooden base.",
-  moment:
-    "Press the key or Enter: the key taps down three times and the message goes out along the bottom of the form as a line of dots and dashes, which slides away.",
-  how: "A real form with a labelled textarea and a submit button. Enter sends and Shift and Enter makes a new line (it waits while an input method is composing). onSend gets the trimmed message and the form clears; the key is off while the form is empty or disabled (set disabled while your AI answers). The ref reaches the textarea.",
+  summary: "The message box of an AI chat: grows as you type, Enter sends, Stop while the answer comes.",
+  object: "A telegraph. In the subtle finish it shows when you send: the message taps out as dots and dashes along the bottom edge. In full it is a buff telegram form with a telegraph key (a black knob on a steel lever over a wooden base) as the send button.",
+  moment: "Press send or Enter: the button taps down and the message goes out along the bottom of the box as a line of dots and dashes, which slides away.",
+  how: "A real form with a labelled textarea that grows up to maxRows lines, and a submit button. Enter sends and Shift + Enter makes a new line (it waits while an input method is composing). onSend gets the trimmed message and the box clears. While busy the message waits and the button becomes Stop (onStop). onAttach adds an attach button; toolbar takes your own controls, such as a model picker. The ref reaches the textarea.",
   props: {
     value: { type: "string", placeholder: "", description: "The text in the form." },
     defaultValue: { type: "string", placeholder: "", description: "The text at the start." },
-    maxLength: { type: "number", min: 1, max: 10000, step: 1, description: "Longest message." },
+    busy: { type: "boolean", default: false, description: "An answer is coming: sending waits and the button becomes Stop." },
+    maxLength: { type: "number", min: 1, max: 10000, step: 1, description: "Longest message. A count shows once it is nearly full." },
+    maxRows: { type: "number", default: 8, min: 1, max: 20, step: 1, description: "How tall the box grows before it scrolls." },
+    toolbar: { type: "string", placeholder: "", description: "Your own controls in the bar under the text (React content), such as a model picker." },
     name: { type: "string", placeholder: "message", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be typed in or sent." },
-    tone: toneProp("plain", "the Morse line"),
+    finish: finishProp("a buff telegram form with ruled lines, and a telegraph key as the send button that taps down three times."),
+    tone: toneProp("plain", "the send button and the dots and dashes"),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called after every change." },
     onSend: { type: "function", shape: "(message: string) => void", description: "Called with the message when it is sent." },
-    labels: labelsProp("Partial<TelegraphLabels>", { label: "Message", placeholder: "Ask anything", send: "Send", sent: "Sent" }),
+    onStop: { type: "function", shape: "() => void", description: "Called by the Stop button while busy." },
+    onAttach: { type: "function", shape: "() => void", description: "Shows an attach button that calls it." },
+    labels: labelsProp("Partial<TelegraphLabels>", { label: "Message", placeholder: "Ask anything", send: "Send", stop: "Stop", attach: "Attach a file", hint: "Enter to send, Shift + Enter for a new line", sent: "Sent" }),
   },
   example: {},
   live: false,
