@@ -10,6 +10,104 @@ See "Progress" at the bottom: what is done, what is next, in order.
 
 ---
 
+## 0. Summary table (end of the first session, 1 Dec)
+
+Colour score: 1 to 5 from the contrast check over the 12 test colours, light and dark (before: my checker on the old code; after: axe-core), plus a look at the screenshots: 5 means readable in every colour and only the right parts take the colour. 5-second test "after" was re-run only on the 13 components that changed shape. "Tests pass" means the unit tests and the shared browser checks (console, axe, five widths, reduced motion) in Chromium.
+
+| Component | Job | Verdict | Parts added | 5-second test | Colour score | Tests pass |
+|---|---|---|---|---|---|---|
+| Now Playing | Now playing | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Local Time | Local time | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Status Card | Current project status | Keep | – | weak → not re-tested | 2 → 4 | yes |
+| Tech Stack Keyboard | Tech stack | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Open For Work | Availability badge | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Currently Reading | Currently reading | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Contribution Almanac | Contribution graph | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Stats Plaque | Stats | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Polaroid Stack | Project gallery | Keep | – | pass → not re-tested | 2 → 4 | yes |
+| Calling Cards | Social links | Fix (not done yet) | – | weak → not re-tested | 5 → 5 | yes |
+| Signature | Signature | Keep | – | weak → not re-tested | 1 → 4 | yes |
+| Postcard | Contact card | Fix (not done yet) | – | weak → not re-tested | 5 → 5 | yes |
+| Desk Setup | Uses list | Fix (not done yet) | – | weak → not re-tested | 5 → 5 | yes |
+| Visitors' Book | Guestbook | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Head Count | Visitor counter | Keep | – | pass → not re-tested | 2 → 4 | yes |
+| Punch Card | Loyalty card | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Badge Board | Achievements | Keep | – | pass → not re-tested | 2 → 4 | yes |
+| Achievement Medal | Achievement badge | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Progress Jar | Progress to a goal | Keep | – | weak → not re-tested | 5 → 5 | yes |
+| Scratch Card | Prize reveal | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Admission Ticket | Event ticket | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Name Badge | Speaker or team card | Keep | – | weak → not re-tested | 1 → 4 | yes |
+| Countdown Clock | Countdown timer | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Schedule Board | Event schedule | Keep | – | pass → not re-tested | 2 → 4 | yes |
+| RSVP Card | RSVP | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Price Tag | Product price | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Receipt | Order summary | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Coupon | Coupon code | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Bank Card | Payment card | Keep | – | weak → not re-tested | 2 → 4 | yes |
+| Piggy Bank | Savings goal | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Shopping Bag | Cart button | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Menu Board | Pricing table | Rebuild | buttons, features, Most popular, saving, enterprise, per seat, currency, list layout | pass → pass | 3 → 5 | yes |
+| Boarding Pass | Trip or booking | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Passport Stamps | Places visited | Keep | – | weak → not re-tested | 1 → 4 | yes |
+| Map Pin | Location | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Envelope | Send button | Fix (not done yet) | – | weak → not re-tested | 5 → 5 | yes |
+| Typewriter | Typing text | Keep | – | weak → not re-tested | 5 → 5 | yes |
+| Walkie-Talkie | Push to talk | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Back Soon Sign | Maintenance notice | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Missing Poster | 404 page | Keep | – | pass → not re-tested | 2 → 4 | yes |
+| Clipboard | Checklist | Keep | – | pass → not re-tested | 2 → 4 | yes |
+| Empty Box | Empty state | Keep | – | pass → not re-tested | 2 → 4 | yes |
+| Record Player | Audio player | Keep + merge | (Cassette merged in) | pass → not re-tested | 2 → 4 | yes |
+| Radio Dial | Model picker | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Film Strip | Image strip | Fix (not done yet) | – | pass → not re-tested | 1 → 4 | yes |
+| Gauge | Gauge | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Tally Counter | Number stepper | Rebuild | minus and plus, typing, keys, min/max/step, form field | weak → pass | 5 → 5 | yes |
+| Flap Stats | Stats | Keep | – | pass → not re-tested | 2 → 4 | yes |
+| Balance Scale | Comparison | Keep | – | weak → not re-tested | 2 → 4 | yes |
+| Goal Thermometer | Fundraising goal | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Pull Chain | Dark mode toggle | Fix (not done yet) | – | weak → not re-tested | 5 → 5 | yes |
+| Combination Lock | One-time code input | Rebuild | boxes, label, hint, error, resend, letters, mask | weak → pass | 5 → 5 | yes |
+| Rubber Stamp | Copy button | Fix (not done yet) | – | weak → not re-tested | 5 → 5 | yes |
+| Take a Number | Waitlist signup | Fix (not done yet) | – | pass → not re-tested | 2 → 4 | yes |
+| Fortune Cookie | Cookie banner | Fix | equal buttons, settings by purpose, remembered, positions | pass → pass | 5 → 5 | yes |
+| Launch Button | Call to action button | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Paper Plane | Toast | Fix + merge | icon by kind, action, auto-hide with pause, corners | pass → pass | 1 → 5 | yes |
+| Light Switch | Switch | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Fader | Slider | Keep | – | pass → not re-tested | 2 → 4 | yes |
+| Preset Buttons | Radio choice | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Gear Shift | Segmented control | Fix (not done yet) | – | pass → not re-tested | 2 → 4 | yes |
+| Mail Slot | File upload | Rebuild | limits shown, file list, progress, remove, errors per file | pass → pass | 1 → 5 | yes |
+| Rolodex | Select | Fix (not done yet) | – | weak → not re-tested | 1 → 4 | yes |
+| Mailbox | Newsletter signup | Fix | privacy link, error on the field, accent button | pass → pass | 5 → 5 | yes |
+| Filing Cabinet | FAQ | Rebuild | plain list, keys between questions, controlled, footer | pass → pass | 5 → 5 | yes |
+| Tape Measure | Progress bar | Fix (not done yet) | – | pass → not re-tested | 1 → 4 | yes |
+| Metro Line | Steps | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Service Bell | Notification button | Fix (not done yet) | – | weak → not re-tested | 1 → 4 | yes |
+| Ticker Tape | Thinking indicator | Fix (not done yet) | – | weak → not re-tested | 5 → 5 | yes |
+| Printout | Streamed AI answer | Fix (not done yet) | – | weak → not re-tested | 1 → 4 | yes |
+| Padlock | Password field | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Wall Calendar | Date picker | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Wax Seal | Like button | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Folder Tabs | Tabs | Fix | neutral subtle finish | pass → pass | 1 → 5 | yes |
+| Label Maker | Feature list | Fix (not done yet) | – | pass → not re-tested | 1 → 4 | yes |
+| Marquee Sign | Announcement bar | Fix (not done yet) | – | pass → not re-tested | 1 → 4 | yes |
+| Hourglass | Loading indicator | Keep + merge | (Kettle merged in) | pass → not re-tested | 5 → 5 | yes |
+| Circuit Breaker | Error with retry | Fix (not done yet) | – | pass → not re-tested | 2 → 4 | yes |
+| Telegraph | AI chat input | Rebuild | growing box, send inside, Stop, attach, toolbar, hint | weak → pass | 1 → 5 | yes |
+| Magnifier | Search field | Fix | glass never covers the text | pass → pass | 5 → 5 | yes |
+| Gift Tags | Tag input | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Star Stickers | Star rating | Keep + merge | (Rating Knob merged in) | pass → not re-tested | 5 → 5 | yes |
+| Cork Board | Testimonials | Fix | avatar, role and company, rating, single layout | pass → pass | 5 → 5 | yes |
+| Card Fan | Prompt suggestions | Fix (not done yet) | – | pass → not re-tested | 1 → 4 | yes |
+| Tick Box | Checkbox | Keep | – | pass → not re-tested | 5 → 5 | yes |
+| Logbook | Changelog | Keep | – | pass → not re-tested | 1 → 4 | yes |
+| Index Cards | Skeleton loading | Fix | recognisable skeleton, picture block, lines | fail → weak | 5 → 5 | yes |
+| Caution Barrier | Alert banner | Fix (not done yet) | – | pass → not re-tested | 5 → 5 | yes |
+| Slide Projector | Carousel | Keep | – | pass → not re-tested | 5 → 5 | yes |
+
+Merged or retired: Vending Machine, Sticky Note, Kettle, Cassette, Rating Knob (merged), Luggage Tag (retired). See section 4.
+
 ## 1. Audit table (written before fixing anything)
 
 5-second test: every default component screenshotted alone (`qa/audit-before/`), renamed to a random id, and shown to fresh agents with no context in batches of 12, asked "What is this? What is it for? What would you click?". Raw answers: `qa/five-second-raw.txt`, matched to components in `qa/five-second-before.md`.
@@ -408,3 +506,13 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 17. Magnifier (search) and Index Cards (skeleton) fixed: done 1 Dec.
 18. All shared end-to-end checks pass in Chromium for all 89 components: done 1 Dec.
 19. Website: job names and search words, finish switch, colour presets and picker, list editor: done 1 Dec.
+20. 5-second test after on the 13 changed components: 12 pass (sure), Index Cards right but unsure (was a fail). `qa/five-second-after.md`. Colour after: `qa/colour-after/` (48 sheets, both finishes), `qa/compare-yellow-before.png` / `-after.png`. Summary table at the top. CLAUDE.md (the top rule), PLAN.md and README updated: done 1 Dec.
+
+## What is left, in priority order
+
+1. **Fix list, not done yet** (19, the right idea with real problems): Take a Number (the machine is huge for an inline form; make a compact signup with the ticket as the moment), Rolodex (does not read as a select: add the closed button with an arrow), Service Bell (ambiguous: a bell icon button with a count), Rubber Stamp (stamp apart from the code box), Envelope (reads as a picture, not a button), Gear Shift (big dark panel for a two-way choice), Pull Chain (no visible label), Label Maker (all-caps dark labels; add icons), Marquee Sign and Caution Barrier (heavy frames for a one-line bar), Tape Measure (whole body painted), Circuit Breaker (a Retry button in words too), Ticker Tape (dome read as a dartboard), Printout (all-mono green paper is hard to read), Card Fan (cards cover each other's text), Film Strip (tiny captions), Calling Cards (only the top link shows), Postcard (contact details hidden on the back), Desk Setup (icons without names).
+2. **A `finish="full"` look for the components that were kept as they are.** They take the prop (it sets `data-finish` and shallower shadows in subtle), but most do not yet look different in full. The six rebuilds and seven fixes have real subtle and full finishes.
+3. **Website, the rest of section 7**: hand-tuned colour presets per component (one shared set today), a states strip (empty, loading, error, disabled), accessibility notes per page, gzipped size per page (the numbers are in `npm run sizes`), and 2–3 real-page examples per component. Redo the Build a page demo as a believable product page (it already uses the subtle finish, the new pricing table and the cookie banner).
+4. **Tests**: real-person scripts for the other interactive components (13 have one); visual snapshots for all (only pricing has a `@visual` test, and its snapshots are not yet recorded: run `npm run test:visual:update` once); a React 18 run and a Vite test app; a React Hook Form test for each control. Firefox and WebKit run in CI only (they do not start on this machine).
+5. **Toast stacking**: several Paper Plane toasts in one corner overlap; add a stack container.
+6. **Re-record the launch clips** of the components whose look changed (pricing, FAQ, code lock, cookie banner, toast). (The Vending Machine clip script was removed; its old clip files stay in `launch-media/`, which is not in the package.)

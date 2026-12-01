@@ -216,6 +216,8 @@ Three CSS variables carry across every component:
 }
 ```
 
+Any accent works: from that one colour each component works out its painted parts, the readable colour for words on them (dark or light), a soft tint and a tinted shadow, so yellow, near-white and near-black look as deliberate as blue. Only the parts that would be painted on the real object take the colour; paper, brass and steel stay themselves.
+
 Set them on `:root`, on any element, or on one component through `style`. Every other colour, font and curve is a `--bk-` variable too, and every class starts with `bk-`, so nothing collides with your own styles. Try them at [bragkit.vercel.app/theming](https://bragkit.vercel.app/theming).
 
 Put `data-theme="dark"` on any parent for the dark theme, or pass `theme="dark"`. Paper, brass and leather keep their colour in the dark, like real objects under a lamp. Animations stop for visitors who turn motion off, and every component then shows its finished state.
@@ -225,6 +227,7 @@ Put `data-theme="dark"` on any parent for the dark theme, or pass `theme="dark"`
 | Prop | Type | Notes |
 |---|---|---|
 | `tone` | `"apricot" \| "lilac" \| "mint" \| "rose" \| "cobalt" \| "plain"` | The colour of the object. Most default to `plain`, which is neutral and uses your accent. |
+| `finish` | `"subtle" \| "full"` | `subtle` (default) is the usual shape of the thing, with the object in small touches: it fits any site. `full` shows the whole object, for portfolios and heroes. Both do the whole job. |
 | `theme` | `"light" \| "dark" \| "auto"` | Default: follows the page. `auto` follows the system. |
 | `className`, `style`, `id` | | Passed to the outer element. |
 | `labels` | object | On components with fixed words: replace any of them, to translate. |

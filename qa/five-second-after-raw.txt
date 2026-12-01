@@ -1,0 +1,13 @@
+pic01 | File upload area with a dashed drop zone and a list of files, one done and one at 64% | Lets you add files and shows upload progress | Click "choose files" or drag a file in; click X to remove one | sure
+pic02 | A "Message sent" confirmation notification card | Tells you your message went through | Click "View message" or the X to close it | sure
+pic03 | Cookie consent banner with a croissant-like icon | Asks permission to use cookies | Click Decline (or Accept); maybe Settings | sure
+pic04 | Row of three tabs: Overview, Features, Pricing, with a content panel | Switches between sections of content | Click Features or Pricing | sure
+pic05 | A search box with "wool socks" typed in and a magnifier icon | Search for products | Click the magnifier or press Enter | sure
+pic06 | A chat message input "Ask anything", attach paperclip and send arrow | Ask an AI assistant a question | Type a question and click the arrow | sure
+pic07 | Pricing table with Monthly/Yearly toggle and three plans | Compare plans and pick one | Click "Get started" on Pro; toggle Yearly to see the discount | sure
+pic08 | FAQ list of questions that expand (accordion), first one open | Answers common questions | Click a question to open its answer | sure
+pic09 | One-time code entry: 6 empty boxes with a lock icon and "Resend code" | Verify login or email with a 6-digit code | Click the first box and type the code, or Resend code | sure
+pic10 | Three customer review cards with star ratings, names and quotes, pinned like notes | Testimonials | Read them | sure
+pic11 | Two grey placeholder cards with loading bars (skeleton) | Shows content is loading | Wait for it to load | unsure
+pic12 | Guests stepper: minus, number 2, plus, labelled "people" | Pick how many guests for a booking | Click + or - | sure
+pic13 | Newsletter signup: email field and Subscribe button, small mailbox icon | Collect emails for a newsletter | Type email and click Subscribe | sure

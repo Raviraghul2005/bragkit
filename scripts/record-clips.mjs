@@ -55,13 +55,6 @@ const clips = {
     await click(p, ".bk-rs-button");
     await wait(p, 2200);
   },
-  "vending-machine": async (p) => {
-    await wait(p, 800);
-    await click(p, ".bk-vm-slot", 2);
-    await wait(p, 2200);
-    await click(p, ".bk-vm-slot", 0);
-    await wait(p, 2400);
-  },
   "fortune-cookie": async (p) => {
     await wait(p, 1000);
     await p.locator(".bk-fc-cookie").hover();

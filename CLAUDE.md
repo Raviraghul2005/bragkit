@@ -1,8 +1,22 @@
 # Bragkit
 
+## The top rule: convention first, object second (since 1 Dec 2026, `QUALITY.md`)
+
+This rule is above every other design rule in this file.
+
+> Start from what the best real websites do for this job. Build that structure with every working part. Then add the real-object feel as the **finish** (materials, edges, texture, light) and **one** small moment of delight. The object must never remove, hide or replace a part people need.
+
+- **Layout and structure follow convention.** Pricing is plan cards side by side; an FAQ is a list of questions that open; a toast sits in a corner and goes away; a code input is a row of boxes. Keep the shape people already know. The anatomy checklist for each job is in `QUALITY-LOG.md`, section 2.
+- **The object lives in the details.** Peg letters in a price, a steel drawer pull round a chevron, a letterbox flap in a drop area. Not a whole wooden letter board.
+- **It must fit a stranger's site.** Default look: light or neutral surfaces, readable sentence-case text, the site's own font, no heavy frames, no giant floating shadows.
+- **No built-in section headings** ("PRICING", "FAQ"). Sites write their own. A `title` only where a real convention exists (a newsletter box).
+- **Two finishes.** Every component takes `finish`: `"subtle"` (default, convention-first, fits any site) and `"full"` (the showpiece, more of the object). Both do the whole job and both must look good. Write full-only rules under `[data-finish="full"]`, subtle-only under `:not([data-finish="full"])`.
+- **Colour: painted, material, tinted.** Each part of an object is one of the three. Painted parts take the shared paint colours (`--bk-paint`, `-hi`, `-lo`, `-edge`) with `--bk-on-paint` for words on them; materials (brass, paper, steel, wood, felt) stay real; tinted parts use `--bk-a-soft`, `--bk-a-line`, `--bk-a-glow`. Words in the accent use `--bk-a-text` on the room and `--bk-a-print` on paper. Never put fixed white or black text on a painted part, and never paint a whole object in the accent. All of these are worked out in `base.css` (OKLCH) from one colour; an object that is light or dark in both themes sets `--bk-dark: 0` or `1` on its root.
+- **Prove it.** `/qa/colours` shows every component in the 12 test colours, light and dark, both finishes; `node scripts/qa-axe-contrast.mjs <slugs>` checks contrast with axe; every interactive component has a real-person script in `e2e/<slug>.spec.ts`; `npm run test:e2e` runs them. Run a 5-second test (a fresh agent, no context, a screenshot) on any component whose shape changes.
+
 Bragkit is an open-source kit of React components that feel like real objects, for any site that wants to feel alive: shops, events, apps, AI tools, blogs and portfolios. A ticket you tear, a receipt that prints, a price tag on a string, a gauge, a door sign. Each component is one physical object that does one thing when touched. One import each. The code is MIT; the name and Glint are the owner's brand (see `TRADEMARKS.md`).
 
-Since 28 Nov 2026 (Bragkit 2.0, brief in `EXPANSION.md`) the portfolio widgets are one category among many. Since 30 Nov 2026 (Bragkit 3.0, brief in `V3.md`) the kit also rebuilds everyday UI as real objects: the dark mode switch is a lamp with a pull chain, the one-time code input is a combination lock, the waitlist is a deli ticket machine, the FAQ is a filing cabinet. 95 components in ten categories. Every component must still be one real-world object; we do not make plain UI (a bare button, a modal, a chat bubble). Controls and inputs are real inputs underneath (see "Form controls" below).
+Since 28 Nov 2026 (Bragkit 2.0, brief in `EXPANSION.md`) the portfolio widgets are one category among many. Since 30 Nov 2026 (Bragkit 3.0, brief in `V3.md`) the kit also rebuilds everyday UI as real objects: the dark mode switch is a lamp with a pull chain, the one-time code input is a combination lock, the waitlist is a deli ticket machine, the FAQ is a filing cabinet. Since 1 Dec 2026 (the quality pass, brief in `QUALITY.md`, record in `QUALITY-LOG.md`) every component is built convention first, with the object as its finish. 89 components in ten categories (five merged, one retired; their code is in `packages/bragkit/src/retired/`). Every component must still be one real-world object; we do not make plain UI (a bare button, a modal, a chat bubble). Controls and inputs are real inputs underneath (see "Form controls" below).
 
 This file is the design and project brief. Read it before building anything. These files are the source of truth:
 
@@ -22,6 +36,8 @@ This file is the design and project brief. Read it before building anything. The
 | `design/landing-page.html` | The approved landing page design (static HTML + CSS, sample data). Open it in a browser. Rebuild it as React; match the look, the class names are free to change. |
 | `design/assets/glint-*.svg` | Glint, the mascot, in 4 poses. `favicon.svg` is the site icon. The site serves copies from `apps/web/public/assets/`, and `apps/web/app/icon.svg` is the favicon. |
 | `PLAN.md` | What is done, what is next, the list of exhibits, and the promises the site makes that the package must keep. |
+| `QUALITY.md`, `QUALITY-LOG.md` | The quality pass brief (convention first, two finishes, every colour, rigorous tests) and its record: anatomy checklists, the audit, verdicts, scores, what is left. Start a session with "Read QUALITY.md and QUALITY-LOG.md, then continue where you stopped." |
+| `qa/` | Screenshots and data from the quality pass: before and after, colour sheets, 5-second test answers, contrast results. |
 
 ## Commands
 
@@ -33,6 +49,8 @@ Run from the repo root:
 - `npm run typecheck`: runs type checks in every workspace.
 - `npm test -w bragkit`: runs the package tests (every exhibit is rendered to HTML).
 - `npm run sizes -w bragkit`: builds and prints the gzipped size of each component.
+- `npm run test:e2e`: Playwright in Chromium, Firefox and WebKit against `/qa/e2e/<slug>` (the test bench). Firefox and WebKit do not start on the owner's Windows machine; CI runs them. `npm run test:visual` compares screenshots.
+- `node scripts/qa-colours.mjs <folder> --finish=both`, `node scripts/qa-axe-contrast.mjs <slugs>`, `node scripts/qa-shots.mjs <folder> <slugs>`: the colour and screenshot tools of the quality pass.
 - `sh scripts/check.sh`: run before every commit. Package type check and tests, then a full site build in its own folder (`.next-build`), so a running dev server is not disturbed. It fails loudly.
 - `node scripts/dev-alt.mjs`: runs the site alone on port 3100 with its own build folder, beside a running `npm run dev`. It does not watch the package; run `npm run build:pkg` after package changes (`BK_NO_DTS=1` skips the slow type files for a quick look).
 - `node packages/bragkit/scripts/register.mjs <slug> <Component> [Types]` (from `packages/bragkit`): adds a new component to `index.ts`, `registry.ts` and `styles.css`.
