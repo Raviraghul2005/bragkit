@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "076",
@@ -7,16 +7,18 @@ export const meta: ExhibitMeta = {
   component: "Mailbox",
   category: "landing",
   useFor: ["Newsletter signups", "Release and update emails", "Blog subscriptions", '"Notify me" forms'],
-  summary: "A newsletter signup on a mailbox with a flag.",
+  summary: "A newsletter signup: email, one button, a privacy line, success and error. The mailbox flag goes up.",
   object: "A rural mailbox on a wooden post, with a door at the front and a red flag on the side.",
   moment: "Subscribe: the door drops open, a letter slides in, the door shuts, and the red flag swings up with a spring.",
   how: "A real form: an email field (required, autocomplete email, labelled) and a submit button. onSubscribe gets the email; throw or reject to show the error line, which is an alert. Pass action for a plain form post instead, or subscribed to show the flag already up. The ref reaches the email field.",
   props: {
+    privacyHref: { type: "string", placeholder: "/privacy", description: "A link to your privacy policy, after the note." },
+    finish: finishProp("the whole mailbox on its post above the form; the letter goes in and the flag swings up."),
     subscribed: { type: "boolean", default: false, description: "Show it already subscribed." },
     name: { type: "string", default: "email", description: "The email field's name." },
     action: { type: "string", placeholder: "/api/subscribe", description: "Send the form here instead (a plain form post)." },
     disabled: { type: "boolean", default: false, description: "Can't be sent." },
-    tone: toneProp("plain", "the mailbox"),
+    tone: toneProp("plain", "the button and the mailbox"),
     onSubscribe: { type: "function", shape: "(email: string) => void | Promise<void>", description: "Called with the email." },
     labels: labelsProp("Partial<MailboxLabels>", {
       title: "Get the newsletter",
@@ -26,8 +28,7 @@ export const meta: ExhibitMeta = {
       subscribe: "Subscribe",
       sending: "Posting…",
       done: "You're on the list. The flag is up.",
-      error: "That didn't go through. Please try again.",
-    }),
+      error: "That didn't go through. Please try again.", privacy: "Privacy policy" }),
   },
   example: {},
   live: false,

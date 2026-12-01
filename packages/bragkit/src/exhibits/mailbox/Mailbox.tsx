@@ -19,6 +19,8 @@ export interface MailboxLabels {
   done: string;
   /** When your onSubscribe throws. */
   error: string;
+  /** The link to your privacy policy, after the note. */
+  privacy: string;
 }
 
 const LABELS: MailboxLabels = {
@@ -30,6 +32,7 @@ const LABELS: MailboxLabels = {
   sending: "Posting…",
   done: "You're on the list. The flag is up.",
   error: "That didn't go through. Please try again.",
+  privacy: "Privacy policy",
 };
 
 export interface MailboxProps extends BaseProps, ToneProps {
@@ -42,20 +45,24 @@ export interface MailboxProps extends BaseProps, ToneProps {
   /** Send the form to this address instead (a plain form post). */
   action?: string;
   disabled?: boolean;
+  /** A link to your privacy policy, shown after the note. */
+  privacyHref?: string;
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<MailboxLabels>;
 }
 
 /**
- * No. 076 · Mailbox. A newsletter signup on a mailbox with a flag. Subscribe and a letter slides in
- * through the door, and the red flag swings up.
+ * No. 076 · Mailbox. A newsletter signup: an email field, one button, a line on what you send and
+ * a link to your privacy policy, a success message and an error that keeps what was typed. The
+ * finish is a mailbox: subscribe and a letter slides in and the red flag swings up (a small
+ * mailbox by the title in the subtle finish, the whole mailbox on its post in full).
  *
  * ```tsx
  * <Mailbox onSubscribe={(email) => api.subscribe(email)} />
  * ```
  */
 export const Mailbox = forwardRef<HTMLInputElement, MailboxProps>(function Mailbox(
-  { onSubscribe, subscribed = false, name = "email", action, disabled, tone = "plain", labels, ...base },
+  { onSubscribe, subscribed = false, name = "email", action, disabled, privacyHref, tone = "plain", labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -93,17 +100,18 @@ export const Mailbox = forwardRef<HTMLInputElement, MailboxProps>(function Mailb
         <span className="bk-mx-post" />
       </div>
       <div className="bk-mx-words">
-        <span className="bk-mx-title" id={`${id}-title`}>
-          {say.title}
-        </span>
-        <span className="bk-mx-note">{say.note}</span>
+        {say.title ? (
+          <span className="bk-mx-title" id={`${id}-title`}>
+            {say.title}
+          </span>
+        ) : null}
       </div>
       {up ? (
         <p className="bk-mx-done" role="status">
           {say.done}
         </p>
       ) : (
-        <form className="bk-mx-form" action={post} method={post ? "post" : undefined} onSubmit={submit} aria-labelledby={`${id}-title`}>
+        <form className="bk-mx-form" action={post} method={post ? "post" : undefined} onSubmit={submit} aria-labelledby={say.title ? `${id}-title` : undefined} aria-label={say.title ? undefined : say.subscribe}>
           <label className="bk-sr" htmlFor={`${id}-email`}>
             {say.email}
           </label>
@@ -117,15 +125,28 @@ export const Mailbox = forwardRef<HTMLInputElement, MailboxProps>(function Mailb
             autoComplete="email"
             placeholder={say.placeholder}
             disabled={disabled || state === "sending"}
+            aria-invalid={state === "error" || undefined}
+            aria-describedby={`${id}-note${state === "error" ? ` ${id}-err` : ""}`}
           />
           <button type="submit" className="bk-mx-button" disabled={disabled || state === "sending"}>
             {state === "sending" ? say.sending : say.subscribe}
           </button>
-          <p className="bk-mx-error" role="alert">
+          <p className="bk-mx-error" id={`${id}-err`} role="alert">
             {state === "error" ? say.error : ""}
           </p>
         </form>
       )}
+      {say.note || privacyHref ? (
+        <p className="bk-mx-note" id={`${id}-note`}>
+          {say.note}
+          {safeHref(privacyHref) ? (
+            <>
+              {say.note ? " " : ""}
+              <a href={safeHref(privacyHref)}>{say.privacy}</a>
+            </>
+          ) : null}
+        </p>
+      ) : null}
     </div>
   );
 });

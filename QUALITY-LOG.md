@@ -349,6 +349,13 @@ A second opinion from axe-core (`scripts/qa-axe-contrast.mjs`, which reads real 
 - **Colour**: no axe contrast problems. Score 5 (before 4).
 - **Tests**: 9 unit, 3 real-person (equal buttons, settings by purpose, remembered across a reload).
 
+### Mailbox (newsletter signup) — fixed
+
+- **Before**: a big mailbox on a post above the form; a black button whatever the brand; no privacy link; the error not tied to the field.
+- **After** (`qa/after/mailbox-subtle.png`, `-full.png`): a signup row — title (optional: pass an empty title to drop it), email field, a button in the accent, a line on what you send with a link to your privacy policy (`privacyHref`), a success message, and an error tied to the field (aria-invalid, described by) that keeps what was typed. The browser's own check stops a wrong address before anything is sent. The object: a small mailbox by the title whose flag swings up when you subscribe; full is the whole mailbox on its post.
+- **Colour**: no axe contrast problems. The mailbox is painted steel in the accent (slate blue by default); the button uses the shared paint, so its words are readable in every colour.
+- **Tests**: 7 unit, 2 real-person (subscribe and see the flag; a wrong address is stopped).
+
 ### End-to-end tests (set up 1 Dec)
 
 `npm run test:e2e` runs Playwright on Chromium, Firefox and WebKit against `/qa/e2e/<slug>`, a test bench that shows one component, writes every callback it calls into a list, and (with `form=1`) puts it in a plain form and writes out what the form submits. `npm run test:visual` compares screenshots (Chromium). `e2e/every-component.spec.ts` checks every component: no console errors or warnings, no serious or critical axe problems in light and dark, no sideways scroll at 320, 390, 768, 1280 and 1920 wide, and still visible with reduced motion. Each component's own spec is the real-person script (`e2e/menu-board.spec.ts`: switch to yearly, see the saving, choose Pro, `onSelect` gets "pro" and "yearly"; the same by keyboard; screen-reader names; long German words at 320px; right to left).
@@ -376,3 +383,4 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 12. Colour pass: every component passes axe contrast in 13 colours, light and dark: done 1 Dec.
 13. Cork Board (testimonials) fixed: done 1 Dec.
 14. Fortune Cookie (cookie banner) fixed: done 1 Dec.
+15. Mailbox (newsletter) fixed: done 1 Dec.
