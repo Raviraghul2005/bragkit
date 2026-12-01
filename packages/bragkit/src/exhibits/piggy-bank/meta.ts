@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Piggy Bank",
   component: "PiggyBank",
   category: "shop",
+  job: "Savings goal",
+  keywords: ["savings", "money", "goal", "deposit"],
   useFor: ["Savings goals in a money app", "Tip jars and donations", "Rewards and points balances", "Kids' and family apps"],
   summary: "A piggy bank that fills toward a savings goal.",
   object: "A glazed ceramic piggy bank with a coin slot on its back.",

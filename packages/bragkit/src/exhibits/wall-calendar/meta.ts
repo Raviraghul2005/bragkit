@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Wall Calendar",
   component: "WallCalendar",
   category: "forms",
+  job: "Date picker",
+  keywords: ["calendar", "date", "datepicker"],
   useFor: ["Date pickers in forms", "Booking a day", "Choosing a delivery date", "Picking an event date"],
   summary: "A date picker as a wall calendar on a nail.",
   object: "A month-to-a-page wall calendar hanging from a nail on wire rings.",

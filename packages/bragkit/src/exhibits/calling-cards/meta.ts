@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Calling Cards",
   component: "CallingCards",
   category: "personal",
+  job: "Social links",
+  keywords: ["links", "contact", "socials", "profiles"],
   useFor: ["Contact pages", "Link-in-bio pages", "Team pages"],
   summary: "Your social links, as a fan of cards.",
   object: "A fan of paper calling cards, held at the bottom.",

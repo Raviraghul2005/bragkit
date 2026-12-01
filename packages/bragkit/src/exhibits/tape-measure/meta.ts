@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Tape Measure",
   component: "TapeMeasure",
   category: "status",
+  job: "Progress bar",
+  keywords: ["progress", "loading bar", "upload progress"],
   useFor: ["Upload and download progress", "Steps done in a setup", "Profile or course completion", "Any progress bar"],
   summary: "A progress bar as a steel tape measure.",
   object: "A tape measure: a rounded case with a rubber band and a lock button, and the steel tape with its scale and hook.",

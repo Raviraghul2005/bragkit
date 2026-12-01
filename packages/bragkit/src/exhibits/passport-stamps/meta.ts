@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Passport Stamps",
   component: "PassportStamps",
   category: "events",
+  job: "Places visited",
+  keywords: ["travel", "countries", "stamps"],
   useFor: ["Places you have been, on a travel blog", "Cities a tour or conference visits", "Countries a shop ships to", "Trips in a booking history"],
   summary: "An open passport page, stamped with the places visited.",
   object: "An open passport page of pale security paper, with entry and exit stamps in rubber-stamp ink.",

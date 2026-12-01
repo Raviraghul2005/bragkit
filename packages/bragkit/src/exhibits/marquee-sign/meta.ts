@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Marquee Sign",
   component: "MarqueeSign",
   category: "landing",
+  job: "Announcement bar",
+  keywords: ["banner", "announcement", "news bar"],
   useFor: ["Announcement bars", "Launch and release news", "Sales and events at the top of a page", '"New" notices'],
   summary: "An announcement bar as a theatre marquee.",
   object: "A theatre marquee: a lit letter board with black peg letters in a painted frame lined with bulbs.",

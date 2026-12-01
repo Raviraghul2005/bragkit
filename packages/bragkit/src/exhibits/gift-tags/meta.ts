@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Gift Tags",
   component: "GiftTags",
   category: "forms",
+  job: "Tag input",
+  keywords: ["tags", "chips", "multi select", "keywords"],
   useFor: ["Tag inputs", "Skills or interests on a profile", "Labels on a post or a task", "Email recipients"],
   summary: "A tag input as paper tags on a string.",
   object: "Manila gift tags with a ringed hole, each hanging by a loop from a string that runs along the field.",

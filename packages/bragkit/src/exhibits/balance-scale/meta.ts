@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Balance Scale",
   component: "BalanceScale",
   category: "data",
+  job: "Comparison",
+  keywords: ["before after", "compare", "vs"],
   useFor: ["Us compared with them", "Before and after", "Two plans side by side", "Votes for and against"],
   summary: "A balance that tips toward the bigger of two numbers.",
   object: "A steel balance scale with a beam on a post and two hanging pans holding weights.",

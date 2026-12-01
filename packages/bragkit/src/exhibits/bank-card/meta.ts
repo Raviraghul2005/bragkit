@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Bank Card",
   component: "BankCard",
   category: "shop",
+  job: "Payment card",
+  keywords: ["credit card", "card", "wallet", "payment"],
   useFor: ["Saved payment methods", "Fintech landing pages", "Gift and loyalty cards", "Checkout summaries"],
   summary: "A payment card that tilts toward the pointer and turns over.",
   object: "A plastic payment card with a chip, an embossed number and a magnetic stripe on the back.",

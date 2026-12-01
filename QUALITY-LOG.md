@@ -368,6 +368,13 @@ A second opinion from axe-core (`scripts/qa-axe-contrast.mjs`, which reads real 
 - **Index Cards** (the one clear 5-second failure: "two blank lined notebook pages, no idea"): subtle is now the skeleton every site uses — plain cards, clear grey blocks with a shimmer, optional picture block (`media`) and line count (`lines`) — with one red rule along the top as the index-card detail (`qa/after/index-cards-subtle.png`). Full keeps the ruled cards with pencil lines.
 - **Colour**: no axe contrast problems.
 
+### Website: component pages and search (1 Dec)
+
+- Every component now has a **job** in plain words ("Pricing table", "One-time code input", "Cookie banner") and **search words** ("otp, verification code, pin"). Search matches every word you type against them, so "code input", "pricing", "upload" and "toggle" find the right component. Cards in the list show the job under the name.
+- Each page shows the job under the title, "Use it for", and (for the rebuilt and fixed components) "Don't use it for" with what to use instead.
+- The playground has a **finish** switch (Subtle / Full) for every component, **colour presets** (Default, Ink, Ocean, Forest, Sunset, Berry, Gold) and a **free colour picker**; arrays (plans, items, notes) get a **list editor** with a field per key, add and remove rows; single objects (an action, the words) get plain fields. The copied code always includes the chosen finish and colour (`style={{ "--bk-accent": … }}`).
+- Not done yet: per-component hand-tuned presets (one shared set for now); a "states side by side" strip (empty, loading, error, disabled); written accessibility notes per page; 2–3 real-page examples per component (the existing "On a page" view shows one plain sample site).
+
 ### End-to-end tests (set up 1 Dec)
 
 `npm run test:e2e` runs Playwright on Chromium, Firefox and WebKit against `/qa/e2e/<slug>`, a test bench that shows one component, writes every callback it calls into a list, and (with `form=1`) puts it in a plain form and writes out what the form submits. `npm run test:visual` compares screenshots (Chromium). `e2e/every-component.spec.ts` checks every component: no console errors or warnings, no serious or critical axe problems in light and dark, no sideways scroll at 320, 390, 768, 1280 and 1920 wide, and still visible with reduced motion. Each component's own spec is the real-person script (`e2e/menu-board.spec.ts`: switch to yearly, see the saving, choose Pro, `onSelect` gets "pro" and "yearly"; the same by keyboard; screen-reader names; long German words at 320px; right to left).
@@ -400,3 +407,4 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 16. Folder Tabs (tabs) fixed: done 1 Dec.
 17. Magnifier (search) and Index Cards (skeleton) fixed: done 1 Dec.
 18. All shared end-to-end checks pass in Chromium for all 89 components: done 1 Dec.
+19. Website: job names and search words, finish switch, colour presets and picker, list editor: done 1 Dec.

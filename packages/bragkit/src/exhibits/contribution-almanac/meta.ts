@@ -7,6 +7,8 @@ export const meta: ExhibitMeta = {
   name: "Contribution Almanac",
   component: "ContributionAlmanac",
   category: "personal",
+  job: "Contribution graph",
+  keywords: ["github", "activity", "heatmap", "commits"],
   useFor: ["Developer portfolios", "Writing and habit logs", "Project activity"],
   summary: "Your GitHub contributions for the year, month by month.",
   object: "A printed almanac card pinned to the wall: twelve small calendar pages and a row of figures.",

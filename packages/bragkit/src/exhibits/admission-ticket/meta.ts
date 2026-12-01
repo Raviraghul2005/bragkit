@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Admission Ticket",
   component: "AdmissionTicket",
   category: "events",
+  job: "Event ticket",
+  keywords: ["ticket", "admission", "event"],
   useFor: ["Event tickets", "Check-in screens", "Waitlist confirmations", "Order confirmations"],
   summary: "A paper ticket with a stub you can tear off.",
   object: "A paper admission ticket with a perforated stub.",

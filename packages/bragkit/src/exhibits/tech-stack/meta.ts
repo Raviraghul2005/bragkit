@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Tech Stack Keyboard",
   component: "TechStack",
   category: "personal",
+  job: "Tech stack",
+  keywords: ["skills", "tools", "logos", "portfolio"],
   useFor: ["Portfolios", "Agency sites", "Job posts"],
   summary: "The tools you use, as a keyboard.",
   object: "A mechanical keyboard with a small screen. Each keycap has a tool's logo printed on it.",

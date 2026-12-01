@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Fader",
   component: "Fader",
   category: "controls",
+  job: "Slider",
+  keywords: ["range", "slider", "volume", "input range"],
   useFor: ["Volume and audio levels", "Any value slider in settings", "Filters such as price or distance", "Strength or speed settings"],
   summary: "A slider as a mixing-desk fader.",
   object: "A channel fader on a dark aluminium mixing desk: a metal cap with rubber grips in a slot, a printed scale and a small LED readout.",

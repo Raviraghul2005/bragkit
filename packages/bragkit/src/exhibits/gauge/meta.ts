@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Gauge",
   component: "Gauge",
   category: "data",
+  job: "Gauge",
+  keywords: ["meter", "dial", "speed", "level"],
   useFor: ["Dashboard figures", "Uptime and speed", "Scores and ratings", "Budgets and limits"],
   summary: "An analogue dial with a needle that swings to the value.",
   object: "A round dial gauge with a steel bezel, a printed scale and a needle.",

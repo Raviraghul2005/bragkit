@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Price Tag",
   component: "PriceTag",
   category: "shop",
+  job: "Product price",
+  keywords: ["price", "sale", "discount", "product"],
   useFor: ["Product pages", "Sale prices", "Pricing on a landing page", "Shop windows"],
   summary: "A price tag on a string that swings when touched.",
   object: "A card price tag hanging from a nail on a string.",

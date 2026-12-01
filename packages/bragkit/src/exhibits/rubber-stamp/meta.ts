@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Rubber Stamp",
   component: "RubberStamp",
   category: "forms",
+  job: "Copy button",
+  keywords: ["copy", "clipboard", "copy to clipboard"],
   useFor: ["Copy an install command", "Copy a code snippet or an API key", "Copy a link or a referral code", "Any copy-to-clipboard button"],
   summary: 'A copy button that stamps "Copied" in ink.',
   object: "A wooden rubber stamp standing over a slip of paper with the text on it.",

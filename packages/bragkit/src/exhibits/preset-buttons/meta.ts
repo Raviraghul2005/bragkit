@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Preset Buttons",
   component: "PresetButtons",
   category: "controls",
+  job: "Radio choice",
+  keywords: ["radio", "options", "size picker", "choose one"],
   useFor: ["Choosing a size or a variant", "Picking one option from a few", "Speed or quality settings", "Filters with one choice"],
   summary: "A choice of one, as the preset keys on an old radio.",
   object: "A row of cream piano-key preset buttons in a black bezel, like the station keys on an old car radio.",

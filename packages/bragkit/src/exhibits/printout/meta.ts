@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Printout",
   component: "Printout",
   category: "ai",
+  job: "Streamed AI answer",
+  keywords: ["ai answer", "response", "streaming", "chat"],
   useFor: ["AI answers that stream in", "Reports and summaries", "Logs and receipts of what an agent did", "Long text with a story to it"],
   summary: "An AI answer on dot-matrix paper.",
   object: "A sheet of continuous green-bar printer paper with tractor-feed holes down both edges and a perforated tear line.",

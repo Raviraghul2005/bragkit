@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "RSVP Card",
   component: "RsvpCard",
   category: "forms",
+  job: "RSVP",
+  keywords: ["invite", "invitation", "attend", "reply"],
   useFor: ["Event and party replies", "Meetup sign-ups", "Wedding sites", "Yes / maybe / no questions"],
   summary: "An invitation you answer by stamping it.",
   object: "A printed invitation on heavy card, with tick boxes for the reply.",

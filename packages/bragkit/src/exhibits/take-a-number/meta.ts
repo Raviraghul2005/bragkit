@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Take a Number",
   component: "TakeANumber",
   category: "landing",
+  job: "Waitlist signup",
+  keywords: ["waitlist", "early access", "signup", "queue"],
   useFor: ["Waitlist signups", "Early access and beta lists", "Launch day queues", "Event and drop sign-ups"],
   summary: "A waitlist signup on a deli ticket machine.",
   object: "A red deli 'take a number' ticket dispenser with a slot and a tongue of paper tickets.",

@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Typewriter",
   component: "Typewriter",
   category: "ai",
+  job: "Typing text",
+  keywords: ["typewriter effect", "animated text", "typing"],
   useFor: ["Answers from an AI assistant", "A welcome line on a landing page", "Status updates", "Quotes and letters"],
   summary: "Text that types itself out on a typewriter.",
   object: "A sheet of paper standing in a typewriter, over its black roller.",

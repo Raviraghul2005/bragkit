@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Name Badge",
   component: "NameBadge",
   category: "events",
+  job: "Speaker or team card",
+  keywords: ["team", "person", "profile", "speaker"],
   useFor: ["Speaker and team pages", "Event registration confirmations", "Profile cards in a community", "Conference sites"],
   summary: "A conference name badge on a lanyard.",
   object: "A printed badge in a clear plastic sleeve, clipped to a lanyard.",

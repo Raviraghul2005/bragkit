@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Progress Jar",
   component: "ProgressJar",
   category: "data",
+  job: "Progress to a goal",
+  keywords: ["progress", "goal", "count"],
   useFor: ["Lessons or tasks done", "Savings toward a goal", "Fundraising for a small cause", "Habit counts"],
   summary: "A glass jar filling with marbles toward a goal.",
   object: "A screw-top glass jar with marbles inside and a paper label on the front.",

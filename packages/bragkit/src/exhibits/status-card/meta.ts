@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Status Card",
   component: "StatusCard",
   category: "personal",
+  job: "Current project status",
+  keywords: ["now", "building", "working on", "portfolio"],
   useFor: ["Now pages", "Project updates", "Build logs"],
   summary: "Your current project, on a departures board.",
   object: "A departures board with split-flap letters.",

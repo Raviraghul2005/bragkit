@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Achievement Medal",
   component: "AchievementMedal",
   category: "data",
+  job: "Achievement badge",
+  keywords: ["award", "unlocked", "medal", "gamification"],
   useFor: ["Achievement unlocked moments", "Milestones in a course", "Game rewards", "Thank-you screens"],
   summary: "A medal on a ribbon that spins when it is won.",
   object: "A struck brass medal hanging from a striped ribbon.",

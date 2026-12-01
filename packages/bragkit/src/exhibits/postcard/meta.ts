@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Postcard",
   component: "Postcard",
   category: "personal",
+  job: "Contact card",
+  keywords: ["contact", "email", "location"],
   useFor: ["Contact sections", "Travel blogs", "Newsletters"],
   summary: "Where you are, and how to contact you.",
   object: "A picture postcard with a message, a stamp and an address side.",

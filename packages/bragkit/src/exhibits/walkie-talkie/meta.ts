@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Walkie-Talkie",
   component: "WalkieTalkie",
   category: "ai",
+  job: "Push to talk",
+  keywords: ["voice", "microphone", "record", "ai"],
   useFor: ["Push to talk in a voice assistant", "Voice notes in a chat", "Hold-to-record buttons", "Team radio in a game"],
   summary: "A push-to-talk key for voice input.",
   object: "A graphite walkie-talkie with an antenna, a channel screen, a speaker grille and a big push-to-talk key.",

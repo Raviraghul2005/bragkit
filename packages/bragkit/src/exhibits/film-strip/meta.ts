@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Film Strip",
   component: "FilmStrip",
   category: "media",
+  job: "Image strip",
+  keywords: ["gallery", "scroll", "photos", "carousel"],
   useFor: ["Photo galleries", "Project screenshots", "Steps of a story or a tutorial", "A row of videos or episodes"],
   summary: "A strip of film on a light box: a gallery you pull through.",
   object: "A strip of colour film with sprocket holes, lying on a glowing light box.",

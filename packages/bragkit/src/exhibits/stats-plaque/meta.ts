@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Stats Plaque",
   component: "StatsPlaque",
   category: "data",
+  job: "Stats",
+  keywords: ["numbers", "metrics", "kpi", "figures"],
   useFor: ["Landing page stats", "Annual reports", "Portfolios"],
   summary: "Your key numbers, like stars and downloads.",
   object: "An engraved brass plaque with a screw in each corner.",

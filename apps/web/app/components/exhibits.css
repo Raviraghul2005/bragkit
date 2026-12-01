@@ -1532,3 +1532,32 @@
     display: none;
   }
 }
+
+/* The playground's own controls: finish, colour presets and the list editor. */
+.xp-seg { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--radius-control); background: var(--wall-alt); border: 1px solid var(--hairline); justify-self: start; }
+.xp-seg button { min-height: 34px; padding: 0 14px; border-radius: calc(var(--radius-control) - 3px); font: 500 13px/1 var(--font-sans); color: var(--ink-soft); }
+.xp-seg button[aria-pressed="true"] { background: var(--wall); color: var(--ink); box-shadow: var(--shadow-placard); }
+.xp-presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.xp-preset { width: 28px; height: 28px; border-radius: 50%; background: var(--xp-c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.xp-preset:first-child { background: conic-gradient(#ffbe8f, #cdb9ff, #9be5c9, #ffadc9, #ffbe8f); }
+.xp-preset[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.xp-picker { position: relative; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); }
+.xp-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.xp-list { display: grid; gap: var(--space-3); }
+.xp-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2) var(--space-3); margin: 0; padding: var(--space-3); border: 1px solid var(--hairline); border-radius: var(--radius-control); background: var(--wall); }
+.xp-row legend { padding: 0 4px; font-size: 12px; color: var(--ink-soft); }
+.xp-row-field { display: grid; gap: 4px; min-width: 0; font-size: 12px; }
+.xp-row-field input[type="text"],
+.xp-row-field input[type="number"],
+.xp-row-field textarea { width: 100%; min-height: 34px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--hairline); background: var(--wall); font: 13px/1.4 var(--font-mono); color: var(--ink); }
+.xp-row-wide { grid-column: 1 / -1; }
+.xp-row-check { grid-template-columns: auto 1fr; align-items: center; align-self: end; min-height: 34px; }
+.xp-row-remove,
+.xp-row-add { justify-self: start; min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--hairline); font: 500 13px/1 var(--font-sans); color: var(--ink); background: var(--wall); }
+.xp-row-remove { grid-column: 1 / -1; color: var(--ink-soft); }
+
+/* The job a component does, under its name, so a visitor knows what it is for. */
+.ix-job { font-size: 13px; color: var(--ink-soft); }
+.xp-job { margin: -0.4em 0 0; font-size: 18px; font-weight: 500; color: var(--ink); }
+.ix-cap { flex-wrap: wrap; }
+.ix-cap .ix-job { order: 3; flex-basis: 100%; margin-top: -4px; }

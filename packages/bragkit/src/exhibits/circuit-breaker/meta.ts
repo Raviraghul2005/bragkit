@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Circuit Breaker",
   component: "CircuitBreaker",
   category: "status",
+  job: "Error with retry",
+  keywords: ["error", "retry", "failed", "try again"],
   useFor: ["Error states with a retry", "A failed load or a lost connection", "Offline notices", "A service that is down"],
   summary: "An error state with a retry, as a tripped breaker in a fuse box.",
   object: "A grey steel fuse box with one black breaker in it, tripped down with an orange flag showing.",

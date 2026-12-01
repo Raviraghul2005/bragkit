@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Hourglass",
   component: "Hourglass",
   category: "status",
+  job: "Loading indicator",
+  keywords: ["spinner", "loading", "wait"],
   useFor: ["Loading spinners", "Waiting for an export or a report", "Timers and countdowns in a game", "Progress of a long job"],
   summary: "A loading indicator as an hourglass that turns over.",
   object: "An hourglass of clear glass in a turned wooden frame, with sand in the accent colour.",

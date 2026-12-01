@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Caution Barrier",
   component: "CautionBarrier",
   category: "status",
+  job: "Alert banner",
+  keywords: ["alert", "warning", "notice", "banner"],
   useFor: ["Alert and warning banners", "Planned maintenance notices", "Service problems", "Important notes at the top of a form"],
   summary: "An alert banner as a striped boom barrier.",
   object: "A boom barrier on its post: a white board with hazard stripes at both ends.",

@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Countdown Clock",
   component: "CountdownClock",
   category: "events",
+  job: "Countdown timer",
+  keywords: ["countdown", "timer", "launch", "date"],
   useFor: ["Launch countdowns", "Event start times", "Sale endings", "Waitlist openings"],
   summary: "A split-flap clock counting down to a moment.",
   object: "A small split-flap board with days, hours, minutes and seconds.",

@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Local Time",
   component: "LocalTime",
   category: "events",
+  job: "Local time",
+  keywords: ["clock", "timezone", "time zone", "portfolio"],
   useFor: ["Remote teams", "Office and hotel pages", "Personal sites"],
   summary: "Your local time, so people know when to reach you.",
   object: "A small arched window with the sky behind it, clouds drifting past.",

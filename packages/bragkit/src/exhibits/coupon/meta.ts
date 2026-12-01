@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Coupon",
   component: "Coupon",
   category: "shop",
+  job: "Coupon code",
+  keywords: ["discount", "promo code", "voucher", "copy"],
   useFor: ["Discount codes", "Welcome offers", "Referral codes", "Gift and promo codes"],
   summary: "A coupon you cut out to copy its code.",
   object: "A paper coupon printed with a dashed cut line, and a pair of scissors on the line.",

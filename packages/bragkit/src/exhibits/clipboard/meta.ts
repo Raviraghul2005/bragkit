@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Clipboard",
   component: "Clipboard",
   category: "status",
+  job: "Checklist",
+  keywords: ["onboarding", "todo", "tasks", "checklist"],
   useFor: ["Onboarding checklists", "Setup steps", "Launch to-do lists", "Course outlines"],
   summary: "A checklist on a clipboard that you tick off with a pen.",
   object: "A sheet of paper under the clip of a clipboard, with boxes to tick.",

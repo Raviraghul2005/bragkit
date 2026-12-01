@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Service Bell",
   component: "ServiceBell",
   category: "status",
+  job: "Notification button",
+  keywords: ["notifications", "bell", "badge count"],
   useFor: ["Notification buttons", "Unread counts", '"Call for help" buttons', "New orders in a shop's back office"],
   summary: "A notification button as a hotel desk bell with a count.",
   object: "A chrome hotel desk bell on a black base, with a small red tag showing the count.",

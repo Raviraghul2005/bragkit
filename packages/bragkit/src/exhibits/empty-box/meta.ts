@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Empty Box",
   component: "EmptyBox",
   category: "status",
+  job: "Empty state",
+  keywords: ["empty", "no results", "nothing yet"],
   useFor: ["Empty lists and inboxes", "No search results", "A cart with nothing in it", "First-run screens"],
   summary: "An empty state: an open cardboard box.",
   object: "An open cardboard box with its four flaps folded back and a strip of tape down the front.",

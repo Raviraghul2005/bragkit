@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Radio Dial",
   component: "RadioDial",
   category: "ai",
+  job: "Model picker",
+  keywords: ["select", "options", "ai model", "choose"],
   useFor: ["Choosing an AI model", "A speed or quality setting", "Picking a plan or a mode", "Choosing a playlist or a channel"],
   summary: "A radio tuning dial for choosing one of a few options.",
   object: "The lit glass tuning scale of an old walnut radio, with a red needle and a knurled tuning knob.",

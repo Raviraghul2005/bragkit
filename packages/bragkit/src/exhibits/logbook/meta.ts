@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Logbook",
   component: "Logbook",
   category: "landing",
+  job: "Changelog",
+  keywords: ["changelog", "release notes", "updates"],
   useFor: ["Changelogs and release notes", '"What\'s new" sections', "A project diary", "Status history"],
   summary: "A changelog typed in a logbook.",
   object: "A page of a ruled logbook with a red margin, typed on a typewriter.",

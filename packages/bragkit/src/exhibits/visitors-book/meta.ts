@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Visitors' Book",
   component: "VisitorsBook",
   category: "personal",
+  job: "Guestbook",
+  keywords: ["comments", "sign", "messages"],
   useFor: ["Guestbooks", "Wedding and event sites", "Community pages"],
   summary: "A guestbook visitors can sign.",
   object: "An open guest book with ruled pages and a ribbon.",

@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Head Count",
   component: "HeadCount",
   category: "data",
+  job: "Visitor counter",
+  keywords: ["views", "hits", "counter"],
   useFor: ["Visitor counters", "Sign-up totals", "Event attendance"],
   summary: "A visitor counter for your site.",
   object: "A mechanical counter with digit wheels behind a window.",

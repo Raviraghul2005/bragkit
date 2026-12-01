@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Scratch Card",
   component: "ScratchCard",
   category: "shop",
+  job: "Prize reveal",
+  keywords: ["scratch", "promo", "reveal", "game"],
   useFor: ["Promo codes and giveaways", "A reward after signing up", "A surprise discount at checkout", "Prizes in a game"],
   summary: "A scratch-off card that hides a prize under silver.",
   object: "A printed scratch card with a striped band and a silver scratch-off panel.",

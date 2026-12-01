@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Back Soon Sign",
   component: "BackSoonSign",
   category: "status",
+  job: "Maintenance notice",
+  keywords: ["downtime", "closed", "back soon"],
   useFor: ["Maintenance pages", "A shop that is closed for now", "Planned downtime", "Out-of-office pages"],
   summary: "A 'will return at' sign with a clock, for maintenance pages.",
   object: "A cardboard 'back soon' sign hanging on a string from a hook, with a printed clock and two cardboard hands.",

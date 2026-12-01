@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Signature",
   component: "Signature",
   category: "personal",
+  job: "Signature",
+  keywords: ["sign-off", "autograph", "blog"],
   useFor: ["About pages", "A note from the founder", "Blog posts"],
   summary: "Your signature, written out by hand.",
   object: "A signed slip of paper.",

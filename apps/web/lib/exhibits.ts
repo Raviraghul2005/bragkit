@@ -106,9 +106,10 @@ ${indent}]`;
 }
 
 /** The JSX for the current values. Props that still have their default are left out. */
-export function codeFor(meta: ExhibitMeta, values: Values, extra: { theme?: string } = {}): string {
+export function codeFor(meta: ExhibitMeta, values: Values, extra: { theme?: string; accent?: string } = {}): string {
   const parts: string[] = [];
-  for (const [name, spec] of Object.entries(meta.props)) {
+  const specs: Record<string, PropSpec> = { ...meta.props, finish: meta.props.finish ?? { type: "enum", options: ["subtle", "full"], default: "subtle", description: "" } };
+  for (const [name, spec] of Object.entries(specs)) {
     if (spec.type === "function") continue;
     const value = values[name];
     if (value === undefined || value === "" || value === null) continue;
@@ -119,6 +120,7 @@ export function codeFor(meta: ExhibitMeta, values: Values, extra: { theme?: stri
     else parts.push(`${name}={${literal(value, "  ")}}`);
   }
   if (extra.theme) parts.push(`theme="${extra.theme}"`);
+  if (extra.accent) parts.push(`style={{ "--bk-accent": "${extra.accent}" }}`);
 
   const oneLine = parts.length ? `<${meta.component} ${parts.join(" ")} />` : `<${meta.component} />`;
   const tag = oneLine.length <= 58 && !oneLine.includes("\n") ? oneLine : `<${meta.component}\n  ${parts.join("\n  ")}\n/>`;

@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Punch Card",
   component: "PunchCard",
   category: "shop",
+  job: "Loyalty card",
+  keywords: ["rewards", "stamps", "points"],
   useFor: ["Loyalty cards", "Habit trackers", "Course progress", "Stamp rallies"],
   summary: "A paper punch card that fills up one hole at a time.",
   object: "A paper loyalty card with a row of holes to punch.",

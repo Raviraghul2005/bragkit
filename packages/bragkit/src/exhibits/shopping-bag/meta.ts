@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Shopping Bag",
   component: "ShoppingBag",
   category: "shop",
+  job: "Cart button",
+  keywords: ["cart", "basket", "bag", "shop"],
   useFor: ["Cart buttons", "Add to bag confirmations", "Wishlists", "Order counts"],
   summary: "A paper shopping bag that shows what is in your cart.",
   object: "A paper shopping bag with a rope handle and a round count tag tied to it.",

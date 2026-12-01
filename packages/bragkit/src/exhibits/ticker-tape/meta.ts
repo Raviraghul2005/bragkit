@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Ticker Tape",
   component: "TickerTape",
   category: "ai",
+  job: "Thinking indicator",
+  keywords: ["ai thinking", "loading", "working"],
   useFor: ['"Thinking" while an AI answers', "Long jobs that report what they are doing", "Loading states with a status line", "Live feeds that pause"],
   summary: "A thinking indicator as a stock ticker feeding out tape.",
   object: "An old stock ticker: a glass dome over a spinning type wheel on a painted base, with a paper tape coming out of it.",

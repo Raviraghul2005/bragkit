@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Map Pin",
   component: "MapPin",
   category: "events",
+  job: "Location",
+  keywords: ["map", "address", "place", "directions"],
   useFor: ["Find us sections", "Shop and office locations", "Event venues", "Where I am now"],
   summary: "A push pin dropped on a paper map.",
   object: "A red push pin stuck in a paper map that is pinned to a cork board.",

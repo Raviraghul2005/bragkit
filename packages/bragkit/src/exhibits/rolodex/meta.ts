@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Rolodex",
   component: "Rolodex",
   category: "forms",
+  job: "Select",
+  keywords: ["dropdown", "select", "picker", "combobox"],
   useFor: ["Choosing a city, country or contact", "Selects with a long, sorted list", "Picking a person from a team", "Browsing cards one at a time"],
   summary: "A select as a rotary card file.",
   object: "A rotary card file: ruled index cards with letter tabs on an axle, two knobs and a chrome stand.",

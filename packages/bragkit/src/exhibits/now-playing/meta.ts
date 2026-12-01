@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Now Playing",
   component: "NowPlaying",
   category: "media",
+  job: "Now playing",
+  keywords: ["music", "spotify", "listening", "song", "portfolio"],
   useFor: ["Personal sites", "Podcast pages", "Band and label sites"],
   summary: "The song you are listening to.",
   object: "A record sleeve with the vinyl sliding out.",

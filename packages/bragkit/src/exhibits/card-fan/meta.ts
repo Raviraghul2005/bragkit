@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Card Fan",
   component: "CardFan",
   category: "ai",
+  job: "Prompt suggestions",
+  keywords: ["suggestions", "prompts", "starters", "ai"],
   useFor: ["Prompt suggestions in an AI app", "Starter questions in a chat", "Quick replies", "Picking a topic"],
   summary: "Prompt suggestions as a fanned hand of index cards.",
   object: "A hand of ruled index cards held in a fan, each with a suggestion written on it.",

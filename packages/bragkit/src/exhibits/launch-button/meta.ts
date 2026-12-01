@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Launch Button",
   component: "LaunchButton",
   category: "landing",
+  job: "Call to action button",
+  keywords: ["cta", "deploy", "launch", "button"],
   useFor: ["The main call to action on a landing page", "Deploy and publish buttons", "Confirming a big action", "Launch day pages"],
   summary: "A big button under a flip-up safety cover.",
   object: "A big round button in a black well on a steel plate framed in hazard stripes, under a hinged clear safety cover.",

@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Tick Box",
   component: "TickBox",
   category: "controls",
+  job: "Checkbox",
+  keywords: ["checkbox", "tick", "agree", "opt in"],
   useFor: ['"I agree to the terms"', "Checkboxes in any form", "Opt-ins and preferences", "Lists of choices"],
   summary: "A checkbox as the box on a paper form, ticked with a pen.",
   object: "A printed box on a paper form, ticked in blue ink with a pen.",

@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Currently Reading",
   component: "CurrentlyReading",
   category: "personal",
+  job: "Currently reading",
+  keywords: ["books", "book", "portfolio"],
   useFor: ["Personal sites", "Book clubs", "Reading blogs"],
   summary: "The book you are reading, and how far in you are.",
   object: "A cloth-bound book standing on a shelf, spine out, among other cloth-bound books, one leaning and two lying flat.",

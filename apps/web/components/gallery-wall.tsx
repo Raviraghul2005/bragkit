@@ -59,7 +59,9 @@ function matches(slug: string, needle: string) {
   if (!needle) return true;
   const m = registry.find((r) => r.slug === slug);
   if (!m) return false;
-  return [m.name, m.slug, m.summary, categoryName(m.category), m.category, m.object, ...m.useFor].join(" ").toLowerCase().includes(needle);
+  // Every word must match somewhere: "code input" finds the one-time code input.
+  const hay = [m.job ?? "", ...(m.keywords ?? []), m.name, m.slug, m.summary, categoryName(m.category), m.category, m.object, ...m.useFor].join(" ").toLowerCase();
+  return needle.split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
 }
 
 /** One component in the grid: the live preview and its name. */
@@ -77,6 +79,7 @@ function Card({ meta, showCategory = false }: { meta: ExhibitMeta; showCategory?
             <ArrowRight />
           </a>
         </h3>
+        {meta.job ? <span className="ix-job">{meta.job}</span> : null}
         {showCategory ? <span className="mono">{categoryName(meta.category)}</span> : null}
       </div>
     </article>

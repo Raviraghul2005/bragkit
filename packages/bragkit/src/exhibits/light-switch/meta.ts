@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Light Switch",
   component: "LightSwitch",
   category: "controls",
+  job: "Switch",
+  keywords: ["toggle", "switch", "on off", "setting"],
   useFor: ["Settings toggles", "Turning a feature on or off", "Notification preferences", "Smart-home controls"],
   summary: "A toggle switch on a wall plate, with a small lamp.",
   object: "An off-white wall plate with two screws and a rocker switch with a little indicator lamp in it.",

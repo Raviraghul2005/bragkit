@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Star Stickers",
   component: "StarStickers",
   category: "forms",
+  job: "Star rating",
+  keywords: ["rating", "stars", "review", "score"],
   useFor: ["Star ratings and reviews", "Rating a product or a lesson", "Feedback after an order", "Difficulty or effort scores"],
   summary: "A star rating as a sheet of gold star stickers.",
   object: "A sheet of glossy backing paper with die-cut gold foil star stickers.",

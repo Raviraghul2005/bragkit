@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Missing Poster",
   component: "MissingPoster",
   category: "status",
+  job: "404 page",
+  keywords: ["not found", "error page", "404"],
   useFor: ["404 pages", "Moved or deleted pages", "Empty search results", "Expired links"],
   summary: "A 404 page as a poster with tear-off links.",
   object: "A paper poster taped to the wall, with a fringe of tear-off strips along the bottom.",

@@ -6,7 +6,10 @@ export const meta: ExhibitMeta = {
   name: "Paper Plane",
   component: "PaperPlane",
   category: "status",
+  job: "Toast",
+  keywords: ["notification", "snackbar", "alert", "message", "toast"],
   useFor: ["Toasts and notifications", '"Message sent" confirmations', "Saved and published notices", "Errors that need a moment of attention"],
+  avoidFor: ["Errors that block the page (use Caution Barrier or Circuit Breaker)", "Messages the visitor must keep (put them on the page)"],
   summary: "A toast: icon, message, an optional action and a close button; it arrives as a paper plane.",
   object: "A folded paper plane that opens out into a note, creases and all.",
   moment:

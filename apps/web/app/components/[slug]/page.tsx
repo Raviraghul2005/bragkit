@@ -90,10 +90,16 @@ export default async function ExhibitPage({ params }: { params: Promise<{ slug: 
           <h1 className="h2">
             <em>{meta.name}</em>
           </h1>
+          {meta.job ? <p className="xp-job">{meta.job}</p> : null}
           <p className="lede">{meta.summary}</p>
           <p className="xp-use">
             <span className="mono">Use it for</span> {meta.useFor.join(", ")}.
           </p>
+          {meta.avoidFor?.length ? (
+            <p className="xp-use">
+              <span className="mono">Don&apos;t use it for</span> {meta.avoidFor.join(", ")}.
+            </p>
+          ) : null}
         </header>
 
         <ExhibitRoom meta={meta} />

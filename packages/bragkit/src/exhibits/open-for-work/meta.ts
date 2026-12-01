@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Open For Work",
   component: "OpenForWork",
   category: "personal",
+  job: "Availability badge",
+  keywords: ["hire me", "freelance", "available", "portfolio"],
   useFor: ["Freelancers", "Studios taking clients", "Shop opening hours"],
   summary: "Shows whether you are open for work.",
   object: "A door sign hanging on a string from a brass nail.",

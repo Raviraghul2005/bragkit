@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Flap Stats",
   component: "FlapStats",
   category: "data",
+  job: "Stats",
+  keywords: ["numbers", "split flap", "metrics"],
   useFor: ["Numbers on a landing page", "Dashboard figures", "Live counters that update", "Event and launch stats"],
   summary: "A split-flap board of figures.",
   object: "A black split-flap board, like a station departures board, showing a few labelled figures.",

@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Record Player",
   component: "RecordPlayer",
   category: "media",
+  job: "Audio player",
+  keywords: ["music", "play", "pause", "audio", "podcast"],
   useFor: ["Music players", "Album and release pages", "Radio and DJ sites", "A sound on/off switch"],
   summary: "A turntable that starts when you press its button.",
   object: "A record player with a platter, a record and a tonearm.",

@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Pull Chain",
   component: "PullChain",
   category: "controls",
+  job: "Dark mode toggle",
+  keywords: ["theme", "dark mode", "light mode", "toggle"],
   useFor: ["Dark mode switch", "Any on / off setting", "Smart-home and IoT dashboards", "A light that wakes a page up"],
   summary: "A lamp with a pull chain: a dark mode switch you pull.",
   object: "A pendant lamp with an enamel shade and a bulb, and a beaded pull chain with a wooden knob.",

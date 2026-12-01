@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Polaroid Stack",
   component: "PolaroidStack",
   category: "media",
+  job: "Project gallery",
+  keywords: ["projects", "photos", "images", "portfolio"],
   useFor: ["Project galleries", "Event photos", "Team pages"],
   summary: "Your projects, as a stack of photos.",
   object: "A dropped pile of polaroids with handwritten captions.",

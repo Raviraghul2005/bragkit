@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Goal Thermometer",
   component: "GoalThermometer",
   category: "data",
+  job: "Fundraising goal",
+  keywords: ["donation", "raised", "goal", "progress"],
   useFor: ["Fundraising and donations", "Crowdfunding pages", "Sales targets", "Sign-up goals"],
   summary: "The fundraising thermometer, rising to the amount raised.",
   object: "A big glass thermometer painted on a board, with the amounts marked up its side.",

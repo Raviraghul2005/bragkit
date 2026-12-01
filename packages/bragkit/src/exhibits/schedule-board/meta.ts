@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Schedule Board",
   component: "ScheduleBoard",
   category: "events",
+  job: "Event schedule",
+  keywords: ["agenda", "programme", "timetable"],
   useFor: ["Conference programmes", "Meetup agendas", "Class timetables", "Release schedules"],
   summary: "An event's programme on a departures board.",
   object: "A split-flap departures board, one row per session.",

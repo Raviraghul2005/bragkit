@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Gear Shift",
   component: "GearShift",
   category: "controls",
+  job: "Segmented control",
+  keywords: ["toggle group", "monthly yearly", "segmented", "switch"],
   useFor: ["Monthly or yearly billing", "Switching between two or three views", "Mode switches: draft, review, live", "Speed settings"],
   summary: "A segmented control as a gear lever in a gate.",
   object: "A chrome gear lever with a black knob, in a leather boot, leaning in an arc-shaped gate on a dark console.",

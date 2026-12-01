@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Label Maker",
   component: "LabelMaker",
   category: "landing",
+  job: "Feature list",
+  keywords: ["features", "benefits", "list"],
   useFor: ["Feature lists on a landing page", '"What\'s included" on a plan', "Tags on a project or a product", "Short lists of reasons"],
   summary: "A feature list on embossed label tape.",
   object: "Strips of glossy embossed label tape with raised white letters, cut at an angle and stuck on a little crooked.",

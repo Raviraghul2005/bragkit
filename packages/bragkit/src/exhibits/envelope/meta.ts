@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Envelope",
   component: "Envelope",
   category: "forms",
+  job: "Send button",
+  keywords: ["send", "submit", "contact form"],
   useFor: ["Contact form send buttons", "Newsletter sign-ups", "Invite and share buttons", "Feedback forms"],
   summary: "A send button that seals itself like a letter.",
   object: "A paper envelope with the letter half out and the flap open.",

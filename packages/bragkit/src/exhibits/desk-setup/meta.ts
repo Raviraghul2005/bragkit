@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Desk Setup",
   component: "DeskSetup",
   category: "personal",
+  job: "Uses list",
+  keywords: ["gear", "setup", "uses"],
   useFor: ["Uses pages", "Studio tours", "Gear lists"],
   summary: "The gear on your desk.",
   object: "A row of desk objects drawn in line, standing on a desk.",

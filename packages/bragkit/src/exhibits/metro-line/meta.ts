@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Metro Line",
   component: "MetroLine",
   category: "status",
+  job: "Steps",
+  keywords: ["stepper", "progress steps", "wizard", "checkout steps"],
   useFor: ["Checkout steps", "Onboarding steps", "Forms in several parts", "Order tracking"],
   summary: "Steps as a metro line map, with a train at the current station.",
   object: "A metro line map: a thick line in the line's colour, white station rings and a small train.",

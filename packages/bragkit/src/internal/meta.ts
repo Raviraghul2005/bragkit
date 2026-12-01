@@ -27,6 +27,12 @@ export interface ExhibitMeta {
   category: Category;
   /** Real uses, for the "Use it for" line: "Loyalty cards", "Habit streaks". Two to four. */
   useFor: string[];
+  /** The job it does, in the words a developer searches for: "Pricing table", "File upload". */
+  job?: string;
+  /** More words people search for: "otp, verification code". */
+  keywords?: string[];
+  /** Jobs it is the wrong choice for, with what to use instead: "A comparison table of many features". */
+  avoidFor?: string[];
   /** One line for the placard. */
   summary: string;
   /** The real-world object it is. */

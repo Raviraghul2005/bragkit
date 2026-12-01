@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Wax Seal",
   component: "WaxSeal",
   category: "forms",
+  job: "Like button",
+  keywords: ["like", "favourite", "heart", "upvote"],
   useFor: ["Like and favourite buttons", "Saving a post or a product", "Upvotes", '"I agree" with a flourish'],
   summary: "A like button as a wax seal.",
   object: "A ring printed on paper, and a seal pressed into a puddle of red sealing wax with a heart in it.",

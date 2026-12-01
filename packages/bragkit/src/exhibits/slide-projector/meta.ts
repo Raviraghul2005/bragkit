@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Slide Projector",
   component: "SlideProjector",
   category: "media",
+  job: "Carousel",
+  keywords: ["slideshow", "carousel", "gallery", "slider"],
   useFor: ["Photo galleries and carousels", "Product pictures", "Case studies one at a time", "Old family photos on a personal site"],
   summary: "A gallery as a carousel slide projector.",
   object: "A beige carousel slide projector with a round tray, throwing pictures on a beaded white screen.",

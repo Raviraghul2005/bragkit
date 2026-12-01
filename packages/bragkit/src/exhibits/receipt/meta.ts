@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Receipt",
   component: "Receipt",
   category: "shop",
+  job: "Order summary",
+  keywords: ["receipt", "invoice", "order", "checkout"],
   useFor: ["Order confirmations", "Checkout summaries", "Invoices and bills", "Answers from an AI, printed"],
   summary: "A till receipt that prints itself out.",
   object: "A thermal till receipt coming out of a printer slot.",

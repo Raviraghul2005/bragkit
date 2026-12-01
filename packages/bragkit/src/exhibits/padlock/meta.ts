@@ -6,6 +6,8 @@ export const meta: ExhibitMeta = {
   name: "Padlock",
   component: "Padlock",
   category: "forms",
+  job: "Password field",
+  keywords: ["password", "strength meter", "login"],
   useFor: ["Sign-up forms", "Changing a password", "Any field with a strength hint", "Setting a PIN or passphrase"],
   summary: "A password field with a padlock that closes as it gets stronger.",
   object: "A steel padlock with four notches on its body, beside a password field.",
