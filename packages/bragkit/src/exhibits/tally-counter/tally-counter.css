@@ -1,44 +1,61 @@
-/* No. 058 Tally Counter: a hand-held clicker. Pressing the plunger advances the wheels. */
-.bk-tally-counter { --bk-tc-hi: #fafafa; --bk-tc-mid: #c4c4ca; --bk-tc-lo: #85858d; display: inline-grid; justify-items: center; gap: 1em; width: 11em; }
-.bk-tally-counter:not([data-tone="plain"]) { --bk-tc-hi: var(--bk-t-top); --bk-tc-mid: var(--bk-t); --bk-tc-lo: color-mix(in srgb, var(--bk-t) 70%, #000); }
+/* No. 058 Tally Counter: a number stepper. Minus, the number, plus; the digits roll on number
+   wheels like a hand tally counter.
+   Painted: the focused number's edge and glow.  Material: chrome and the cream wheels (full).
+   Tinted: the buttons' hover wash. */
+.bk-tally-counter { display: inline-grid; gap: 0.45em; justify-items: start; color: var(--bk-ink); }
+.bk-tc-label { font-size: 0.9375em; font-weight: 600; line-height: 1.3; cursor: pointer; }
+.bk-tc-unit { font-size: 0.8125em; color: var(--bk-ink-soft); }
 
-.bk-tc-body { position: relative; display: grid; justify-items: center; width: 100%; padding-top: 1.9em; }
+.bk-tc-row { position: relative; display: inline-flex; align-items: stretch; height: 2.75em; border: 1px solid var(--bk-hairline); border-radius: calc(var(--bk-radius) * 0.9); background: var(--bk-plinth); box-shadow: 0 1px 1px color-mix(in srgb, var(--bk-shade) 40%, transparent); }
+.bk-tc-step { display: grid; place-items: center; width: 2.75em; flex: none; color: var(--bk-ink); cursor: pointer; transition: background 140ms, color 140ms; }
+.bk-tc-minus { border-radius: calc(var(--bk-radius) * 0.9 - 1px) 0 0 calc(var(--bk-radius) * 0.9 - 1px); }
+.bk-tc-plus { border-radius: 0 calc(var(--bk-radius) * 0.9 - 1px) calc(var(--bk-radius) * 0.9 - 1px) 0; }
+.bk-tc-step svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.bk-tc-step:hover:not(:disabled) { background: var(--bk-a-soft); }
+.bk-tc-step:active:not(:disabled) svg { transform: translateY(1px); }
+.bk-tc-step:disabled { color: var(--bk-ink-soft); opacity: 0.45; cursor: default; }
+.bk-tc-step:focus-visible { outline-offset: -2px; }
 
-/* The plunger: a ribbed steel button that sinks when pressed. */
-.bk-tc-plunger { position: absolute; z-index: 0; top: 0.25em; left: 50%; width: 3em; height: 2.4em; margin-left: -1.5em; border-radius: 0.5em 0.5em 0.2em 0.2em; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.09) 0 1px, transparent 1px 0.28em), linear-gradient(90deg, #8a8a92, #f4f4f5 35%, #d4d4d8 60%, #74747c); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0, 0, 0, 0.35); cursor: pointer; transition: transform var(--bk-dur-press); }
-.bk-tc-plunger:active { transform: translateY(0.7em); }
-.bk-tc-plunger[data-press="a"] { animation: bk-tc-click-a 220ms var(--bk-ease-settle); }
-.bk-tc-plunger[data-press="b"] { animation: bk-tc-click-b 220ms var(--bk-ease-settle); }
-@keyframes bk-tc-click-a { 35% { transform: translateY(0.7em); } }
-@keyframes bk-tc-click-b { 35% { transform: translateY(0.7em); } }
-.bk-tc-plunger:focus-visible { outline-offset: 2px; }
-
-/* The round case, chrome by default. */
-.bk-tc-case { position: relative; z-index: 1; display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 38%, var(--bk-tc-hi), var(--bk-tc-mid) 55%, var(--bk-tc-lo)); box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.9), inset 0 -3px 4px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.4em -0.7em var(--bk-shade), 0 2.2em 3em -1.8em var(--bk-shade); }
-.bk-tally-counter:not([data-tone="plain"]) .bk-tc-case { box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.85), inset 0 -3px 4px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.2), 0 1em 1.4em -0.7em var(--bk-t-shade), 0 2.2em 3em -1.8em var(--bk-t-shade); }
-.bk-tc-case::before { content: ""; position: absolute; inset: 0.55em; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); pointer-events: none; }
-
-/* The finger ring at the bottom. */
-.bk-tc-ring { position: absolute; z-index: 0; bottom: -1.3em; left: 50%; width: 2.6em; height: 2.6em; margin-left: -1.3em; border-radius: 50%; border: 0.42em solid var(--bk-tc-mid); box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.3), 0 1px 1px rgba(255, 255, 255, 0.5), 0 0.5em 0.7em -0.4em var(--bk-shade); }
-
-.bk-tc-window { position: relative; display: flex; gap: 0.08em; padding: 0.2em; overflow: hidden; border-radius: 0.35em; background: #050506; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.7); }
-.bk-tc-window::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.7), transparent 30%, rgba(255, 255, 255, 0.07) 48%, transparent 66%, rgba(0, 0, 0, 0.75)); }
-.bk-tc-wheel { width: 1.3em; height: 2.05em; overflow: hidden; border-radius: 0.12em; background: linear-gradient(#f6f2e7, #e2dccb); font-size: 1.15em; }
+/* The number: wheels you see, a real input over them. While you type, the input shows instead. */
+.bk-tc-window { position: relative; display: grid; place-items: center; min-width: calc(var(--bk-tc-n, 1) * 0.7em + 1.6em); padding: 0 0.4em; border-inline: 1px solid var(--bk-hairline); }
+.bk-tc-wheels { display: inline-flex; align-items: center; font-size: 1.0625em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bk-tc-wheel { display: block; width: 0.62em; height: 1.4em; overflow: hidden; text-align: center; }
+.bk-tc-wheel[data-lead] { display: none; }
 .bk-tc-strip { display: block; transform: translateY(calc(var(--bk-d) * -10%)); transition: transform 340ms var(--bk-ease-lift); }
-.bk-tc-strip > span { display: flex; align-items: center; justify-content: center; height: 2.05em; font-family: var(--bk-font-mono); font-size: 1em; font-weight: 500; color: #18181b; }
+.bk-tc-strip > span { display: block; height: 1.4em; line-height: 1.4em; }
+.bk-tc-sign { margin-right: 0.05em; }
+.bk-tc-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: transparent; caret-color: transparent; font: inherit; font-size: 1.0625em; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; outline: 0; }
+.bk-tc-input:focus { color: var(--bk-ink); caret-color: var(--bk-ink); background: var(--bk-plinth); }
+.bk-tc-window:has(.bk-tc-input:focus) .bk-tc-wheels { visibility: hidden; }
+.bk-tc-row:has(.bk-tc-input:focus-visible) { border-color: var(--bk-paint); box-shadow: 0 0 0 3px var(--bk-a-glow); }
+.bk-tc-reset { margin-left: 0.5em; padding: 0 0.6em; align-self: center; min-height: 2.75em; font-size: 0.8125em; color: var(--bk-ink-soft); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+.bk-tc-reset:disabled { text-decoration: none; opacity: 0.5; cursor: default; }
+.bk-tc-plunger { display: none; }
+.bk-tally-counter[data-disabled] { opacity: 0.6; }
 
-/* The reset knob on the side: it turns once when pressed. */
-.bk-tc-reset { position: absolute; right: 0.95em; top: 50%; width: 1.25em; height: 1.25em; margin-top: 2.1em; border-radius: 50%; background: repeating-conic-gradient(rgba(0, 0, 0, 0.18) 0 6deg, transparent 6deg 30deg), radial-gradient(circle at 40% 35%, #f4f4f5, #9a9aa2); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35), inset 0 1px 0 #fff; cursor: pointer; }
-.bk-tc-reset[data-turn="a"] { animation: bk-tc-turn-a 500ms var(--bk-ease-settle); }
-.bk-tc-reset[data-turn="b"] { animation: bk-tc-turn-b 500ms var(--bk-ease-settle); }
-@keyframes bk-tc-turn-a { from { transform: rotate(-200deg); } }
-@keyframes bk-tc-turn-b { from { transform: rotate(-200deg); } }
-
-.bk-tc-label { --bk-fg-soft: var(--bk-ink-soft); margin-top: 1.1em; }
+/* finish="full": a chrome hand tally counter. The row becomes the chrome case with a dark window of
+   cream number wheels (leading zeros shown), steel keys, and a ribbed plunger on top that clicks
+   down on every press. Chrome is the same in both themes. */
+.bk-tally-counter[data-finish="full"] { --bk-dark: 0; justify-items: center; isolation: isolate; }
+.bk-tally-counter[data-finish="full"] .bk-tc-row { height: auto; margin-top: 1.4em; padding: 0.7em; gap: 0.5em; border: 0; border-radius: 2.2em; background: radial-gradient(ellipse 80% 70% at 50% 30%, #fafafa, #c4c4ca 70%, #85858d); box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.85), inset 0 -3px 4px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.4em -0.7em var(--bk-shade); }
+.bk-tally-counter[data-finish="full"] .bk-tc-step { width: 2.75em; height: 2.75em; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #ffffff, #d8d8dd 55%, #9c9ca4); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0, 0, 0, 0.35); color: #1d1d20; }
+.bk-tally-counter[data-finish="full"] .bk-tc-step:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3); }
+.bk-tally-counter[data-finish="full"] .bk-tc-step:disabled { color: #6b6b73; }
+.bk-tally-counter[data-finish="full"] .bk-tc-window { padding: 0.2em; border: 0; border-radius: 0.35em; background: #050506; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.6); }
+.bk-tally-counter[data-finish="full"] .bk-tc-wheels { gap: 0.08em; font-family: var(--bk-font-mono); font-weight: 500; color: #18181b; }
+.bk-tally-counter[data-finish="full"] .bk-tc-wheel,
+.bk-tally-counter[data-finish="full"] .bk-tc-wheel[data-lead] { display: block; width: 1.1em; height: 1.8em; border-radius: 0.12em; background: linear-gradient(#f6f2e7, #e2dccb); box-shadow: inset 0 0.35em 0.3em -0.2em rgba(0, 0, 0, 0.35), inset 0 -0.35em 0.3em -0.2em rgba(0, 0, 0, 0.35); }
+.bk-tally-counter[data-finish="full"] .bk-tc-strip > span { height: 1.8em; line-height: 1.8em; }
+.bk-tally-counter[data-finish="full"] .bk-tc-sign { color: #f6f2e7; }
+.bk-tally-counter[data-finish="full"] .bk-tc-input:focus { background: #f6f2e7; color: #18181b; border-radius: 0.2em; }
+.bk-tally-counter[data-finish="full"] .bk-tc-row:has(.bk-tc-input:focus-visible) { box-shadow: 0 0 0 3px var(--bk-a-glow), inset 0 2px 1px rgba(255, 255, 255, 0.85), 0 1px 2px rgba(0, 0, 0, 0.25); }
+.bk-tally-counter[data-finish="full"] .bk-tc-plunger { display: block; position: absolute; z-index: -1; top: -1.35em; left: 50%; width: 2.6em; height: 1.9em; margin-left: -1.3em; border-radius: 0.45em 0.45em 0.2em 0.2em; background: repeating-linear-gradient(90deg, #d9d9de 0 0.2em, #9a9aa2 0.2em 0.3em), #c4c4ca; box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0, 0, 0, 0.3); }
+.bk-tally-counter[data-finish="full"] .bk-tc-plunger[data-press="a"] { animation: bk-tc-click-a 220ms var(--bk-ease-settle); }
+.bk-tally-counter[data-finish="full"] .bk-tc-plunger[data-press="b"] { animation: bk-tc-click-b 220ms var(--bk-ease-settle); }
+@keyframes bk-tc-click-a { 35% { transform: translateY(0.55em); } }
+@keyframes bk-tc-click-b { 35% { transform: translateY(0.55em); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .bk-tc-plunger:active { transform: none; }
+  .bk-tc-step:active:not(:disabled) svg,
+  .bk-tally-counter[data-finish="full"] .bk-tc-step:active:not(:disabled) { transform: none; }
 }
-
-/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
-.bk-tally-counter { --bk-dark: 0; }

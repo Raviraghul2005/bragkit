@@ -273,6 +273,14 @@ These are less fixed by convention, so the shape follows the real object they sh
 - **Colour**: 0 contrast failures in 26 cases, both finishes. Score 5 (before 3).
 - **Tests**: 14 unit, 6 real-person (type box by box, paste "12 34-56", wrong code then Backspace and fix, letters ignored, resend waits, value in a plain form).
 
+### Tally Counter (number stepper) — rebuilt
+
+- **Before**: a round chrome clicker with a plunger and a reset knob; it only counted up, had no visible minus or plus, and was not a form field. Testers read it as "a counter or a code lock", unsure.
+- **After** (`qa/after/tally-counter-subtle.png`, `-full.png`): the stepper every shop uses — a label, a minus button, the number, a plus button, the unit after it. You can type a number; Up / Down, Page Up / Down, Home, End work; min, max and step hold; the buttons switch off at the ends. The object: the digits roll on number wheels when they change. Full is the chrome clicker: a window of cream wheels with leading zeros, steel keys, and a plunger that clicks down on every press.
+- **Options**: `value` / `defaultValue` / `onChange`, `min`, `max`, `step`, `label`, `unit`, `reset`, `digits` (full), `name`, `required`, `disabled`, forwarded ref, `finish`, `labels`. Removed: counting past the last wheel back to 0 (a stepper stops at max); `noReset` still works.
+- **Colour**: 0 contrast failures, both finishes. Score 5 (before 4).
+- **Tests**: 12 unit, 3 real-person (plus and minus stop at the ends, typing and keys clamp to max, value in a plain form).
+
 ### End-to-end tests (set up 1 Dec)
 
 `npm run test:e2e` runs Playwright on Chromium, Firefox and WebKit against `/qa/e2e/<slug>`, a test bench that shows one component, writes every callback it calls into a list, and (with `form=1`) puts it in a plain form and writes out what the form submits. `npm run test:visual` compares screenshots (Chromium). `e2e/every-component.spec.ts` checks every component: no console errors or warnings, no serious or critical axe problems in light and dark, no sideways scroll at 320, 390, 768, 1280 and 1920 wide, and still visible with reduced motion. Each component's own spec is the real-person script (`e2e/menu-board.spec.ts`: switch to yearly, see the saving, choose Pro, `onSelect` gets "pro" and "yearly"; the same by keyboard; screen-reader names; long German words at 320px; right to left).
@@ -293,3 +301,4 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 5. Filing Cabinet (FAQ) rebuilt: done 1 Dec.
 6. GitHub Actions workflow (unit + e2e on three browsers): done 1 Dec.
 7. Combination Lock (code input) rebuilt: done 1 Dec.
+8. Tally Counter (number stepper) rebuilt: done 1 Dec.
