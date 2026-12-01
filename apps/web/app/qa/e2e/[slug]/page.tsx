@@ -22,7 +22,7 @@ export default async function Bench({ params, searchParams }: { params: Promise<
     .map(([name]) => name);
   const theme = q.t === "dark" ? "dark" : "light";
   return (
-    <div data-theme={theme} style={{ minHeight: "100vh", padding: 24, background: theme === "dark" ? "#09090b" : "#fff" }}>
+    <div data-theme={theme} style={{ minHeight: "100vh", padding: 16, background: theme === "dark" ? "#09090b" : "#fff" }}>
       <E2EHarness form={q.form === "1"} component={meta.component} handlers={handlers} props={{ ...(q.bare ? {} : demoProps(meta)), ...extra, theme }} />
     </div>
   );

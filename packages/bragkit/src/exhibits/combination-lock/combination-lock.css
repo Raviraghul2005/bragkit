@@ -3,7 +3,7 @@
    Painted: the box you are typing in, the boxes when the code is right, the padlock body (full: the lock).
    Material: steel (the shackle), the cream drums and the dark window (full).
    Tinted: the glow round the current box. */
-.bk-combination-lock { --bk-cl-error: #c0262d; display: inline-grid; gap: 0.5em; justify-items: start; max-width: 100%; color: var(--bk-ink); }
+.bk-combination-lock { --bk-cl-error: #c0262d; display: inline-grid; grid-template-columns: minmax(0, max-content); gap: 0.5em; justify-items: start; max-width: 100%; color: var(--bk-ink); }
 [data-theme="dark"] .bk-combination-lock,
 .bk-combination-lock[data-bk-theme="dark"] { --bk-cl-error: #ff8a80; }
 

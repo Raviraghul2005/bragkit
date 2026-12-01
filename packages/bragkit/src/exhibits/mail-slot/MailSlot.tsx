@@ -237,7 +237,7 @@ export const MailSlot = forwardRef<HTMLInputElement, MailSlotProps>(function Mai
           </span>
           <span className="bk-ms-knocker" />
         </label>
-        <p className="bk-ms-title">
+        <p className="bk-ms-title" id={`${id}-title`}>
           {say.title}{" "}
           <label htmlFor={`${id}-file`} className="bk-ms-choose">
             {say.choose}
@@ -258,6 +258,7 @@ export const MailSlot = forwardRef<HTMLInputElement, MailSlotProps>(function Mai
           multiple={multiple}
           disabled={disabled}
           required={required && list.length === 0}
+          aria-labelledby={`${id}-title`}
           aria-describedby={limits ? `${id}-limits` : undefined}
           onBlur={onBlur}
           onChange={(e) => {

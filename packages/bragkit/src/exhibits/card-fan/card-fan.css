@@ -1,5 +1,5 @@
 /* No. 096 Card Fan: prompt suggestions as a fanned hand of index cards. A card rises when pointed at. */
-.bk-card-fan { position: relative; display: block; width: 18em; height: 10.8em; }
+.bk-card-fan { position: relative; display: block; width: 18em; max-width: 100%; height: 10.8em; overflow-x: clip; }
 .bk-card-fan[data-tone="plain"] { --bk-a: var(--bk-accent, #c8442c); }
 .bk-card-fan:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
 

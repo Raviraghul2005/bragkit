@@ -377,7 +377,8 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 - Fixed: 9 components (Bank Card, Circuit Breaker, Coupon, Cassette, Luggage Tag, Open For Work, Postcard, Shopping Bag, Admission Ticket) had a screen-reader name that did not contain the words shown on them (WCAG 2.5.3, "label in name"). Each is now named by what it shows, with the action ("Turn the card over", "Tear off the stub") added as hidden text. Cassette and Luggage Tag are being merged / retired, so they were left.
 - Not a component bug: 5 signup components were wrapped by the bench in a second form. The bench now adds a form only when a test asks.
 - Firefox and WebKit cannot start on this Windows machine (Playwright reports "spawn UNKNOWN": the system blocks the downloaded browsers). They run in CI (`.github/workflows/test.yml`, Ubuntu). Locally, Chromium only.
-- Still open: Polaroid Stack's small label is under 4.5:1 in dark; Balance Scale and Card Fan scroll sideways at 320px. They are on the Fix list.
+- Later fixed: Polaroid Stack's caption (in the colour pass); Balance Scale and Card Fan no longer scroll sideways at 320px; the code input's boxes now shrink to fit 288px; the upload's file input is named by its drop-area title.
+- Second full Chromium run (after the rebuilds, merges and fixes): 741 checks, all passing except one network blip that passes on a re-run. The bench's side padding is now 16px, matching the rule "fits 288px on a 320px phone".
 
 ## Progress
 
@@ -398,3 +399,4 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 15. Mailbox (newsletter) fixed: done 1 Dec.
 16. Folder Tabs (tabs) fixed: done 1 Dec.
 17. Magnifier (search) and Index Cards (skeleton) fixed: done 1 Dec.
+18. All shared end-to-end checks pass in Chromium for all 89 components: done 1 Dec.
