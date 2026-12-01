@@ -33,4 +33,12 @@
 }
 
 /* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
-.bk-folder-tabs { --bk-dark: 0; }
+.bk-folder-tabs[data-finish="full"] { --bk-dark: 0; }
+
+/* Subtle (the default): the site's own surfaces, with the folder-tab shape kept. The active tab
+   joins its panel like the front folder; the others sit a little lower behind it, in a soft grey.
+   finish="full" keeps the manila folders above. */
+.bk-folder-tabs:not([data-finish="full"]) { --bk-ft-paper: var(--bk-plinth); --bk-ft-paper-lo: var(--bk-wall-alt); color: var(--bk-ink); }
+.bk-folder-tabs:not([data-finish="full"]) .bk-ft-tab { background: var(--bk-wall-alt); color: var(--bk-ink-soft); box-shadow: inset 0 0 0 1px var(--bk-hairline); }
+.bk-folder-tabs:not([data-finish="full"]) .bk-ft-tab[data-on] { background: var(--bk-plinth); color: var(--bk-ink); box-shadow: inset 0 1px 0 var(--bk-rim), 1px 0 0 var(--bk-hairline), -1px 0 0 var(--bk-hairline), 0 -1px 0 var(--bk-hairline), inset 0 2px 0 var(--bk-paint); }
+.bk-folder-tabs:not([data-finish="full"]) .bk-ft-folder { background: var(--bk-plinth); box-shadow: 0 0 0 1px var(--bk-hairline), 0 1px 2px color-mix(in srgb, var(--bk-shade) 40%, transparent); color: var(--bk-ink); }
