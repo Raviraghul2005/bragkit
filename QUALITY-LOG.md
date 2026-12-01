@@ -264,6 +264,15 @@ These are less fixed by convention, so the shape follows the real object they sh
 - **Colour**: 0 contrast failures in 26 cases, both finishes. Score 5 (before 1: the whole body took the colour).
 - **Tests**: 10 unit tests (pattern, closed start, several open, controlled, links in answers and footer, 1 and 20 questions).
 
+### Combination Lock (code input) — rebuilt
+
+- **Before**: a padlock with six rollers in a dark window, no visible label, no error text, no resend; testers read it as "a padlock with dials", unsure.
+- **After** (`qa/after/combination-lock-subtle.png`, `-wrong.png`, `-full-open.png`): a labelled row of boxes, one per character, with a gap in the middle for 6 and 8, a hint line, the current box ringed with a blinking caret, an error under the row (role alert, aria-invalid, described by), "Code accepted" when right, and a Resend code button that counts down. The object: each digit rolls into its box like a lock roller, and a small padlock by the label springs open when the code is right. Full is the bike lock.
+- **Options**: `length`, `charset` (digits / letters / both, capitals, the right phone keyboard), `mask`, `description`, `error`, `status`, `onComplete`, `onResend` + `resendDelay`, `split`, `name`, `required`, `disabled`, `finish`, `labels` (5). The old `label` prop still works but is now `labels.label`.
+- **Bug found by the real-person test and fixed**: after a wrong code the row was re-mounted to replay the shake, which threw away keyboard focus, so Backspace did nothing. The shake now restarts without re-mounting.
+- **Colour**: 0 contrast failures in 26 cases, both finishes. Score 5 (before 3).
+- **Tests**: 14 unit, 6 real-person (type box by box, paste "12 34-56", wrong code then Backspace and fix, letters ignored, resend waits, value in a plain form).
+
 ### End-to-end tests (set up 1 Dec)
 
 `npm run test:e2e` runs Playwright on Chromium, Firefox and WebKit against `/qa/e2e/<slug>`, a test bench that shows one component, writes every callback it calls into a list, and (with `form=1`) puts it in a plain form and writes out what the form submits. `npm run test:visual` compares screenshots (Chromium). `e2e/every-component.spec.ts` checks every component: no console errors or warnings, no serious or critical axe problems in light and dark, no sideways scroll at 320, 390, 768, 1280 and 1920 wide, and still visible with reduced motion. Each component's own spec is the real-person script (`e2e/menu-board.spec.ts`: switch to yearly, see the saving, choose Pro, `onSelect` gets "pro" and "yearly"; the same by keyboard; screen-reader names; long German words at 320px; right to left).
@@ -272,6 +281,7 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 - Fixed: the site's own `Permissions-Policy` header named an obsolete feature (`interest-cohort`), so Chromium warned on every page. Removed.
 - Fixed: 9 components (Bank Card, Circuit Breaker, Coupon, Cassette, Luggage Tag, Open For Work, Postcard, Shopping Bag, Admission Ticket) had a screen-reader name that did not contain the words shown on them (WCAG 2.5.3, "label in name"). Each is now named by what it shows, with the action ("Turn the card over", "Tear off the stub") added as hidden text. Cassette and Luggage Tag are being merged / retired, so they were left.
 - Not a component bug: 5 signup components were wrapped by the bench in a second form. The bench now adds a form only when a test asks.
+- Firefox and WebKit cannot start on this Windows machine (Playwright reports "spawn UNKNOWN": the system blocks the downloaded browsers). They run in CI (`.github/workflows/test.yml`, Ubuntu). Locally, Chromium only.
 - Still open: Polaroid Stack's small label is under 4.5:1 in dark; Balance Scale and Card Fan scroll sideways at 320px. They are on the Fix list.
 
 ## Progress
@@ -281,3 +291,5 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 3. Menu Board (pricing) rebuilt; Vending Machine merged: done 1 Dec.
 4. End-to-end setup, label-in-name fixes in 7 components: done 1 Dec.
 5. Filing Cabinet (FAQ) rebuilt: done 1 Dec.
+6. GitHub Actions workflow (unit + e2e on three browsers): done 1 Dec.
+7. Combination Lock (code input) rebuilt: done 1 Dec.

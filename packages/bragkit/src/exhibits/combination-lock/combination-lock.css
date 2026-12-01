@@ -1,37 +1,92 @@
-/* No. 063 Combination Lock: a lock with number rollers. Type the code; the shackle springs open. */
-.bk-combination-lock { --bk-cl-w: 2.1em; display: inline-grid; justify-items: center; padding-top: 0.2em; }
-.bk-combination-lock[data-tone="plain"] { --bk-a: var(--bk-accent, #2b2d33); }
-.bk-combination-lock:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+/* No. 063 Combination Lock: a one-time code input. A row of boxes, one per character; each digit
+   rolls into its box like a lock roller, and a little padlock opens when the code is right.
+   Painted: the box you are typing in, the boxes when the code is right, the padlock body (full: the lock).
+   Material: steel (the shackle), the cream drums and the dark window (full).
+   Tinted: the glow round the current box. */
+.bk-combination-lock { --bk-cl-error: #c0262d; display: inline-grid; gap: 0.5em; justify-items: start; max-width: 100%; color: var(--bk-ink); }
+[data-theme="dark"] .bk-combination-lock,
+.bk-combination-lock[data-bk-theme="dark"] { --bk-cl-error: #ff8a80; }
 
-/* The steel shackle. When the lock opens it pops up and swings out on its long leg. */
-.bk-cl-shackle { position: relative; z-index: 0; width: 50%; height: 4.6em; margin-bottom: -1.3em; border: 0.72em solid #b7bcc4; border-bottom: 0; border-radius: 3em 3em 0 0; box-shadow: inset 0.12em 0.1em 0 rgba(255, 255, 255, 0.55), 0.1em -0.05em 0 rgba(0, 0, 0, 0.12); transform-origin: 100% 100%; transition: transform 560ms var(--bk-ease-lift); }
-.bk-cl-shackle::after { content: ""; position: absolute; left: -0.72em; right: -0.72em; top: -0.72em; bottom: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.4) 30%, rgba(0, 0, 0, 0.1) 60%, rgba(255, 255, 255, 0.25)); -webkit-mask: linear-gradient(#000, #000) content-box exclude, linear-gradient(#000, #000); mask: linear-gradient(#000, #000) content-box exclude, linear-gradient(#000, #000); padding: 0.72em 0.72em 0; pointer-events: none; }
-.bk-combination-lock[data-status="open"] .bk-cl-shackle { transform: translateY(-1.3em) rotate(-20deg); }
+.bk-cl-head { display: flex; align-items: center; gap: 0.5em; }
+.bk-cl-label { font-size: 0.9375em; font-weight: 600; line-height: 1.3; cursor: pointer; }
+.bk-cl-desc { margin: -0.2em 0 0.2em; font-size: 0.875em; line-height: 1.45; color: var(--bk-ink-soft); }
 
-/* The body, in the accent, and the window of rollers. */
-.bk-cl-body { position: relative; z-index: 1; padding: 1.5em 0.9em 1.3em; border-radius: calc(var(--bk-radius) * 1.1); background: radial-gradient(ellipse 70% 60% at 35% 0%, color-mix(in srgb, var(--bk-paint) 60%, white), transparent 70%), linear-gradient(color-mix(in srgb, var(--bk-paint) 85%, white), var(--bk-paint) 45%, color-mix(in srgb, var(--bk-paint) 75%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -0.25em 0.4em rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.6em -0.9em var(--bk-shade), 0 2.2em 3em -2em var(--bk-shade); }
-.bk-cl-body[data-shake] { animation: bk-cl-shake 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
-@keyframes bk-cl-shake {
+/* The little padlock by the label: its shackle springs up and over when the code is right. */
+.bk-cl-padlock { position: relative; flex: none; width: 0.95em; height: 1.15em; }
+.bk-cl-mini-shackle { position: absolute; left: 0.18em; top: 0; width: 0.59em; height: 0.62em; border: 0.13em solid #9aa0a8; border-bottom: 0; border-radius: 0.4em 0.4em 0 0; transform-origin: 100% 100%; transition: transform 460ms var(--bk-ease-lift); }
+.bk-cl-mini-body { position: absolute; left: 0; bottom: 0; width: 0.95em; height: 0.62em; border-radius: 0.16em; background: linear-gradient(var(--bk-paint-hi), var(--bk-paint-lo)); box-shadow: inset 0 0 0 1px var(--bk-paint-edge); }
+.bk-combination-lock[data-status="open"] .bk-cl-mini-shackle { transform: translateY(-0.18em) rotate(-30deg); }
+
+.bk-cl-shackle { display: none; }
+.bk-cl-body { position: relative; max-width: 100%; }
+.bk-cl-body[data-shake="a"] { animation: bk-cl-shake-a 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+.bk-cl-body[data-shake="b"] { animation: bk-cl-shake-b 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes bk-cl-shake-a {
   15%, 85% { transform: translateX(-0.12em); }
   30%, 70% { transform: translateX(0.3em); }
   45%, 55% { transform: translateX(-0.4em); }
 }
-.bk-combination-lock:has(.bk-cl-input:focus-visible) .bk-cl-body { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 3px; }
+@keyframes bk-cl-shake-b {
+  15%, 85% { transform: translateX(-0.12em); }
+  30%, 70% { transform: translateX(0.3em); }
+  45%, 55% { transform: translateX(-0.4em); }
+}
 
-.bk-cl-rollers { display: flex; gap: 0.22em; padding: 0.3em; border-radius: calc(var(--bk-radius) * 0.45); background: #15161a; box-shadow: inset 0 0.2em 0.35em rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.15); }
-/* Each roller: a cream drum with the digits round it; only the middle one faces you. */
-.bk-cl-roller { position: relative; width: var(--bk-cl-w); height: 3.1em; overflow: hidden; border-radius: 0.2em; background: #f3ecdb; }
-.bk-cl-roller::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.08) 32%, rgba(255, 255, 255, 0.15) 50%, rgba(0, 0, 0, 0.08) 68%, rgba(0, 0, 0, 0.62)); pointer-events: none; }
-.bk-cl-strip { display: grid; transform: translateY(calc(0.75em - var(--bk-cl-at) * 1.6em)); transition: transform 460ms var(--bk-ease-lift); }
-.bk-cl-strip span { display: grid; place-items: center; height: 1.6em; font-family: var(--bk-font-mono); font-size: 1.35em; font-weight: 600; line-height: 1; color: #1d1d20; }
-.bk-cl-strip span { height: calc(1.6em / 1.35); }
-/* The roller the next digit goes into, while typing. */
-.bk-cl-roller[data-current] { box-shadow: 0 0 0 0.13em #f7c948; }
+/* The boxes. They share the width on a narrow screen. */
+.bk-cl-rollers { display: flex; gap: 0.5em; width: calc(var(--bk-cl-n, 6) * 3.4em); max-width: 100%; }
+.bk-cl-roller { position: relative; flex: 1 1 0; min-width: 0; height: 3.4em; overflow: hidden; border: 1px solid var(--bk-hairline); border-radius: calc(var(--bk-radius) * 0.75); background: var(--bk-plinth); box-shadow: inset 0 1px 2px color-mix(in srgb, var(--bk-shade) 40%, transparent); transition: border-color 160ms, box-shadow 160ms; }
+/* A faint drum shading, top and bottom: the box is a roller seen face on. */
+.bk-cl-roller::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0.07), transparent 24%, transparent 76%, rgba(0, 0, 0, 0.07)); pointer-events: none; }
+.bk-cl-roller[data-split] { margin-left: 0.6em; }
+.bk-cl-roller[data-filled] { border-color: color-mix(in oklab, var(--bk-ink-soft) 55%, var(--bk-hairline)); }
+/* Each box holds a strip of characters, one box tall each; it rolls to the one typed. */
+.bk-cl-strip { display: grid; transform: translateY(calc(-1 * var(--bk-cl-at) * 3.4em)); transition: transform 460ms var(--bk-ease-lift); }
+.bk-cl-strip > span { display: grid; place-items: center; height: calc(3.4em / 1.4); font-family: var(--bk-font-sans); font-size: 1.4em; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--bk-ink); }
+.bk-cl-strip > span:first-child { color: transparent; }
+/* Letters drop in instead of rolling (a roller only carries digits). */
+.bk-combination-lock:not([data-charset="digits"]) .bk-cl-strip > span:not(:first-child) { animation: bk-cl-drop 300ms var(--bk-ease-lift); }
+@keyframes bk-cl-drop { from { transform: translateY(-0.6em); opacity: 0; } }
+/* The box the next character goes into: an accent ring and a blinking caret. */
+.bk-cl-roller[data-current] { border-color: var(--bk-paint); box-shadow: 0 0 0 3px var(--bk-a-glow); }
+.bk-cl-roller[data-current]::before { content: ""; position: absolute; left: 50%; top: 28%; bottom: 28%; width: 1.5px; margin-left: -0.75px; background: var(--bk-ink); animation: bk-cl-caret 1s steps(1) infinite; }
+@keyframes bk-cl-caret { 50% { opacity: 0; } }
+.bk-combination-lock[data-status="open"] .bk-cl-roller { border-color: var(--bk-paint); background: var(--bk-a-soft); }
+.bk-combination-lock[data-status="wrong"] .bk-cl-roller { border-color: var(--bk-cl-error); }
 
-/* The real input lies over the rollers, invisible, so typing, pasting and tapping all work. */
+/* The real input lies over the boxes, invisible, so typing, pasting and tapping all work. */
 .bk-cl-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: transparent; caret-color: transparent; font-size: 16px; opacity: 0; cursor: text; }
+/* The box being typed in shows focus; once every box is filled, the whole row does. */
+.bk-combination-lock:has(.bk-cl-input:focus-visible):not(:has(.bk-cl-roller[data-current])) .bk-cl-rollers { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 4px; border-radius: calc(var(--bk-radius) * 0.9); }
 .bk-combination-lock[data-disabled] { opacity: 0.6; }
 .bk-combination-lock[data-disabled] .bk-cl-input { cursor: default; }
 
-/* Colour system: this object is dark in both themes, so its tinted colours are worked out for a dark surface. */
-.bk-combination-lock { --bk-dark: 1; }
+.bk-cl-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1em; width: 100%; min-height: 1.4em; }
+.bk-cl-msg { margin: 0; font-size: 0.875em; line-height: 1.4; color: var(--bk-a-text); }
+.bk-combination-lock[data-status="wrong"] .bk-cl-msg { color: var(--bk-cl-error); }
+.bk-cl-msg:empty { display: none; }
+.bk-cl-resend { min-height: 2.75em; margin-left: auto; padding: 0 0.15em; font-size: 0.875em; font-weight: 500; color: var(--bk-a-text); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+.bk-cl-resend:disabled { color: var(--bk-ink-soft); text-decoration: none; cursor: default; }
+
+/* finish="full": a bike lock. A steel shackle on top of a painted body with a dark window of
+   cream number drums; when the code is right the shackle pops up and swings out. */
+.bk-combination-lock[data-finish="full"] { justify-items: center; }
+.bk-combination-lock[data-finish="full"] .bk-cl-head { justify-self: center; }
+.bk-combination-lock[data-finish="full"] .bk-cl-desc { text-align: center; }
+.bk-combination-lock[data-finish="full"] .bk-cl-shackle { display: block; position: relative; z-index: 0; width: 50%; height: 4.6em; margin: 0.2em 0 -1.8em; border: 0.72em solid #b7bcc4; border-bottom: 0; border-radius: 3em 3em 0 0; box-shadow: inset 0.12em 0.1em 0 rgba(255, 255, 255, 0.55), 0.1em -0.05em 0 rgba(0, 0, 0, 0.12); transform-origin: 100% 100%; transition: transform 560ms var(--bk-ease-lift); }
+.bk-combination-lock[data-finish="full"][data-status="open"] .bk-cl-shackle { transform: translateY(-1.3em) rotate(-20deg); }
+.bk-combination-lock[data-finish="full"] .bk-cl-padlock { display: none; }
+.bk-combination-lock[data-finish="full"] .bk-cl-body { z-index: 1; padding: 1.5em 0.9em 1.3em; border-radius: calc(var(--bk-radius) * 1.1); background: radial-gradient(ellipse 70% 60% at 35% 0%, color-mix(in srgb, var(--bk-paint) 60%, white), transparent 70%), linear-gradient(color-mix(in srgb, var(--bk-paint) 85%, white), var(--bk-paint) 45%, color-mix(in srgb, var(--bk-paint) 75%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -0.25em 0.4em rgba(0, 0, 0, 0.25), 0 0 0 1px var(--bk-paint-edge), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.6em -0.9em var(--bk-shade); }
+.bk-combination-lock[data-finish="full"] .bk-cl-rollers { width: calc(var(--bk-cl-n, 6) * 2.35em); gap: 0.22em; padding: 0.3em; border-radius: calc(var(--bk-radius) * 0.45); background: #15161a; box-shadow: inset 0 0.2em 0.35em rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.15); }
+.bk-combination-lock[data-finish="full"] .bk-cl-roller { flex-basis: 2.1em; height: 3.1em; border: 0; border-radius: 0.2em; background: #f3ecdb; box-shadow: none; }
+.bk-combination-lock[data-finish="full"] .bk-cl-roller::after { background: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.08) 32%, rgba(255, 255, 255, 0.15) 50%, rgba(0, 0, 0, 0.08) 68%, rgba(0, 0, 0, 0.62)); }
+.bk-combination-lock[data-finish="full"] .bk-cl-roller[data-split] { margin-left: 0; }
+.bk-combination-lock[data-finish="full"] .bk-cl-roller[data-current] { box-shadow: 0 0 0 0.13em #f7c948; }
+.bk-combination-lock[data-finish="full"] .bk-cl-roller[data-current]::before { content: none; }
+.bk-combination-lock[data-finish="full"] .bk-cl-strip { transform: translateY(calc(-1 * var(--bk-cl-at) * 3.1em)); }
+.bk-combination-lock[data-finish="full"] .bk-cl-strip > span { height: calc(3.1em / 1.4); font-family: var(--bk-font-mono); color: #1d1d20; }
+.bk-combination-lock[data-finish="full"] .bk-cl-strip > span:first-child { color: #1d1d20; }
+.bk-combination-lock[data-finish="full"] .bk-cl-foot { justify-content: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-cl-roller[data-current]::before { animation: none; }
+}
