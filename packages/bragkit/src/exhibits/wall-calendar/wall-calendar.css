@@ -22,7 +22,7 @@
 @keyframes bk-wc-next { from { transform: rotateX(-80deg); opacity: 0.4; } }
 @keyframes bk-wc-back { from { transform: rotateX(80deg); opacity: 0.4; } }
 .bk-wc-week { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 0.15em; }
-.bk-wc-week span { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 600; letter-spacing: 0.08em; text-align: center; text-transform: uppercase; color: #77715f; }
+.bk-wc-week span { font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 600; letter-spacing: 0.08em; text-align: center; text-transform: uppercase; color: #5f5a4a; }
 .bk-wc-grid { display: grid; }
 .bk-wc-row { display: grid; grid-template-columns: repeat(7, 1fr); }
 .bk-wc-row > span { display: grid; place-items: center; }

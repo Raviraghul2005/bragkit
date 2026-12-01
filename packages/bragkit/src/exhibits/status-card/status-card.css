@@ -17,9 +17,12 @@
 .bk-sc-line { display: flex; gap: 0.12em; }
 
 .bk-sc-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(244, 241, 232, 0.7); }
-.bk-sc-pct { color: var(--bk-sc-a); font-variant-numeric: tabular-nums; }
+.bk-sc-pct { color: var(--bk-a-text); font-variant-numeric: tabular-nums; }
 .bk-sc-bar { height: 0.22em; margin-top: -0.25em; overflow: hidden; border-radius: calc(var(--bk-radius) * 1.333); background: rgba(255, 255, 255, 0.12); }
 .bk-sc-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--bk-sc-a); }
 
 /* Colour system: this object is dark in both themes, so its tinted colours are worked out for a dark surface. */
 .bk-status-card { --bk-dark: 1; }
+
+/* Colour system: the board's accent feeds the shared colours, so its words stay readable on the dark board. */
+.bk-status-card { --bk-a: var(--bk-sc-a); }

@@ -26,7 +26,7 @@
   45% { top: 1.95em; }
   70% { top: 1.75em; }
 }
-.bk-cb2-flag { position: absolute; left: -0.1em; right: -0.1em; top: -1.5em; display: grid; place-items: center; height: 1.2em; border-radius: 0.15em; background: var(--bk-paint); color: #1b1c1f; font-family: var(--bk-font-mono); font-size: 0.4375em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; overflow: hidden; }
+.bk-cb2-flag { position: absolute; left: -0.1em; right: -0.1em; top: -1.5em; display: grid; place-items: center; height: 1.2em; border-radius: 0.15em; background: var(--bk-paint); color: var(--bk-on-paint); font-family: var(--bk-font-mono); font-size: 0.4375em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; overflow: hidden; }
 
 .bk-cb2-words { display: grid; gap: 0.3em; min-width: 0; }
 .bk-cb2-title { margin: 0; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.05em; line-height: 1.2; letter-spacing: -0.01em; color: var(--bk-ink); }

@@ -27,3 +27,6 @@
   .bk-cf-card:hover,
   .bk-cf-card:focus-visible { transform: translateX(var(--bk-cf-x)) rotate(var(--bk-cf-turn)); }
 }
+
+/* Colour system: the cards are paper in both themes. */
+.bk-card-fan { --bk-dark: 0; }

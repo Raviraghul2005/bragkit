@@ -5,7 +5,7 @@
 
 /* The tabs: each folder's tab sits at its own place along the top, like real cut folders. */
 .bk-ft-tabs { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(var(--bk-ft-n), 1fr); gap: 0.2em; padding: 0 0.4em; }
-.bk-ft-tab { position: relative; min-width: 0; min-height: 2.75em; margin-bottom: -1px; padding: 0.4em 0.7em 0.3em; border-radius: 0.6em 0.6em 0 0; background: linear-gradient(color-mix(in srgb, var(--bk-ft-paper) 85%, #6b5420), color-mix(in srgb, var(--bk-ft-paper-lo) 80%, #6b5420)); color: color-mix(in srgb, #2f2816 75%, transparent); font-size: 0.8125em; font-weight: 500; text-align: left; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); transform: translateY(0.35em); transition: transform 300ms var(--bk-ease-lift), background 200ms; }
+.bk-ft-tab { position: relative; min-width: 0; min-height: 2.75em; margin-bottom: -1px; padding: 0.4em 0.7em 0.3em; border-radius: 0.6em 0.6em 0 0; background: linear-gradient(color-mix(in srgb, var(--bk-ft-paper) 85%, #6b5420), color-mix(in srgb, var(--bk-ft-paper-lo) 80%, #6b5420)); color: #3f3620; font-size: 0.8125em; font-weight: 500; text-align: left; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); transform: translateY(0.35em); transition: transform 300ms var(--bk-ease-lift), background 200ms; }
 .bk-ft-tab span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bk-ft-tab:hover:not([data-on]) { transform: translateY(0.15em); }
 /* The open folder's tab: the same paper as the folder, joined to it. */

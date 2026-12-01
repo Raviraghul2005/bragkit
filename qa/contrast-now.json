@@ -1,0 +1,4468 @@
+{
+ "status-card": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "currently-reading": {
+  "light-default": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "light-E11D48": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   },
+   {
+    "text": "Frankenstein",
+    "ratio": 4.45,
+    "need": 4.5,
+    "cls": "bk-cr-spine-title"
+   }
+  ],
+  "light-F97316": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "light-FACC15": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "light-84CC16": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "light-10B981": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "light-06B6D4": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "light-2563EB": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "light-7C3AED": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "light-EC4899": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "light-78350F": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "light-111827": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "light-F5F5F4": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "dark-default": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   },
+   {
+    "text": "Frankenstein",
+    "ratio": 1.3,
+    "need": 4.5,
+    "cls": "bk-cr-spine-title"
+   }
+  ],
+  "dark-E11D48": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   },
+   {
+    "text": "Frankenstein",
+    "ratio": 4.45,
+    "need": 4.5,
+    "cls": "bk-cr-spine-title"
+   }
+  ],
+  "dark-F97316": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "dark-FACC15": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "dark-84CC16": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "dark-10B981": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "dark-06B6D4": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "dark-2563EB": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "dark-7C3AED": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "dark-EC4899": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "dark-78350F": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "dark-111827": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ],
+  "dark-F5F5F4": [
+   {
+    "text": "Dracula",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-cr-prop-title"
+   }
+  ]
+ },
+ "polaroid-stack": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-E11D48": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-F97316": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-FACC15": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-84CC16": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-10B981": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-06B6D4": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-2563EB": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-7C3AED": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-EC4899": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-78350F": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-111827": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ],
+  "dark-F5F5F4": [
+   {
+    "text": "Polaroids",
+    "ratio": 1.91,
+    "need": 4.5,
+    "cls": "bk-label"
+   }
+  ]
+ },
+ "admission-ticket": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [
+   {
+    "text": "C14",
+    "ratio": 4.36,
+    "need": 4.5,
+    "cls": "bk-tk-seat"
+   }
+  ],
+  "dark-84CC16": [
+   {
+    "text": "C14",
+    "ratio": 4.1,
+    "need": 4.5,
+    "cls": "bk-tk-seat"
+   }
+  ],
+  "dark-10B981": [
+   {
+    "text": "C14",
+    "ratio": 3.86,
+    "need": 4.5,
+    "cls": "bk-tk-seat"
+   }
+  ],
+  "dark-06B6D4": [
+   {
+    "text": "C14",
+    "ratio": 3.99,
+    "need": 4.5,
+    "cls": "bk-tk-seat"
+   }
+  ],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": [
+   {
+    "text": "C14",
+    "ratio": 4.38,
+    "need": 4.5,
+    "cls": "bk-tk-seat"
+   }
+  ]
+ },
+ "coupon": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [
+   {
+    "text": "20% off",
+    "ratio": 1.12,
+    "need": 3,
+    "cls": "bk-cp-offer"
+   },
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-E11D48": [
+   {
+    "text": "20% off",
+    "ratio": 2.98,
+    "need": 3,
+    "cls": "bk-cp-offer"
+   },
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-F97316": [
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-FACC15": [
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-84CC16": [
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-10B981": [
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-06B6D4": [
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-2563EB": [
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-7C3AED": [
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-EC4899": [
+   {
+    "text": "20% off",
+    "ratio": 2.97,
+    "need": 3,
+    "cls": "bk-cp-offer"
+   },
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-78350F": [
+   {
+    "text": "20% off",
+    "ratio": 2.19,
+    "need": 3,
+    "cls": "bk-cp-offer"
+   },
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-111827": [
+   {
+    "text": "20% off",
+    "ratio": 1.12,
+    "need": 3,
+    "cls": "bk-cp-offer"
+   },
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ],
+  "dark-F5F5F4": [
+   {
+    "text": "Your first order",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-note"
+   },
+   {
+    "text": "Code",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "SPRING20",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Ends 30 April",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": "bk-cp-expires"
+   }
+  ]
+ },
+ "bank-card": {
+  "light-default": [],
+  "light-E11D48": [
+   {
+    "text": "Everyday",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": "bk-bc-issuer"
+   },
+   {
+    "text": "••••",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "4821",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Cardholder",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "A. Customer",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Valid thru",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "08/29",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Security code",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "•••",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": "bk-bc-cvv"
+   },
+   {
+    "text": "This card is for display. Keep",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": "bk-bc-small"
+   }
+  ],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [
+   {
+    "text": "Everyday",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": "bk-bc-issuer"
+   },
+   {
+    "text": "••••",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "4821",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Cardholder",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "A. Customer",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Valid thru",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "08/29",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Security code",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "•••",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": "bk-bc-cvv"
+   },
+   {
+    "text": "This card is for display. Keep",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": "bk-bc-small"
+   }
+  ],
+  "light-7C3AED": [
+   {
+    "text": "Everyday",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-bc-issuer"
+   },
+   {
+    "text": "••••",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "4821",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Cardholder",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "A. Customer",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Valid thru",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "08/29",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Security code",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "•••",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-bc-cvv"
+   },
+   {
+    "text": "This card is for display. Keep",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-bc-small"
+   }
+  ],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [
+   {
+    "text": "Everyday",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": "bk-bc-issuer"
+   },
+   {
+    "text": "••••",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "4821",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Cardholder",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "A. Customer",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Valid thru",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "08/29",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Security code",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "•••",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": "bk-bc-cvv"
+   },
+   {
+    "text": "This card is for display. Keep",
+    "ratio": 3.61,
+    "need": 4.5,
+    "cls": "bk-bc-small"
+   }
+  ],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [
+   {
+    "text": "Everyday",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": "bk-bc-issuer"
+   },
+   {
+    "text": "••••",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "4821",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Cardholder",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "A. Customer",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Valid thru",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "08/29",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Security code",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "•••",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": "bk-bc-cvv"
+   },
+   {
+    "text": "This card is for display. Keep",
+    "ratio": 3.68,
+    "need": 4.5,
+    "cls": "bk-bc-small"
+   }
+  ],
+  "dark-7C3AED": [
+   {
+    "text": "Everyday",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-bc-issuer"
+   },
+   {
+    "text": "••••",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "••••",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "4821",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Cardholder",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "A. Customer",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Valid thru",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "08/29",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-bc-value"
+   },
+   {
+    "text": "Security code",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "•••",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-bc-cvv"
+   },
+   {
+    "text": "This card is for display. Keep",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-bc-small"
+   }
+  ],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "passport-stamps": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "walkie-talkie": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "clipboard": {
+  "light-default": [
+   {
+    "text": "Create your account",
+    "ratio": 1.86,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 1.86,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 1.86,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 1.86,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-E11D48": [
+   {
+    "text": "Create your account",
+    "ratio": 3.46,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 3.46,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 3.46,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 3.46,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [
+   {
+    "text": "Create your account",
+    "ratio": 3.47,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 3.47,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 3.47,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 3.47,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-7C3AED": [
+   {
+    "text": "Create your account",
+    "ratio": 3.25,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 3.25,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 3.25,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 3.25,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-EC4899": [],
+  "light-78350F": [
+   {
+    "text": "Create your account",
+    "ratio": 1.95,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 1.95,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 1.95,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 1.95,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-111827": [
+   {
+    "text": "Create your account",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-F5F5F4": [],
+  "dark-default": [
+   {
+    "text": "Create your account",
+    "ratio": 1.86,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 1.86,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 1.86,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 1.86,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-E11D48": [
+   {
+    "text": "Create your account",
+    "ratio": 3.46,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 3.46,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 3.46,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 3.46,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [
+   {
+    "text": "Create your account",
+    "ratio": 3.47,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 3.47,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 3.47,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 3.47,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-7C3AED": [
+   {
+    "text": "Create your account",
+    "ratio": 3.25,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 3.25,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 3.25,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 3.25,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-EC4899": [],
+  "dark-78350F": [
+   {
+    "text": "Create your account",
+    "ratio": 1.95,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 1.95,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 1.95,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 1.95,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-111827": [
+   {
+    "text": "Create your account",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Add a profile photo",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Connect your calendar",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Invite a teammate",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-F5F5F4": []
+ },
+ "record-player": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "radio-dial": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "take-a-number": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "tape-measure": {
+  "light-default": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-E11D48": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-F97316": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-FACC15": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-84CC16": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-10B981": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-06B6D4": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-2563EB": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-7C3AED": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-EC4899": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-78350F": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-111827": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "light-F5F5F4": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-default": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-E11D48": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-F97316": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-FACC15": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-84CC16": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-10B981": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-06B6D4": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-2563EB": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-7C3AED": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-EC4899": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-78350F": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-111827": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-F5F5F4": [
+   {
+    "text": "10",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "20",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "30",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "40",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "50",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "60",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "70",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "80",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "90",
+    "ratio": 1,
+    "need": 4.5,
+    "cls": ""
+   }
+  ]
+ },
+ "printout": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [
+   {
+    "text": "Answer",
+    "ratio": 4.11,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   }
+  ],
+  "light-FACC15": [
+   {
+    "text": "Answer",
+    "ratio": 3.57,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   }
+  ],
+  "light-84CC16": [
+   {
+    "text": "Answer",
+    "ratio": 3.45,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   }
+  ],
+  "light-10B981": [
+   {
+    "text": "Answer",
+    "ratio": 3.48,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   }
+  ],
+  "light-06B6D4": [
+   {
+    "text": "Answer",
+    "ratio": 3.52,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   }
+  ],
+  "light-2563EB": [
+   {
+    "text": "Answer",
+    "ratio": 3.81,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   }
+  ],
+  "light-7C3AED": [
+   {
+    "text": "Answer",
+    "ratio": 3.9,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   }
+  ],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [
+   {
+    "text": "Answer",
+    "ratio": 3.49,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   }
+  ],
+  "dark-default": [
+   {
+    "text": "Answer",
+    "ratio": 2.98,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   },
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 1.32,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 1.32,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 1.32,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-E11D48": [
+   {
+    "text": "Answer",
+    "ratio": 4.23,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   },
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 2.98,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 2.98,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 2.98,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-F97316": [
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 3.09,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 3.09,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 3.09,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-FACC15": [
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 3.34,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 3.34,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 3.34,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-84CC16": [
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 3.55,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 3.55,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 3.55,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-10B981": [
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 3.77,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 3.77,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 3.77,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-06B6D4": [
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 3.65,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 3.65,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 3.65,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-2563EB": [
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 3.18,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 3.18,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 3.18,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-7C3AED": [
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 3.02,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 3.02,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 3.02,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-EC4899": [
+   {
+    "text": "Answer",
+    "ratio": 4.42,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   },
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 2.97,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 2.97,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 2.97,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-78350F": [
+   {
+    "text": "Answer",
+    "ratio": 4.16,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   },
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 2.19,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 2.19,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 2.19,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-111827": [
+   {
+    "text": "Answer",
+    "ratio": 2.5,
+    "need": 4.5,
+    "cls": "bk-po-label"
+   },
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 1.12,
+    "need": 4.5,
+    "cls": ""
+   }
+  ],
+  "dark-F5F5F4": [
+   {
+    "text": "Here is a short plan for your ",
+    "ratio": 3.32,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week one: write the landing pa",
+    "ratio": 3.32,
+    "need": 4.5,
+    "cls": ""
+   },
+   {
+    "text": "Week two: invite the first fif",
+    "ratio": 3.32,
+    "need": 4.5,
+    "cls": ""
+   }
+  ]
+ },
+ "wall-calendar": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "folder-tabs": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "label-maker": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "circuit-breaker": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "card-fan": {
+  "light-default": [],
+  "light-E11D48": [],
+  "light-F97316": [],
+  "light-FACC15": [],
+  "light-84CC16": [],
+  "light-10B981": [],
+  "light-06B6D4": [],
+  "light-2563EB": [],
+  "light-7C3AED": [],
+  "light-EC4899": [],
+  "light-78350F": [],
+  "light-111827": [],
+  "light-F5F5F4": [],
+  "dark-default": [],
+  "dark-E11D48": [],
+  "dark-F97316": [],
+  "dark-FACC15": [],
+  "dark-84CC16": [],
+  "dark-10B981": [],
+  "dark-06B6D4": [],
+  "dark-2563EB": [],
+  "dark-7C3AED": [],
+  "dark-EC4899": [],
+  "dark-78350F": [],
+  "dark-111827": [],
+  "dark-F5F5F4": []
+ },
+ "logbook": {
+  "light-default": [
+   {
+    "text": "30 Nov",
+    "ratio": 3.11,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 2.78,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 3.11,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 2.78,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 3.11,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 2.78,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "light-E11D48": [
+   {
+    "text": "30 Nov",
+    "ratio": 3.23,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 2.89,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 3.23,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 2.89,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 3.23,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 2.89,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "light-F97316": [
+   {
+    "text": "30 Nov",
+    "ratio": 4.39,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 4.39,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 4.39,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.91,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "light-FACC15": [],
+  "light-84CC16": [
+   {
+    "text": "v3.0",
+    "ratio": 4.14,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 4.14,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 4.14,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "light-10B981": [
+   {
+    "text": "v3.0",
+    "ratio": 3.34,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.34,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.34,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "light-06B6D4": [
+   {
+    "text": "v3.0",
+    "ratio": 3.48,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.48,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.48,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "light-2563EB": [
+   {
+    "text": "30 Nov",
+    "ratio": 3.42,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 2.96,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 3.42,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 2.96,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 3.42,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 2.96,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "light-7C3AED": [
+   {
+    "text": "30 Nov",
+    "ratio": 3.34,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 3.05,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 3.34,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.05,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 3.34,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.05,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "light-EC4899": [
+   {
+    "text": "30 Nov",
+    "ratio": 4.17,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 3.82,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 4.17,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.82,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 4.17,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.82,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "light-78350F": [
+   {
+    "text": "30 Nov",
+    "ratio": 2.67,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 3.06,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 2.67,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.06,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 2.67,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.06,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "light-111827": [
+   {
+    "text": "Changelog",
+    "ratio": 3.86,
+    "need": 4.5,
+    "cls": "bk-lb2-title"
+   },
+   {
+    "text": "30 Nov",
+    "ratio": 1.95,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 4.37,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "New: lamp switch for dark mode",
+    "ratio": 3.86,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "New: waitlist ticket machine",
+    "ratio": 3.86,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 1.95,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 4.37,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "Faster first load",
+    "ratio": 3.86,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "Fixed the date picker on Safar",
+    "ratio": 3.86,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 1.95,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 4.37,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "Team accounts",
+    "ratio": 3.86,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "light-F5F5F4": [],
+  "dark-default": [
+   {
+    "text": "30 Nov",
+    "ratio": 3.16,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 2.83,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 3.16,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 2.83,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 3.16,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 2.83,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "dark-E11D48": [
+   {
+    "text": "30 Nov",
+    "ratio": 3.31,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 2.97,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 3.31,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 2.97,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 3.31,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 2.97,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "dark-F97316": [
+   {
+    "text": "30 Nov",
+    "ratio": 4.45,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 3.96,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 4.45,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.96,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 4.45,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.96,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "dark-FACC15": [],
+  "dark-84CC16": [
+   {
+    "text": "v3.0",
+    "ratio": 4.14,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 4.14,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 4.14,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "dark-10B981": [
+   {
+    "text": "v3.0",
+    "ratio": 3.36,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.36,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.36,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "dark-06B6D4": [
+   {
+    "text": "v3.0",
+    "ratio": 3.55,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.55,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.55,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "dark-2563EB": [
+   {
+    "text": "30 Nov",
+    "ratio": 3.45,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 2.99,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 3.45,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 2.99,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 3.45,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 2.99,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "dark-7C3AED": [
+   {
+    "text": "30 Nov",
+    "ratio": 3.38,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 3.08,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 3.38,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.08,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 3.38,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.08,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "dark-EC4899": [
+   {
+    "text": "30 Nov",
+    "ratio": 4.24,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 3.88,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 4.24,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.88,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 4.24,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.88,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "dark-78350F": [
+   {
+    "text": "30 Nov",
+    "ratio": 2.7,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v3.0",
+    "ratio": 3.1,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 2.7,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.4",
+    "ratio": 3.1,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 2.7,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "v2.3",
+    "ratio": 3.1,
+    "need": 4.5,
+    "cls": "bk-lb2-line"
+   }
+  ],
+  "dark-111827": [
+   {
+    "text": "30 Nov",
+    "ratio": 2.54,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "12 Nov",
+    "ratio": 2.54,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   },
+   {
+    "text": "28 Oct",
+    "ratio": 2.54,
+    "need": 4.5,
+    "cls": "bk-lb2-date"
+   }
+  ],
+  "dark-F5F5F4": []
+ }
+}

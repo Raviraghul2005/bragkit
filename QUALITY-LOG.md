@@ -323,6 +323,16 @@ Moved to `packages/bragkit/src/retired/` with their code (see its README), taken
 
 The contrast checker was improved again: on layered paper (fold lines over a colour) it now samples only the solid layers. The six rebuilds were re-checked with it: all still 0 failures.
 
+### Colour pass across all components (1 Dec)
+
+After the shared colour system, my contrast checker found 20 of 89 components still failing somewhere (52 of 95 before). The causes, and the fix for each kind:
+- **Fixed text colours on painted parts** (Record Player label, Circuit Breaker flag, Walkie-Talkie key, Label Maker tape, Bank Card, Currently Reading spine, Boarding Pass band): now `--bk-on-paint`, which is dark or light by contrast.
+- **Accent words mixed by hand** (Take a Number sign, Logbook versions, Radio Dial station, Status Card percent, Passport stamps): now the shared readable colours (`--bk-a-print` on paper, `--bk-a-text` on the room).
+- **Faint small labels** (Logbook dates, Wall Calendar weekdays, Folder Tabs, Passport header, Polaroid caption in dark): darkened to 4.5:1.
+- **Surface marked wrong** (Card Fan's cards are paper in both themes): marked light.
+
+A second opinion from axe-core (`scripts/qa-axe-contrast.mjs`, which reads real backgrounds) over all 89 components in the 12 colours and the default, light and dark: after these fixes, only Cork Board remains (being fixed as the testimonials component). Eight components my checker flagged (Tape Measure, Printout, Coupon, Clipboard and others) are its misreads of layered backgrounds; axe passes them, and so does looking.
+
 ### End-to-end tests (set up 1 Dec)
 
 `npm run test:e2e` runs Playwright on Chromium, Firefox and WebKit against `/qa/e2e/<slug>`, a test bench that shows one component, writes every callback it calls into a list, and (with `form=1`) puts it in a plain form and writes out what the form submits. `npm run test:visual` compares screenshots (Chromium). `e2e/every-component.spec.ts` checks every component: no console errors or warnings, no serious or critical axe problems in light and dark, no sideways scroll at 320, 390, 768, 1280 and 1920 wide, and still visible with reduced motion. Each component's own spec is the real-person script (`e2e/menu-board.spec.ts`: switch to yearly, see the saving, choose Pro, `onSelect` gets "pro" and "yearly"; the same by keyboard; screen-reader names; long German words at 320px; right to left).
@@ -347,3 +357,4 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 9. Telegraph (AI chat input) rebuilt: done 1 Dec.
 10. Mail Slot (file upload) rebuilt: done 1 Dec. All six rebuilds are done.
 11. Merges (5) and the retirement (1); Paper Plane fixed as the toast: done 1 Dec.
+12. Colour pass: every component passes axe contrast in 13 colours, light and dark, except Cork Board: done 1 Dec.

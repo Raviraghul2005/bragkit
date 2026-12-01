@@ -1,6 +1,6 @@
 /* No. 035 Bank Card: a payment card. It tilts toward the pointer and turns over when pressed. */
 .bk-bank-card { --bk-bc-top: #45464d; --bk-bc-bot: #1c1d21; --bk-bc-ink: #f4f4f5; --bk-bc-sh: var(--bk-shade); display: inline-block; width: 18em; }
-.bk-bank-card[data-tone="plain"] { --bk-bc-top: var(--bk-accent, #45464d); --bk-bc-bot: color-mix(in srgb, var(--bk-bc-top) 45%, #0b0b0d); }
+.bk-bank-card[data-tone="plain"] { --bk-a: var(--bk-accent, #3a3b41); --bk-bc-top: var(--bk-paint-hi); --bk-bc-bot: color-mix(in oklab, var(--bk-paint) 70%, var(--bk-paint-lo)); --bk-bc-ink: var(--bk-on-paint); }
 .bk-bank-card:not([data-tone="plain"]) { --bk-bc-top: var(--bk-t-top); --bk-bc-bot: var(--bk-t); --bk-bc-ink: var(--bk-on-case); --bk-bc-sh: var(--bk-t-shade); }
 .bk-bank-card[data-tone="cobalt"] { --bk-bc-ink: var(--bk-on-cobalt); }
 

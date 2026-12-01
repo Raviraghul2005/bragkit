@@ -37,3 +37,6 @@
 
 /* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
 .bk-polaroid-stack { --bk-dark: 0; }
+
+/* The caption sits on the page, not on the photos: it uses the page's ink in both themes. */
+.bk-ps-meta .bk-label { color: var(--bk-ink-soft); }
