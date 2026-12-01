@@ -1,21 +1,33 @@
-/* No. 074 Mail Slot: a file upload as the letterbox in a front door. The letter slides through the flap. */
-.bk-mail-slot { display: inline-grid; justify-items: center; gap: 0.55em; width: 18em; }
-.bk-mail-slot[data-tone="plain"] { --bk-a: var(--bk-accent, #2d5a4c); }
-.bk-mail-slot:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+/* No. 074 Mail Slot: a file upload. A drop area that says which files it takes and how big, then a
+   list of the files with size, progress and remove. The finish is a letterbox: when files arrive
+   the little flap swings in and a letter slides through.
+   Painted: the drop area's edge while a file is over it, the progress fill, the choose link.
+   Material: the chrome letterbox and its flap, the paper letter, the painted door (full).
+   Tinted: the drop area's wash while a file is over it. */
+.bk-mail-slot { --bk-ms-error: #c0262d; display: grid; gap: 0.75em; width: 100%; max-width: 34em; color: var(--bk-ink); }
+[data-theme="dark"] .bk-mail-slot,
+.bk-mail-slot[data-bk-theme="dark"] { --bk-ms-error: #ff8a80; }
 
-/* The door: painted wood with raised panels, in the accent. */
-.bk-ms-door { position: relative; display: grid; place-items: center; width: 100%; height: 11em; border-radius: calc(var(--bk-radius) * 0.5) calc(var(--bk-radius) * 0.5) 0.2em 0.2em; background: linear-gradient(90deg, rgba(0, 0, 0, 0.14), transparent 10%, transparent 90%, rgba(0, 0, 0, 0.18)), linear-gradient(color-mix(in srgb, var(--bk-paint) 88%, white), var(--bk-paint) 40%, color-mix(in srgb, var(--bk-paint) 80%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.5em -0.9em var(--bk-shade), 0 2em 2.6em -1.8em var(--bk-shade); cursor: pointer; transition: box-shadow 200ms; }
-.bk-ms-panel { position: absolute; inset: 0.9em 1em; border-radius: 0.3em; box-shadow: inset 0 0 0 0.25em rgba(0, 0, 0, 0.12), inset 0.25em 0.25em 0 -0.12em rgba(255, 255, 255, 0.14), inset -0.25em -0.25em 0 -0.12em rgba(0, 0, 0, 0.18); }
-.bk-mail-slot[data-over] .bk-ms-door { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 0 0.2em color-mix(in srgb, var(--bk-paint) 40%, white), 0 1em 1.5em -0.9em var(--bk-shade); }
-.bk-mail-slot:has(.bk-ms-input:focus-visible) .bk-ms-door { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 3px; }
-.bk-mail-slot[data-disabled] .bk-ms-door { cursor: default; filter: grayscale(0.6); }
-.bk-ms-knocker { position: absolute; right: 1.4em; top: 50%; width: 0.6em; height: 1.6em; margin-top: -0.8em; border-radius: 0.3em; background: linear-gradient(90deg, #8e939a, #f0f1f3 45%, #9ca1a8); box-shadow: 0 0.15em 0.25em rgba(0, 0, 0, 0.4); }
+/* The drop area. */
+.bk-ms-zone { position: relative; display: grid; justify-items: center; gap: 0.35em; padding: 1.5em 1.25em 1.4em; border: 1.5px dashed color-mix(in oklab, var(--bk-ink-soft) 45%, var(--bk-hairline)); border-radius: calc(var(--bk-radius) * 1.2); background: var(--bk-plinth); text-align: center; transition: border-color 160ms, background 160ms; }
+.bk-mail-slot[data-over] .bk-ms-zone { border-color: var(--bk-paint); background: var(--bk-a-soft); }
+.bk-mail-slot:has(.bk-ms-input:focus-visible) .bk-ms-zone { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 3px; }
+.bk-mail-slot[data-disabled] .bk-ms-zone { opacity: 0.6; }
+.bk-ms-title { margin: 0.35em 0 0; font-size: 0.9375em; font-weight: 500; line-height: 1.4; }
+.bk-ms-choose { color: var(--bk-a-text); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+.bk-mail-slot[data-disabled] .bk-ms-choose { cursor: default; }
+.bk-ms-limits { margin: 0; font-size: 0.8125em; color: var(--bk-ink-soft); }
+.bk-ms-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-/* The letterbox: a chrome plate, a dark mouth and a flap hinged at the top. */
+/* The little letterbox at the top of the drop area: a chrome plate, a dark mouth, a flap. */
+.bk-ms-door { position: relative; display: grid; place-items: center; font-size: 0.6em; cursor: pointer; }
+.bk-ms-panel,
+.bk-ms-knocker { display: none; }
 .bk-ms-box { position: relative; z-index: 1; width: 9.4em; height: 2.6em; border-radius: 0.4em; background: linear-gradient(#eef0f2, #a7acb3); box-shadow: inset 0 1px 0 #ffffff, 0 0.2em 0.35em rgba(0, 0, 0, 0.35); perspective: 12em; }
 .bk-ms-mouth { position: absolute; inset: 0.45em 0.6em; border-radius: 0.2em; background: #0e0f11; box-shadow: inset 0 0.15em 0.2em rgba(0, 0, 0, 0.9); }
 .bk-ms-flap { position: absolute; inset: 0.4em 0.55em; z-index: 2; display: grid; place-items: center; border-radius: 0.2em; background: linear-gradient(#f6f7f8, #b9bdc3); box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(0, 0, 0, 0.2); color: #4b4f56; font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; transform-origin: 50% 0; transition: transform 300ms var(--bk-ease-lift); }
-/* A file over the door: the flap lifts a little, as if something is coming. */
+.bk-ms-flap { color: transparent; }
+/* A file over the area: the flap lifts a little, as if something is coming. */
 .bk-mail-slot[data-over] .bk-ms-flap { transform: rotateX(-28deg); }
 .bk-ms-flap[data-swing] { animation: bk-ms-swing 900ms 150ms var(--bk-ease-settle); }
 @keyframes bk-ms-swing {
@@ -25,10 +37,8 @@
   78% { transform: rotateX(12deg); }
   90% { transform: rotateX(-5deg); }
 }
-
-/* The letter: an envelope with the file's name. It comes in from the front and slides into the slot. */
+/* The letter comes in from the front and slides into the slot. */
 .bk-ms-letter { position: absolute; left: 50%; top: -0.2em; z-index: 3; display: grid; place-items: center; width: 7.6em; height: 4.4em; margin-left: -3.8em; padding: 0 0.6em; border-radius: 0.2em; background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(0, 0, 0, 0.08) 50%, transparent calc(50% + 0.5px)) top left / 50% 55% no-repeat, linear-gradient(to bottom left, transparent calc(50% - 0.5px), rgba(0, 0, 0, 0.08) 50%, transparent calc(50% + 0.5px)) top right / 50% 55% no-repeat, #fffdf8; box-shadow: 0 0.2em 0.4em rgba(0, 0, 0, 0.25); color: #2b2822; transform-origin: 50% 100%; opacity: 0; animation: bk-ms-post 900ms ease-in forwards; }
-.bk-ms-letter span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-top: 1.4em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; }
 @keyframes bk-ms-post {
   0% { transform: translateY(-3.6em) scale(1.15); opacity: 0; }
   20% { transform: translateY(-3em) scale(1.05); opacity: 1; }
@@ -36,7 +46,29 @@
   100% { transform: translateY(-2.6em) scale(1, 0); opacity: 1; }
 }
 
-.bk-ms-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.bk-ms-hint { margin: 0; font-size: 0.8125em; line-height: 1.4; text-align: center; color: var(--bk-ink-soft); }
-.bk-ms-choose { color: var(--bk-ink); text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
-.bk-ms-status { margin: 0; min-height: 1.3em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--bk-font-mono); font-size: 0.75em; color: var(--bk-ink); }
+/* The list of files. */
+.bk-ms-files { display: grid; gap: 0.5em; }
+.bk-ms-file { display: flex; align-items: center; gap: 0.75em; padding: 0.6em 0.4em 0.6em 0.8em; border: 1px solid var(--bk-hairline); border-radius: calc(var(--bk-radius) * 0.9); background: var(--bk-plinth); }
+.bk-ms-file[data-error] { border-color: color-mix(in oklab, var(--bk-ms-error) 45%, var(--bk-hairline)); }
+.bk-ms-ficon { flex: none; width: 1.4em; height: 1.4em; fill: none; stroke: var(--bk-ink-soft); stroke-width: 1.5; stroke-linejoin: round; }
+.bk-ms-file[data-error] .bk-ms-ficon { stroke: var(--bk-ms-error); }
+.bk-ms-fmain { flex: 1; min-width: 0; display: grid; gap: 0.2em; }
+.bk-ms-fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875em; font-weight: 500; }
+.bk-ms-fmeta { font-size: 0.75em; color: var(--bk-ink-soft); }
+.bk-ms-file[data-error] .bk-ms-fmeta { color: var(--bk-ms-error); }
+.bk-ms-bar { display: block; height: 0.3em; margin-top: 0.15em; overflow: hidden; border-radius: 99em; background: var(--bk-wall-alt); }
+.bk-ms-bar > span { display: block; width: var(--bk-ms-p, 0%); height: 100%; border-radius: inherit; background: var(--bk-paint); transition: width 300ms var(--bk-ease-settle); }
+.bk-ms-remove { display: grid; place-items: center; flex: none; width: 2.75em; height: 2.75em; border-radius: 50%; color: var(--bk-ink-soft); cursor: pointer; }
+.bk-ms-remove:hover:not(:disabled) { background: var(--bk-wall-alt); color: var(--bk-ink); }
+.bk-ms-remove svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+
+/* finish="full": the drop area is a painted front door with raised panels, a brass knocker and
+   the letterbox in the middle, engraved "Letters". */
+.bk-mail-slot[data-finish="full"] .bk-ms-zone { padding: 0; border: 0; background: none; gap: 0.55em; }
+.bk-mail-slot[data-finish="full"] .bk-ms-door { position: relative; display: grid; place-items: center; width: 100%; height: 11em; border-radius: calc(var(--bk-radius) * 0.5) calc(var(--bk-radius) * 0.5) 0.2em 0.2em; background: linear-gradient(90deg, rgba(0, 0, 0, 0.14), transparent 10%, transparent 90%, rgba(0, 0, 0, 0.18)), linear-gradient(color-mix(in srgb, var(--bk-paint) 88%, white), var(--bk-paint) 40%, color-mix(in srgb, var(--bk-paint) 80%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.5em -0.9em var(--bk-shade), 0 2em 2.6em -1.8em var(--bk-shade); cursor: pointer; transition: box-shadow 200ms; font-size: 1em; }
+.bk-mail-slot[data-finish="full"] .bk-ms-panel { display: block; position: absolute; inset: 0.9em 1em; border-radius: 0.3em; box-shadow: inset 0 0 0 0.25em rgba(0, 0, 0, 0.12), inset 0.25em 0.25em 0 -0.12em rgba(255, 255, 255, 0.14), inset -0.25em -0.25em 0 -0.12em rgba(0, 0, 0, 0.18); }
+.bk-mail-slot[data-finish="full"] .bk-ms-knocker { display: block; position: absolute; right: 1.4em; top: 50%; width: 0.6em; height: 1.6em; margin-top: -0.8em; border-radius: 0.3em; background: linear-gradient(90deg, #8e939a, #f0f1f3 45%, #9ca1a8); box-shadow: 0 0.15em 0.25em rgba(0, 0, 0, 0.4); }
+.bk-mail-slot[data-finish="full"] .bk-ms-flap { color: #3a3d43; }
+/* With no accent, the door is painted a deep green. */
+.bk-mail-slot[data-finish="full"][data-tone="plain"] { --bk-a: var(--bk-accent, #2d5a4c); }
+.bk-mail-slot[data-finish="full"][data-over] .bk-ms-door { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 0 0.2em color-mix(in srgb, var(--bk-paint) 40%, white), 0 1em 1.5em -0.9em var(--bk-shade); }

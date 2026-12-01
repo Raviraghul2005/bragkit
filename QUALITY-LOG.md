@@ -290,6 +290,14 @@ These are less fixed by convention, so the shape follows the real object they sh
 - **Colour**: 0 contrast failures, both finishes. Score 5 (before 3).
 - **Tests**: 10 unit, 3 real-person (Shift + Enter grows the box, Enter sends the two lines and clears; busy blocks sending and Stop calls onStop; attach).
 
+### Mail Slot (file upload) — rebuilt
+
+- **Before**: a big green front door with a letterbox; limits not shown before choosing; one file's name in a status line; no list, progress or remove.
+- **After** (`qa/after/mail-slot-subtle.png`, `-full.png`): a dashed drop area ("Drop files here, or choose files") with the limits worked out from `accept`, `maxSize` and `maxFiles` ("Images, PDF, up to 5 MB each") shown before choosing; a list of files with an icon, name, size, a progress bar, "Uploaded", and a remove button; files turned away are listed with the reason (wrong type, too large, too many). The object: a small chrome letterbox at the top of the drop area whose flap lifts when a file is over it and swings in as a letter slides through. Full is the painted front door.
+- **Options**: `accept`, `multiple`, `maxSize`, `maxFiles`, `hint`, `files` (your uploads with progress / error / done), `onFiles`, `onChange`, `onRemove`, `name`, `required`, `disabled`, ref, `finish`, `labels` (13). The real input is kept in step with the list, so a plain form sends exactly the listed files.
+- **Colour**: 0 contrast failures, both finishes (the flap's engraving was 4.36:1 and was darkened). Score 5 (before 2: the whole door took the colour and the status line failed).
+- **Tests**: 10 unit, 4 real-person (limits shown, choose two and remove one, wrong type and too large explained, drop a file, the form sends only what is listed).
+
 ### End-to-end tests (set up 1 Dec)
 
 `npm run test:e2e` runs Playwright on Chromium, Firefox and WebKit against `/qa/e2e/<slug>`, a test bench that shows one component, writes every callback it calls into a list, and (with `form=1`) puts it in a plain form and writes out what the form submits. `npm run test:visual` compares screenshots (Chromium). `e2e/every-component.spec.ts` checks every component: no console errors or warnings, no serious or critical axe problems in light and dark, no sideways scroll at 320, 390, 768, 1280 and 1920 wide, and still visible with reduced motion. Each component's own spec is the real-person script (`e2e/menu-board.spec.ts`: switch to yearly, see the saving, choose Pro, `onSelect` gets "pro" and "yearly"; the same by keyboard; screen-reader names; long German words at 320px; right to left).
@@ -312,3 +320,4 @@ First run of the shared checks (Chromium): 735 passed, 17 failed.
 7. Combination Lock (code input) rebuilt: done 1 Dec.
 8. Tally Counter (number stepper) rebuilt: done 1 Dec.
 9. Telegraph (AI chat input) rebuilt: done 1 Dec.
+10. Mail Slot (file upload) rebuilt: done 1 Dec. All six rebuilds are done.
