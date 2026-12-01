@@ -68,9 +68,9 @@
   .bk,
   .bk-on-light,
   .bk-on-dark {
-    /* Lightness pushed to 0.56 or below (light words) or 0.66 or above (dark words). */
+    /* Lightness pushed to 0.56 or below (light words) or 0.68 or above (dark words). */
     --bk-paint-base: oklch(
-      from var(--bk-a) calc((1 - clamp(0, (l - 0.61) * 1000, 1)) * min(l, 0.56) + clamp(0, (l - 0.61) * 1000, 1) * max(l, 0.66)) min(c, 0.18) h
+      from var(--bk-a) calc((1 - clamp(0, (l - 0.61) * 1000, 1)) * min(l, 0.56) + clamp(0, (l - 0.61) * 1000, 1) * max(l, 0.68)) min(c, 0.18) h
     );
     /* In the dark, very dark colours are lifted so they still show, and bright ones calmed a little. */
     --bk-paint: oklch(from var(--bk-paint-base) max(l, calc(var(--bk-dark, 0) * 0.36)) calc(c * (1 - var(--bk-dark, 0) * 0.08)) h);

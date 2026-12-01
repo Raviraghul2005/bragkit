@@ -107,7 +107,7 @@ export type { RsvpCardProps, RsvpCardLabels, RsvpOption } from "./exhibits/rsvp-
 export { PiggyBank } from "./exhibits/piggy-bank/PiggyBank";
 export type { PiggyBankProps, PiggyBankLabels } from "./exhibits/piggy-bank/PiggyBank";
 export { MenuBoard } from "./exhibits/menu-board/MenuBoard";
-export type { MenuBoardProps, MenuBoardLabels, MenuPlan, MenuPeriod } from "./exhibits/menu-board/MenuBoard";
+export type { MenuBoardProps, MenuBoardLabels, PricingPlan, PlanFeature, Billing } from "./exhibits/menu-board/MenuBoard";
 export { PassportStamps } from "./exhibits/passport-stamps/PassportStamps";
 export type { PassportStampsProps, PassportStampsLabels, PassportStamp } from "./exhibits/passport-stamps/PassportStamps";
 export { WalkieTalkie } from "./exhibits/walkie-talkie/WalkieTalkie";
@@ -130,8 +130,6 @@ export { RubberStamp } from "./exhibits/rubber-stamp/RubberStamp";
 export type { RubberStampProps, RubberStampLabels } from "./exhibits/rubber-stamp/RubberStamp";
 export { TakeANumber } from "./exhibits/take-a-number/TakeANumber";
 export type { TakeANumberProps, TakeANumberLabels } from "./exhibits/take-a-number/TakeANumber";
-export { VendingMachine } from "./exhibits/vending-machine/VendingMachine";
-export type { VendingMachineProps, VendingMachineLabels, VendingPlan } from "./exhibits/vending-machine/VendingMachine";
 export { FortuneCookie } from "./exhibits/fortune-cookie/FortuneCookie";
 export type { FortuneCookieProps, FortuneCookieLabels } from "./exhibits/fortune-cookie/FortuneCookie";
 export { LaunchButton } from "./exhibits/launch-button/LaunchButton";

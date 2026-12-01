@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
       { source: "/components/progress", destination: "/components/data", permanent: true },
       { source: "/components/travel", destination: "/components/events", permanent: true },
       { source: "/components/messages", destination: "/components/status", permanent: true },
+      // The quality pass (QUALITY-LOG.md) merged or retired some components. Their pages go to the one that does the job.
+      { source: "/components/vending-machine", destination: "/components/menu-board", permanent: true },
     ];
   },
 };

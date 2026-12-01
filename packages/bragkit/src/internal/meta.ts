@@ -57,3 +57,11 @@ export const labelsProp = (shape: string, defaults: Record<string, string>): Pro
   default: defaults,
   description: "The words it shows, so you can translate them. Any key you leave out keeps its default.",
 });
+
+/** The finish every component takes: how much of the real object shows. Give `full` its own words. */
+export const finishProp = (full: string): PropSpec => ({
+  type: "enum",
+  options: ["subtle", "full"],
+  default: "subtle",
+  description: `subtle fits any site: light surfaces, readable text, the object in small touches. full: ${full}`,
+});

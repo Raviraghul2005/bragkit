@@ -6,7 +6,7 @@ import "./build.css";
 
 export const metadata: Metadata = {
   title: "Build a page — Bragkit",
-  description: "A sample landing page made only of Bragkit components: a lamp for dark mode, a waitlist ticket machine, a vending-machine price list, a filing-cabinet FAQ, a mailbox newsletter and a fortune-cookie banner.",
+  description: "A sample landing page made only of Bragkit components: a lamp for dark mode, a waitlist ticket machine, a letter-board price list, a filing-cabinet FAQ, a mailbox newsletter and a fortune-cookie banner.",
 };
 
 export default function Build() {

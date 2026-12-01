@@ -60,7 +60,6 @@ import { meta as pullChain } from "./exhibits/pull-chain/meta";
 import { meta as combinationLock } from "./exhibits/combination-lock/meta";
 import { meta as rubberStamp } from "./exhibits/rubber-stamp/meta";
 import { meta as takeANumber } from "./exhibits/take-a-number/meta";
-import { meta as vendingMachine } from "./exhibits/vending-machine/meta";
 import { meta as fortuneCookie } from "./exhibits/fortune-cookie/meta";
 import { meta as launchButton } from "./exhibits/launch-button/meta";
 import { meta as paperPlane } from "./exhibits/paper-plane/meta";
@@ -160,7 +159,6 @@ const all: ExhibitMeta[] = [
   combinationLock,
   rubberStamp,
   takeANumber,
-  vendingMachine,
   fortuneCookie,
   launchButton,
   paperPlane,

@@ -45,7 +45,8 @@ for (const t of ["light", "dark"])
           if (img && img !== "none" && !img.startsWith("url")) {
             const st = stops(img);
             if (st.length) {
-              const mid = rgba(st[Math.floor(st.length / 2)]);
+              // A striped (repeating) background is mostly its first colour; a gradient, its middle.
+              const mid = rgba(st[/^repeating/.test(img.trim()) ? 0 : Math.floor(st.length / 2)]);
               if (mid[3] > 0.05) layers.push(mid);
               if (mid[3] > 0.95) break;
             }

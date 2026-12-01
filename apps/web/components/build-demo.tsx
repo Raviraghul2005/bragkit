@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { CorkBoard, FilingCabinet, FortuneCookie, LabelMaker, Mailbox, MarqueeSign, TakeANumber, VendingMachine } from "bragkit";
+import { CorkBoard, FilingCabinet, FortuneCookie, LabelMaker, Mailbox, MarqueeSign, MenuBoard, TakeANumber } from "bragkit";
 import { ThemeLamp } from "./theme-lamp";
 
 /** A small tag naming the component a part of the sample page is made of, linking to its page. */
@@ -28,9 +28,9 @@ function Part({ id, title, slug, name, children }: { id: string; title: ReactNod
 }
 
 const plans = [
-  { name: "Taster", price: "$0", features: ["One loaf a week", "Pick-up only"], href: "#bp-waitlist" },
-  { name: "Household", price: "$18", period: "/mo", features: ["Three loaves a week", "Free delivery", "Pause any time"], href: "#bp-waitlist" },
-  { name: "Café", price: "$90", period: "/mo", features: ["Daily delivery", "Pastries too", "One invoice"], href: "#bp-waitlist" },
+  { name: "Taster", description: "Try one loaf a week.", price: 0, features: ["One loaf a week", "Pick-up only"], cta: "Join free", href: "#bp-waitlist" },
+  { name: "Household", description: "Fresh bread for a family.", price: 18, features: ["Three loaves a week", "Free delivery", "Pause any time"], highlighted: true, href: "#bp-waitlist" },
+  { name: "Café", description: "For cafés and offices.", price: 90, features: ["Daily delivery", "Pastries too", "One invoice"], href: "#bp-waitlist" },
 ];
 
 const faq = [
@@ -83,8 +83,8 @@ export function BuildDemo() {
         />
       </Part>
 
-      <Part id="pricing" title="Pricing" slug="vending-machine" name="Vending Machine">
-        <VendingMachine plans={plans} labels={{ sign: "Crumb plans" }} />
+      <Part id="pricing" title="Pricing" slug="menu-board" name="Menu Board">
+        <MenuBoard plans={plans} currency="GBP" locale="en-GB" footnote="Prices include delivery. Cancel any time." />
       </Part>
 
       <Part id="say" title="What people say" slug="cork-board" name="Cork Board">

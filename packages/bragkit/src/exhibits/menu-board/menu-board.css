@@ -1,45 +1,101 @@
-/* No. 038 Menu Board: a felt letter board in an oak frame. The prices swap letter by letter. */
-.bk-menu-board { display: inline-block; width: 18em; }
-.bk-menu-board[data-tone="plain"] { --bk-a: var(--bk-accent, #f4c430); }
-.bk-menu-board:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+/* No. 038 Menu Board: a pricing table. Plan cards side by side, a monthly / yearly switch with the
+   saving, a button per plan. The finish is a café letter board: prices are peg letters that are
+   pulled off and pushed back in when the period changes.
+   Painted: the recommended plan's outline, its badge and button, the saving.
+   Material: the felt, the oak frame and the paper menu cards (full finish).
+   Tinted: the ticks, the soft wash behind the saving. */
+.bk-menu-board { display: grid; gap: 1.5em; justify-items: center; width: 100%; max-width: calc(var(--bk-mb-n, 3) * 19em + (var(--bk-mb-n, 3) - 1) * 1em); color: var(--bk-ink); }
 
-/* Oak frame, lit from above. */
-.bk-mb-frame { padding: 0.55em; border-radius: calc(var(--bk-radius) * 0.5); background: linear-gradient(#d6a76c, #b07c43 55%, #8f5f2c); box-shadow: inset 0 1px 0 rgba(255, 238, 205, 0.7), inset 0 -1px 0 rgba(60, 30, 5, 0.5), 0 1px 2px rgba(0, 0, 0, 0.2), 0 0.9em 1.5em -0.8em var(--bk-shade), 0 2.2em 3em -2em var(--bk-shade); }
-/* Black felt with the fine grooves the letters push into. */
-.bk-mb-felt { display: grid; gap: 0.65em; padding: 0.95em 0.95em 1.05em; border-radius: calc(var(--bk-radius) * 0.25); background: repeating-linear-gradient(#1d1d20 0 0.36em, #121214 0.36em 0.42em); box-shadow: inset 0 0.15em 0.4em rgba(0, 0, 0, 0.7); color: #f7f5ef; font-family: var(--bk-font-sans); text-transform: uppercase; }
-.bk-mb-title { justify-self: center; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.15em; letter-spacing: 0.12em; text-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.6); }
-
-/* The period switch: two words on little pegs. The chosen one is lit in the accent. */
-.bk-mb-switch { justify-self: center; display: inline-flex; gap: 0.25em; padding: 0.2em; border-radius: 99em; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
-.bk-mb-tab { position: relative; display: grid; place-items: center; min-height: 2.75em; min-width: 5.2em; padding: 0 0.8em; border-radius: 99em; cursor: pointer; font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.1em; color: rgba(247, 245, 239, 0.6); transition: color 160ms, background 200ms; }
+/* The period switch: a segmented control, the saving written beside Yearly. */
+.bk-mb-switch { display: inline-flex; gap: 0.25em; padding: 0.25em; border-radius: calc(var(--bk-radius) * 1.4); background: var(--bk-wall-alt); box-shadow: inset 0 0 0 1px var(--bk-hairline); }
+.bk-mb-tab { position: relative; display: inline-flex; align-items: center; gap: 0.5em; min-height: 2.75em; padding: 0 1em; border-radius: calc(var(--bk-radius) * 1.1); cursor: pointer; font-size: 0.875em; font-weight: 500; color: var(--bk-ink-soft); transition: color 160ms, background 200ms, box-shadow 200ms; }
 .bk-mb-tab input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
-.bk-mb-tab:has(input:checked) { background: #f7f5ef; color: #141414; box-shadow: 0 0.15em 0.3em rgba(0, 0, 0, 0.5); }
-.bk-mb-tab span { display: inline-flex; align-items: center; gap: 0.5em; }
-.bk-mb-tab:has(input:checked) span::before { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--bk-paint); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); }
-.bk-mb-tab:has(input:focus-visible) { outline: 2px solid #f7f5ef; outline-offset: 2px; }
+.bk-mb-tab:has(input:checked) { background: var(--bk-plinth); color: var(--bk-ink); box-shadow: 0 1px 2px var(--bk-shade), inset 0 1px 0 var(--bk-rim); }
+.bk-mb-tab:has(input:focus-visible) { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 2px; }
+.bk-mb-save { padding: 0.2em 0.55em; border-radius: 99em; background: var(--bk-a-soft); box-shadow: inset 0 0 0 1px var(--bk-a-line); color: var(--bk-a-text); font-size: 0.857em; font-weight: 600; white-space: nowrap; }
 
-.bk-mb-rows { display: grid; gap: 0.15em; }
-.bk-mb-row { display: block; }
-.bk-mb-link,
-.bk-mb-row:not(:has(.bk-mb-link)) { display: flex; align-items: baseline; gap: 0.5em; min-height: 2.75em; padding: 0.35em 0.2em; border-radius: 0.3em; }
-.bk-mb-link { transition: background 160ms; }
-.bk-mb-link:hover { background: rgba(255, 255, 255, 0.05); }
-.bk-mb-link:focus-visible { outline: 2px solid #f7f5ef; outline-offset: 0; }
-.bk-mb-name { display: grid; gap: 0.15em; font-weight: 600; letter-spacing: 0.08em; text-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.6); }
-.bk-mb-name small { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 400; letter-spacing: 0.06em; text-transform: none; color: rgba(247, 245, 239, 0.62); }
-.bk-mb-leader { flex: 1; min-width: 0.8em; border-bottom: 2px dotted rgba(247, 245, 239, 0.25); transform: translateY(-0.3em); }
-.bk-mb-price { display: inline-flex; align-items: baseline; gap: 0.15em; white-space: nowrap; font-weight: 600; font-size: 1.125em; letter-spacing: 0.06em; text-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.6); }
-.bk-mb-price small { font-family: var(--bk-font-mono); font-size: 0.6em; font-weight: 500; letter-spacing: 0.04em; color: rgba(247, 245, 239, 0.62); }
-.bk-mb-row[data-featured] .bk-mb-name,
-.bk-mb-row[data-featured] .bk-mb-price { color: color-mix(in srgb, var(--bk-a-text) 72%, #ffffff); }
+/* The plans: side by side while they fit, then stacked. */
+.bk-mb-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5em), 1fr)); gap: 1em; width: 100%; align-items: stretch; }
+.bk-mb-plan { position: relative; display: flex; flex-direction: column; gap: 0.6em; padding: 1.5em 1.5em 1.6em; border: 1px solid var(--bk-hairline); border-radius: calc(var(--bk-radius) * 1.33); background: var(--bk-plinth); box-shadow: var(--bk-shadow-placard); }
+.bk-mb-plan[data-highlighted] { border-color: color-mix(in oklab, var(--bk-paint) 75%, var(--bk-paint-edge)); box-shadow: 0 0 0 1px color-mix(in oklab, var(--bk-paint) 75%, var(--bk-paint-edge)), 0 1em 2em -1.2em var(--bk-a-glow), var(--bk-shadow-placard); }
+.bk-mb-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75em; min-height: 1.75em; }
+.bk-mb-name { margin: 0; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; line-height: 1.2; letter-spacing: -0.01em; color: inherit; }
+/* "Most popular": a little letter-board tag, painted in the accent. */
+.bk-mb-badge { flex: none; padding: 0.3em 0.65em; border-radius: calc(var(--bk-radius) * 0.5); background: repeating-linear-gradient(var(--bk-paint) 0 0.3em, var(--bk-paint-lo) 0.3em calc(0.3em + 1px)); box-shadow: inset 0 0 0 1px var(--bk-paint-edge), inset 0 1px 0 color-mix(in oklab, var(--bk-paint-hi) 60%, transparent); color: var(--bk-on-paint); font-size: 0.75em; font-weight: 600; line-height: 1.2; letter-spacing: 0.02em; white-space: nowrap; }
+.bk-mb-desc { margin: 0; font-size: 0.875em; line-height: 1.45; color: var(--bk-ink-soft); }
 
-/* Each letter is pulled off its groove and the next one pushed in. */
+/* The price. Each letter is its own peg. */
+.bk-mb-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.4em; min-height: 2.5em; margin: 0.35em 0 0; line-height: 1; }
+.bk-mb-letters { display: inline-flex; font-size: 2.5em; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--bk-ink); }
+.bk-mb-letters[data-words] { font-size: 2em; letter-spacing: -0.02em; }
 .bk-mb-letters span { display: inline-block; }
+.bk-mb-was { font-size: 1.125em; font-weight: 500; color: var(--bk-ink-soft); text-decoration-thickness: 1.5px; }
+.bk-mb-per { font-size: 0.875em; color: var(--bk-ink-soft); }
+.bk-mb-billed { margin: 0; min-height: 1.4em; font-size: 0.8125em; color: var(--bk-ink-soft); }
+
+/* One button per plan. The recommended one is painted, the others are outlined. */
+.bk-mb-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75em; margin-top: 0.35em; padding: 0 1.1em; border-radius: calc(var(--bk-radius) * 0.85); border: 1px solid var(--bk-hairline); background: var(--bk-plinth); color: var(--bk-ink); font-size: 0.9375em; font-weight: 600; text-align: center; box-shadow: 0 1px 1px var(--bk-shade), inset 0 1px 0 var(--bk-rim); cursor: pointer; transition: transform var(--bk-dur-press), background 160ms, border-color 160ms; }
+.bk-mb-cta:hover { border-color: var(--bk-ink-soft); }
+.bk-mb-cta:active { transform: translateY(1px); }
+.bk-mb-plan[data-highlighted] .bk-mb-cta { border-color: var(--bk-paint-edge); background: linear-gradient(var(--bk-paint-hi), var(--bk-paint) 60%); color: var(--bk-on-paint); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--bk-paint-hi) 70%, #fff), 0 1px 2px var(--bk-a-glow), 0 0.5em 1em -0.6em var(--bk-a-glow); }
+.bk-mb-plan[data-highlighted] .bk-mb-cta:hover { background: var(--bk-paint); }
+.bk-mb-note { margin: -0.15em 0 0; font-size: 0.75em; text-align: center; color: var(--bk-ink-soft); }
+
+/* Features, with ticks. */
+.bk-mb-features { display: grid; gap: 0.6em; margin-top: 0.6em; padding-top: 1em; border-top: 1px solid var(--bk-hairline); }
+.bk-mb-intro { margin: 0; font-size: 0.8125em; font-weight: 600; color: var(--bk-ink); }
+.bk-mb-features ul { display: grid; gap: 0.55em; }
+.bk-mb-features li { display: flex; align-items: flex-start; gap: 0.6em; font-size: 0.875em; line-height: 1.4; color: var(--bk-ink-soft); }
+.bk-mb-tick { flex: none; width: 1.15em; height: 1.15em; margin-top: 0.1em; color: var(--bk-a-text); }
+.bk-mb-features li[data-off] span { text-decoration: line-through; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); }
+.bk-mb-features li[data-off] .bk-mb-tick { color: currentColor; }
+.bk-mb-foot { margin: 0; font-size: 0.8125em; text-align: center; color: var(--bk-ink-soft); }
+
+/* The moment: each letter is pulled off its groove and the next one pushed in. */
 .bk-mb-letters span[data-fresh],
-.bk-mb-price small[data-fresh] { animation: bk-mb-peg 380ms calc(var(--bk-mb-i, 0) * 45ms) var(--bk-ease-lift) backwards; }
+.bk-mb-was[data-fresh] { animation: bk-mb-peg 380ms calc(var(--bk-mb-i, 0) * 40ms) var(--bk-ease-lift) backwards; }
 @keyframes bk-mb-peg {
-  from { transform: translateY(-0.5em) rotate(-14deg); opacity: 0; }
+  from { transform: translateY(-0.45em) rotate(-12deg); opacity: 0; }
 }
 
-/* Colour system: this object is dark in both themes, so its tinted colours are worked out for a dark surface. */
-.bk-menu-board { --bk-dark: 1; }
+/* layout="list": one compact row per plan. */
+.bk-menu-board[data-layout="list"] .bk-mb-plans { grid-template-columns: 1fr; gap: 0.6em; }
+.bk-menu-board[data-layout="list"] .bk-mb-plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head price" "desc billed" "feat cta"; align-items: center; gap: 0.3em 1.25em; padding: 1em 1.25em; }
+.bk-menu-board[data-layout="list"] .bk-mb-head { grid-area: head; justify-content: flex-start; }
+.bk-menu-board[data-layout="list"] .bk-mb-desc { grid-area: desc; }
+.bk-menu-board[data-layout="list"] .bk-mb-price { grid-area: price; justify-content: flex-end; margin: 0; }
+.bk-menu-board[data-layout="list"] .bk-mb-letters { font-size: 1.75em; }
+.bk-menu-board[data-layout="list"] .bk-mb-billed { grid-area: billed; text-align: right; }
+.bk-menu-board[data-layout="list"] .bk-mb-cta { grid-area: cta; margin: 0; }
+.bk-menu-board[data-layout="list"] .bk-mb-note { display: none; }
+.bk-menu-board[data-layout="list"] .bk-mb-features { grid-area: feat; margin: 0; padding: 0; border: 0; }
+.bk-menu-board[data-layout="list"] .bk-mb-intro { display: none; }
+.bk-menu-board[data-layout="list"] .bk-mb-features ul { display: flex; flex-wrap: wrap; gap: 0.25em 1em; }
+@media (max-width: 30em) {
+  .bk-menu-board[data-layout="list"] .bk-mb-plan { grid-template-columns: 1fr; grid-template-areas: "head" "desc" "price" "billed" "feat" "cta"; }
+  .bk-menu-board[data-layout="list"] .bk-mb-price { justify-content: flex-start; }
+  .bk-menu-board[data-layout="list"] .bk-mb-billed { text-align: left; }
+}
+
+/* finish="full": the whole table on a black felt letter board in an oak frame. The plans are
+   paper menu cards pinned to the felt, each price pushed into its own strip of felt in white
+   peg letters. Paper and felt are the same in both themes. */
+.bk-menu-board[data-finish="full"] { --bk-dark: 0; gap: 0; border: 0.6em solid transparent; border-radius: calc(var(--bk-radius) * 0.6); background: repeating-linear-gradient(#1d1d20 0 0.36em, #121214 0.36em 0.42em) padding-box, linear-gradient(#d6a76c, #b07c43 55%, #8f5f2c) border-box; box-shadow: inset 0 0.15em 0.5em rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(60, 30, 5, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2), 0 1em 2em -1em var(--bk-shade); }
+.bk-menu-board[data-finish="full"] .bk-mb-switch { margin: 1.25em 0 0.25em; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.bk-menu-board[data-finish="full"] .bk-mb-tab { color: rgba(247, 245, 239, 0.7); }
+.bk-menu-board[data-finish="full"] .bk-mb-tab:has(input:checked) { background: #f7f5ef; color: #141414; }
+.bk-menu-board[data-finish="full"] .bk-mb-tab:has(input:focus-visible) { outline-color: #f7f5ef; }
+.bk-menu-board[data-finish="full"] .bk-mb-tab:not(:has(input:checked)) .bk-mb-save { background: rgba(255, 255, 255, 0.1); box-shadow: none; color: #f7f5ef; }
+.bk-menu-board[data-finish="full"] .bk-mb-plans { padding: 1.25em; }
+.bk-menu-board[data-finish="full"] .bk-mb-plan { --bk-ink: #1c1a16; --bk-ink-soft: #57524a; --bk-hairline: #e2dccd; --bk-plinth: #fffdf7; --bk-shade: rgba(0, 0, 0, 0.35); --bk-rim: rgba(255, 255, 255, 0.9); --bk-wall-alt: #f3eee2; border-color: #e9e3d4; background: linear-gradient(#fffdf7, var(--bk-paper)); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 0.8em 1.2em -0.6em rgba(0, 0, 0, 0.7); color: var(--bk-ink); }
+.bk-menu-board[data-finish="full"] .bk-mb-plan::before { content: ""; position: absolute; top: -0.35em; left: 50%; width: 0.7em; height: 0.7em; margin-left: -0.35em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--bk-brass-hi), var(--bk-brass-mid) 50%, var(--bk-brass-lo)); box-shadow: 0 0.12em 0.2em rgba(0, 0, 0, 0.5); }
+.bk-menu-board[data-finish="full"] .bk-mb-price { align-self: stretch; align-items: center; min-height: 3.4em; padding: 0.5em 0.65em; border-radius: calc(var(--bk-radius) * 0.35); background: repeating-linear-gradient(#1d1d20 0 0.3em, #121214 0.3em 0.36em); box-shadow: inset 0 0.1em 0.3em rgba(0, 0, 0, 0.7); }
+.bk-menu-board[data-finish="full"] .bk-mb-letters { color: #f7f5ef; text-shadow: 0 0.04em 0 rgba(0, 0, 0, 0.6); font-size: 2.1em; }
+.bk-menu-board[data-finish="full"] .bk-mb-letters[data-words] { font-size: 1.6em; }
+.bk-menu-board[data-finish="full"] .bk-mb-was,
+.bk-menu-board[data-finish="full"] .bk-mb-per { color: rgba(247, 245, 239, 0.68); }
+.bk-menu-board[data-finish="full"] .bk-mb-foot { padding: 0 1.25em 1.25em; color: rgba(247, 245, 239, 0.7); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-mb-cta:active { transform: none; }
+}

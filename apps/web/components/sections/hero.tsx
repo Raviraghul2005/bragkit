@@ -51,7 +51,7 @@ export function Hero() {
         </h1>
         <p className="lede" style={{ maxWidth: "27em" }}>
           React components that look and move like real objects: a lamp you pull for dark mode, a lock for one-time
-          codes, a ticket machine for your waitlist, a vending machine for your prices. Real inputs underneath. One
+          codes, a ticket machine for your waitlist, a letter board for your prices. Real inputs underneath. One
           import each.
         </p>
         <div className="cta-row">

@@ -9,7 +9,7 @@ import { BookAndPatrons, VisitorInformation } from "@/components/sections/visit"
 import { registry } from "@/lib/exhibits";
 
 // A few from every category, so the strip shows the range.
-const marquee = ["pull-chain", "take-a-number", "combination-lock", "vending-machine", "fortune-cookie", "rubber-stamp", "paper-plane", "launch-button", "filing-cabinet", "mail-slot", "gear-shift", "tape-measure", "admission-ticket", "price-tag"]
+const marquee = ["pull-chain", "take-a-number", "combination-lock", "menu-board", "fortune-cookie", "rubber-stamp", "paper-plane", "launch-button", "filing-cabinet", "mail-slot", "gear-shift", "tape-measure", "admission-ticket", "price-tag"]
   .map((slug) => registry.find((m) => m.slug === slug)?.name)
   .filter((n): n is string => Boolean(n));
 

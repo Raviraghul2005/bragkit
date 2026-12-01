@@ -242,6 +242,22 @@ These are less fixed by convention, so the shape follows the real object they sh
 
 ---
 
+## 4. Component reports
+
+### Menu Board (pricing) — rebuilt, the reference. Vending Machine merged into it.
+
+- **Before** (`qa/pricing/before-menu-board.png`): a dark felt board in an oak frame with "PRICING" at the top, three menu lines with dotted leaders, no buttons, no features, the recommended plan only yellow, no saving on yearly, all caps. Vending Machine (`qa/pricing/before-vending-machine.png`) showed one plan's features at a time, behind two clicks.
+- **After** (`qa/pricing/after-subtle-light.png`, `after-subtle-yearly.png`, `after-full-light.png`): plan cards side by side (stacked under ~31em), name, one line on who it is for, price with currency and period, "Billed yearly as $115.20", the old monthly price struck through on yearly, a button per plan (painted on the recommended plan, outlined on the others), "Most popular" badge, feature list with ticks and "Everything in Hobby, plus", features left out shown with a dash and struck through, a monthly / yearly switch with "Save 20%" worked out from the plans, an enterprise plan ("Custom", Contact sales), per-seat prices, notes, a footnote. No built-in heading.
+- **Options from the job**: `plans` (id, name, description, price as a number or words, yearlyPrice, was, perSeat, features with included: false, featuresIntro, cta, href, highlighted, badge, note), `currency` + `locale` (Intl), `yearlyDiscount`, `billing` / `defaultBilling` / `onBillingChange`, `onSelect(id, billing, plan)`, `layout` (cards / list), `footnote`, `level`, `finish`, `labels` (13 words). Removed: `title` (sites write their own heading), `period`, string prices with a currency typed in.
+- **The object** is the finish. Subtle: the prices are peg letters that are pulled off and pushed back in when you switch period, and the badge is a little striped letter-board tag. Full: the plans are paper menu cards pinned with brass pins to black felt in an oak frame, each price on its own strip of felt in white letters.
+- **Colour**: painted = the recommended plan's outline, badge and button, the saving; material = felt, oak, paper; tinted = ticks and the saving's wash. Contrast check: 0 failures in 26 cases (12 colours + default, light and dark), both finishes. Colour score 5 (before: 2; 4 cases failed, and the board ignored the colour except for one line).
+- **Tests**: anatomy (every must-have part rendered with no props), yearly maths and struck price, own yearly price and the saving, money in USD / EUR de-DE / INR en-IN, enterprise plan, per seat, notes, features left out, the switch hidden at 0%, every word through labels (German), unsafe links, heading level, layout, finish, 1 and 20 plans. 17 tests.
+- **5-second test after**: pass, sure: "A three-column pricing table … plus a Monthly/Yearly toggle"; would click Get started on the highlighted Pro plan, or flip the toggle to see the 20% saving. (Before: pass on the job, but there was nothing to click.)
+- **Side by side** with Linear's and Vercel's pricing rebuilt plainly: same parts in the same places; ours adds the struck monthly price and the yearly total under it, which Linear leaves out. A developer would pick it for a SaaS page.
+- **Merge**: Vending Machine moved to `packages/bragkit/src/retired/` (see its README); `/components/vending-machine` redirects here; the Build a page demo and the hero now use Menu Board.
+
 ## Progress
 
 1. Audit, research, anatomy: done 1 Dec.
+2. Shared colour system, `finish` prop, `/qa/colours`, contrast checker: done 1 Dec. (The checker was improved after the "before" run: striped backgrounds are now read by their main colour. `qa/contrast-before.json` is the run before that change, so a few "before" failures on striped surfaces may be false.)
+3. Menu Board (pricing) rebuilt; Vending Machine merged: done 1 Dec.

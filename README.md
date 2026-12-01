@@ -12,7 +12,7 @@
   <a href="https://bragkit.vercel.app/docs">Docs</a>
 </p>
 
-Bragkit is a kit of React components that look and move like real objects: a lamp you pull for dark mode, a combination lock for one-time codes, a deli ticket machine for your waitlist, a vending machine for your prices, a fortune cookie for the cookie banner, a ticket you tear, a receipt that prints. The everyday parts of a site, rebuilt as objects, with real inputs underneath. Each one is lit from above, stands on its own shadow and does one thing when you touch it. They are for any site that wants to feel alive: shops, events, apps, AI tools, blogs and portfolios. One import each, no account, no keys.
+Bragkit is a kit of React components that look and move like real objects: a lamp you pull for dark mode, a combination lock for one-time codes, a deli ticket machine for your waitlist, a letter board for your prices, a fortune cookie for the cookie banner, a ticket you tear, a receipt that prints. The everyday parts of a site, rebuilt as objects, with real inputs underneath. Each one is lit from above, stands on its own shadow and does one thing when you touch it. They are for any site that wants to feel alive: shops, events, apps, AI tools, blogs and portfolios. One import each, no account, no keys.
 
 ## Install
 
@@ -41,7 +41,7 @@ To ship only one component, import it by name: `import { PriceTag } from "bragki
 ## The components
 
 <!-- components:start -->
-95 components in 10 categories. Try each one, change its props and copy the code at [bragkit.vercel.app/components](https://bragkit.vercel.app/components).
+94 components in 10 categories. Try each one, change its props and copy the code at [bragkit.vercel.app/components](https://bragkit.vercel.app/components).
 
 ### Controls
 
@@ -83,9 +83,8 @@ Waitlists, pricing, FAQs, testimonials, newsletters and cookie banners.
 
 | Component | Import | What it is |
 |---|---|---|
-| [Menu Board](https://bragkit.vercel.app/components/menu-board) | `MenuBoard` | A felt letter board for a pricing table. |
+| [Menu Board](https://bragkit.vercel.app/components/menu-board) | `MenuBoard` | A pricing table: plan cards, a button each, and a monthly / yearly switch that shows the saving. |
 | [Take a Number](https://bragkit.vercel.app/components/take-a-number) | `TakeANumber` | A waitlist signup on a deli ticket machine. |
-| [Vending Machine](https://bragkit.vercel.app/components/vending-machine) | `VendingMachine` | A pricing table in a vending machine. |
 | [Fortune Cookie](https://bragkit.vercel.app/components/fortune-cookie) | `FortuneCookie` | A cookie consent card that cracks open a fortune cookie. |
 | [Launch Button](https://bragkit.vercel.app/components/launch-button) | `LaunchButton` | A big button under a flip-up safety cover. |
 | [Mailbox](https://bragkit.vercel.app/components/mailbox) | `Mailbox` | A newsletter signup on a mailbox with a flag. |
