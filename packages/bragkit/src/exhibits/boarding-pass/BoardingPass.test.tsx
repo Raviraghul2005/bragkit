@@ -23,4 +23,14 @@ describe("BoardingPass variant", () => {
     expect(html(BoardingPass, {})).toContain('data-variant="full"');
     expect(html(BoardingPass, { variant: "compact" })).toContain('data-variant="compact"');
   });
+
+  it("prints the airline, the class and the departure time, and a QR code or no code when asked", () => {
+    const out = html(BoardingPass, { airline: "Northwind Air", cabin: "Business", departs: "08:10" });
+    expect(out).toContain("Northwind Air");
+    expect(out).toContain("Business");
+    expect(out).toContain("08:10");
+    expect(out).toContain("bk-bp-code");
+    expect(html(BoardingPass, { code: "qr" })).toContain("bk-bp-qr");
+    expect(html(BoardingPass, { code: "none" })).not.toMatch(/bk-bp-(code|qr)/);
+  });
 });

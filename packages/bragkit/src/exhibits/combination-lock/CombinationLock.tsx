@@ -20,6 +20,8 @@ export interface CombinationLockLabels {
   resend: string;
   /** The resend button while waiting. {seconds} is the time left. */
   resendIn: string;
+  /** The line under the label when you pass `sentTo`. {to} is where the code went. */
+  sentTo: string;
 }
 
 const LABELS: CombinationLockLabels = {
@@ -28,6 +30,7 @@ const LABELS: CombinationLockLabels = {
   wrong: "That code is not right. Try again.",
   resend: "Resend code",
   resendIn: "Resend in {seconds}s",
+  sentTo: "We sent a code to {to}.",
 };
 
 export interface CombinationLockProps extends BaseProps, FieldProps {
@@ -50,10 +53,14 @@ export interface CombinationLockProps extends BaseProps, FieldProps {
   code?: string;
   /** A line under the label: "We sent a 6-digit code to sam@example.com." */
   description?: string;
+  /** Where the code was sent, such as an email address or a phone number. Without a `description`, the line under the label says "We sent a code to {sentTo}." */
+  sentTo?: string;
   /** Shows each typed character as a dot. */
   mask?: boolean;
   /** Shows a Resend code button that calls this. */
   onResend?: () => void;
+  /** Set false to hide the Resend button even when there is an onResend. Default true. */
+  resend?: boolean;
   /** Seconds the Resend button waits after a press. Default 30. */
   resendDelay?: number;
   /** A gap in the middle (123 456). Default true for 6 and 8. */
@@ -62,7 +69,7 @@ export interface CombinationLockProps extends BaseProps, FieldProps {
   autoFocus?: boolean;
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<CombinationLockLabels>;
-  /** @deprecated Use labels.label. The field's name. */
+  /** The label above the boxes. Default "Enter the code" (also `labels.label`). */
   label?: string;
 }
 
@@ -91,9 +98,11 @@ export const CombinationLock = forwardRef<HTMLInputElement, CombinationLockProps
     status,
     error,
     code,
-    description,
+    description: given,
+    sentTo,
     mask = false,
     onResend,
+    resend = true,
     resendDelay = 30,
     split,
     label,
@@ -107,7 +116,8 @@ export const CombinationLock = forwardRef<HTMLInputElement, CombinationLockProps
   },
   ref,
 ) {
-  const say = words(LABELS, { ...(label ? { label } : {}), ...labels });
+  const say = words(LABELS, { ...labels, ...(label ? { label } : {}) });
+  const description = given ?? (sentTo ? fill(say.sentTo, { to: sentTo }) : undefined);
   const n = Math.round(clamp(length, 3, 8));
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -232,7 +242,7 @@ export const CombinationLock = forwardRef<HTMLInputElement, CombinationLockProps
         <p className="bk-cl-msg" id={`${id}-msg`} role={state === "wrong" ? "alert" : "status"}>
           {message}
         </p>
-        {onResend ? (
+        {onResend && resend ? (
           <button
             type="button"
             className="bk-cl-resend"

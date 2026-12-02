@@ -82,7 +82,7 @@ export function FolderTabs({ tabs = TABS, value, defaultValue, onChange, label, 
           const on = i === index;
           return (
             <button
-              key={keyOf(t)}
+              key={`${i}-${keyOf(t)}`}
               type="button"
               role="tab"
               id={`${id}-t${i}`}

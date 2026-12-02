@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { root, type BaseProps } from "../../internal/base";
+import { root, type BaseProps, safeLocale } from "../../internal/base";
 import { Flap } from "../../internal/Flap";
 import { useIsoLayoutEffect, useReveal } from "../../internal/hooks";
 
@@ -29,7 +29,7 @@ const DIGITS = "0123456789";
 
 /** A figure as the board writes it. */
 export function figure(value: number | string, locale = "en-US"): string {
-  return typeof value === "number" ? (Number.isFinite(value) ? value.toLocaleString(locale) : "–") : String(value);
+  return typeof value === "number" ? (Number.isFinite(value) ? value.toLocaleString(safeLocale(locale, "en-US")) : "–") : String(value);
 }
 
 /**

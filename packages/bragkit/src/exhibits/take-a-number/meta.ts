@@ -14,6 +14,7 @@ export const meta: ExhibitMeta = {
   moment: "Send your email and a numbered ticket pops out of the slot with a bounce, showing your place in line.",
   how: "A real form with an email field (required, autocomplete email) and a submit button. onJoin gets the email; return the visitor's place in line, or a promise of it, and the ticket prints that number (next when you return none). Throw to show the error line. Pass action for a plain HTML form post instead, or ticket to show a ticket already taken. The ref reaches the email field.",
   props: {
+    locale: { type: "string", default: "en-US", description: "How the number is written: en-US 1,284, de-DE 1.284." },
     next: { type: "number", default: 1, min: 1, max: 99999, step: 1, description: "The number to print when onJoin returns none." },
     ticket: { type: "number", min: 1, max: 99999, step: 1, description: "Show a ticket already taken, with this number." },
     name: { type: "string", default: "email", description: "The email field's name." },

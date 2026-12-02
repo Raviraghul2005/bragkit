@@ -106,8 +106,8 @@ export const RsvpCard = forwardRef<HTMLInputElement, RsvpCardProps>(function Rsv
         </span>
         <div className="bk-rv-reply">
           <div className="bk-rv-options" role="radiogroup" aria-labelledby={`${id}-ask`} aria-required={required || undefined}>
-            {options.map((o) => (
-              <label key={o.value} className="bk-rv-option">
+            {options.map((o, i) => (
+              <label key={`${i}-${o.value}`} className="bk-rv-option">
                 <input
                   ref={ref}
                   type="radio"

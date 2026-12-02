@@ -15,6 +15,8 @@ export const meta: ExhibitMeta = {
   moment: "Subscribe: the door drops open, a letter slides in, the door shuts, and the red flag swings up with a spring.",
   how: "A real form: an email field (required, autocomplete email, labelled) and a submit button. onSubscribe gets the email; throw or reject to show the error line, which is an alert. Pass action for a plain form post instead, or subscribed to show the flag already up. The ref reaches the email field.",
   props: {
+    title: { type: "string", default: "Get the newsletter", description: "The title over the form. Empty for none." },
+    note: { type: "string", default: "One email a month. No spam.", description: "What you send and how often." },
     privacyHref: { type: "string", placeholder: "/privacy", description: "A link to your privacy policy, after the note." },
     subscribed: { type: "boolean", default: false, description: "Show it already subscribed." },
     name: { type: "string", default: "email", description: "The email field's name." },

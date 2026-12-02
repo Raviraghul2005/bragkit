@@ -83,7 +83,7 @@ export const GearShift = forwardRef<HTMLInputElement, GearShiftProps>(function G
         {list.map((o, i) => {
           const p = point(leverAngle(i, n), 8.5);
           return (
-            <label key={o.value} className="bk-gs-pos" data-on={i === index || undefined} style={{ left: `${p.x}em`, top: `${p.y}em` } as BragStyle}>
+            <label key={`${i}-${o.value}`} className="bk-gs-pos" data-on={i === index || undefined} style={{ left: `${p.x}em`, top: `${p.y}em` } as BragStyle}>
               <input
                 ref={ref}
                 type="radio"

@@ -35,4 +35,9 @@ describe("WallCalendar", () => {
     const out = html(WallCalendar, { defaultValue: "2026-06-12", min: "2026-06-10", max: "2026-06-20" });
     expect(out.match(/class="bk-wc-day"[^>]*disabled=""/g)).toHaveLength(19);
   });
+
+  it("falls back to English for a language tag that is not valid", () => {
+    expect(() => html(WallCalendar, { locale: "not a language at all", defaultValue: "2026-06-12" })).not.toThrow();
+    expect(html(WallCalendar, { locale: "not a language at all", defaultValue: "2026-06-12" })).toContain("June 2026");
+  });
 });

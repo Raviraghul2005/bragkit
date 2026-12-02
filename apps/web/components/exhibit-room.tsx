@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { BrassPlate } from "bragkit";
 import { ExhibitView } from "./exhibit-view";
-import { codeFor, startValues, type ExhibitMeta, type PropSpec, type Values } from "@/lib/exhibits";
+import { PanelField } from "./prop-panel";
+import { codeFor, defaultValues, startValues, type ExhibitMeta, type Values } from "@/lib/exhibits";
+import { fieldsFor, groupsFor, presetsFor } from "@/lib/panel";
 import { site } from "@/lib/site";
 
 /** Colour presets for the color prop: the five candy colours and a few more, all good on any object. */
@@ -18,211 +20,6 @@ const PRESETS: Array<[name: string, hex: string | ""]> = [
   ["Gold", "#ca8a04"],
 ];
 
-type Row = Record<string, unknown>;
-
-/** One field of a row in the list editor, by the type of its value. */
-function FieldInput({ value: given, sample, onChange, label }: { value: unknown; sample?: unknown; onChange: (v: unknown) => void; label: string }) {
-  // A key this row leaves out gets the kind of input the other rows use for it.
-  const value = given === undefined ? (typeof sample === "boolean" ? false : typeof sample === "number" ? undefined : Array.isArray(sample) ? [] : given) : given;
-  if (given === undefined && typeof sample === "number")
-    return (
-      <label className="xp-row-field">
-        <span className="mono">{label}</span>
-        <input type="number" value="" onChange={(e) => onChange(e.target.value === "" ? undefined : Number(e.target.value))} />
-      </label>
-    );
-  if (typeof value === "boolean")
-    return (
-      <label className="xp-row-field xp-row-check">
-        <input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} />
-        <span className="mono">{label}</span>
-      </label>
-    );
-  if (typeof value === "number")
-    return (
-      <label className="xp-row-field">
-        <span className="mono">{label}</span>
-        <input type="number" value={value} onChange={(e) => onChange(e.target.value === "" ? 0 : Number(e.target.value))} />
-      </label>
-    );
-  if (Array.isArray(value) && value.every((v) => typeof v === "string"))
-    return (
-      <label className="xp-row-field xp-row-wide">
-        <span className="mono">{label} (one per line)</span>
-        <textarea rows={Math.min(6, Math.max(2, value.length))} value={(value as string[]).join("\n")} onChange={(e) => onChange(e.target.value.split("\n"))} />
-      </label>
-    );
-  if (value !== null && typeof value === "object")
-    return (
-      <div className="xp-row-field xp-row-wide">
-        <span className="mono">{label}</span>
-        <JsonControl value={value} onChange={onChange} />
-      </div>
-    );
-  return (
-    <label className="xp-row-field">
-      <span className="mono">{label}</span>
-      <input type="text" value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} />
-    </label>
-  );
-}
-
-/** A list of rows (plans, items, notes) with a field for each key, and add and remove buttons. */
-function ListEditor({ value, onChange, name }: { value: unknown[]; onChange: (v: unknown) => void; name: string }) {
-  const strings = value.every((v) => typeof v === "string");
-  if (strings)
-    return (
-      <textarea
-        className="xp-json"
-        rows={Math.min(10, Math.max(3, value.length))}
-        value={(value as string[]).join("\n")}
-        aria-label={`${name}, one per line`}
-        onChange={(e) => onChange(e.target.value.split("\n"))}
-      />
-    );
-  const rows = value as Row[];
-  const keys = Array.from(new Set(rows.flatMap((r) => Object.keys(r ?? {}))));
-  const blank = (): Row => Object.fromEntries(keys.map((k) => {
-    const sample = rows.find((r) => r && k in r)?.[k];
-    return [k, typeof sample === "number" ? 0 : typeof sample === "boolean" ? false : Array.isArray(sample) ? [] : typeof sample === "object" ? sample : ""];
-  }));
-  return (
-    <div className="xp-list">
-      {rows.map((row, i) => (
-        <fieldset key={i} className="xp-row">
-          <legend className="mono">
-            {name} {i + 1}
-          </legend>
-          {keys.map((k) => (
-            <FieldInput
-              key={k}
-              label={k}
-              value={row?.[k]}
-              sample={rows.find((r) => r && r[k] !== undefined)?.[k]}
-              onChange={(v) => onChange(rows.map((r, j) => (j === i ? { ...r, [k]: v } : r)))}
-            />
-          ))}
-          <button type="button" className="xp-row-remove" onClick={() => onChange(rows.filter((_, j) => j !== i))} aria-label={`Remove ${name} ${i + 1}`}>
-            Remove
-          </button>
-        </fieldset>
-      ))}
-      <button type="button" className="xp-row-add" onClick={() => onChange([...rows, rows.length ? { ...rows[rows.length - 1] } : blank()])}>
-        Add a row
-      </button>
-    </div>
-  );
-}
-
-function JsonControl({ value, onChange }: { value: unknown; onChange: (v: unknown) => void }) {
-  const [text, setText] = useState(() => JSON.stringify(value ?? [], null, 2));
-  const [bad, setBad] = useState(false);
-  return (
-    <>
-      <textarea
-        className="xp-json"
-        value={text}
-        rows={Math.min(12, Math.max(3, text.split("\n").length))}
-        spellCheck={false}
-        aria-invalid={bad}
-        onChange={(e) => {
-          setText(e.target.value);
-          try {
-            onChange(JSON.parse(e.target.value));
-            setBad(false);
-          } catch {
-            setBad(true);
-          }
-        }}
-      />
-      {bad ? <span className="xp-hint">Not valid JSON yet. The component keeps the last good value.</span> : null}
-    </>
-  );
-}
-
-function Control({
-  name,
-  spec,
-  value,
-  onChange,
-}: {
-  name: string;
-  spec: PropSpec;
-  value: unknown;
-  onChange: (v: unknown) => void;
-}) {
-  if (spec.type === "function") return null;
-
-  if (spec.type === "boolean") {
-    return (
-      <label className="xp-field xp-switch">
-        <input type="checkbox" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} />
-        <span className="mono">{name}</span>
-      </label>
-    );
-  }
-
-  if (spec.type === "json" && (Array.isArray(value) || (value === undefined && /\[\]$/.test(spec.shape)))) {
-    return (
-      <div className="xp-field xp-wide" role="group" aria-label={name}>
-        <span className="mono">{name}</span>
-        <ListEditor name={name} value={Array.isArray(value) ? value : []} onChange={onChange} />
-      </div>
-    );
-  }
-
-  if (spec.type === "json" && value !== null && typeof value === "object") {
-    const obj = value as Row;
-    return (
-      <div className="xp-field xp-wide" role="group" aria-label={name}>
-        <span className="mono">{name}</span>
-        <div className="xp-row">
-          {Object.keys(obj).map((k) => (
-            <FieldInput key={k} label={k} value={obj[k]} onChange={(v) => onChange({ ...obj, [k]: v })} />
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <label className={spec.type === "json" ? "xp-field xp-wide" : "xp-field"}>
-      <span className="mono">
-        {name}
-        {spec.type === "number" ? <b>{String(value ?? "")}</b> : null}
-      </span>
-      {spec.type === "string" ? (
-        <input
-          type="text"
-          value={String(value ?? "")}
-          placeholder={spec.placeholder ?? spec.default}
-          maxLength={80}
-          autoComplete="off"
-          spellCheck={false}
-          onChange={(e) => onChange(e.target.value)}
-        />
-      ) : spec.type === "number" ? (
-        <input
-          type="range"
-          min={spec.min}
-          max={spec.max}
-          step={spec.step ?? 1}
-          value={Number(value ?? spec.min)}
-          onChange={(e) => onChange(Number(e.target.value))}
-        />
-      ) : spec.type === "enum" ? (
-        <select value={String(value ?? "")} onChange={(e) => onChange(e.target.value)}>
-          {spec.options.map((o) => (
-            <option key={o}>{o}</option>
-          ))}
-        </select>
-      ) : (
-        <JsonControl value={value} onChange={onChange} />
-      )}
-    </label>
-  );
-}
-
 /** The room for one exhibit: a live preview, a props panel built from its meta, and the code. */
 export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
   const [values, setValues] = useState<Values>(() => startValues(meta));
@@ -234,6 +31,32 @@ export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
   // Remounting replays entrances (flips, count-ups, signatures).
   const [run, setRun] = useState(0);
 
+  // Which example is showing, until something is changed by hand.
+  const [preset, setPreset] = useState<string | null>(null);
+  const fields = useMemo(() => fieldsFor(meta, startValues(meta)), [meta]);
+  const groups = useMemo(() => groupsFor(meta, fields), [meta, fields]);
+  const presets = presetsFor(meta.slug);
+  const set = (name: string, v: unknown) => {
+    setPreset(null);
+    setValues((prev) => ({ ...prev, [name]: v }));
+  };
+  const applyPreset = (name: string) => {
+    const p = presets.find((x) => x.name === name);
+    if (!p) return;
+    setPreset(name);
+    setValues({ ...defaultValues(meta), ...p.values });
+    setRun((n) => n + 1);
+  };
+  const reset = () => {
+    setPreset(null);
+    setColor("");
+    setValues(startValues(meta));
+    setRun((n) => n + 1);
+  };
+
+  // Starting values (defaultValue, defaultChecked…) are read once, so the preview starts again when one changes.
+  const starts = JSON.stringify(Object.entries(values).filter(([k]) => /^default[A-Z]/.test(k)));
+  const stageKey = `${run}-${starts}`;
   const code = codeFor(meta, values, { color });
   const props = {
     ...Object.fromEntries(Object.entries(values).filter(([, v]) => v !== "" && v !== undefined)),
@@ -283,7 +106,7 @@ export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
                 </div>
                 <div className="xp-site-card">
                   <span className="xp-site-card-h">{meta.useFor[0]}</span>
-                  <div className="xp-site-object" key={run}>
+                  <div className="xp-site-object" key={stageKey}>
                     <ExhibitView slug={meta.slug} props={props} />
                   </div>
                 </div>
@@ -292,7 +115,7 @@ export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
           </div>
         ) : (
           <div className="xp-floor">
-            <div className="xp-object" key={run}>
+            <div className="xp-object" key={stageKey}>
               <ExhibitView slug={meta.slug} props={props} />
             </div>
           </div>
@@ -301,9 +124,27 @@ export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
 
       <div className="xp-panel">
         <form className="xp-form" onSubmit={(e) => e.preventDefault()} aria-label={`${meta.name} props`}>
-          <div className="xp-field" role="group" aria-label="Colour">
-            <span className="mono">
-              colour<b>{color || "default"}</b>
+          <div className="xp-panel-top">
+            {presets.length ? (
+              <div className="xp-examples" role="group" aria-label="Examples">
+                <span className="xp-label">Examples</span>
+                <span className="xp-seg">
+                  {presets.map((p) => (
+                    <button key={p.name} type="button" aria-pressed={preset === p.name} onClick={() => applyPreset(p.name)}>
+                      {p.name}
+                    </button>
+                  ))}
+                </span>
+              </div>
+            ) : null}
+            <button type="button" className="xp-reset" onClick={reset}>
+              Reset
+            </button>
+          </div>
+          <div className="xp-field xp-wide" role="group" aria-label="Colour">
+            <span className="xp-label">
+              Colour<code>color</code>
+              <b>{color || "default"}</b>
             </span>
             <div className="xp-presets">
               {PRESETS.map(([n, hex]) => (
@@ -317,14 +158,15 @@ export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
               </label>
             </div>
           </div>
-          {Object.entries(meta.props).map(([name, spec]) => (
-            <Control
-              key={name}
-              name={name}
-              spec={spec}
-              value={values[name]}
-              onChange={(v) => setValues((prev) => ({ ...prev, [name]: v }))}
-            />
+          {groups.map((g) => (
+            <details key={g.name} className="xp-group" open={g.open}>
+              <summary>{g.name}</summary>
+              <div className="xp-group-body">
+                {g.fields.map((f) => (
+                  <PanelField key={f.name} field={f} value={values[f.name]} onChange={(v) => set(f.name, v)} />
+                ))}
+              </div>
+            </details>
           ))}
         </form>
         <div className="xp-code">

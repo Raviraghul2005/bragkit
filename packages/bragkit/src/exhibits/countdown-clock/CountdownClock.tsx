@@ -16,13 +16,23 @@ export interface CountdownClockLabels {
 
 const LABELS: CountdownClockLabels = { days: "Days", hours: "Hours", minutes: "Min", seconds: "Sec", done: "It has started" };
 
+/** A unit the board can show. */
+export type CountdownUnit = "days" | "hours" | "minutes" | "seconds";
+
 export interface CountdownClockProps extends BaseProps {
   /** The moment it counts down to: a date, a timestamp, or text such as "2027-04-12T18:30:00Z". */
   to?: Date | number | string;
   /** A small heading on the board: "Doors open in". */
   caption?: string;
-  /** Show the seconds. Default `true`. */
+  /** Show the seconds. Default `true`. The same as leaving "seconds" out of `units`. */
   seconds?: boolean;
+  /**
+   * Which units to show, biggest first. Default all four. A unit left out rolls into the next
+   * one: without days, 2 days and 4 hours shows as 52 hours.
+   */
+  units?: readonly CountdownUnit[];
+  /** What the board says once the moment has come. Default "It has started" (also `labels.done`). */
+  doneText?: string;
   /** Called once when it reaches zero. */
   onComplete?: () => void;
   /** The words it shows, to translate them. Any key left out keeps its English default. */
@@ -45,8 +55,23 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * <CountdownClock to="2027-04-12T18:30:00Z" caption="Doors open in" />
  * ```
  */
-export function CountdownClock({ to, caption = "Starts in", seconds = true, onComplete, labels, ...base }: CountdownClockProps) {
-  const say = words(LABELS, labels);
+const ORDER: CountdownUnit[] = ["days", "hours", "minutes", "seconds"];
+const SIZE: Record<CountdownUnit, number> = { days: 86400, hours: 3600, minutes: 60, seconds: 1 };
+
+/** The time left in the units asked for: each takes what the bigger ones left, the last one rounds down. */
+export function splitLeft(totalSeconds: number, units: readonly CountdownUnit[]): number[] {
+  let rest = Math.max(0, Math.floor(totalSeconds));
+  return units.map((u) => {
+    const n = Math.floor(rest / SIZE[u]);
+    rest -= n * SIZE[u];
+    return n;
+  });
+}
+
+export function CountdownClock({ to, caption = "Starts in", seconds = true, units: given, doneText, onComplete, labels, ...base }: CountdownClockProps) {
+  const say = { ...words(LABELS, labels), ...(doneText ? { done: doneText } : {}) };
+  const picked = ORDER.filter((u) => (given ?? ORDER).includes(u) && (u !== "seconds" || seconds));
+  const units = picked.length ? picked : (["minutes"] as CountdownUnit[]);
   const target = to === undefined ? NaN : new Date(to).getTime();
   // Null on the server and the first render: the visitor's clock is unknown there, so the board
   // shows dashes of the same size until it mounts.
@@ -80,17 +105,16 @@ export function CountdownClock({ to, caption = "Starts in", seconds = true, onCo
     }
   }, [left?.done]);
 
-  const groups: Array<[string, string]> = [
-    [left ? pad(left.d) : "--", say.days],
-    [left ? pad(left.h) : "--", say.hours],
-    [left ? pad(left.m) : "--", say.minutes],
-  ];
-  if (seconds) groups.push([left ? pad(left.s) : "--", say.seconds]);
+  const amounts = left ? splitLeft(left.d * 86400 + left.h * 3600 + left.m * 60 + left.s, units) : null;
+  const groups: Array<[string, string]> = units.map((u, i) => [amounts ? pad(amounts[i]) : "--", say[u]]);
 
   const spoken = left
     ? left.done
       ? say.done
-      : `${left.d} ${say.days}, ${left.h} ${say.hours}, ${left.m} ${say.minutes}`
+      : units
+          .filter((u) => u !== "seconds")
+          .map((u) => `${amounts?.[units.indexOf(u)] ?? 0} ${say[u]}`)
+          .join(", ")
     : "";
 
   return (

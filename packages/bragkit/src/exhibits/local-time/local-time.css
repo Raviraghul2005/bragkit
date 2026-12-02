@@ -31,11 +31,11 @@
 
 .bk-lt-sill { width: 13em; height: 0.75em; margin-top: -1px; border-radius: 0.14em; background: linear-gradient(var(--bk-t-top), var(--bk-t)); border: 1px solid var(--bk-t-edge); box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 0.9em 1.1em -0.7em var(--bk-t-shade), 0 0.25em 0.3em -0.15em var(--bk-t-shade); }
 
-.bk-lt-meta { --bk-fg: var(--bk-ink); --bk-fg-soft: var(--bk-ink-soft); display: grid; gap: 0.25em; margin: 1.1em 0 0 0.8em; }
+.bk-lt-meta { --bk-fg: var(--bk-ink); --bk-fg-soft: var(--bk-ink-soft); display: grid; min-width: 0; gap: 0.25em; margin: 1.1em 0 0 0.8em; }
 .bk-lt-clock { display: flex; align-items: baseline; color: var(--bk-ink-soft); }
 .bk-lt-time { font-size: 2.75em; font-weight: 450; line-height: 0.95; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; color: var(--bk-ink); }
 .bk-lt-period { margin-left: 0.4em; font-size: 0.875em; }
-.bk-lt-place { white-space: nowrap; }
+.bk-lt-place { white-space: normal; }
 
 /* ---- Life in the window ------------------------------------------------------------------ */
 

@@ -19,4 +19,11 @@ describe("Mailbox", () => {
     expect(out).toContain("data-up");
     expect(out).not.toContain("<form");
   });
+
+  it("takes its own title and note, and none when given an empty title", () => {
+    const out = html(Mailbox, { title: "Studio notes", note: "Twice a year." });
+    expect(out).toContain("Studio notes");
+    expect(out).toContain("Twice a year.");
+    expect(html(Mailbox, { title: "" })).not.toContain("Get the newsletter");
+  });
 });

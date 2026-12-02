@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useState, type FormEvent } from "react";
-import { fill, fit, root, safeHref, words, type BaseProps, type BragStyle } from "../../internal/base";
+import { fill, fit, root, safeHref, words, type BaseProps, type BragStyle, safeLocale } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface TakeANumberLabels {
@@ -94,7 +94,7 @@ export const TakeANumber = forwardRef<HTMLInputElement, TakeANumberProps>(functi
     }
   };
 
-  const shown = number === undefined ? "" : number.toLocaleString(locale);
+  const shown = number === undefined ? "" : number.toLocaleString(safeLocale(locale, "en-US"));
 
   return (
     <div {...root("take-a-number", base)} data-state={state}>

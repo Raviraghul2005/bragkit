@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, useId, useState } from "react";
-import { fill, root, safeHref, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
+import { fill, fit, root, safeHref, words, type BaseProps, type BragStyle, withColor, safeLocale } from "../../internal/base";
 import { useControlled } from "../../internal/form";
 
 export type Billing = "monthly" | "yearly";
@@ -165,7 +165,7 @@ export function bestSaving(plans: PricingPlan[], yearlyDiscount: number): number
 export function formatMoney(amount: number, currency: string, locale: string): string {
   try {
     const whole = Number.isInteger(amount);
-    return new Intl.NumberFormat(locale, {
+    return new Intl.NumberFormat(safeLocale(locale, "en-US"), {
       style: "currency",
       currency,
       minimumFractionDigits: whole ? 0 : 2,
@@ -280,7 +280,7 @@ export function MenuBoard({
                     {formatMoney(struck, currency, locale)}
                   </s>
                 ) : null}
-                <span aria-hidden="true" className="bk-mb-letters" data-words={!numeric || undefined}>
+                <span aria-hidden="true" className="bk-mb-letters" data-words={!numeric || undefined} style={numeric ? undefined : ({ "--bk-mb-fit": fit(price, 9) } as BragStyle)}>
                   {[...price].map((ch, j) => (
                     <span key={`${period}-${j}`} data-fresh={fresh || undefined} style={{ "--bk-mb-i": i * 2 + j } as BragStyle}>
                       {ch === " " ? " " : ch}

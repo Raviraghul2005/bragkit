@@ -22,7 +22,7 @@
 .bk-sb-what { min-width: 0; }
 .bk-sb-title { display: block; overflow: hidden; font-size: 0.8125em; font-weight: 500; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
 .bk-sb-place { display: block; margin-top: 0.15em; font-family: var(--bk-font-mono); font-size: 0.5625em; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
-.bk-sb-chip { display: inline-flex; align-items: center; gap: 0.5em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; opacity: 0.8; }
+.bk-sb-chip { display: inline-flex; align-items: center; gap: 0.5em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; opacity: 0.8; }
 .bk-sb-lamp { width: 0.7em; height: 0.7em; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
 .bk-schedule-board tr[data-status="now"] .bk-sb-chip { opacity: 1; color: var(--bk-a-text); }
 .bk-schedule-board tr[data-status="now"] .bk-sb-lamp { background: var(--bk-paint); box-shadow: 0 0 0.5em color-mix(in srgb, var(--bk-paint) 60%, transparent); }

@@ -78,13 +78,18 @@ export function demoProps(meta: ExhibitMeta): Values {
   return { ...meta.example, ...demoExtras[meta.slug] };
 }
 
-/** The starting values of the props panel: defaults, then the demo on top. */
-export function startValues(meta: ExhibitMeta): Values {
+/** Each prop's default, where it has one. */
+export function defaultValues(meta: ExhibitMeta): Values {
   const values: Values = {};
   for (const [name, spec] of Object.entries(meta.props)) {
-    if (spec.type !== "function" && spec.default !== undefined) values[name] = spec.default;
+    if (spec.type !== "function" && spec.default !== undefined) values[name] = structuredClone(spec.default);
   }
-  return { ...values, ...demoProps(meta) };
+  return values;
+}
+
+/** The starting values of the props panel: defaults, then the demo on top. */
+export function startValues(meta: ExhibitMeta): Values {
+  return { ...defaultValues(meta), ...structuredClone(demoProps(meta)) };
 }
 
 function literal(value: unknown, indent: string): string {

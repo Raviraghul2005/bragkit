@@ -103,7 +103,7 @@ export const RadioDial = forwardRef<HTMLInputElement, RadioDialProps>(function R
           </span>
           <span className="bk-rd-ticks" aria-hidden="true" />
           {list.map((s, i) => (
-            <label key={s.value} className="bk-rd-station" style={{ "--bk-rd-at": `${stationAt(i, list.length)}%` } as BragStyle}>
+            <label key={`${i}-${s.value}`} className="bk-rd-station" style={{ "--bk-rd-at": `${stationAt(i, list.length)}%` } as BragStyle}>
               <input
                 ref={ref}
                 type="radio"

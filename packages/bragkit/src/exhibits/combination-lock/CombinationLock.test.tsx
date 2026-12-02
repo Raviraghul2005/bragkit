@@ -3,7 +3,7 @@ import { describeExhibit, html } from "../../internal/testing";
 import { CombinationLock } from "./CombinationLock";
 import { meta as exhibit } from "./meta";
 
-describeExhibit(CombinationLock, exhibit, import.meta.url, ["Enter the code", "We sent a 6-digit code"]);
+describeExhibit(CombinationLock, exhibit, import.meta.url, ["Enter the code", "We sent a code to sam@example.com."]);
 
 describe("CombinationLock: the code input's anatomy", () => {
   it("is one labelled input that phones can fill from a text message, with a box per digit", () => {
@@ -60,6 +60,14 @@ describe("CombinationLock: the code input's anatomy", () => {
   it("shows a resend button only with onResend", () => {
     expect(html(CombinationLock)).not.toContain("Resend");
     expect(html(CombinationLock, { onResend: () => {} })).toContain("Resend code");
+    expect(html(CombinationLock, { onResend: () => {}, resend: false })).not.toContain("Resend");
+  });
+
+  it("says where the code went, unless given its own line", () => {
+    expect(html(CombinationLock, { sentTo: "+44 7700 900123" })).toContain("We sent a code to +44 7700 900123.");
+    expect(html(CombinationLock, { sentTo: "a@b.co", description: "Check your inbox." })).toContain("Check your inbox.");
+    expect(html(CombinationLock, { sentTo: "a@b.co", description: "Check your inbox." })).not.toContain("We sent");
+    expect(html(CombinationLock, { label: "PIN" })).toContain(">PIN</label>");
   });
 
   it("replaces every word through labels", () => {

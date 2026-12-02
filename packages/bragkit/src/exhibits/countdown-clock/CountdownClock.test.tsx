@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { describeExhibit, html } from "../../internal/testing";
-import { CountdownClock, timeLeft } from "./CountdownClock";
+import { splitLeft, CountdownClock, timeLeft } from "./CountdownClock";
 import { meta as exhibit } from "./meta";
 
 describeExhibit(CountdownClock, exhibit, import.meta.url, ["Doors open in", "Days"]);
@@ -21,5 +21,19 @@ describe("CountdownClock", () => {
     const out = html(CountdownClock, { to: "2030-01-01T00:00:00Z" });
     expect(out.match(/>-</g)?.length).toBe(8);
     expect(html(CountdownClock, { seconds: false }).match(/>-</g)?.length).toBe(6);
+  });
+
+  it("rolls a unit it does not show into the next one", () => {
+    const t = 2 * 86400 + 4 * 3600 + 5 * 60 + 9;
+    expect(splitLeft(t, ["days", "hours", "minutes", "seconds"])).toEqual([2, 4, 5, 9]);
+    expect(splitLeft(t, ["hours", "minutes"])).toEqual([52, 5]);
+    expect(splitLeft(t, ["days"])).toEqual([2]);
+  });
+
+  it("shows only the units asked for, and its own words at zero", () => {
+    const out = html(CountdownClock, { to: "2027-04-12T18:30:00Z", units: ["hours", "minutes"] });
+    expect(out).not.toContain("Days");
+    expect(out).toContain("Hours");
+    expect(out).not.toContain("Sec");
   });
 });

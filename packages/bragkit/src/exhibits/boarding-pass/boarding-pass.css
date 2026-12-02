@@ -40,7 +40,8 @@ a.bk-bp-pass:focus-visible .bk-bp-band { box-shadow: inset 0 0 0 2px #fff; }
   100% { transform: rotate(0); opacity: 1; }
 }
 
-.bk-bp-facts { display: grid; justify-content: space-between; gap: 0.6em; padding: 0.65em 1.05em calc(var(--bk-bp-stub) + 0.65em); border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
+/* The facts share the row and wrap onto a second one when there are many. */
+.bk-bp-facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.55em 0.9em; padding: 0.65em 1.05em calc(var(--bk-bp-stub) + 0.65em); border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
 .bk-bp-fact { display: grid; min-width: 0; font-size: 0.75em; font-weight: 500; white-space: nowrap; }
 .bk-bp-value { overflow: hidden; text-overflow: ellipsis; }
 .bk-bp-fact small { margin-bottom: 0.3em; font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
@@ -52,12 +53,17 @@ a.bk-bp-pass:focus-visible .bk-bp-band { box-shadow: inset 0 0 0 2px #fff; }
     repeating-linear-gradient(90deg, transparent 0 0.83em, var(--bk-bp-bot) 0.83em 1.1em);
   background-blend-mode: normal; }
 .bk-bp-code { -webkit-mask: repeating-linear-gradient(90deg, #000 0 1.7em, transparent 1.7em 1.85em, #000 1.85em 2.6em, transparent 2.6em 2.68em); mask: repeating-linear-gradient(90deg, #000 0 1.7em, transparent 1.7em 1.85em, #000 1.85em 2.6em, transparent 2.6em 2.68em); }
+/* code="qr": a taller stub with a square code at the right. code="none": a plain stub. */
+.bk-boarding-pass[data-code="qr"] { --bk-bp-stub: 4.6em; }
+.bk-bp-qr { position: absolute; right: 1.05em; bottom: 0.6em; width: calc(var(--bk-bp-stub) - 1.15em); height: calc(var(--bk-bp-stub) - 1.15em); fill: currentColor; opacity: 0.85; }
+.bk-boarding-pass[data-code="none"] { --bk-bp-stub: 1.4em; }
 .bk-bp-pass::after { content: ""; position: absolute; left: 0.7em; right: 0.7em; bottom: var(--bk-bp-stub); border-top: 1.5px dashed color-mix(in srgb, currentColor 22%, transparent); }
 
 /* variant="compact": the band and the route only. */
 .bk-boarding-pass[data-variant="compact"] { --bk-bp-stub: 0em; }
 .bk-boarding-pass[data-variant="compact"] .bk-bp-facts,
 .bk-boarding-pass[data-variant="compact"] .bk-bp-code,
+.bk-boarding-pass[data-variant="compact"] .bk-bp-qr,
 .bk-boarding-pass[data-variant="compact"] .bk-bp-pass::after { display: none; }
 .bk-boarding-pass[data-variant="compact"] .bk-bp-route { padding-bottom: 0.55em; }
 .bk-boarding-pass[data-variant="compact"] .bk-bp-pass { -webkit-mask: none; mask: none; }

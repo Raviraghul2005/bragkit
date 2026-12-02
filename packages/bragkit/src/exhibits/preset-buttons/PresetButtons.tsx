@@ -56,10 +56,10 @@ export const PresetButtons = forwardRef<HTMLInputElement, PresetButtonsProps>(fu
         {label}
       </span>
       <div className="bk-pk-bezel" role="radiogroup" aria-labelledby={`${id}-label`} aria-required={required || undefined}>
-        {list.map((o) => {
+        {list.map((o, i) => {
           const down = o.value === chosen;
           return (
-            <label key={o.value} className="bk-pk-key" data-down={down || undefined}>
+            <label key={`${i}-${o.value}`} className="bk-pk-key" data-down={down || undefined}>
               <input
                 ref={ref}
                 type="radio"

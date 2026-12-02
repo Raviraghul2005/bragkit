@@ -86,7 +86,7 @@ export const GiftTags = forwardRef<HTMLInputElement, GiftTagsProps>(function Gif
       <div className="bk-gt-line">
         <ul className="bk-gt-tags">
           {tags.map((t, i) => (
-            <li key={t} className="bk-gt-tag" data-new={t === newest || undefined} style={{ "--bk-gt-tilt": `${TILT[i % TILT.length]}deg` } as BragStyle}>
+            <li key={`${i}-${t}`} className="bk-gt-tag" data-new={t === newest || undefined} style={{ "--bk-gt-tilt": `${TILT[i % TILT.length]}deg` } as BragStyle}>
               <span className="bk-gt-card">
                 <span className="bk-gt-text">{t}</span>
                 <button type="button" className="bk-gt-x" aria-label={fill(say.remove, { tag: t })} onClick={() => remove(t)} disabled={disabled}>

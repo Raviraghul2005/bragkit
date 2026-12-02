@@ -2,7 +2,7 @@
 .bk-label-maker { display: grid; gap: 0.85em; width: 22em; max-width: 100%; }
 .bk-label-maker { --bk-a: var(--bk-accent, #1f2a44); }
 
-.bk-lm-item { display: grid; justify-items: start; gap: 0.3em; }
+.bk-lm-item { display: grid; justify-items: start; gap: 0.3em; min-width: 0; grid-template-columns: minmax(0, 100%); }
 /* The tape: glossy plastic in the accent, with angled cut ends and a slight shine. */
 .bk-lm-tape { position: relative; display: inline-block; max-width: 100%; padding: 0.32em 0.9em 0.3em; background: linear-gradient(rgba(255, 255, 255, 0.22), transparent 40%, rgba(0, 0, 0, 0.12)), var(--bk-paint); clip-path: polygon(0.35em 0, 100% 0, calc(100% - 0.35em) 100%, 0 100%); transform: rotate(var(--bk-lm-tilt)); filter: drop-shadow(0 0.15em 0.15em rgba(0, 0, 0, 0.25)); }
 /* The letters: pressed up from behind, so they are pale and raised, with a soft edge. */

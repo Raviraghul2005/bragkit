@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { root, words, type BaseProps } from "../../internal/base";
+import { root, words, type BaseProps, safeLocale } from "../../internal/base";
 import { useMounted } from "../../internal/hooks";
 import { useControlled, type FieldProps } from "../../internal/form";
 
@@ -166,11 +166,12 @@ export const WallCalendar = forwardRef<HTMLDivElement, WallCalendarProps>(functi
   const days = view ? monthGrid(view[0], view[1], weekStartsOn) : Array.from({ length: 42 }, (_, i) => `blank-${i}`);
   const inMonth = (d: string) => (view ? d.startsWith(`${view[0]}-${pad(view[1] + 1)}`) : false);
   const tabbable = focus && inMonth(focus) ? focus : chosen && inMonth(chosen) ? chosen : days.find((d) => inMonth(d) && allowed(d));
-  const title = view ? new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(new Date(view[0], view[1], 1)) : " ";
+  const lang = safeLocale(locale, "en-GB");
+  const title = view ? new Intl.DateTimeFormat(lang, { month: "long", year: "numeric" }).format(new Date(view[0], view[1], 1)) : " ";
   const weekdays = Array.from({ length: 7 }, (_, i) =>
-    new Intl.DateTimeFormat(locale, { weekday: "short" }).format(new Date(2024, 0, 1 + ((i + weekStartsOn + 6) % 7))),
+    new Intl.DateTimeFormat(lang, { weekday: "short" }).format(new Date(2024, 0, 1 + ((i + weekStartsOn + 6) % 7))),
   );
-  const longDay = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const longDay = new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
   return (
     <div {...root("wall-calendar", base)} ref={ref} data-disabled={disabled || undefined} role="group" aria-label={label}>

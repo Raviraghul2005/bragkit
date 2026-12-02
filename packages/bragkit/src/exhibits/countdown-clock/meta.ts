@@ -16,7 +16,9 @@ export const meta: ExhibitMeta = {
   props: {
     to: { type: "string", default: "", placeholder: "2027-04-12T18:30:00Z", description: "The moment it counts down to." },
     caption: { type: "string", default: "Starts in", description: "A small heading on the board." },
+    units: { type: "json", shape: '("days" | "hours" | "minutes" | "seconds")[]', default: ["days", "hours", "minutes", "seconds"], description: "Which units to show. One left out rolls into the next: without days, 52 hours." },
     seconds: { type: "boolean", default: true, description: "Show the seconds." },
+    doneText: { type: "string", default: "It has started", description: "What the board says once the moment has come." },
     onComplete: { type: "function", shape: "() => void", description: "Called once when it reaches zero." },
     labels: labelsProp("Partial<CountdownClockLabels>", { days: "Days", hours: "Hours", minutes: "Min", seconds: "Sec", done: "It has started" }),
   },

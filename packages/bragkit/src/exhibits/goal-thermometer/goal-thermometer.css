@@ -10,7 +10,7 @@
 /* The thermometer: amounts on the left, the glass on the right. The tube is 12em from bulb to top. */
 .bk-gt-body { display: grid; grid-template-columns: auto auto; align-items: end; gap: 0.6em; }
 .bk-gt-scale { position: relative; width: 5.4em; height: 12em; margin-bottom: 2.25em; }
-.bk-gt-mark { position: absolute; right: 0; bottom: calc(var(--bk-gt-m) * 100%); transform: translateY(50%); padding-right: 0.7em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; white-space: nowrap; opacity: 0.75; }
+.bk-gt-mark { position: absolute; right: 0; bottom: calc(var(--bk-gt-m) * 100%); transform: translateY(50%); padding-right: 0.7em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; white-space: nowrap; max-width: 9em; overflow: hidden; text-overflow: ellipsis; opacity: 0.75; }
 .bk-gt-mark { padding-right: calc(0.7em / 0.625); }
 .bk-gt-mark::after { content: ""; position: absolute; right: 0; top: 50%; width: calc(0.45em / 0.625); height: 1px; background: currentColor; }
 .bk-gt-mark:first-child { font-weight: 600; opacity: 1; }

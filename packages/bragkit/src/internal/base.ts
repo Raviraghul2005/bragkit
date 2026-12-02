@@ -45,6 +45,16 @@ export function withColor(props: { color?: string; style?: BragStyle }): BragSty
   return { "--bk-accent": props.color, ...props.style };
 }
 
+/** A language tag the browser can use ("de-DE"), or the fallback when the one given is not valid. */
+export function safeLocale(locale: string | undefined, fallback: string): string {
+  if (!locale) return fallback;
+  try {
+    return Intl.getCanonicalLocales(locale)[0] ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export function clamp(value: number, min: number, max: number): number {
   return Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : min;
 }

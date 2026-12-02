@@ -36,6 +36,10 @@ const LABELS: MailboxLabels = {
 };
 
 export interface MailboxProps extends BaseProps {
+  /** The title over the form. Default "Get the newsletter" (also `labels.title`). Pass "" for none. */
+  title?: string;
+  /** The line under the title: what you send and how often. Default "One email a month. No spam." */
+  note?: string;
   /** Called with the email when the form is sent. Throw (or reject) to show the error line. */
   onSubscribe?: (email: string) => void | Promise<void>;
   /** Show it already subscribed: the flag up. */
@@ -62,10 +66,10 @@ export interface MailboxProps extends BaseProps {
  * ```
  */
 export const Mailbox = forwardRef<HTMLInputElement, MailboxProps>(function Mailbox(
-  { onSubscribe, subscribed = false, name = "email", action, disabled, privacyHref, labels, ...base },
+  { onSubscribe, subscribed = false, name = "email", action, disabled, privacyHref, title, note, labels, ...base },
   ref,
 ) {
-  const say = words(LABELS, labels);
+  const say = { ...words(LABELS, labels), ...(title === undefined ? {} : { title }), ...(note === undefined ? {} : { note }) };
   const id = useId();
   const post = safeHref(action);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">(subscribed ? "done" : "idle");

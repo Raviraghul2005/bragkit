@@ -17,16 +17,17 @@
 .bk-mb-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5em), 1fr)); gap: 1em; width: 100%; align-items: stretch; }
 .bk-mb-plan { position: relative; display: flex; flex-direction: column; gap: 0.6em; padding: 1.5em 1.5em 1.6em; border: 1px solid var(--bk-hairline); border-radius: calc(var(--bk-radius) * 1.33); background: var(--bk-plinth); box-shadow: var(--bk-shadow-placard); }
 .bk-mb-plan[data-highlighted] { border-color: color-mix(in oklab, var(--bk-paint) 75%, var(--bk-paint-edge)); box-shadow: 0 0 0 1px color-mix(in oklab, var(--bk-paint) 75%, var(--bk-paint-edge)), 0 1em 2em -1.2em var(--bk-a-glow), var(--bk-shadow-placard); }
-.bk-mb-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75em; min-height: 1.75em; }
-.bk-mb-name { margin: 0; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; line-height: 1.2; letter-spacing: -0.01em; color: inherit; }
+.bk-mb-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75em; min-height: 1.75em; }
+.bk-mb-name { margin: 0; min-width: 0; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; line-height: 1.2; letter-spacing: -0.01em; color: inherit; }
 /* "Most popular": a little letter-board tag, painted in the accent. */
-.bk-mb-badge { flex: none; padding: 0.3em 0.65em; border-radius: calc(var(--bk-radius) * 0.5); background: repeating-linear-gradient(var(--bk-paint) 0 0.3em, var(--bk-paint-lo) 0.3em calc(0.3em + 1px)); box-shadow: inset 0 0 0 1px var(--bk-paint-edge), inset 0 1px 0 color-mix(in oklab, var(--bk-paint-hi) 60%, transparent); color: var(--bk-on-paint); font-size: 0.75em; font-weight: 600; line-height: 1.2; letter-spacing: 0.02em; white-space: nowrap; }
+.bk-mb-badge { flex: 0 1 auto; max-width: 100%; padding: 0.3em 0.65em; border-radius: calc(var(--bk-radius) * 0.5); background: repeating-linear-gradient(var(--bk-paint) 0 0.3em, var(--bk-paint-lo) 0.3em calc(0.3em + 1px)); box-shadow: inset 0 0 0 1px var(--bk-paint-edge), inset 0 1px 0 color-mix(in oklab, var(--bk-paint-hi) 60%, transparent); color: var(--bk-on-paint); font-size: 0.75em; font-weight: 600; line-height: 1.2; letter-spacing: 0.02em; white-space: normal; }
 .bk-mb-desc { margin: 0; font-size: 0.875em; line-height: 1.45; color: var(--bk-ink-soft); }
 
 /* The price. Each letter is its own peg. */
 .bk-mb-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.4em; min-height: 2.5em; margin: 0.35em 0 0; line-height: 1; }
-.bk-mb-letters { display: inline-flex; font-size: 2.5em; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--bk-ink); }
-.bk-mb-letters[data-words] { font-size: 2em; letter-spacing: -0.02em; }
+.bk-mb-letters { display: inline-flex; flex-wrap: wrap; max-width: 100%; font-size: 2.5em; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--bk-ink); }
+/* Words instead of a number ("Custom") shrink when long, and wrap rather than leave the card. */
+.bk-mb-letters[data-words] { flex-wrap: wrap; max-width: 100%; font-size: calc(2em * var(--bk-mb-fit, 1)); letter-spacing: -0.02em; }
 .bk-mb-letters span { display: inline-block; }
 .bk-mb-was { font-size: 1.125em; font-weight: 500; color: var(--bk-ink-soft); text-decoration-thickness: 1.5px; }
 .bk-mb-per { font-size: 0.875em; color: var(--bk-ink-soft); }

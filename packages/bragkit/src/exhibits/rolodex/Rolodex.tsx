@@ -149,7 +149,7 @@ export const Rolodex = forwardRef<HTMLDivElement, RolodexProps>(function Rolodex
         >
           {/* The tops of the next cards, standing behind the front one. */}
           {behind.map((c, k) => (
-            <span key={c.value} className="bk-rx-back" style={{ "--bk-rx-k": k + 1 } as BragStyle} aria-hidden="true">
+            <span key={`${k}-${c.value}`} className="bk-rx-back" style={{ "--bk-rx-k": k + 1 } as BragStyle} aria-hidden="true">
               <i>{c.label.charAt(0)}</i>
             </span>
           ))}
@@ -162,7 +162,7 @@ export const Rolodex = forwardRef<HTMLDivElement, RolodexProps>(function Rolodex
           ) : null}
           <span className="bk-sr">
             {options.map((o, i) => (
-              <span key={o.value} id={`${id}-o${i}`} role="option" aria-selected={i === target}>
+              <span key={`${i}-${o.value}`} id={`${id}-o${i}`} role="option" aria-selected={i === target}>
                 {o.label}
                 {o.note ? `, ${o.note}` : ""}
               </span>
