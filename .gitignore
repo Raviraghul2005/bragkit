@@ -26,3 +26,28 @@ launch-media/.raw/
 # Playwright
 test-results/
 playwright-report/
+
+# ---------------------------------------------------------------------------
+# Kept on this computer only, never on GitHub. The repo holds the package, the
+# website, their tests and what the build needs; nothing else (see CLAUDE.md).
+# ---------------------------------------------------------------------------
+
+# Notes, briefs, plans and logs (README.md, LICENSE and TRADEMARKS.md stay)
+/*.md
+!/README.md
+!/TRADEMARKS.md
+
+# Quality-pass screenshots and data, launch clips
+/qa/
+/launch-media/
+
+# Design reference files (the Glint artwork and its licence stay: the README and the licence use them)
+/design/*
+!/design/assets/
+
+# Working scripts that only the maintainer runs
+/scripts/qa-*.mjs
+/scripts/record-clips.mjs
+
+# Retired components, kept for reference
+/packages/bragkit/src/retired/

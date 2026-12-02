@@ -286,7 +286,7 @@ npm install
 npm run dev
 ```
 
-The repo is an npm workspace: `packages/bragkit` is the package and `apps/web` is the website. `npm run build` builds both, `npm run typecheck` checks both, and `npm test -w bragkit` runs the tests. `EXPANSION.md` is the brief for Bragkit 2.0 and `EXPANSION-LOG.md` the running record; `CLAUDE.md` holds the design rules.
+The repo is an npm workspace: `packages/bragkit` is the package and `apps/web` is the website. `npm run build` builds both, `npm run typecheck` checks both, and `npm test -w bragkit` runs the tests.
 
 To add a component, create `packages/bragkit/src/exhibits/<slug>/` with the component, its CSS, a `meta.ts` and a test, then add it to `src/index.ts`, `src/registry.ts` and `src/styles.css`. The website builds its pages from the registry.
 
