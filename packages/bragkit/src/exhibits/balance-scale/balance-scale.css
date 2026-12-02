@@ -1,5 +1,5 @@
 /* No. 060 Balance Scale: a steel balance with two pans. The beam tips toward the heavier side. */
-.bk-balance-scale { display: inline-grid; justify-items: center; gap: 0.6em; width: 18em; max-width: 100%; overflow-x: clip; }
+.bk-balance-scale { display: inline-grid; justify-items: center; gap: 0.6em; width: 18em; max-width: 100%; }
 .bk-balance-scale[data-tone="plain"] { --bk-a: var(--bk-accent, #2f6fdb); }
 .bk-balance-scale:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
 .bk-bl-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; letter-spacing: -0.01em; color: var(--bk-fg); }
@@ -9,7 +9,8 @@
 .bk-bl-base { position: absolute; left: 50%; bottom: 0; width: 6.5em; height: 1.05em; margin-left: -3.25em; border-radius: 0.5em 0.5em 0.3em 0.3em; background: linear-gradient(#d7dade, #9aa0a8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0.25em 0.5em -0.1em var(--bk-shade), 0 0.8em 1em -0.6em var(--bk-shade); }
 
 /* The beam turns on the pivot at the top of the post. */
-.bk-bl-beam { position: absolute; left: 0.7em; right: 0.7em; top: 1.4em; height: 0.5em; border-radius: 0.25em; background: linear-gradient(#f1f3f5, #a6abb2); box-shadow: 0 0.15em 0.3em rgba(0, 0, 0, 0.25); transform: rotate(var(--bk-bl-tilt)); transition: transform 1s var(--bk-ease-lift); }
+/* The beam is short enough that the pans, which hang from its ends, stay inside the stage at full tilt. */
+.bk-bl-beam { position: absolute; left: 2.75em; right: 2.75em; top: 1.4em; height: 0.5em; border-radius: 0.25em; background: linear-gradient(#f1f3f5, #a6abb2); box-shadow: 0 0.15em 0.3em rgba(0, 0, 0, 0.25); transform: rotate(var(--bk-bl-tilt)); transition: transform 1s var(--bk-ease-lift); }
 .bk-bl-pivot { position: absolute; left: 50%; top: 50%; width: 1em; height: 1em; margin: -0.5em 0 0 -0.5em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #9aa0a8 70%); box-shadow: 0 0.1em 0.2em rgba(0, 0, 0, 0.3); }
 
 /* Each pan hangs from an end of the beam and turns back, so it always hangs straight down. */

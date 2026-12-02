@@ -55,7 +55,8 @@ export function CardFan({ suggestions = CARDS, onPick, tone = "plain", labels, .
           style={
             {
               "--bk-cf-turn": `${fanAngle(i, list.length)}deg`,
-              "--bk-cf-x": `${(i - (list.length - 1) / 2) * (list.length > 4 ? 3.1 : 3.9)}em`,
+              // The fan spreads only as wide as keeps the outer cards (tilted) inside the component.
+              "--bk-cf-x": `${(i - (list.length - 1) / 2) * Math.min(3.9, 6.9 / Math.max(1, list.length - 1))}em`,
               "--bk-cf-i": i,
             } as BragStyle
           }
