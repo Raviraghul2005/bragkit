@@ -226,19 +226,17 @@ function Control({
 /** The room for one exhibit: a live preview, a props panel built from its meta, and the code. */
 export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
   const [values, setValues] = useState<Values>(() => startValues(meta));
-  // The colour (the color prop), from a preset or the picker; and the finish, which every component takes.
+  // The colour (the color prop), from a preset or the picker.
   const [color, setColor] = useState("");
-  const [finish, setFinish] = useState<string>(() => String(startValues(meta).finish ?? "subtle"));
   // "On a page": the component inside a plain sample site, to see it among other things.
   const [onPage, setOnPage] = useState(false);
   const [copied, setCopied] = useState(false);
   // Remounting replays entrances (flips, count-ups, signatures).
   const [run, setRun] = useState(0);
 
-  const code = codeFor(meta, { ...values, finish }, { color });
+  const code = codeFor(meta, values, { color });
   const props = {
     ...Object.fromEntries(Object.entries(values).filter(([, v]) => v !== "" && v !== undefined)),
-    finish,
     ...(color ? { color } : {}),
   };
 
@@ -303,18 +301,6 @@ export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
 
       <div className="xp-panel">
         <form className="xp-form" onSubmit={(e) => e.preventDefault()} aria-label={`${meta.name} props`}>
-          <div className="xp-field" role="group" aria-label="Finish">
-            <span className="mono">
-              finish<b>{finish}</b>
-            </span>
-            <div className="xp-seg">
-              {(["subtle", "full"] as const).map((f) => (
-                <button key={f} type="button" aria-pressed={finish === f} onClick={() => setFinish(f)}>
-                  {f === "subtle" ? "Subtle" : "Full"}
-                </button>
-              ))}
-            </div>
-          </div>
           <div className="xp-field" role="group" aria-label="Colour">
             <span className="mono">
               colour<b>{color || "default"}</b>
@@ -331,7 +317,7 @@ export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
               </label>
             </div>
           </div>
-          {Object.entries(meta.props).filter(([name]) => name !== "finish").map(([name, spec]) => (
+          {Object.entries(meta.props).map(([name, spec]) => (
             <Control
               key={name}
               name={name}

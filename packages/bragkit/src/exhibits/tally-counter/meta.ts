@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "058",
@@ -11,7 +11,7 @@ export const meta: ExhibitMeta = {
   useFor: ["Quantity in a cart", "Guests, seats and tickets", "Reps, sets and counts", "Any number with plus and minus"],
   avoidFor: ["Large ranges such as a price (use a text field or Fader)", "Counting things the visitor does not choose (use Head Count)"],
   summary: "A number stepper: minus, the number, plus. The digits roll on wheels like a tally counter.",
-  object: "A hand tally counter. In the subtle finish it shows in the digits, which roll on number wheels; in full it is the chrome clicker with a window of cream wheels, steel keys and a plunger that clicks down.",
+  object: "A hand tally counter. It shows in the digits, which roll on number wheels.",
   moment: "Press plus or minus: the number rolls on its wheels to the next value, like the counter in your hand.",
   how: "A real text input with the spinbutton role sits between the two buttons, so you can type a number, and Up / Down, Page Up / Page Down, Home and End work. min, max and step are kept; the buttons switch off at the ends. name puts it in a form; the ref reaches the input; onChange gets the number.",
   props: {
@@ -23,10 +23,8 @@ export const meta: ExhibitMeta = {
     step: { type: "number", default: 1, min: 1, max: 100, step: 1, description: "How much each press changes it." },
     unit: { type: "string", placeholder: "people", description: "What is counted, shown after the stepper." },
     reset: { type: "boolean", default: false, description: "Show a Reset button." },
-    digits: { type: "number", min: 1, max: 7, step: 1, description: "How many wheels the full finish shows. Default: enough for max." },
     name: { type: "string", placeholder: "quantity", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be changed." },
-    finish: finishProp("a chrome hand tally counter with a window of cream number wheels and a plunger that clicks on every press."),
     onChange: { type: "function", shape: "(value: number) => void", description: "Called with the new number." },
     labels: labelsProp("Partial<TallyCounterLabels>", { decrease: "One less", increase: "One more", reset: "Reset", status: "{value} {unit}" }),
   },

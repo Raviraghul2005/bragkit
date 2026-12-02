@@ -91,10 +91,8 @@
   }
 }
 
-/* Two finishes. subtle (the default) fits any site: shallow shadows and the object in small
-   touches. full is the showpiece, for portfolios and heroes. Components add their own rules
-   under [data-finish="full"]; these shared ones keep subtle objects from floating. */
-.bk[data-finish="subtle"]:not([data-finish="full"] *) {
+/* Shallow shadows, so objects sit on a stranger's page instead of floating above it. */
+.bk {
   --bk-shadow-object: inset 0 1px 0 var(--bk-rim), 0 1px 2px color-mix(in srgb, var(--bk-shade) 30%, transparent), 0 6px 14px -8px var(--bk-shade);
   --bk-shadow-paper: 0 1px 1px color-mix(in srgb, var(--bk-shade) 35%, transparent), 0 4px 10px -6px var(--bk-shade);
 }

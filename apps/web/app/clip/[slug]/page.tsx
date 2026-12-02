@@ -12,15 +12,15 @@ export function generateStaticParams() {
   return registry.map((m) => ({ slug: m.slug }));
 }
 
-export default async function Clip({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ s?: string; f?: string }> }) {
+export default async function Clip({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ s?: string }> }) {
   const { slug } = await params;
   const meta = bySlug(slug);
   if (!meta) notFound();
-  const { s, f } = await searchParams;
+  const { s } = await searchParams;
   const scale = Math.min(3, Math.max(0.5, Number(s) || 1.6));
   return (
     <main className="clip-stage" data-slug={slug}>
-      <ExhibitView slug={slug} scale={scale} props={{ ...demoProps(meta), ...(f === "full" ? { finish: "full" } : {}) }} />
+      <ExhibitView slug={slug} scale={scale} props={demoProps(meta)} />
     </main>
   );
 }

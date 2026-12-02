@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "076",
@@ -11,12 +11,11 @@ export const meta: ExhibitMeta = {
   useFor: ["Newsletter signups", "Release and update emails", "Blog subscriptions", '"Notify me" forms'],
   avoidFor: ["Sign-up forms with more than an email (use your own form)"],
   summary: "A newsletter signup: email, one button, a privacy line, success and error. The mailbox flag goes up.",
-  object: "A rural mailbox on a wooden post, with a door at the front and a red flag on the side.",
+  object: "A small rural mailbox, with a door at the front and a red flag on the side.",
   moment: "Subscribe: the door drops open, a letter slides in, the door shuts, and the red flag swings up with a spring.",
   how: "A real form: an email field (required, autocomplete email, labelled) and a submit button. onSubscribe gets the email; throw or reject to show the error line, which is an alert. Pass action for a plain form post instead, or subscribed to show the flag already up. The ref reaches the email field.",
   props: {
     privacyHref: { type: "string", placeholder: "/privacy", description: "A link to your privacy policy, after the note." },
-    finish: finishProp("the whole mailbox on its post above the form; the letter goes in and the flag swings up."),
     subscribed: { type: "boolean", default: false, description: "Show it already subscribed." },
     name: { type: "string", default: "email", description: "The email field's name." },
     action: { type: "string", placeholder: "/api/subscribe", description: "Send the form here instead (a plain form post)." },

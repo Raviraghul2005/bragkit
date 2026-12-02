@@ -22,8 +22,6 @@
 .bk-mailbox[data-up] .bk-mx-flag { transform: rotate(0deg); }
 .bk-mailbox[data-up]:not([data-posted]) .bk-mx-flag { transition: none; }
 /* The post. */
-.bk-mx-post { position: absolute; left: 6.2em; top: 6em; width: 1.6em; height: 3.6em; background: linear-gradient(90deg, #6d4c32, #9c7350 45%, #5f412a); box-shadow: 0 0.4em 0.6em -0.3em var(--bk-shade); }
-.bk-mx-post::after { content: ""; position: absolute; left: -2.2em; right: -2.2em; bottom: -0.25em; height: 0.5em; border-radius: 50%; background: radial-gradient(closest-side, var(--bk-contact), transparent); }
 
 /* The letter: it slides in from the left through the open door. */
 .bk-mx-letter { position: absolute; left: 0; top: 2.9em; z-index: 0; width: 3.6em; height: 2.3em; border-radius: 0.15em; background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(0, 0, 0, 0.12) 50%, transparent calc(50% + 0.5px)) top left / 50% 60% no-repeat, linear-gradient(to bottom left, transparent calc(50% - 0.5px), rgba(0, 0, 0, 0.12) 50%, transparent calc(50% + 0.5px)) top right / 50% 60% no-repeat, #fffdf7; box-shadow: 0 0.2em 0.35em rgba(0, 0, 0, 0.25); transform-origin: 100% 50%; opacity: 0; animation: bk-mx-post 1000ms 100ms ease-in forwards; }
@@ -52,13 +50,12 @@
 .bk-mx-error:empty { display: none; }
 .bk-mx-done { margin: 0; font-size: 0.875em; color: var(--bk-ink-soft); }
 
-/* Subtle (the default): a signup row. The mailbox shrinks to a small one beside the title, and its
-   flag still goes up. Full: the mailbox on its post above the form, centred. */
-.bk-mailbox:not([data-finish="full"]) { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 0.6em 0.75em; width: 30em; text-align: left; }
-.bk-mailbox:not([data-finish="full"]) .bk-mx-scene { font-size: 0.26em; grid-row: 1; height: 7em; margin: 0 -1.2em -1.4em -2em; }
-.bk-mailbox:not([data-finish="full"]) .bk-mx-post { display: none; }
-.bk-mailbox:not([data-finish="full"]) .bk-mx-words { grid-row: 1; }
-.bk-mailbox:not([data-finish="full"]) .bk-mx-form,
-.bk-mailbox:not([data-finish="full"]) .bk-mx-done,
-.bk-mailbox:not([data-finish="full"]) .bk-mx-note { grid-column: 1 / -1; }
-.bk-mailbox:not([data-finish="full"]) .bk-mx-title { font-size: 1.05em; }
+/* A signup row. The mailbox shrinks to a small one beside the title, and its
+   flag still goes up. */
+.bk-mailbox.bk { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 0.6em 0.75em; width: 30em; text-align: left; }
+.bk-mailbox.bk .bk-mx-scene { font-size: 0.26em; grid-row: 1; height: 7em; margin: 0 -1.2em -1.4em -2em; }
+.bk-mailbox.bk .bk-mx-words { grid-row: 1; }
+.bk-mailbox.bk .bk-mx-form,
+.bk-mailbox.bk .bk-mx-done,
+.bk-mailbox.bk .bk-mx-note { grid-column: 1 / -1; }
+.bk-mailbox.bk .bk-mx-title { font-size: 1.05em; }

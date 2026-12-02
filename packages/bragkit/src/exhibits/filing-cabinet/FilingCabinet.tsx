@@ -39,8 +39,8 @@ const asList = (v: number | number[] | undefined): number[] => (v === undefined 
 
 /**
  * No. 077 · Filing Cabinet. An FAQ: a list of questions that open to show their answer. The
- * finish is a filing cabinet: each answer slides out like a drawer, and the chevron is a steel
- * drawer pull. `finish="full"` shows the whole steel cabinet, one drawer per question.
+ * object is a filing cabinet: each answer slides out like a drawer, and the chevron is a steel
+ * drawer pull.
  *
  * ```tsx
  * <FilingCabinet items={[{ question: "Is it free?", answer: "Yes. MIT licence." }]} />
@@ -104,7 +104,6 @@ export function FilingCabinet({ items = ITEMS, defaultOpen = 0, open: openProp, 
               </Heading>
               <div className="bk-fi-inside" id={`${id}-a${i}`} role="region" aria-labelledby={`${id}-q${i}`} hidden={!on}>
                 <div className="bk-fi-folder">
-                  <span className="bk-fi-tab" aria-hidden="true" />
                   <div className="bk-fi-answer">{item.answer}</div>
                 </div>
               </div>
@@ -112,7 +111,6 @@ export function FilingCabinet({ items = ITEMS, defaultOpen = 0, open: openProp, 
           );
         })}
       </div>
-      <span className="bk-fi-feet" aria-hidden="true" />
       {footer ? <div className="bk-fi-footer">{footer}</div> : null}
     </div>
   );

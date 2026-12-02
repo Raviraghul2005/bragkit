@@ -56,6 +56,7 @@ export function describeExhibit(
       const out = html(Component, { ...meta.example, color: "#2563eb" });
       expect(out).toContain("--bk-accent:#2563eb");
       expect(out).not.toContain("data-tone");
+      expect(out).not.toContain("data-finish");
     });
 
     it("documents every example prop", () => {

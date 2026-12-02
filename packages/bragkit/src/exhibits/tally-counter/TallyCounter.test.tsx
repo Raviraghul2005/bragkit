@@ -26,10 +26,9 @@ describe("TallyCounter: the stepper's anatomy", () => {
     expect(html(TallyCounter, { value: 7, step: 5, max: 100 })).toContain('aria-valuenow="5"');
   });
 
-  it("rolls each digit to its wheel, without leading zeros in subtle", () => {
+  it("rolls each digit to its wheel, without leading zeros", () => {
     const out = html(TallyCounter, { value: 42, max: 9999 });
-    expect(out.match(/class="bk-tc-wheel"/g)).toHaveLength(4);
-    expect(out.match(/data-lead="true"/g)).toHaveLength(2);
+    expect(out.match(/class="bk-tc-wheel"/g)).toHaveLength(2);
     expect(out).toContain("--bk-d:4");
     expect(out).toContain("--bk-d:2");
   });

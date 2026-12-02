@@ -61,8 +61,7 @@ function Stars({ n }: { n: number }) {
 /**
  * No. 095 · Cork Board. Testimonials: cards with the quote, the person's photo or initials, their
  * name, role and company, and an optional star rating, in a grid or as one featured quote. The
- * finish is a cork board: each card hangs from a push pin and lifts off it when pointed at.
- * `finish="full"` pins them, on coloured papers and a little crooked, to a framed cork board.
+ * object is a cork board: each card hangs from a push pin and lifts off it when pointed at.
  *
  * ```tsx
  * <CorkBoard notes={[{ quote: "Lovely to use.", name: "Sam Okafor", role: "Founder", company: "Crumb", rating: 5 }]} />

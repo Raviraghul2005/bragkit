@@ -1498,7 +1498,7 @@
   }
 }
 
-/* The playground's own controls: finish, colour presets and the list editor. */
+/* The playground's own controls: colour presets and the list editor. */
 .xp-seg { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--radius-control); background: var(--wall-alt); border: 1px solid var(--hairline); justify-self: start; }
 .xp-seg button { min-height: 34px; padding: 0 14px; border-radius: calc(var(--radius-control) - 3px); font: 500 13px/1 var(--font-sans); color: var(--ink-soft); }
 .xp-seg button[aria-pressed="true"] { background: var(--wall); color: var(--ink); box-shadow: var(--shadow-placard); }

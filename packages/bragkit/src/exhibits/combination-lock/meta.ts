@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "063",
@@ -11,7 +11,7 @@ export const meta: ExhibitMeta = {
   useFor: ["One-time codes and two-step sign-in", "Email confirmation codes", "PIN entry", "Invite and promo codes with letters"],
   avoidFor: ["Passwords (use Padlock)", "Long codes with spaces, like licence keys (use a text field)"],
   summary: "A one-time code input: a box per character, paste the whole code, a padlock that opens when it is right.",
-  object: "A combination lock. In the subtle finish each digit rolls into its box like a lock roller and a small padlock by the label opens; in full it is a bike lock with cream number drums and a steel shackle.",
+  object: "A combination lock. Each digit rolls into its box like a lock roller and a small padlock by the label opens.",
   moment: "Type or paste the code: each box rolls to its digit. When the last one is in, the padlock springs open, or the row shakes and the error shows if the code is wrong.",
   how: 'One real text input lies over the boxes, with autocomplete one-time-code (and inputmode numeric for digits), so phones offer the code from a text message and pasting the whole code works; backspace goes back. onComplete gets the code once every box is filled: check it on your server and pass status "open" or "wrong", or an error message. onResend shows a Resend code button that waits resendDelay seconds before it can be pressed again. For demos, code checks in the browser; never put a real secret there. The ref reaches the input.',
   props: {
@@ -28,7 +28,6 @@ export const meta: ExhibitMeta = {
     name: { type: "string", placeholder: "otp", description: "The field name in a form." },
     required: { type: "boolean", default: false, description: "The form will not send until it is filled." },
     disabled: { type: "boolean", default: false, description: "Can't be typed in." },
-    finish: finishProp("a bike lock: a painted body with a window of cream number drums and a steel shackle that springs open."),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called with the code after every change." },
     onComplete: { type: "function", shape: "(value: string) => void", description: "Called once every box is filled." },
     onResend: { type: "function", shape: "() => void", description: "Shows a Resend code button that calls it." },

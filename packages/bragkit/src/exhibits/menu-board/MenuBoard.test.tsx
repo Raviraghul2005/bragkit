@@ -85,11 +85,10 @@ describe("MenuBoard: the pricing table's anatomy", () => {
     expect(out).toContain('href="/b"');
   });
 
-  it("takes the heading level, the layout and the finish", () => {
-    const out = html(MenuBoard, { level: 2, layout: "list", finish: "full" });
+  it("takes the heading level and the layout", () => {
+    const out = html(MenuBoard, { level: 2, layout: "list" });
     expect(out).toContain("<h2");
     expect(out).toContain('data-layout="list"');
-    expect(out).toContain('data-finish="full"');
   });
 
   it("makes ids from names", () => {

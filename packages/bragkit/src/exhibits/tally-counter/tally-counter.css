@@ -1,6 +1,6 @@
 /* No. 058 Tally Counter: a number stepper. Minus, the number, plus; the digits roll on number
    wheels like a hand tally counter.
-   Painted: the focused number's edge and glow.  Material: chrome and the cream wheels (full).
+   Painted: the focused number's edge and glow.
    Tinted: the buttons' hover wash. */
 .bk-tally-counter { display: inline-grid; gap: 0.45em; justify-items: start; color: var(--bk-ink); }
 .bk-tc-label { font-size: 0.9375em; font-weight: 600; line-height: 1.3; cursor: pointer; }
@@ -20,7 +20,6 @@
 .bk-tc-window { position: relative; display: grid; place-items: center; min-width: calc(var(--bk-tc-n, 1) * 0.7em + 1.6em); padding: 0 0.4em; border-inline: 1px solid var(--bk-hairline); }
 .bk-tc-wheels { display: inline-flex; align-items: center; font-size: 1.0625em; font-weight: 600; font-variant-numeric: tabular-nums; }
 .bk-tc-wheel { display: block; width: 0.62em; height: 1.4em; overflow: hidden; text-align: center; }
-.bk-tc-wheel[data-lead] { display: none; }
 .bk-tc-strip { display: block; transform: translateY(calc(var(--bk-d) * -10%)); transition: transform 340ms var(--bk-ease-lift); }
 .bk-tc-strip > span { display: block; height: 1.4em; line-height: 1.4em; }
 .bk-tc-sign { margin-right: 0.05em; }
@@ -30,32 +29,9 @@
 .bk-tc-row:has(.bk-tc-input:focus-visible) { border-color: var(--bk-paint); box-shadow: 0 0 0 3px var(--bk-a-glow); }
 .bk-tc-reset { margin-left: 0.5em; padding: 0 0.6em; align-self: center; min-height: 2.75em; font-size: 0.8125em; color: var(--bk-ink-soft); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
 .bk-tc-reset:disabled { text-decoration: none; opacity: 0.5; cursor: default; }
-.bk-tc-plunger { display: none; }
 .bk-tally-counter[data-disabled] { opacity: 0.6; }
 
-/* finish="full": a chrome hand tally counter. The row becomes the chrome case with a dark window of
-   cream number wheels (leading zeros shown), steel keys, and a ribbed plunger on top that clicks
-   down on every press. Chrome is the same in both themes. */
-.bk-tally-counter[data-finish="full"] { --bk-dark: 0; justify-items: center; isolation: isolate; }
-.bk-tally-counter[data-finish="full"] .bk-tc-row { height: auto; margin-top: 1.4em; padding: 0.7em; gap: 0.5em; border: 0; border-radius: 2.2em; background: radial-gradient(ellipse 80% 70% at 50% 30%, #fafafa, #c4c4ca 70%, #85858d); box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.85), inset 0 -3px 4px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.4em -0.7em var(--bk-shade); }
-.bk-tally-counter[data-finish="full"] .bk-tc-step { width: 2.75em; height: 2.75em; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #ffffff, #d8d8dd 55%, #9c9ca4); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0, 0, 0, 0.35); color: #1d1d20; }
-.bk-tally-counter[data-finish="full"] .bk-tc-step:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3); }
-.bk-tally-counter[data-finish="full"] .bk-tc-step:disabled { color: #6b6b73; }
-.bk-tally-counter[data-finish="full"] .bk-tc-window { padding: 0.2em; border: 0; border-radius: 0.35em; background: #050506; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.6); }
-.bk-tally-counter[data-finish="full"] .bk-tc-wheels { gap: 0.08em; font-family: var(--bk-font-mono); font-weight: 500; color: #18181b; }
-.bk-tally-counter[data-finish="full"] .bk-tc-wheel,
-.bk-tally-counter[data-finish="full"] .bk-tc-wheel[data-lead] { display: block; width: 1.1em; height: 1.8em; border-radius: 0.12em; background: linear-gradient(#f6f2e7, #e2dccb); box-shadow: inset 0 0.35em 0.3em -0.2em rgba(0, 0, 0, 0.35), inset 0 -0.35em 0.3em -0.2em rgba(0, 0, 0, 0.35); }
-.bk-tally-counter[data-finish="full"] .bk-tc-strip > span { height: 1.8em; line-height: 1.8em; }
-.bk-tally-counter[data-finish="full"] .bk-tc-sign { color: #f6f2e7; }
-.bk-tally-counter[data-finish="full"] .bk-tc-input:focus { background: #f6f2e7; color: #18181b; border-radius: 0.2em; }
-.bk-tally-counter[data-finish="full"] .bk-tc-row:has(.bk-tc-input:focus-visible) { box-shadow: 0 0 0 3px var(--bk-a-glow), inset 0 2px 1px rgba(255, 255, 255, 0.85), 0 1px 2px rgba(0, 0, 0, 0.25); }
-.bk-tally-counter[data-finish="full"] .bk-tc-plunger { display: block; position: absolute; z-index: -1; top: -1.35em; left: 50%; width: 2.6em; height: 1.9em; margin-left: -1.3em; border-radius: 0.45em 0.45em 0.2em 0.2em; background: repeating-linear-gradient(90deg, #d9d9de 0 0.2em, #9a9aa2 0.2em 0.3em), #c4c4ca; box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0, 0, 0, 0.3); }
-.bk-tally-counter[data-finish="full"] .bk-tc-plunger[data-press="a"] { animation: bk-tc-click-a 220ms var(--bk-ease-settle); }
-.bk-tally-counter[data-finish="full"] .bk-tc-plunger[data-press="b"] { animation: bk-tc-click-b 220ms var(--bk-ease-settle); }
-@keyframes bk-tc-click-a { 35% { transform: translateY(0.55em); } }
-@keyframes bk-tc-click-b { 35% { transform: translateY(0.55em); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .bk-tc-step:active:not(:disabled) svg,
-  .bk-tally-counter[data-finish="full"] .bk-tc-step:active:not(:disabled) { transform: none; }
+  .bk-tc-step:active:not(:disabled) svg{ transform: none; }
 }

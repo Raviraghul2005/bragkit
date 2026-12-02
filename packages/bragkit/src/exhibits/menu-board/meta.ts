@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "038",
@@ -11,7 +11,7 @@ export const meta: ExhibitMeta = {
   useFor: ["Pricing tables on a landing page", "Plans with monthly and yearly billing", "Per-seat and enterprise plans", "Comparing two to four packages"],
   avoidFor: ["A comparison table of dozens of features (use a plain table under the cards)", "Showing one price on a product (use Price Tag)"],
   summary: "A pricing table: plan cards, a button each, and a monthly / yearly switch that shows the saving.",
-  object: "A café letter board: black felt with grooves, white peg letters, an oak frame. In the subtle finish it shows in the prices (peg letters) and the badge; in full the plans are paper cards pinned to the felt.",
+  object: "A café letter board: black felt with grooves, white peg letters, an oak frame. It shows in the prices (peg letters) and the badge.",
   moment: "Switch between monthly and yearly: every price is pulled off its groove and the new one pushed in, letter by letter, and the struck-through monthly price drops in beside it.",
   how: "Pass plans with a name, a monthly price as a number, features and a button (href, or listen with onSelect, which gets the plan's id and the billing period). Yearly prices are worked out from yearlyDiscount unless a plan gives its own yearlyPrice; the switch shows the largest saving. Money is formatted with Intl for your currency and locale. A plan whose price is words (\"Custom\") gets a Contact sales button. Mark one plan highlighted for the Most popular badge.",
   props: {
@@ -34,7 +34,6 @@ export const meta: ExhibitMeta = {
     layout: { type: "enum", options: ["cards", "list"], default: "cards", description: "cards: side by side, stacked on a phone. list: one compact row per plan." },
     footnote: { type: "string", placeholder: "Prices in USD. Taxes may apply.", description: "A small line under the plans." },
     level: { type: "number", default: 3, min: 2, max: 6, description: "Heading level of each plan's name." },
-    finish: finishProp("the plans become paper cards pinned to a black felt letter board in an oak frame, each price in white peg letters."),
     onSelect: { type: "function", shape: '(id: string, billing: "monthly" | "yearly", plan: PricingPlan) => void', description: "Called when a plan's button is pressed." },
     onBillingChange: { type: "function", shape: '(billing: "monthly" | "yearly") => void', description: "Called when the visitor switches period." },
     labels: labelsProp("Partial<MenuBoardLabels>", {

@@ -1,7 +1,7 @@
 /* No. 091 Telegraph: the message box of an AI chat. Grows as you type, a send button inside, Stop
    while an answer comes. Sending taps the message out in dots and dashes along the bottom edge.
-   Painted: the send button, the box's focus edge.  Material: the telegram paper, the steel lever,
-   the black knob and the wooden base (full).  Tinted: the dots and dashes, the focus glow. */
+   Painted: the send button, the box's focus edge.
+   Tinted: the dots and dashes, the focus glow. */
 .bk-telegraph { display: grid; gap: 0.4em; width: 100%; max-width: 44em; color: var(--bk-ink); }
 
 .bk-tg-form { position: relative; display: grid; padding: 0.75em 0.7em 0.65em 1em; border: 1px solid var(--bk-hairline); border-radius: calc(var(--bk-radius) * 1.4); background: var(--bk-plinth); box-shadow: 0 1px 2px color-mix(in srgb, var(--bk-shade) 40%, transparent), 0 0.5em 1.2em -0.9em var(--bk-shade); transition: border-color 160ms, box-shadow 160ms; }
@@ -25,8 +25,6 @@
 .bk-tg-icon { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .bk-telegraph[data-busy] .bk-tg-icon { fill: currentColor; stroke: none; }
 .bk-tg-key:focus-visible { outline-offset: 3px; }
-.bk-tg-lever,
-.bk-tg-base { display: none; }
 
 /* The wire: the sent message goes out along the bottom edge as dots and dashes. */
 .bk-tg-wire { position: absolute; left: 1.1em; right: 4em; bottom: 0.15em; height: 0.85em; overflow: hidden; pointer-events: none; }
@@ -39,33 +37,10 @@
 .bk-tg-hint { margin: 0 0.25em; font-size: 0.75em; color: var(--bk-ink-soft); }
 .bk-telegraph[data-disabled] .bk-tg-form { opacity: 0.6; }
 
-/* finish="full": a buff telegram form with ruled lines and a printed heading, and a telegraph key
-   beside the text: a black knob on a steel lever over a wooden base. Sending taps it down. */
-.bk-telegraph[data-finish="full"] { --bk-dark: 0; }
-.bk-telegraph[data-finish="full"] .bk-tg-form { gap: 0.15em; padding: 0.55em 0.8em 1.3em; border: 0; border-radius: calc(var(--bk-radius) * 0.35); background: linear-gradient(#f8f0da, #efe3c3); box-shadow: inset 0 0 0 1px rgba(110, 80, 30, 0.18), 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.6em 1em -0.6em var(--bk-shade); color: #3a2c14; }
-.bk-telegraph[data-finish="full"] .bk-tg-form:has(.bk-tg-text:focus-visible) { box-shadow: inset 0 0 0 1px rgba(110, 80, 30, 0.3), 0 0 0 3px var(--bk-a-glow); }
-.bk-telegraph[data-finish="full"] .bk-tg-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: color-mix(in srgb, var(--bk-a-print) 80%, #3a2c14); }
-.bk-telegraph[data-finish="full"] .bk-tg-text { min-height: 3.1em; background: repeating-linear-gradient(transparent 0 1.55em, rgba(110, 80, 30, 0.22) 1.55em calc(1.55em + 1px)); font-family: var(--bk-font-mono); line-height: 1.55em; }
-.bk-telegraph[data-finish="full"] .bk-tg-text::placeholder { color: rgba(58, 44, 20, 0.6); }
-.bk-telegraph[data-finish="full"] .bk-tg-tool { color: #5b4720; }
-.bk-telegraph[data-finish="full"] .bk-tg-tool:hover:not(:disabled) { background: rgba(110, 80, 30, 0.1); }
-.bk-telegraph[data-finish="full"] .bk-tg-count { color: #5b4720; }
-.bk-telegraph[data-finish="full"] .bk-tg-key { width: 4.6em; height: 4.4em; border-radius: calc(var(--bk-radius) * 0.5); background: none; box-shadow: none; }
-.bk-telegraph[data-finish="full"] .bk-tg-icon { display: none; }
-.bk-telegraph[data-finish="full"] .bk-tg-key:disabled .bk-tg-knob { filter: grayscale(0.5) brightness(0.9); }
-.bk-telegraph[data-finish="full"] .bk-tg-base { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 1.2em; border-radius: 0.3em; background: linear-gradient(#8b5a2b, #5e3a17); box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.35), 0 0.3em 0.5em -0.15em var(--bk-shade); }
-.bk-telegraph[data-finish="full"] .bk-tg-lever { display: block; position: absolute; left: 0.5em; right: 0.5em; bottom: 1.05em; height: 0.32em; border-radius: 0.16em; background: linear-gradient(#e9ebee, #8d9299); transform-origin: 0 50%; transform: rotate(-9deg); transition: transform 90ms; }
-.bk-telegraph[data-finish="full"] .bk-tg-lever::before { content: ""; position: absolute; left: -0.15em; top: -0.12em; width: 0.55em; height: 0.55em; border-radius: 50%; background: #5d6269; }
-.bk-telegraph[data-finish="full"] .bk-tg-knob { position: absolute; right: -0.35em; top: -1.15em; width: 1.6em; height: 1.25em; border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%; background: radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--bk-paint) 40%, #5c5d62), #1c1c1f 70%); box-shadow: 0 0.15em 0.2em rgba(0, 0, 0, 0.45); }
-.bk-telegraph[data-finish="full"] .bk-tg-key:active:not(:disabled) { transform: none; }
-.bk-telegraph[data-finish="full"] .bk-tg-key:active:not(:disabled) .bk-tg-lever { transform: rotate(0deg); }
-.bk-telegraph[data-finish="full"] .bk-tg-lever[data-tap] { animation: bk-tg-key 520ms ease-out; }
 @keyframes bk-tg-key {
   0%, 30%, 60%, 100% { transform: rotate(-9deg); }
   15%, 45%, 75% { transform: rotate(0deg); }
 }
-.bk-telegraph[data-finish="full"] .bk-tg-wire { left: 0.8em; right: 0.8em; bottom: 0.35em; }
-.bk-telegraph[data-finish="full"] .bk-tg-code { color: var(--bk-a-print); }
 
 @media (prefers-reduced-motion: reduce) {
   .bk-tg-key:active:not(:disabled) { transform: none; }

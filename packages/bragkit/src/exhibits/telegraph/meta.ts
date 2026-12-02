@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "091",
@@ -11,7 +11,7 @@ export const meta: ExhibitMeta = {
   useFor: ["The message box of an AI chat", "Comment and reply boxes", "Support chat", "Quick notes to a team"],
   avoidFor: ["Long forms (use a plain textarea)", "One-line search (use Magnifier)"],
   summary: "The message box of an AI chat: grows as you type, Enter sends, Stop while the answer comes.",
-  object: "A telegraph. In the subtle finish it shows when you send: the message taps out as dots and dashes along the bottom edge. In full it is a buff telegram form with a telegraph key (a black knob on a steel lever over a wooden base) as the send button.",
+  object: "A telegraph. It shows when you send: the message taps out as dots and dashes along the bottom edge.",
   moment: "Press send or Enter: the button taps down and the message goes out along the bottom of the box as a line of dots and dashes, which slides away.",
   how: "A real form with a labelled textarea that grows up to maxRows lines, and a submit button. Enter sends and Shift + Enter makes a new line (it waits while an input method is composing). onSend gets the trimmed message and the box clears. While busy the message waits and the button becomes Stop (onStop). onAttach adds an attach button; toolbar takes your own controls, such as a model picker. The ref reaches the textarea.",
   props: {
@@ -23,7 +23,6 @@ export const meta: ExhibitMeta = {
     toolbar: { type: "string", placeholder: "", description: "Your own controls in the bar under the text (React content), such as a model picker." },
     name: { type: "string", placeholder: "message", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be typed in or sent." },
-    finish: finishProp("a buff telegram form with ruled lines, and a telegraph key as the send button that taps down three times."),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called after every change." },
     onSend: { type: "function", shape: "(message: string) => void", description: "Called with the message when it is sent." },
     onStop: { type: "function", shape: "() => void", description: "Called by the Stop button while busy." },

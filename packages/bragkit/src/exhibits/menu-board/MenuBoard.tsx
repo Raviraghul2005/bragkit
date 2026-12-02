@@ -187,8 +187,8 @@ function Tick({ on }: { on: boolean }) {
 /**
  * No. 038 · Menu Board. A pricing table: plan cards side by side, each with its price, features and
  * button, one marked "Most popular", and a monthly / yearly switch that shows the saving. The
- * finish is a café letter board: switching period pulls each price off its groove and pushes the
- * new one in, letter by letter. `finish="full"` sets the plans on the felt board itself.
+ * object is a café letter board: switching period pulls each price off its groove and pushes the
+ * new one in, letter by letter.
  *
  * ```tsx
  * <MenuBoard plans={plans} currency="EUR" locale="de-DE" onSelect={(id, billing) => checkout(id, billing)} />

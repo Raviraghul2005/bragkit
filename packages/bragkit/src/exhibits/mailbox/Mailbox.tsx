@@ -54,8 +54,8 @@ export interface MailboxProps extends BaseProps {
 /**
  * No. 076 · Mailbox. A newsletter signup: an email field, one button, a line on what you send and
  * a link to your privacy policy, a success message and an error that keeps what was typed. The
- * finish is a mailbox: subscribe and a letter slides in and the red flag swings up (a small
- * mailbox by the title in the subtle finish, the whole mailbox on its post in full).
+ * object is a mailbox: subscribe and a letter slides in and the small mailbox by the title raises
+ * its red flag.
  *
  * ```tsx
  * <Mailbox onSubscribe={(email) => api.subscribe(email)} />
@@ -97,7 +97,6 @@ export const Mailbox = forwardRef<HTMLInputElement, MailboxProps>(function Mailb
             <span />
           </span>
         </span>
-        <span className="bk-mx-post" />
       </div>
       <div className="bk-mx-words">
         {say.title ? (

@@ -6,7 +6,7 @@ import { mergeRefs, useControlled, type FieldProps } from "../../internal/form";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface TelegraphLabels {
-  /** The field's name for screen readers (printed small on the form in the full finish). */
+  /** The field's name for screen readers. */
   label: string;
   placeholder: string;
   /** The send button. */
@@ -108,9 +108,8 @@ export interface TelegraphProps extends BaseProps, FieldProps {
 /**
  * No. 091 · Telegraph. The message box of an AI chat: a box that grows as you type, a send button
  * inside it, Enter to send and Shift + Enter for a new line, Stop while an answer is coming, and
- * room for an attach button and your own controls. The finish is a telegraph: sending taps the
- * message out as a line of dots and dashes along the bottom edge. `finish="full"` is a telegram
- * form with a telegraph key as the send button.
+ * room for an attach button and your own controls. The object is a telegraph: sending taps the
+ * message out as a line of dots and dashes along the bottom edge.
  *
  * ```tsx
  * <Telegraph onSend={(text) => ask(text)} busy={streaming} onStop={stop} toolbar={<ModelPicker />} />
@@ -199,10 +198,6 @@ export const Telegraph = forwardRef<HTMLTextAreaElement, TelegraphProps>(functio
             <svg className="bk-tg-icon" viewBox="0 0 24 24" aria-hidden="true">
               {busy ? <rect x="7" y="7" width="10" height="10" rx="1.5" /> : <path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" />}
             </svg>
-            <span key={sends} className="bk-tg-lever" data-tap={sends > 0 || undefined} aria-hidden="true">
-              <span className="bk-tg-knob" />
-            </span>
-            <span className="bk-tg-base" aria-hidden="true" />
           </button>
         </div>
         <span className="bk-tg-wire" aria-hidden="true">

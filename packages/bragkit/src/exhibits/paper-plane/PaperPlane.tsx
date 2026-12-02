@@ -42,7 +42,7 @@ export interface PaperPlaneProps extends BaseProps {
   action?: ToastAction;
   /** inline (default) or a corner of the window. */
   position?: ToastPosition;
-  /** "polite" waits for the screen reader to finish; "assertive" interrupts. Default: assertive for errors, polite otherwise. */
+  /** "polite" waits until the screen reader is done; "assertive" interrupts. Default: assertive for errors, polite otherwise. */
   urgency?: "polite" | "assertive";
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<PaperPlaneLabels>;
@@ -106,7 +106,7 @@ export function PaperPlane({
     return () => window.clearTimeout(timer.current);
   }, [duration, phase === "out" || phase === "gone"]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // If the animation never runs (switched off by a browser setting), finish anyway.
+  // If the animation never runs (switched off by a browser setting), end anyway.
   useEffect(() => {
     if (phase !== "in" && phase !== "out") return;
     const t = window.setTimeout(() => setPhase(phase === "in" ? "shown" : "gone"), 1300);

@@ -4,7 +4,7 @@ import { E2EHarness } from "@/components/e2e-harness";
 import { bySlug, demoProps } from "@/lib/exhibits";
 
 // The test bench for end-to-end tests (e2e/*.spec.ts). Not linked from the site.
-//   /qa/e2e/menu-board?p={"finish":"full"}&t=dark&bare=1   (bare: no example props; form=1: inside a plain form)
+//   /qa/e2e/menu-board?p={"layout":"list"}&t=dark&bare=1   (bare: no example props; form=1: inside a plain form)
 export const metadata: Metadata = { title: "Test bench — Bragkit", robots: { index: false } };
 
 export default async function Bench({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ p?: string; t?: string; bare?: string; form?: string }> }) {

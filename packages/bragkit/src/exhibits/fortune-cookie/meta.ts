@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "067",
@@ -11,7 +11,7 @@ export const meta: ExhibitMeta = {
   useFor: ["Cookie consent banners", "A privacy notice", "A welcome message with a choice", "Small yes / no questions"],
   avoidFor: ["Sites that set no cookies beyond the necessary (you need no banner)"],
   summary: "A cookie banner: Accept and Decline the same size, Settings by purpose, the choice remembered.",
-  object: "A golden fortune cookie with a paper fortune inside. Small beside the words in the subtle finish; the centrepiece of the card in full.",
+  object: "A golden fortune cookie with a paper fortune inside. Small, beside the words.",
   moment: "Accept, decline or save your choices: either way the cookie cracks in two and the fortune for that choice comes out.",
   how: "Decline and Accept are real buttons of the same size and weight, so declining is as easy as accepting (as the EDPB, the CNIL and the ICO ask). Settings opens a switch for each purpose; necessary is always on. onChoice gets the choice and the purposes allowed at once: load your scripts there. The choice is saved in the browser under remember (\"bk-consent\"), and next time nothing shows; readConsent(key) reads it. onDone comes after the fortune has been read. position fixes it to the bottom of the window or a bottom corner.",
   props: {
@@ -30,7 +30,6 @@ export const meta: ExhibitMeta = {
     remember: { type: "string", default: "bk-consent", description: "Where the choice is saved in the browser. false keeps nothing." },
     position: { type: "enum", options: ["inline", "bottom", "bottom-left", "bottom-right"], default: "inline", description: "inline, a bar along the bottom of the window, or a bottom corner." },
     readFor: { type: "number", default: 2200, min: 0, max: 8000, step: 100, description: "How long the fortune shows before onDone, in ms." },
-    finish: finishProp("the cookie is the centrepiece of the card, and the fortune unrolls on a paper slip."),
     onChoice: { type: "function", shape: "(accepted: boolean, choices: Record<string, boolean>) => void", description: "Called at once with the choice and the purposes allowed." },
     onDone: { type: "function", shape: "() => void", description: "Called when the fortune has been read." },
     labels: labelsProp("Partial<FortuneCookieLabels>", {

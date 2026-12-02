@@ -1,8 +1,7 @@
 /* No. 038 Menu Board: a pricing table. Plan cards side by side, a monthly / yearly switch with the
-   saving, a button per plan. The finish is a café letter board: prices are peg letters that are
+   saving, a button per plan. The object is a café letter board: prices are peg letters that are
    pulled off and pushed back in when the period changes.
    Painted: the recommended plan's outline, its badge and button, the saving.
-   Material: the felt, the oak frame and the paper menu cards (full finish).
    Tinted: the ticks, the soft wash behind the saving. */
 .bk-menu-board { display: grid; gap: 1.5em; justify-items: center; width: 100%; max-width: calc(var(--bk-mb-n, 3) * 19em + (var(--bk-mb-n, 3) - 1) * 1em); color: var(--bk-ink); }
 
@@ -77,24 +76,6 @@
   .bk-menu-board[data-layout="list"] .bk-mb-billed { text-align: left; }
 }
 
-/* finish="full": the whole table on a black felt letter board in an oak frame. The plans are
-   paper menu cards pinned to the felt, each price pushed into its own strip of felt in white
-   peg letters. Paper and felt are the same in both themes. */
-.bk-menu-board[data-finish="full"] { --bk-dark: 0; gap: 0; border: 0.6em solid transparent; border-radius: calc(var(--bk-radius) * 0.6); background: repeating-linear-gradient(#1d1d20 0 0.36em, #121214 0.36em 0.42em) padding-box, linear-gradient(#d6a76c, #b07c43 55%, #8f5f2c) border-box; box-shadow: inset 0 0.15em 0.5em rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(60, 30, 5, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2), 0 1em 2em -1em var(--bk-shade); }
-.bk-menu-board[data-finish="full"] .bk-mb-switch { margin: 1.25em 0 0.25em; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
-.bk-menu-board[data-finish="full"] .bk-mb-tab { color: rgba(247, 245, 239, 0.7); }
-.bk-menu-board[data-finish="full"] .bk-mb-tab:has(input:checked) { background: #f7f5ef; color: #141414; }
-.bk-menu-board[data-finish="full"] .bk-mb-tab:has(input:focus-visible) { outline-color: #f7f5ef; }
-.bk-menu-board[data-finish="full"] .bk-mb-tab:not(:has(input:checked)) .bk-mb-save { background: rgba(255, 255, 255, 0.1); box-shadow: none; color: #f7f5ef; }
-.bk-menu-board[data-finish="full"] .bk-mb-plans { padding: 1.25em; }
-.bk-menu-board[data-finish="full"] .bk-mb-plan { --bk-ink: #1c1a16; --bk-ink-soft: #57524a; --bk-hairline: #e2dccd; --bk-plinth: #fffdf7; --bk-shade: rgba(0, 0, 0, 0.35); --bk-rim: rgba(255, 255, 255, 0.9); --bk-wall-alt: #f3eee2; border-color: #e9e3d4; background: linear-gradient(#fffdf7, var(--bk-paper)); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 0.8em 1.2em -0.6em rgba(0, 0, 0, 0.7); color: var(--bk-ink); }
-.bk-menu-board[data-finish="full"] .bk-mb-plan::before { content: ""; position: absolute; top: -0.35em; left: 50%; width: 0.7em; height: 0.7em; margin-left: -0.35em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--bk-brass-hi), var(--bk-brass-mid) 50%, var(--bk-brass-lo)); box-shadow: 0 0.12em 0.2em rgba(0, 0, 0, 0.5); }
-.bk-menu-board[data-finish="full"] .bk-mb-price { align-self: stretch; align-items: center; min-height: 3.4em; padding: 0.5em 0.65em; border-radius: calc(var(--bk-radius) * 0.35); background: repeating-linear-gradient(#1d1d20 0 0.3em, #121214 0.3em 0.36em); box-shadow: inset 0 0.1em 0.3em rgba(0, 0, 0, 0.7); }
-.bk-menu-board[data-finish="full"] .bk-mb-letters { color: #f7f5ef; text-shadow: 0 0.04em 0 rgba(0, 0, 0, 0.6); font-size: 2.1em; }
-.bk-menu-board[data-finish="full"] .bk-mb-letters[data-words] { font-size: 1.6em; }
-.bk-menu-board[data-finish="full"] .bk-mb-was,
-.bk-menu-board[data-finish="full"] .bk-mb-per { color: rgba(247, 245, 239, 0.68); }
-.bk-menu-board[data-finish="full"] .bk-mb-foot { padding: 0 1.25em 1.25em; color: rgba(247, 245, 239, 0.7); }
 
 @media (prefers-reduced-motion: reduce) {
   .bk-mb-cta:active { transform: none; }

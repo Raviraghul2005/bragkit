@@ -94,8 +94,8 @@ export interface FortuneCookieProps extends BaseProps {
 /**
  * No. 067 · Fortune Cookie. A cookie banner: a short message and a link to your policy, Accept and
  * Decline (the same size, equally easy), and Settings with a switch for each purpose. The choice is
- * remembered. The finish is a fortune cookie: whatever is chosen, the cookie cracks in two and a
- * paper fortune comes out. `finish="full"` makes the cookie the centrepiece of a card.
+ * remembered. The object is a fortune cookie: whatever is chosen, the cookie cracks in two and a
+ * paper fortune comes out.
  *
  * ```tsx
  * <FortuneCookie policyHref="/cookies" position="bottom-left" onChoice={(ok, choices) => loadScripts(choices)} />
@@ -173,10 +173,6 @@ export function FortuneCookie({
           <path className="bk-fc-edge" d="M63 16c21 1 42 16 46 36" />
           <path className="bk-fc-fold" d="M62 19c6 9 6 18 0 26" />
         </svg>
-        <span className="bk-fc-slip">
-          <span>{fortune}</span>
-          <small>7 · 14 · 23 · 38</small>
-        </span>
       </div>
       <div className="bk-fc-body">
         <p className="bk-fc-message">

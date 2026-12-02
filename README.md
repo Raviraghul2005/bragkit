@@ -227,7 +227,6 @@ Put `data-theme="dark"` on any parent for the dark theme, or pass `theme="dark"`
 | Prop | Type | Notes |
 |---|---|---|
 | `color` | any CSS colour | The component's colour: `color="#2563eb"`. The same as setting `--bk-accent` on it. |
-| `finish` | `"subtle" \| "full"` | `subtle` (default) is the usual shape of the thing, with the object in small touches: it fits any site. `full` shows the whole object, for portfolios and heroes. Both do the whole job. |
 | `theme` | `"light" \| "dark" \| "auto"` | Default: follows the page. `auto` follows the system. |
 | `className`, `style`, `id` | | Passed to the outer element. |
 | `labels` | object | On components with fixed words: replace any of them, to translate. |

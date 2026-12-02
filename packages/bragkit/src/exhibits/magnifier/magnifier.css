@@ -6,8 +6,7 @@
 .bk-mg-paper { position: relative; display: block; border-radius: calc(var(--bk-radius) * 0.6); background: linear-gradient(#ffffff, #f7f6f2); box-shadow: inset 0 0 0 1px var(--bk-hairline), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0.5em 0.9em -0.5em var(--bk-shade); }
 .bk-magnifier:has(.bk-mg-input:focus-visible) .bk-mg-paper { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 2px; }
 .bk-mg-input,
-.bk-mg-mirror,
-.bk-mg-zoom { font-family: var(--bk-font-sans); font-size: max(16px, 1em); letter-spacing: 0.01em; }
+.bk-mg-mirror { font-family: var(--bk-font-sans); font-size: max(16px, 1em); letter-spacing: 0.01em; }
 .bk-mg-input { width: 100%; min-height: 3em; padding: 0 3.6em 0 var(--bk-mg-pad); border: 0; border-radius: inherit; background: transparent; color: #1d1d20; outline: none; }
 .bk-mg-input::placeholder { color: #75736c; }
 .bk-mg-input::-webkit-search-cancel-button { -webkit-appearance: none; }
@@ -15,21 +14,16 @@
 
 /* The glass: a ring with a handle, lying over the end of the text. It slides as you type. */
 .bk-mg-glass { position: absolute; left: calc(var(--bk-mg-pad) + var(--bk-mg-at) - 1.4em); top: 0; width: 3em; height: 3em; pointer-events: none; transition: left 260ms var(--bk-ease-lift); }
-.bk-magnifier[data-empty] .bk-mg-glass { left: calc(100% - 3.6em); }
+.bk-magnifier.bk[data-empty] .bk-mg-glass { left: calc(100% - 3.6em); }
 .bk-mg-lens { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #f4f8fa 55%, #e7eef2); box-shadow: inset 0 0 0 0.3em var(--bk-paint), inset 0 0 0 0.38em rgba(255, 255, 255, 0.35), 0 0.3em 0.5em rgba(0, 0, 0, 0.25); }
-/* Under the lens, the letters it lies over, larger. */
-.bk-mg-zoom { position: absolute; right: 1.5em; top: 50%; color: #1d1d20; white-space: pre; transform: translateY(-50%) scale(1.55); transform-origin: 100% 50%; opacity: 0.9; }
-.bk-magnifier[data-empty] .bk-mg-zoom { color: #75736c; }
 .bk-mg-handle { position: absolute; left: 2.35em; top: 2.25em; width: 0.62em; height: 1.9em; border-radius: 0.31em; background: linear-gradient(90deg, color-mix(in srgb, var(--bk-paint) 70%, black), color-mix(in srgb, var(--bk-paint) 75%, white) 45%, var(--bk-paint)); transform: rotate(-45deg); transform-origin: 50% 0; box-shadow: 0 0.2em 0.3em rgba(0, 0, 0, 0.25); }
 
 /* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
 .bk-magnifier { --bk-dark: 0; }
 
-/* Subtle (the default): the glass is the search icon, at rest at the left of the field. As you type
-   it glides along to sit just after your words, so it never covers them. finish="full" is the big
-   lens that lies over the last letters and shows them larger. */
-.bk-magnifier:not([data-finish="full"]) { --bk-mg-pad: 2.5em; padding-bottom: 0.2em; }
-.bk-magnifier:not([data-finish="full"]) .bk-mg-glass { top: 0.86em; left: calc(var(--bk-mg-pad) + var(--bk-mg-at) + 0.35em); transform: scale(0.42); transform-origin: 0 0; }
-.bk-magnifier:not([data-finish="full"])[data-empty] .bk-mg-glass { left: 0.8em; }
-.bk-magnifier:not([data-finish="full"]) .bk-mg-zoom { display: none; }
-.bk-magnifier:not([data-finish="full"]) .bk-mg-lens { box-shadow: inset 0 0 0 0.3em var(--bk-paint), 0 0.15em 0.3em rgba(0, 0, 0, 0.2); }
+/* The glass is the search icon, at rest at the left of the field. As you type it glides along to
+   sit just after your words, so it never covers them. */
+.bk-magnifier.bk { --bk-mg-pad: 2.5em; padding-bottom: 0.2em; }
+.bk-magnifier.bk .bk-mg-glass { top: 0.86em; left: calc(var(--bk-mg-pad) + var(--bk-mg-at) + 0.35em); transform: scale(0.42); transform-origin: 0 0; }
+.bk-magnifier[data-empty] .bk-mg-glass { left: 0.8em; }
+.bk-magnifier.bk .bk-mg-lens { box-shadow: inset 0 0 0 0.3em var(--bk-paint), 0 0.15em 0.3em rgba(0, 0, 0, 0.2); }

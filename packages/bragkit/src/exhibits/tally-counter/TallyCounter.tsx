@@ -34,8 +34,6 @@ export interface TallyCounterProps extends BaseProps, FieldProps {
   unit?: string;
   /** Shows a reset button that goes back to `min` (or 0). */
   reset?: boolean;
-  /** How many number wheels the full finish shows. Default: enough for max. */
-  digits?: number;
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<TallyCounterLabels>;
   /** @deprecated Use `reset={false}`. */
@@ -46,9 +44,8 @@ const NUMERALS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 /**
  * No. 058 · Tally Counter. A number stepper: a minus button, the number, a plus button. Type a
- * number, use the arrow keys, or press the buttons. The finish is a hand tally counter: the digits
- * roll on number wheels when they change. `finish="full"` is the chrome clicker itself, with a
- * plunger that clicks down on every press.
+ * number, use the arrow keys, or press the buttons. The object is a hand tally counter: the digits
+ * roll on number wheels when they change.
  *
  * ```tsx
  * <TallyCounter label="Guests" min={1} max={12} defaultValue={2} name="guests" />
@@ -65,7 +62,6 @@ export const TallyCounter = forwardRef<HTMLInputElement, TallyCounterProps>(func
     label = "Quantity",
     unit,
     reset = false,
-    digits,
     name,
     disabled,
     required,
@@ -84,13 +80,10 @@ export const TallyCounter = forwardRef<HTMLInputElement, TallyCounterProps>(func
   const tidy = (v: number) => clamp(Math.round((Number.isFinite(v) ? v : lo) / by) * by, lo, hi);
   const [count, setCount] = useControlled<number>(value === undefined ? undefined : tidy(value), defaultValue === undefined ? undefined : tidy(defaultValue), tidy(Math.max(0, lo)), onChange);
   const [text, setText] = useState<string | null>(null);
-  const [presses, setPresses] = useState(0);
-  const wheels = Math.round(clamp(digits ?? String(Math.max(Math.abs(hi), Math.abs(lo))).length, 1, 7));
   const showReset = reset && !noReset;
 
   const go = (next: number) => {
     setText(null);
-    setPresses((p) => p + 1);
     setCount(tidy(next));
   };
 
@@ -102,9 +95,9 @@ export const TallyCounter = forwardRef<HTMLInputElement, TallyCounterProps>(func
     }
   };
 
-  // The number on the wheels: digits only, a minus wheel for negatives. Subtle shows no leading zeros.
+  // The number on the wheels: digits only, no leading zeros, and a minus sign for negatives.
+  // Wheels are keyed from the right, so the ones digit stays the same wheel as the number grows.
   const abs = String(Math.abs(count));
-  const padded = abs.padStart(wheels, "0");
 
   return (
     <div {...root("tally-counter", base)} data-disabled={disabled || undefined} style={{ ...withColor(base), "--bk-tc-n": abs.length } as BragStyle}>
@@ -114,7 +107,6 @@ export const TallyCounter = forwardRef<HTMLInputElement, TallyCounterProps>(func
         </label>
       ) : null}
       <div className="bk-tc-row">
-        <span className="bk-tc-plunger" aria-hidden="true" data-press={presses === 0 ? undefined : presses % 2 ? "a" : "b"} />
         <button type="button" className="bk-tc-step bk-tc-minus" aria-label={say.decrease} aria-controls={`${id}-n`} disabled={disabled || count <= lo} onClick={() => go(count - by)}>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M3.5 8h9" />
@@ -123,8 +115,8 @@ export const TallyCounter = forwardRef<HTMLInputElement, TallyCounterProps>(func
         <span className="bk-tc-window">
           <span className="bk-tc-wheels" aria-hidden="true">
             {count < 0 ? <span className="bk-tc-sign">−</span> : null}
-            {Array.from(padded, (d, i) => (
-              <span className="bk-tc-wheel" key={wheels - i} data-lead={i < wheels - abs.length || undefined}>
+            {Array.from(abs, (d, i) => (
+              <span className="bk-tc-wheel" key={abs.length - i}>
                 <span className="bk-tc-strip" style={{ "--bk-d": Number(d) } as BragStyle}>
                   {NUMERALS.map((x) => (
                     <span key={x}>{x}</span>

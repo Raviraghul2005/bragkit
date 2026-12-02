@@ -1529,7 +1529,7 @@ select:focus-visible {
   overflow: hidden;
   isolation: isolate;
   color: #ffffff;
-  /* Room above, so the golden ticket and its shadow finish before the glow begins. */
+  /* Room above, so the golden ticket and its shadow end before the glow begins. */
   margin-top: clamp(64px, 8vw, 112px);
   padding-top: clamp(80px, 9vw, 136px);
   background:

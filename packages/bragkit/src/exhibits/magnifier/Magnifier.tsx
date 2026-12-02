@@ -88,9 +88,7 @@ export const Magnifier = forwardRef<HTMLInputElement, MagnifierProps>(function M
           {text}
         </span>
         <span className="bk-mg-glass" aria-hidden="true">
-          <span className="bk-mg-lens">
-            <span className="bk-mg-zoom">{text || say.placeholder}</span>
-          </span>
+          <span className="bk-mg-lens" />
           <span className="bk-mg-handle" />
         </span>
       </span>

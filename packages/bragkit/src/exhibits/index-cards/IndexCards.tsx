@@ -39,9 +39,8 @@ export interface IndexCardsProps extends BaseProps {
 
 /**
  * No. 099 · Index Cards. A loading skeleton: grey blocks in the shape of the cards to come, with a
- * soft shimmer, then the cards themselves. The finish is an index card: a red rule along the top,
- * and when the data arrives the words are written in, card after card. `finish="full"` is ruled
- * index cards with pencil lines.
+ * soft shimmer, then the cards themselves. The object is an index card: a red rule along the top,
+ * and when the data arrives the words are written in, card after card.
  *
  * ```tsx
  * <IndexCards loading={!posts} cards={posts?.map((p) => ({ title: p.title, text: p.summary }))} />

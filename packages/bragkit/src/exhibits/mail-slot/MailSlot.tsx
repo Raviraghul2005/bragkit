@@ -6,8 +6,6 @@ import { mergeRefs, type FieldProps } from "../../internal/form";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface MailSlotLabels {
-  /** Engraved on the flap (full finish). */
-  plate: string;
   /** The main line of the drop area. */
   title: string;
   /** The part of the main line that opens the file picker. */
@@ -34,7 +32,6 @@ export interface MailSlotLabels {
 }
 
 const LABELS: MailSlotLabels = {
-  plate: "Letters",
   title: "Drop files here, or",
   choose: "choose files",
   limits: "{types}, up to {size} each",
@@ -132,8 +129,8 @@ function FileIcon() {
 /**
  * No. 074 · Mail Slot. A file upload: a drop area that says which files it takes and how big,
  * then a list of the files with their size, progress and a remove button, and an error for each
- * file turned away. The finish is a letterbox: when files arrive, the little flap in the drop area
- * swings in and a letter slides through. `finish="full"` is the front door with its brass slot.
+ * file turned away. The object is a letterbox: when files arrive, the little flap in the drop area
+ * swings in and a letter slides through.
  * Underneath is a real file input, kept in step with the list, so a plain form sends the files.
  *
  * ```tsx
@@ -227,15 +224,11 @@ export const MailSlot = forwardRef<HTMLInputElement, MailSlotProps>(function Mai
         onDrop={drop}
       >
         <label className="bk-ms-door" htmlFor={`${id}-file`} aria-hidden="true">
-          <span className="bk-ms-panel" />
           <span className="bk-ms-box">
             <span className="bk-ms-mouth" />
-            <span key={`f${letters}`} className="bk-ms-flap" data-swing={letters > 0 || undefined}>
-              {say.plate}
-            </span>
+            <span key={`f${letters}`} className="bk-ms-flap" data-swing={letters > 0 || undefined} />
             {letters > 0 ? <span key={letters} className="bk-ms-letter" /> : null}
           </span>
-          <span className="bk-ms-knocker" />
         </label>
         <p className="bk-ms-title" id={`${id}-title`}>
           {say.title}{" "}

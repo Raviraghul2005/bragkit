@@ -1,10 +1,9 @@
 /* No. 077 Filing Cabinet: an FAQ. A list of questions that open; each answer slides out like a
    drawer, and the chevron sits in a little steel drawer pull.
-   Painted: the open question's pull and the folder tab.  Material: steel, the paper card, the
-   manila folder (full finish).  Tinted: the open answer's edge, the focus. */
+   Painted: the open question's pull and the folder tab.  Material: steel and the paper card.  Tinted: the open answer's edge, the focus. */
 .bk-filing-cabinet { display: block; width: 100%; max-width: 44em; min-width: 0; color: var(--bk-ink); }
 
-/* Subtle: a plain list with hairlines between the questions. */
+/* A plain list with hairlines between the questions. */
 .bk-fi-body { display: grid; border-top: 1px solid var(--bk-hairline); }
 .bk-fi-drawer { border-bottom: 1px solid var(--bk-hairline); }
 .bk-fi-q { margin: 0; font: inherit; }
@@ -25,37 +24,13 @@
 .bk-filing-cabinet[data-moved] .bk-fi-drawer[data-open] .bk-fi-inside { animation: bk-fi-slide 420ms var(--bk-ease-settle); }
 @keyframes bk-fi-slide { from { clip-path: inset(0 0 100% 0); transform: translateY(-0.5em); opacity: 0; } }
 .bk-fi-folder { font-size: 0.9375em; line-height: 1.6; color: var(--bk-ink-soft); }
-.bk-fi-tab { display: none; }
 .bk-fi-answer > :first-child { margin-top: 0; }
 .bk-fi-answer > :last-child { margin-bottom: 0; }
 .bk-fi-answer a { color: var(--bk-a-text); text-decoration: underline; text-underline-offset: 0.15em; }
-.bk-fi-feet { display: none; }
 .bk-fi-footer { margin-top: 1.25em; font-size: 0.9375em; color: var(--bk-ink-soft); }
 .bk-fi-footer a { color: var(--bk-a-text); text-decoration: underline; text-underline-offset: 0.15em; }
 
-/* finish="full": a steel filing cabinet with a drawer for each question. The steel is steel,
-   warmed by a little of the accent; each question sits on a paper card in a holder, and the
-   answer is filed in a manila folder inside the drawer. The same in both themes. */
-.bk-filing-cabinet[data-finish="full"] { --bk-dark: 0; --bk-fi-steel: color-mix(in oklab, #8a9099 82%, var(--bk-paint)); max-width: 34em; }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-body { gap: 0.45em; padding: 0.55em; border: 0; border-radius: calc(var(--bk-radius) * 0.6) calc(var(--bk-radius) * 0.6) 0.25em 0.25em; background: linear-gradient(color-mix(in srgb, var(--bk-fi-steel) 80%, white), var(--bk-fi-steel) 40%, color-mix(in srgb, var(--bk-fi-steel) 80%, black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.5em -0.9em var(--bk-shade); }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-drawer { border: 0; }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-front { min-height: 3.4em; padding: 0.55em 0.9em; border-radius: calc(var(--bk-radius) * 0.35); background: linear-gradient(color-mix(in srgb, var(--bk-fi-steel) 70%, white), color-mix(in srgb, var(--bk-fi-steel) 90%, white) 60%, var(--bk-fi-steel)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -0.15em 0 rgba(0, 0, 0, 0.12), 0 0.15em 0.25em rgba(0, 0, 0, 0.25); transition: transform 300ms var(--bk-ease-lift), box-shadow 300ms; }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-front:hover { transform: translateY(-0.06em); }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-front:focus-visible { outline-color: #ffffff; }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-drawer[data-open] .bk-fi-front { transform: translateY(0.12em) scale(1.012); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -0.15em 0 rgba(0, 0, 0, 0.15), 0 0.5em 0.7em -0.2em rgba(0, 0, 0, 0.45); }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-holder { display: block; padding: 0.35em 0.6em; border-radius: 0.2em; background: #fbf9f3; box-shadow: 0 0 0 0.16em #c7ccd2, 0 0 0 0.2em rgba(0, 0, 0, 0.2), inset 0 0.1em 0.15em rgba(0, 0, 0, 0.08), inset 0.25em 0 0 var(--bk-paint); color: #24221d; font-size: 0.9375em; line-height: 1.3; }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-handle,
-.bk-filing-cabinet[data-finish="full"] .bk-fi-drawer[data-open] .bk-fi-handle { width: 3.4em; height: 1.1em; border-radius: 0.55em; transform: none; background: linear-gradient(#f3f4f6, #a6abb2); box-shadow: inset 0 1px 0 #ffffff, 0 0.15em 0.25em rgba(0, 0, 0, 0.4); color: transparent; }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-inside { margin: 0.1em 0.5em 0.2em; padding: 0.55em 0.55em 0.6em; border-radius: 0 0 0.35em 0.35em; background: linear-gradient(#1f2022, #2d2e31); box-shadow: inset 0 0.4em 0.5em rgba(0, 0, 0, 0.65); }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-folder { position: relative; padding: 0.75em 0.9em 0.8em; border-radius: 0.25em; background: linear-gradient(#f4e4bd, #ead6a6); color: #2d2717; font-size: 0.875em; line-height: 1.5; box-shadow: 0 -0.12em 0 rgba(255, 255, 255, 0.4) inset; }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-tab { display: block; position: absolute; left: 0.9em; top: -0.55em; width: 3.4em; height: 0.6em; border-radius: 0.25em 0.25em 0 0; background: #f4e4bd; box-shadow: inset 0 0.18em 0 var(--bk-paint); }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-answer a { color: inherit; }
-.bk-filing-cabinet[data-finish="full"] .bk-fi-feet { display: block; height: 0.45em; margin: 0 1.2em; background: linear-gradient(90deg, #2a2b2e 0 1.4em, transparent 1.4em calc(100% - 1.4em), #2a2b2e calc(100% - 1.4em)); }
 
 @media (prefers-reduced-motion: reduce) {
-  .bk-fi-handle,
-  .bk-filing-cabinet[data-finish="full"] .bk-fi-front:hover,
-  .bk-filing-cabinet[data-finish="full"] .bk-fi-drawer[data-open] .bk-fi-front { transition: none; }
-  .bk-filing-cabinet[data-finish="full"] .bk-fi-front:hover,
-  .bk-filing-cabinet[data-finish="full"] .bk-fi-drawer[data-open] .bk-fi-front { transform: none; }
-}
+  .bk-fi-handle{ transition: none; }
+  }

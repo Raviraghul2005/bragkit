@@ -105,8 +105,7 @@ ${indent}]`;
 /** The JSX for the current values. Props that still have their default are left out. */
 export function codeFor(meta: ExhibitMeta, values: Values, extra: { theme?: string; color?: string } = {}): string {
   const parts: string[] = [];
-  const specs: Record<string, PropSpec> = { ...meta.props, finish: meta.props.finish ?? { type: "enum", options: ["subtle", "full"], default: "subtle", description: "" } };
-  for (const [name, spec] of Object.entries(specs)) {
+  for (const [name, spec] of Object.entries(meta.props)) {
     if (spec.type === "function") continue;
     const value = values[name];
     if (value === undefined || value === "" || value === null) continue;

@@ -59,11 +59,10 @@ test.describe("Menu Board: a visitor choosing a plan", () => {
   });
 
   test("looks the same as before @visual", async ({ page }) => {
-    for (const theme of ["light", "dark"] as const)
-      for (const finish of ["subtle", "full"] as const) {
-        await page.setViewportSize({ width: 1200, height: 900 });
-        await bench(page, "menu-board", { finish }, { theme });
-        await expect(page.locator(".bk-menu-board")).toHaveScreenshot(`menu-board-${theme}-${finish}.png`);
-      }
+    for (const theme of ["light", "dark"] as const) {
+      await page.setViewportSize({ width: 1200, height: 900 });
+      await bench(page, "menu-board", {}, { theme });
+      await expect(page.locator(".bk-menu-board")).toHaveScreenshot(`menu-board-${theme}.png`);
+    }
   });
 });

@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "074",
@@ -11,7 +11,7 @@ export const meta: ExhibitMeta = {
   useFor: ["File and image uploads", "Attaching documents to a form", "Sending a CV or a portfolio", "Drag and drop areas"],
   avoidFor: ["Choosing a profile photo with cropping (it does not crop)"],
   summary: "A file upload: a drop area with its limits, then a list of files with size, progress and remove.",
-  object: "A letterbox. In the subtle finish a small chrome letterbox sits in the drop area and its flap swings in as a letter slides through; in full it is a painted front door with raised panels and a brass knocker.",
+  object: "A letterbox. A small chrome letterbox sits in the drop area and its flap swings in as a letter slides through.",
   moment: "Drag a file over and the flap lifts a little; drop it (or choose one) and a letter slides through the slot as the flap swings in and claps shut, and the file joins the list.",
   how: "A real file input sits behind the drop area: clicking the words opens the picker, dropped files are taken too, and the input is kept in step with the list so a plain form sends exactly those files under name. The accepted types and the size limit are shown before choosing (from accept, maxSize and maxFiles, or your hint). Files that are the wrong type, too large or one too many are listed with the reason and not added. onFiles gets the new files to upload; pass files to show your uploads' progress, errors and done state. The ref reaches the input.",
   props: {
@@ -28,12 +28,10 @@ export const meta: ExhibitMeta = {
     name: { type: "string", placeholder: "attachments", description: "The field name in a form." },
     required: { type: "boolean", default: false, description: "The form will not send without a file." },
     disabled: { type: "boolean", default: false, description: "Can't take files." },
-    finish: finishProp("a painted front door with raised panels, a brass knocker and the letterbox engraved Letters."),
     onFiles: { type: "function", shape: "(files: File[]) => void", description: "Called with the new files that were accepted." },
     onChange: { type: "function", shape: "(files: File[]) => void", description: "Called with every accepted file after any change." },
     onRemove: { type: "function", shape: "(file: SlotFile, index: number) => void", description: "Called when a file is removed." },
     labels: labelsProp("Partial<MailSlotLabels>", {
-      plate: "Letters",
       title: "Drop files here, or",
       choose: "choose files",
       limits: "{types}, up to {size} each",

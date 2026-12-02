@@ -3,12 +3,6 @@ import type { CSSProperties } from "react";
 export type Theme = "light" | "dark" | "auto";
 /** A different layout of the same object. Only some components have one; their docs say what it changes. */
 export type Variant = "full" | "compact";
-/**
- * How much of the real object shows. `subtle` (the default) is the convention-first version that
- * fits any site: light surfaces, readable text, shallow shadows, the object in small touches.
- * `full` is the showpiece, for portfolios and landing heroes. Both do the whole job.
- */
-export type Finish = "subtle" | "full";
 
 /** Inline styles, plus any CSS variable such as `--bk-accent`. */
 export type BragStyle = CSSProperties & { [variable: `--${string}`]: string | number | undefined };
@@ -24,8 +18,6 @@ export interface BaseProps {
   className?: string;
   style?: BragStyle;
   id?: string;
-  /** `subtle` (default) fits any site; `full` shows more of the real object. Both do the whole job. */
-  finish?: Finish;
   /**
    * The component's colour, as any CSS colour: `color="#2563eb"`. The painted parts take it and the
    * tinted parts a little of it; words on it stay readable. The same as setting `--bk-accent` in CSS.
@@ -44,7 +36,6 @@ export function root(name: string, props: BaseProps, extra?: string) {
     className: cx("bk", `bk-${name}`, extra, props.className),
     style: withColor(props),
     "data-bk-theme": props.theme,
-    "data-finish": props.finish ?? "subtle",
   };
 }
 

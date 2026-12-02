@@ -70,9 +70,8 @@ const ALLOWED: Record<CodeCharset, RegExp> = { digits: /[^0-9]/g, letters: /[^a-
 
 /**
  * No. 063 · Combination Lock. A one-time code input: a row of boxes, one per character, with a
- * label, a hint, an error and a resend button. The finish is a combination lock: each digit rolls
+ * label, a hint, an error and a resend button. The object is a combination lock: each digit rolls
  * into its box like a lock roller, and a little padlock springs open when the code is right.
- * `finish="full"` is the whole bike lock with number rollers and a shackle.
  *
  * Underneath is one real text input with `autocomplete="one-time-code"`, so phones offer the code
  * from a text message, and pasting the whole code works.
@@ -175,7 +174,6 @@ export const CombinationLock = forwardRef<HTMLInputElement, CombinationLockProps
           {description}
         </p>
       ) : null}
-      <span className="bk-cl-shackle" aria-hidden="true" />
       {/* The shake restarts by switching between two names, so the input is never re-mounted and keeps focus. */}
       <div className="bk-cl-body" data-shake={shakes > 0 && state === "wrong" ? (shakes % 2 ? "a" : "b") : undefined}>
         <span className="bk-cl-rollers" aria-hidden="true">

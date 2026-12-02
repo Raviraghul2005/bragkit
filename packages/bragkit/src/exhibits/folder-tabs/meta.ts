@@ -10,8 +10,8 @@ export const meta: ExhibitMeta = {
   keywords: ["tabs", "tab bar", "sections"],
   useFor: ["Tabs on a product or landing page", "Switching between plans or features", "Profile sections", "Docs with a few views"],
   avoidFor: ["Moving between pages (use links in a nav)", "More than about six sections"],
-  summary: "Tabs as a stack of manila folders.",
-  object: "A stack of manila file folders, each with its tab cut at a different place along the top.",
+  summary: "Tabs as a stack of file folders.",
+  object: "A stack of file folders, each with its tab cut at a different place along the top.",
   moment: "Choose a tab and its folder is pulled up out of the stack and dropped in front, with a little settle.",
   how: "The tabs pattern: a tab list with one tab in the tab order, arrow keys and Home / End move and open tabs, and the open folder is the tab panel, labelled by its tab. Pass up to five tabs with a label and content. value and onChange let you control it.",
   props: {
