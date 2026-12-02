@@ -7,6 +7,8 @@ import { ThemeLamp } from "../theme-lamp";
 
 interface HangProps {
   side: "left" | "right";
+  /** What it hangs by, as the real object does: a string, a lanyard or a lamp's cable. */
+  by: "string" | "lanyard" | "cable";
   /** Distance from the page edge: [minimum, offset from centre]. */
   inset: [string, number];
   drop: number;
@@ -19,8 +21,11 @@ interface HangProps {
   children: ReactNode;
 }
 
-/** A frame hanging from the rail on a wire, swaying slowly. */
-function Hang({ side, inset, drop, from, to, dur, z, copy = false, children }: HangProps) {
+/**
+ * An object hanging from the rail, swaying slowly. A string or a cable is drawn from the rail down to
+ * the object's own; a lanyard is the object's own, made long enough to reach the rail.
+ */
+function Hang({ side, inset, by, drop, from, to, dur, z, copy = false, children }: HangProps) {
   const style = {
     [side]: `max(${inset[0]}, calc(50% - ${inset[1]}px))`,
     zIndex: z,
@@ -30,9 +35,8 @@ function Hang({ side, inset, drop, from, to, dur, z, copy = false, children }: H
     "--dur": `${dur}s`,
   } as CSSProperties;
   return (
-    <div className={copy ? "hang hang-copy" : "hang"} style={style} aria-hidden={copy || undefined} inert={copy}>
-      <i className="wire" aria-hidden="true" />
-      <i className="nail" aria-hidden="true" />
+    <div className={`hang hang-by-${by}${copy ? " hang-copy" : ""}`} style={style} aria-hidden={copy || undefined} inert={copy}>
+      {by === "string" || by === "cable" ? <i className="wire" aria-hidden="true" /> : null}
       {children}
     </div>
   );
@@ -70,22 +74,22 @@ export function Hero() {
         <div className="hangs-track">
           {[false, true].map((copy) => (
             <Fragment key={String(copy)}>
-              <Hang side="left" inset={["2%", 650]} drop={70} from={-2.2} to={1} dur={6.5} z={2} copy={copy}>
+              <Hang side="left" by="lanyard" inset={["2%", 650]} drop={26} from={-2} to={1.2} dur={6.5} z={2} copy={copy}>
                 <div className="perched">
-                  <ExhibitView slug="take-a-number" scale={0.72} />
+                  <ExhibitView slug="name-badge" scale={0.74} />
                   <div className="bird" aria-hidden="true">
-                    <Glint pose="shades" size={96} sticker />
+                    <Glint pose="shades" size={92} sticker />
                   </div>
                 </div>
               </Hang>
-              <Hang side="left" inset={["4.5%", 618]} drop={470} from={1.6} to={-1.2} dur={8} z={1} copy={copy}>
-                <ExhibitView slug="rubber-stamp" scale={0.85} />
+              <Hang side="left" by="string" inset={["4.5%", 600]} drop={440} from={1.6} to={-1.2} dur={8} z={1} copy={copy}>
+                <ExhibitView slug="price-tag" scale={0.86} />
               </Hang>
-              <Hang side="right" inset={["4%", 600]} drop={2} from={1.2} to={-1.2} dur={7.4} z={3} copy={copy}>
+              <Hang side="right" by="cable" inset={["4%", 600]} drop={2} from={1.2} to={-1.2} dur={7.4} z={3} copy={copy}>
                 {copy ? <ExhibitView slug="pull-chain" scale={0.82} /> : <ThemeLamp style={{ "--bk-scale": 0.82 }} />}
               </Hang>
-              <Hang side="right" inset={["2%", 650]} drop={360} from={-1.8} to={1.4} dur={9} z={1} copy={copy}>
-                <ExhibitView slug="combination-lock" scale={0.78} props={{ label: "Code", code: "123456" }} />
+              <Hang side="right" by="string" inset={["2%", 660]} drop={350} from={-1.8} to={1.4} dur={9} z={1} copy={copy}>
+                <ExhibitView slug="open-for-work" scale={0.8} />
               </Hang>
             </Fragment>
           ))}
