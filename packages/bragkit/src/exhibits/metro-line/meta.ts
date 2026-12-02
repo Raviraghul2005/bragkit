@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "079",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
   props: {
     steps: { type: "json", shape: "string[]", default: ["Cart", "Delivery", "Payment", "Confirm"], description: "The station names, in order." },
     current: { type: "number", default: 1, min: 0, max: 5, step: 1, description: "The station the train is at, from 0." },
-    tone: toneProp("plain", "the line"),
     onStep: { type: "function", shape: "(index: number) => void", description: "Lets the visitor go back to a finished step." },
     labels: labelsProp("Partial<MetroLineLabels>", { steps: "Steps", done: "done" }),
   },

@@ -46,8 +46,8 @@ export default async function Colours({ searchParams }: { searchParams: Promise<
         {shown.map((m) => (
           <figure key={m.slug} className="qa-cell" data-slug={m.slug}>
             <figcaption className="mono">{m.slug}</figcaption>
-            <div style={hex ? ({ "--bk-accent": `#${hex}` } as React.CSSProperties) : undefined}>
-              <ExhibitView slug={m.slug} props={{ ...demoProps(m), finish }} theme={theme} scale={0.8} />
+            <div>
+              <ExhibitView slug={m.slug} props={{ ...demoProps(m), finish, ...(hex ? { color: `#${hex}` } : {}) }} theme={theme} scale={0.8} />
             </div>
           </figure>
         ))}

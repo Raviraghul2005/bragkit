@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "029",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
     to: { type: "string", default: "", placeholder: "2027-04-12T18:30:00Z", description: "The moment it counts down to." },
     caption: { type: "string", default: "Starts in", description: "A small heading on the board." },
     seconds: { type: "boolean", default: true, description: "Show the seconds." },
-    tone: toneProp("plain", "the board"),
     onComplete: { type: "function", shape: "() => void", description: "Called once when it reaches zero." },
     labels: labelsProp("Partial<CountdownClockLabels>", { days: "Days", hours: "Hours", minutes: "Min", seconds: "Sec", done: "It has started" }),
   },

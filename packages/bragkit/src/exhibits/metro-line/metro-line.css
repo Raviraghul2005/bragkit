@@ -1,7 +1,6 @@
 /* No. 079 Metro Line: steps as a metro line map. The train runs along the line to the current station. */
 .bk-metro-line { display: block; width: 24em; max-width: 100%; min-width: 0; padding: 0 2.2em; }
-.bk-metro-line[data-tone="plain"] { --bk-a: var(--bk-accent, #dc241f); }
-.bk-metro-line:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-metro-line { --bk-a: var(--bk-accent, #dc241f); }
 
 .bk-ml-map { position: relative; height: 5.6em; }
 /* The line: thick and in the accent where the train has been, pale where it is still going. */

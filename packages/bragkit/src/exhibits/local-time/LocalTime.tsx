@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type BragStyle } from "../../internal/base";
 import { isValidZone, type DayInput } from "../../internal/days";
 import { devWarn } from "../../internal/dev";
 import { useReveal } from "../../internal/hooks";
@@ -9,7 +9,7 @@ import { useNow } from "../../internal/use-now";
 import { guessActivity, placeFromZone, readClock } from "./logic";
 import { skyAt } from "./sky";
 
-export interface LocalTimeProps extends BaseProps, ToneProps {
+export interface LocalTimeProps extends BaseProps {
   /** IANA time zone, such as "Europe/Lisbon". Default: the visitor's own zone. */
   zone?: string;
   /** Place shown under the clock. Default: the city in `zone`. */
@@ -40,7 +40,6 @@ export function LocalTime({
   note,
   caption = "Local time",
   at,
-  tone = "plain",
   ...base
 }: LocalTimeProps) {
   const ticking = useNow();
@@ -75,7 +74,7 @@ export function LocalTime({
 
   return (
     <div
-      {...root("local-time", { ...base, tone })}
+      {...root("local-time", base)}
       ref={ref}
       data-phase={phase}
       data-still={fixed ? "" : undefined}

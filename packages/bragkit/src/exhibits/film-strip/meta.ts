@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "056",
@@ -22,7 +22,6 @@ export const meta: ExhibitMeta = {
       description: "The frames, left to right.",
     },
     label: { type: "string", default: "Photos", description: "A name for the strip, for screen readers." },
-    tone: toneProp("plain", "nothing: film is its own colour"),
     onFrameChange: { type: "function", shape: "(index: number) => void", description: "Called with the frame under the light." },
   },
   example: {

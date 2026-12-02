@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useRef, useState } from "react";
-import { fill, fit, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fill, fit, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { copyText } from "../../internal/copy";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -16,7 +16,7 @@ export interface RubberStampLabels {
 
 const LABELS: RubberStampLabels = { copy: "Copy {text}", copied: "Copied", failed: "Not copied" };
 
-export interface RubberStampProps extends BaseProps, ToneProps {
+export interface RubberStampProps extends BaseProps {
   /** What to copy. Default "npm i bragkit". */
   text?: string;
   /** Show the text on the paper. Default `true`. Turn it off to use the stamp as a small copy button beside your own text. */
@@ -40,7 +40,7 @@ export interface RubberStampProps extends BaseProps, ToneProps {
  * ```
  */
 export const RubberStamp = forwardRef<HTMLButtonElement, RubberStampProps>(function RubberStamp(
-  { text = "npm i bragkit", showText = true, resetAfter = 2400, disabled, onCopy, tone = "plain", labels, ...base },
+  { text = "npm i bragkit", showText = true, resetAfter = 2400, disabled, onCopy, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -62,7 +62,7 @@ export const RubberStamp = forwardRef<HTMLButtonElement, RubberStampProps>(funct
   const mark = result === false ? say.failed : say.copied;
 
   return (
-    <div {...root("rubber-stamp", { ...base, tone })} data-state={result === null ? "ready" : result ? "copied" : "failed"} data-text={showText || undefined}>
+    <div {...root("rubber-stamp", base)} data-state={result === null ? "ready" : result ? "copied" : "failed"} data-text={showText || undefined}>
       <button ref={ref} type="button" className="bk-rs-button" onClick={press} disabled={disabled} aria-label={fill(say.copy, { text })}>
         <span className="bk-rs-paper" aria-hidden="true">
           {showText ? (

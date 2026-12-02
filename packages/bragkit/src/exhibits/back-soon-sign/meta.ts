@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "048",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     atLabel: { type: "string", placeholder: "2:30 pm", description: "The time as printed and read." },
     note: { type: "string", placeholder: "We are updating the shop.", description: "A line under the clock." },
     level: { type: "number", default: 2, min: 1, max: 6, step: 1, description: "The title's heading level." },
-    tone: toneProp("plain", "the title band"),
     labels: labelsProp("Partial<BackSoonSignLabels>", { willReturn: "Will return at" }),
   },
   example: { at: "14:30", atLabel: "2:30 pm", note: "We are updating the shop." },

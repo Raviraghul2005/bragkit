@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { clamp, fill, fit, root, words, type Variant, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
+import { clamp, fill, fit, root, words, type Variant, type BaseProps, type BragStyle } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -32,7 +32,7 @@ const LABELS: AdmissionTicketLabels = {
   torn: "Stub torn off",
 };
 
-export interface AdmissionTicketProps extends BaseProps, ToneProps {
+export interface AdmissionTicketProps extends BaseProps {
   /** The event. Default "Spring Meetup". */
   title?: string;
   /** Printed as you write it: "12 April 2027". */
@@ -72,7 +72,6 @@ export function AdmissionTicket({
   number = "000184",
   torn = false,
   onTear,
-  tone = "plain",
   variant = "full",
   labels,
   ...base
@@ -121,7 +120,7 @@ export function AdmissionTicket({
   };
 
   return (
-    <div {...root("admission-ticket", { ...base, tone })} data-torn={isTorn || undefined} data-variant={variant}>
+    <div {...root("admission-ticket", base)} data-torn={isTorn || undefined} data-variant={variant}>
       <div className="bk-tk-ticket">
         <div className="bk-tk-main">
           <span className="bk-label">{say.caption}</span>

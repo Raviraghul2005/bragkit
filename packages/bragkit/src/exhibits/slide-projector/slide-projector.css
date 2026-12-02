@@ -1,7 +1,6 @@
 /* No. 101 Slide Projector: a gallery on a carousel slide projector. Each slide clacks in after a blink. */
 .bk-slide-projector { display: inline-grid; justify-items: center; gap: 0.5em; width: 18em; max-width: 100%; }
-.bk-slide-projector[data-tone="plain"] { --bk-a: var(--bk-accent, #c7782d); }
-.bk-slide-projector:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-slide-projector { --bk-a: var(--bk-accent, #c7782d); }
 
 /* The screen: a white beaded screen with the picture thrown on it, a little warm. */
 .bk-sp-screen { position: relative; width: 100%; aspect-ratio: 3 / 2; padding: 0.45em; border-radius: 0.2em; background: radial-gradient(circle, rgba(0, 0, 0, 0.04) 0.5px, transparent 1px) 0 0 / 3px 3px, #fafaf8; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 0.8em 1.2em -0.7em var(--bk-shade); overflow: hidden; }

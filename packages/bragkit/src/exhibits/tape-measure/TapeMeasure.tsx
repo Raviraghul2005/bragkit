@@ -1,9 +1,9 @@
 "use client";
 
-import { clamp, root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, root, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
-export interface TapeMeasureProps extends BaseProps, ToneProps {
+export interface TapeMeasureProps extends BaseProps {
   /** How far along, from 0 to max. Default 64. */
   value?: number;
   /** Default 100. */
@@ -22,7 +22,7 @@ export interface TapeMeasureProps extends BaseProps, ToneProps {
  * <TapeMeasure label="Uploading" value={sent} max={total} />
  * ```
  */
-export function TapeMeasure({ value = 64, max = 100, label = "Progress", format, tone = "plain", ...base }: TapeMeasureProps) {
+export function TapeMeasure({ value = 64, max = 100, label = "Progress", format, ...base }: TapeMeasureProps) {
   const [ref, phase] = useReveal<HTMLDivElement>();
   const top = max > 0 ? max : 100;
   const v = Number.isFinite(value) ? clamp(value, 0, top) : 0;
@@ -32,7 +32,7 @@ export function TapeMeasure({ value = 64, max = 100, label = "Progress", format,
 
   return (
     <div
-      {...root("tape-measure", { ...base, tone })}
+      {...root("tape-measure", base)}
       ref={ref}
       data-phase={phase}
       data-done={done || undefined}
@@ -42,7 +42,7 @@ export function TapeMeasure({ value = 64, max = 100, label = "Progress", format,
       aria-valuemax={top}
       aria-valuenow={v}
       aria-valuetext={text}
-      style={{ ...base.style, "--bk-tm-share": share } as BragStyle}
+      style={{ ...withColor(base), "--bk-tm-share": share } as BragStyle}
     >
       <span className="bk-tm-head" aria-hidden="true">
         <span>{label}</span>

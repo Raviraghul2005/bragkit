@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { mergeRefs, useControlled, type FieldProps } from "../../internal/form";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -79,7 +79,7 @@ export function morse(text: string, letters = 8): string {
     .join("  ");
 }
 
-export interface TelegraphProps extends BaseProps, ToneProps, FieldProps {
+export interface TelegraphProps extends BaseProps, FieldProps {
   /** The text in the box. With it the box follows the prop; without it, it keeps its own. */
   value?: string;
   defaultValue?: string;
@@ -117,7 +117,7 @@ export interface TelegraphProps extends BaseProps, ToneProps, FieldProps {
  * ```
  */
 export const Telegraph = forwardRef<HTMLTextAreaElement, TelegraphProps>(function Telegraph(
-  { value, defaultValue, onChange, onSend, busy = false, onStop, onAttach, toolbar, maxLength, maxRows = 8, autoFocus, name, disabled, required, onBlur, tone = "plain", labels, ...base },
+  { value, defaultValue, onChange, onSend, busy = false, onStop, onAttach, toolbar, maxLength, maxRows = 8, autoFocus, name, disabled, required, onBlur, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -159,7 +159,7 @@ export const Telegraph = forwardRef<HTMLTextAreaElement, TelegraphProps>(functio
   const canSend = !disabled && (busy ? Boolean(onStop) : Boolean(text.trim()));
 
   return (
-    <form {...root("telegraph", { ...base, tone })} onSubmit={submit} data-disabled={disabled || undefined} data-busy={busy || undefined} style={{ ...base.style, "--bk-tg-rows": maxRows } as BragStyle}>
+    <form {...root("telegraph", base)} onSubmit={submit} data-disabled={disabled || undefined} data-busy={busy || undefined} style={{ ...withColor(base), "--bk-tg-rows": maxRows } as BragStyle}>
       <div className="bk-tg-form">
         <label className="bk-tg-label" htmlFor={`${id}-msg`}>
           {say.label}

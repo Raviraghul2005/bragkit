@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "091",
@@ -24,7 +24,6 @@ export const meta: ExhibitMeta = {
     name: { type: "string", placeholder: "message", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be typed in or sent." },
     finish: finishProp("a buff telegram form with ruled lines, and a telegraph key as the send button that taps down three times."),
-    tone: toneProp("plain", "the send button and the dots and dashes"),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called after every change." },
     onSend: { type: "function", shape: "(message: string) => void", description: "Called with the message when it is sent." },
     onStop: { type: "function", shape: "() => void", description: "Called by the Stop button while busy." },

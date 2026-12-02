@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "034",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     code: { type: "string", default: "SPRING20", description: "The code to copy." },
     expires: { type: "string", placeholder: "Ends 30 April", description: "Small print at the bottom." },
     cut: { type: "boolean", default: false, description: "Starts already cut out." },
-    tone: toneProp("plain", "the paper"),
     onCopy: { type: "function", shape: "(code: string, copied: boolean) => void", description: "Called with the code after the cut. copied is false when the browser did not allow copying." },
     labels: labelsProp("Partial<CouponLabels>", { copy: "Cut out and copy the code {code}", copied: "Code copied", failed: "Copy the code: {code}", code: "Code" }),
   },

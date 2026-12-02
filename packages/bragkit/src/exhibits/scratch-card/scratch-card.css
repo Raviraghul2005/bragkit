@@ -1,11 +1,8 @@
 /* No. 026 Scratch Card: a scratch-off card. The silver panel scratches away under the pointer. */
 .bk-scratch-card { --bk-sc-top: #ffffff; --bk-sc-bot: #f3f2ee; display: inline-block; width: 18em; color: var(--bk-on-case); }
-.bk-scratch-card[data-tone="plain"] { --bk-a: var(--bk-accent, #c2410c); }
-.bk-scratch-card:not([data-tone="plain"]) { --bk-sc-top: var(--bk-t-top); --bk-sc-bot: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
-.bk-scratch-card[data-tone="cobalt"] { color: var(--bk-on-cobalt); --bk-a: var(--bk-accent, #ffffff); }
+.bk-scratch-card { --bk-a: var(--bk-accent, #c2410c); }
 
 .bk-sc-card { position: relative; display: grid; justify-items: center; gap: 0.8em; padding: 1.25em 1.1em 1em; border-radius: calc(var(--bk-radius) * 0.7); background: linear-gradient(var(--bk-sc-top), var(--bk-sc-bot)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0, 0, 0, 0.1), 0 0.8em 1.4em -0.8em var(--bk-shade), 0 2em 2.6em -1.8em var(--bk-shade); overflow: hidden; }
-.bk-scratch-card:not([data-tone="plain"]) .bk-sc-card { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 2px rgba(0, 0, 0, 0.08), 0 0.8em 1.4em -0.8em var(--bk-t-shade), 0 2em 2.6em -1.8em var(--bk-t-shade); }
 /* A printed band of the accent across the top, in security stripes. */
 .bk-sc-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 0.5em; background: repeating-linear-gradient(-45deg, var(--bk-paint) 0 0.35em, color-mix(in srgb, var(--bk-paint) 70%, white) 0.35em 0.7em); }
 .bk-sc-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.15em; letter-spacing: -0.01em; text-align: center; }

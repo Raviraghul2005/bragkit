@@ -1,7 +1,6 @@
 /* No. 064 Rubber Stamp: a copy button. The stamp comes down on the paper and leaves "Copied" in ink. */
 .bk-rubber-stamp { display: inline-block; }
-.bk-rubber-stamp[data-tone="plain"] { --bk-a: var(--bk-accent, #c62828); }
-.bk-rubber-stamp:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-rubber-stamp { --bk-a: var(--bk-accent, #c62828); }
 
 .bk-rs-button { position: relative; display: grid; padding-top: 4.4em; cursor: pointer; }
 .bk-rs-button:disabled { cursor: default; opacity: 0.6; }

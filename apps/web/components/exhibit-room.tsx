@@ -6,16 +6,15 @@ import { ExhibitView } from "./exhibit-view";
 import { codeFor, startValues, type ExhibitMeta, type PropSpec, type Values } from "@/lib/exhibits";
 import { site } from "@/lib/site";
 
-const TONES = ["apricot", "lilac", "mint", "rose", "cobalt", "plain"] as const;
-
-/** Colour presets for the accent: plain names, chosen to look good on any of the objects. */
+/** Colour presets for the color prop: the five candy colours and a few more, all good on any object. */
 const PRESETS: Array<[name: string, hex: string | ""]> = [
   ["Default", ""],
+  ["Apricot", "#e2702a"],
+  ["Lilac", "#6f4fe0"],
+  ["Mint", "#138a63"],
+  ["Rose", "#d63a78"],
+  ["Cobalt", "#2742d4"],
   ["Ink", "#18181b"],
-  ["Ocean", "#2563eb"],
-  ["Forest", "#15803d"],
-  ["Sunset", "#ea580c"],
-  ["Berry", "#be185d"],
   ["Gold", "#ca8a04"],
 ];
 
@@ -163,29 +162,6 @@ function Control({
     );
   }
 
-  if (spec.type === "tone") {
-    return (
-      <div className="xp-field" role="group" aria-label={name}>
-        <span className="mono">
-          {name}
-          <b>{String(value ?? "")}</b>
-        </span>
-        <div className="xp-tones">
-          {TONES.map((t) => (
-            <button
-              key={t}
-              type="button"
-              className={`xp-tone xp-tone-${t}`}
-              aria-label={t}
-              aria-pressed={value === t}
-              onClick={() => onChange(t)}
-            />
-          ))}
-        </div>
-      </div>
-    );
-  }
-
   if (spec.type === "json" && (Array.isArray(value) || (value === undefined && /\[\]$/.test(spec.shape)))) {
     return (
       <div className="xp-field xp-wide" role="group" aria-label={name}>
@@ -250,8 +226,8 @@ function Control({
 /** The room for one exhibit: a live preview, a props panel built from its meta, and the code. */
 export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
   const [values, setValues] = useState<Values>(() => startValues(meta));
-  // The accent colour, from a preset or the picker; and the finish, which every component takes.
-  const [accent, setAccent] = useState("");
+  // The colour (the color prop), from a preset or the picker; and the finish, which every component takes.
+  const [color, setColor] = useState("");
   const [finish, setFinish] = useState<string>(() => String(startValues(meta).finish ?? "subtle"));
   // "On a page": the component inside a plain sample site, to see it among other things.
   const [onPage, setOnPage] = useState(false);
@@ -259,11 +235,11 @@ export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
   // Remounting replays entrances (flips, count-ups, signatures).
   const [run, setRun] = useState(0);
 
-  const code = codeFor(meta, { ...values, finish }, { accent });
+  const code = codeFor(meta, { ...values, finish }, { color });
   const props = {
     ...Object.fromEntries(Object.entries(values).filter(([, v]) => v !== "" && v !== undefined)),
     finish,
-    ...(accent ? { style: { "--bk-accent": accent } } : {}),
+    ...(color ? { color } : {}),
   };
 
   const copy = () => {
@@ -341,17 +317,17 @@ export function ExhibitRoom({ meta }: { meta: ExhibitMeta }) {
           </div>
           <div className="xp-field" role="group" aria-label="Colour">
             <span className="mono">
-              colour<b>{accent || "default"}</b>
+              colour<b>{color || "default"}</b>
             </span>
             <div className="xp-presets">
               {PRESETS.map(([n, hex]) => (
-                <button key={n} type="button" className="xp-preset" aria-pressed={accent === hex} title={n} onClick={() => setAccent(hex)} style={{ "--xp-c": hex || "transparent" } as React.CSSProperties}>
+                <button key={n} type="button" className="xp-preset" aria-pressed={color === hex} title={n} onClick={() => setColor(hex)} style={{ "--xp-c": hex || "transparent" } as React.CSSProperties}>
                   <span className="bk-sr">{n}</span>
                 </button>
               ))}
               <label className="xp-picker">
                 <span className="bk-sr">Any colour</span>
-                <input type="color" value={accent || "#2563eb"} onChange={(e) => setAccent(e.target.value)} />
+                <input type="color" value={color || "#2563eb"} onChange={(e) => setColor(e.target.value)} />
               </label>
             </div>
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type MouseEvent } from "react";
-import { root, safeHref, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, words, type BaseProps } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 
 export interface PosterLink {
@@ -18,7 +18,7 @@ export interface MissingPosterLabels {
 
 const LABELS: MissingPosterLabels = { caption: "Missing", address: "Address" };
 
-export interface MissingPosterProps extends BaseProps, ToneProps {
+export interface MissingPosterProps extends BaseProps {
   /** The big line. Default "Page not found". */
   title?: string;
   /** Under it. Default "This page has moved or no longer exists." */
@@ -55,7 +55,6 @@ export function MissingPoster({
   strips = 6,
   level = 1,
   onTear,
-  tone = "plain",
   labels,
   ...base
 }: MissingPosterProps) {
@@ -77,7 +76,7 @@ export function MissingPoster({
   };
 
   return (
-    <div {...root("missing-poster", { ...base, tone })}>
+    <div {...root("missing-poster", base)}>
       <div className="bk-mp-paper">
         <span className="bk-mp-tape bk-mp-tape-l" aria-hidden="true" />
         <span className="bk-mp-tape bk-mp-tape-r" aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "052",
@@ -18,7 +18,6 @@ export const meta: ExhibitMeta = {
     note: { type: "string", placeholder: "Your orders will show here.", description: "A line under it." },
     action: { type: "json", shape: "{ label: string; href?: string; onClick?: () => void }", description: "One button or link." },
     level: { type: "number", default: 2, min: 1, max: 6, step: 1, description: "The title's heading level." },
-    tone: toneProp("plain", "the box (plain is cardboard)"),
   },
   example: { title: "No orders yet", note: "When you buy something, it will show up here.", action: { label: "Start shopping", href: "#" }, level: 3 },
   live: false,

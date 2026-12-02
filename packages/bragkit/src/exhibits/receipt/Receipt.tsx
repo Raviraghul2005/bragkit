@@ -1,6 +1,6 @@
 "use client";
 
-import { money, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { money, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 export interface ReceiptItem {
@@ -20,7 +20,7 @@ export interface ReceiptLabels {
 
 const LABELS: ReceiptLabels = { subtotal: "Subtotal", tax: "Tax", total: "Total" };
 
-export interface ReceiptProps extends BaseProps, ToneProps {
+export interface ReceiptProps extends BaseProps {
   /** The shop's name, printed at the top. Default "Corner Shop". */
   title?: string;
   /** Small lines under the name: an address, a date, an order number. */
@@ -62,7 +62,6 @@ export function Receipt({
   currency = "$",
   format,
   footer = "Thank you",
-  tone = "plain",
   labels,
   ...base
 }: ReceiptProps) {
@@ -76,7 +75,7 @@ export function Receipt({
   const count = 3 + lines.length + items.length + (tax !== undefined ? 2 : 0) + 2;
 
   return (
-    <div {...root("receipt", { ...base, tone })} ref={ref} data-phase={phase}>
+    <div {...root("receipt", base)} ref={ref} data-phase={phase}>
       <div className="bk-rc-printer" aria-hidden="true">
         <span className="bk-rc-slot" />
       </div>

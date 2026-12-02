@@ -1,4 +1,4 @@
-import { fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fill, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { glyph, type Glyph } from "../../internal/glyphs";
 
 export interface Badge {
@@ -20,7 +20,7 @@ export interface BadgeBoardLabels {
 
 const LABELS: BadgeBoardLabels = { count: "{earned} of {total}", earned: "earned", locked: "not yet earned" };
 
-export interface BadgeBoardProps extends BaseProps, ToneProps {
+export interface BadgeBoardProps extends BaseProps {
   badges?: Badge[];
   /** Over the board. Default "Badges". */
   title?: string;
@@ -45,12 +45,12 @@ const DEFAULT_BADGES: Badge[] = [
  * <BadgeBoard badges={[{ label: "First lesson", icon: "book", earned: true }]} />
  * ```
  */
-export function BadgeBoard({ badges = DEFAULT_BADGES, title = "Badges", tone = "plain", labels, ...base }: BadgeBoardProps) {
+export function BadgeBoard({ badges = DEFAULT_BADGES, title = "Badges", labels, ...base }: BadgeBoardProps) {
   const say = words(LABELS, labels);
   const earned = badges.filter((b) => b.earned).length;
 
   return (
-    <div {...root("badge-board", { ...base, tone })}>
+    <div {...root("badge-board", base)}>
       <div className="bk-bb-felt">
         <div className="bk-bb-head">
           <span className="bk-bb-title">{title}</span>

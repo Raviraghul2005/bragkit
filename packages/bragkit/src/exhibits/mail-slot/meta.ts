@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "074",
@@ -29,7 +29,6 @@ export const meta: ExhibitMeta = {
     required: { type: "boolean", default: false, description: "The form will not send without a file." },
     disabled: { type: "boolean", default: false, description: "Can't take files." },
     finish: finishProp("a painted front door with raised panels, a brass knocker and the letterbox engraved Letters."),
-    tone: toneProp("plain", "the drop area while a file is over it, the progress bars and the door (full)"),
     onFiles: { type: "function", shape: "(files: File[]) => void", description: "Called with the new files that were accepted." },
     onChange: { type: "function", shape: "(files: File[]) => void", description: "Called with every accepted file after any change." },
     onRemove: { type: "function", shape: "(file: SlotFile, index: number) => void", description: "Called when a file is removed." },

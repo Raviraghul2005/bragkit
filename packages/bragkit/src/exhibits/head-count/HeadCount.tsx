@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp, root, type BaseProps, type BragStyle, type ToneProps, words } from "../../internal/base";
+import { clamp, root, type BaseProps, type BragStyle, words } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -14,7 +14,7 @@ const LABELS: HeadCountLabels = {
   live: "Live",
 };
 
-export interface HeadCountProps extends BaseProps, ToneProps {
+export interface HeadCountProps extends BaseProps {
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<HeadCountLabels>;
   /** The number on the counter. Default 0. */
@@ -42,7 +42,7 @@ export function wheelDigits(count: number, wheels: number): number[] {
  * <HeadCount count={1284} label="visitors" />
  * ```
  */
-export function HeadCount({ count = 0, label = "visitors", digits = 5, live = false, tone = "plain", labels, ...base }: HeadCountProps) {
+export function HeadCount({ count = 0, label = "visitors", digits = 5, live = false, labels, ...base }: HeadCountProps) {
   const say = words(LABELS, labels);
   const [ref, phase] = useReveal<HTMLDivElement>();
   // The wheels always rest on the real number. Coming into view, they roll up to it from zero.
@@ -50,7 +50,7 @@ export function HeadCount({ count = 0, label = "visitors", digits = 5, live = fa
   const whole = Math.max(0, Math.floor(Number.isFinite(count) ? count : 0));
 
   return (
-    <div {...root("head-count", { ...base, tone })} ref={ref} data-phase={phase}>
+    <div {...root("head-count", base)} ref={ref} data-phase={phase}>
       <div className="bk-hc-body">
         <span className="bk-hc-plate" aria-hidden="true">
           {say.plate}

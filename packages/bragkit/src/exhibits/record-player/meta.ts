@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "054",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     cover: { type: "string", placeholder: "https://", description: "An image for the record's centre label." },
     progress: { type: "number", default: 0.25, min: 0, max: 1, step: 0.01, description: "How far through, from 0 to 1." },
     playing: { type: "boolean", default: false, description: "The platter spins and the arm is on the record." },
-    tone: toneProp("plain", "the plinth"),
     onToggle: { type: "function", shape: "(playing: boolean) => void", description: "Called with the new state when start is pressed." },
     labels: labelsProp("Partial<RecordPlayerLabels>", { play: "Play {title}", pause: "Stop {title}", speed: "33" }),
   },

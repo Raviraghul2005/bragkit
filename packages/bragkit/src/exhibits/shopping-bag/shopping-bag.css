@@ -1,8 +1,6 @@
 /* No. 037 Shopping Bag: a paper bag as a cart button. A new item drops in and the bag bounces. */
 .bk-shopping-bag { --bk-sb2-top: #ffffff; --bk-sb2-bot: #eeeeec; display: inline-block; width: 7.4em; color: var(--bk-on-case); }
-.bk-shopping-bag[data-tone="plain"] { --bk-a: var(--bk-accent, #18181b); }
-.bk-shopping-bag:not([data-tone="plain"]) { --bk-sb2-top: var(--bk-t-top); --bk-sb2-bot: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
-.bk-shopping-bag[data-tone="cobalt"] { color: var(--bk-on-cobalt); }
+.bk-shopping-bag { --bk-a: var(--bk-accent, #18181b); }
 
 .bk-sb2-button { position: relative; display: block; width: 100%; height: 9em; color: inherit; transition: transform var(--bk-dur-lift) var(--bk-ease-lift); }
 .bk-sb2-button:hover { transform: translateY(-0.3em); }
@@ -21,7 +19,6 @@
 
 /* The bag: paper, with a folded band at the top and the word printed on the front. */
 .bk-sb2-bag { position: absolute; left: 0.3em; right: 0.3em; top: 2.8em; bottom: 0; display: grid; place-items: center; padding-top: 0.6em; border-radius: 0.2em 0.2em calc(var(--bk-radius) * 0.4) calc(var(--bk-radius) * 0.4); background: linear-gradient(90deg, rgba(0, 0, 0, 0.05), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.06)), linear-gradient(var(--bk-sb2-top), var(--bk-sb2-bot)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(0, 0, 0, 0.15), 0 0.8em 1.1em -0.6em var(--bk-shade), 0 1.6em 2em -1.2em var(--bk-shade); transform-origin: 50% 100%; }
-.bk-shopping-bag:not([data-tone="plain"]) .bk-sb2-bag { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 2px rgba(0, 0, 0, 0.12), 0 0.8em 1.1em -0.6em var(--bk-t-shade), 0 1.6em 2em -1.2em var(--bk-t-shade); }
 .bk-shopping-bag[data-drop="a"] .bk-sb2-bag { animation: bk-sb2-bounce-a 620ms var(--bk-ease-lift) 480ms; }
 .bk-shopping-bag[data-drop="b"] .bk-sb2-bag { animation: bk-sb2-bounce-b 620ms var(--bk-ease-lift) 480ms; }
 @keyframes bk-sb2-bounce-a { 30% { transform: scale(1.06, 0.92); } 60% { transform: scale(0.98, 1.03); } }
@@ -31,7 +28,6 @@
 
 /* The count: a round tag on a short string, tied to the handle. */
 .bk-sb2-tag { position: absolute; right: -0.4em; top: 1.6em; display: grid; place-items: center; min-width: 1.75em; height: 1.75em; padding: 0 0.4em; border-radius: 0.9em; background: var(--bk-paint); color: var(--bk-on-paint); font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); transform-origin: 30% -60%; }
-.bk-shopping-bag:not([data-tone="plain"]) .bk-sb2-tag { color: #fff; }
 .bk-sb2-tag[data-empty] { background: var(--bk-sb2-top); color: var(--bk-on-case); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
 .bk-shopping-bag[data-drop="a"] .bk-sb2-tag { animation: bk-sb2-swing-a 1100ms var(--bk-ease-settle) 480ms; }
 .bk-shopping-bag[data-drop="b"] .bk-sb2-tag { animation: bk-sb2-swing-b 1100ms var(--bk-ease-settle) 480ms; }

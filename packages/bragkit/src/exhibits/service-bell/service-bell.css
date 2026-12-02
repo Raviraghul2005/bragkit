@@ -1,7 +1,6 @@
 /* No. 080 Service Bell: a desk bell with a count tag. It dings when pressed or when the count goes up. */
 .bk-service-bell { display: inline-block; }
-.bk-service-bell[data-tone="plain"] { --bk-a: var(--bk-accent, #e5372b); }
-.bk-service-bell:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-service-bell { --bk-a: var(--bk-accent, #e5372b); }
 
 .bk-sb-button { position: relative; display: grid; justify-items: center; width: 7em; height: 6em; padding-top: 0.6em; border-radius: calc(var(--bk-radius) * 0.6); cursor: pointer; }
 .bk-sb-button:focus-visible { outline-offset: 2px; }

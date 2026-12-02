@@ -1,7 +1,6 @@
 /* No. 062 Pull Chain: a pendant lamp with a beaded pull chain. Pull it: the chain snaps back and the bulb clicks. */
 .bk-pull-chain { position: relative; display: inline-block; width: 10em; height: 17.5em; user-select: none; -webkit-user-select: none; }
-.bk-pull-chain[data-tone="plain"] { --bk-a: var(--bk-accent, #2f3237); }
-.bk-pull-chain:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-pull-chain { --bk-a: var(--bk-accent, #2f3237); }
 
 /* The flex coming down from the ceiling: a braided fabric cord. */
 .bk-pc-cord { position: absolute; left: 50%; top: 0; width: 0.16em; height: 3.25em; margin-left: -0.08em; border-radius: 0.08em; background: repeating-linear-gradient(-35deg, #2b2b30 0 0.09em, #45454c 0.09em 0.16em); }

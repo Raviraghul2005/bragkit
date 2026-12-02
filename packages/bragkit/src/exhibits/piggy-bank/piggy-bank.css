@@ -1,7 +1,6 @@
 /* No. 036 Piggy Bank: a glazed ceramic pig. A coin drops through the slot and the pig bounces. */
 .bk-piggy-bank { display: inline-grid; justify-items: center; gap: 0.7em; width: 15em; text-align: center; }
-.bk-piggy-bank[data-tone="plain"] { --bk-a: var(--bk-accent, #ef8fa8); }
-.bk-piggy-bank:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+.bk-piggy-bank { --bk-a: var(--bk-accent, #ef8fa8); }
 
 .bk-pb-label { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; letter-spacing: -0.01em; color: var(--bk-fg); }
 

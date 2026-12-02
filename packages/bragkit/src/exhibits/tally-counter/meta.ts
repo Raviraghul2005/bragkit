@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "058",
@@ -27,7 +27,6 @@ export const meta: ExhibitMeta = {
     name: { type: "string", placeholder: "quantity", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be changed." },
     finish: finishProp("a chrome hand tally counter with a window of cream number wheels and a plunger that clicks on every press."),
-    tone: toneProp("plain", "the focus ring and the buttons' hover"),
     onChange: { type: "function", shape: "(value: number) => void", description: "Called with the new number." },
     labels: labelsProp("Partial<TallyCounterLabels>", { decrease: "One less", increase: "One more", reset: "Reset", status: "{value} {unit}" }),
   },

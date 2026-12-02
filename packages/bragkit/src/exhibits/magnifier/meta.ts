@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "092",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     defaultValue: { type: "string", placeholder: "wool socks", description: "The text at the start." },
     name: { type: "string", default: "q", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be typed in." },
-    tone: toneProp("plain", "the glass"),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called after every change." },
     onSearch: { type: "function", shape: "(query: string) => void", description: "Called on Enter." },
     labels: labelsProp("Partial<MagnifierLabels>", { label: "Search", placeholder: "Search the shop" }),

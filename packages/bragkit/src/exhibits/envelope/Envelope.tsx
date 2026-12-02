@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fit, root, words, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
+import { fit, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface EnvelopeLabels {
@@ -11,7 +11,7 @@ export interface EnvelopeLabels {
 
 const LABELS: EnvelopeLabels = { postmark: "Posted" };
 
-export interface EnvelopeProps extends BaseProps, ToneProps {
+export interface EnvelopeProps extends BaseProps {
   /** On the letter before sending. Default "Send message". */
   label?: string;
   /** In the postmark after sending. Default "Sent". */
@@ -45,7 +45,6 @@ export function Envelope({
   onSend,
   type = "submit",
   disabled = false,
-  tone = "plain",
   labels,
   ...base
 }: EnvelopeProps) {
@@ -56,7 +55,7 @@ export function Envelope({
   }, [sent]);
 
   return (
-    <div {...root("envelope", { ...base, tone })} data-sealed={sealed || undefined}>
+    <div {...root("envelope", base)} data-sealed={sealed || undefined}>
       <button
         type={type}
         className="bk-ev-button"

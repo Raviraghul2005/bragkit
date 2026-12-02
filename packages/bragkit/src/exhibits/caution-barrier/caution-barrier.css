@@ -1,7 +1,6 @@
 /* No. 100 Caution Barrier: an alert banner as a striped boom barrier. It swings down, and lifts away. */
 .bk-caution-barrier { position: relative; display: flex; align-items: stretch; width: 26em; max-width: 100%; padding-left: 0.9em; }
-.bk-caution-barrier[data-tone="plain"] { --bk-a: var(--bk-accent, #f2b705); }
-.bk-caution-barrier:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+.bk-caution-barrier { --bk-a: var(--bk-accent, #f2b705); }
 
 /* The post the boom turns on. */
 .bk-cr-post { position: absolute; left: 0; top: -0.3em; bottom: -0.3em; width: 1.1em; border-radius: 0.3em; background: linear-gradient(90deg, #3a3b3f, #6b6d73 45%, #2a2b2e); box-shadow: 0 0.3em 0.5em -0.2em var(--bk-shade); z-index: 1; }

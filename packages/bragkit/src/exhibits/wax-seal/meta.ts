@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "085",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     defaultPressed: { type: "boolean", default: false, description: "Liked at the start." },
     count: { type: "number", min: 0, max: 100000, step: 1, description: "How many likes, beside the seal." },
     disabled: { type: "boolean", default: false, description: "Can't be pressed." },
-    tone: toneProp("plain", "the wax"),
     onChange: { type: "function", shape: "(pressed: boolean) => void", description: "Called with the new state." },
     labels: labelsProp("Partial<WaxSealLabels>", { like: "Like" }),
   },

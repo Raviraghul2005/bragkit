@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "020",
@@ -18,7 +18,6 @@ export const meta: ExhibitMeta = {
     label: { type: "string", default: "visitors", description: "What is being counted." },
     digits: { type: "number", default: 5, min: 1, max: 8, step: 1, description: "How many wheels, at least." },
     live: { type: "boolean", default: false, description: "Shows the live dot. Only for a count fed by live data." },
-    tone: toneProp("plain", "the housing"),
     labels: labelsProp("Partial<HeadCountLabels>", {"plate": "Count", "live": "Live"}),
   },
   example: { count: 1284, label: "visitors" },

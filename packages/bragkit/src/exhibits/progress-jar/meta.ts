@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "025",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
     value: { type: "number", default: 18, min: 0, max: 100, step: 1, description: "How many so far." },
     goal: { type: "number", default: 30, min: 1, max: 100, step: 1, description: "How many make a full jar." },
     label: { type: "string", default: "Lessons", description: "What is being collected, on the jar's label." },
-    tone: toneProp("plain", "the marbles"),
     labels: labelsProp("Partial<ProgressJarLabels>", { count: "{value} of {goal}" }),
   },
   example: { value: 18, goal: 30, label: "Lessons" },

@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "078",
@@ -18,7 +18,6 @@ export const meta: ExhibitMeta = {
     label: { type: "string", default: "Progress", description: "What is measured." },
     value: { type: "number", default: 64, min: 0, max: 100, step: 1, description: "How far along." },
     max: { type: "number", default: 100, min: 1, max: 1000, step: 1, description: "The end of the tape." },
-    tone: toneProp("plain", "the case"),
     format: { type: "function", shape: "(value: number, max: number) => string", description: "How the value is written. Default: a percentage." },
   },
   example: { label: "Uploading photos", value: 64 },

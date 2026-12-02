@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { fill, fit, money, root, safeHref, words, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
+import { fill, fit, money, root, safeHref, words, type BaseProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface PriceTagLabels {
@@ -14,7 +14,7 @@ export interface PriceTagLabels {
 
 const LABELS: PriceTagLabels = { sale: "Sale", was: "was {price}", now: "now {price}" };
 
-export interface PriceTagProps extends BaseProps, ToneProps {
+export interface PriceTagProps extends BaseProps {
   /** The price, as text ("$48") or a number (put after `currency`). Default 48. */
   price?: string | number;
   /** The old price. Given, the tag shows a sale: the old price struck through. */
@@ -46,7 +46,6 @@ export function PriceTag({
   label = "Linen shirt",
   note,
   href,
-  tone = "plain",
   labels,
   ...base
 }: PriceTagProps) {
@@ -81,7 +80,7 @@ export function PriceTag({
   );
 
   return (
-    <div {...root("price-tag", { ...base, tone })} data-sale={sale || undefined}>
+    <div {...root("price-tag", base)} data-sale={sale || undefined}>
       <span className="bk-pt-nail" aria-hidden="true" />
       <div
         className="bk-pt-swing"

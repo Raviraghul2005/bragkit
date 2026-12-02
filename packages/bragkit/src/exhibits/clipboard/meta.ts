@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "051",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
     title: { type: "string", default: "Getting started", description: "At the top of the sheet." },
     items: { type: "json", shape: "{ label: string; done?: boolean; note?: string }[]", description: "The items." },
     readOnly: { type: "boolean", default: false, description: "Show the list without letting visitors tick it." },
-    tone: toneProp("plain", "the board"),
     onChange: { type: "function", shape: "(items: ClipboardItem[], index: number) => void", description: "Called after an item is ticked or unticked." },
     labels: labelsProp("Partial<ClipboardLabels>", { count: "{done} of {total} done", allDone: "All done" }),
   },

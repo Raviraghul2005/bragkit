@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "086",
@@ -28,7 +28,6 @@ export const meta: ExhibitMeta = {
     value: { type: "string", placeholder: "Features", description: "The open folder's value." },
     defaultValue: { type: "string", placeholder: "Overview", description: "The folder open at the start." },
     label: { type: "string", placeholder: "Product", description: "The tab list's name for screen readers." },
-    tone: toneProp("plain", "the paper"),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called with the opened folder's value." },
   },
   example: {},

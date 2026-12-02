@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "031",
@@ -23,7 +23,6 @@ export const meta: ExhibitMeta = {
     required: { type: "boolean", default: false, description: "The form will not send without an answer." },
     disabled: { type: "boolean", default: false, description: "The answer cannot be changed." },
     level: { type: "number", default: 2, min: 1, max: 6, step: 1, description: "The title's heading level." },
-    tone: toneProp("plain", "the card"),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called with the chosen value." },
     labels: labelsProp("Partial<RsvpCardLabels>", { invited: "You're invited", ask: "Kindly reply" }),
   },

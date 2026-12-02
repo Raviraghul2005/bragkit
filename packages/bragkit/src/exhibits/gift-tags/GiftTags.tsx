@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useId, useState, type KeyboardEvent } from "react";
-import { fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fill, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -18,7 +18,7 @@ export interface GiftTagsLabels {
 
 const LABELS: GiftTagsLabels = { label: "Tags", placeholder: "Add a tag", remove: "Remove {tag}", added: "Added {tag}", removed: "Removed {tag}" };
 
-export interface GiftTagsProps extends BaseProps, ToneProps, FieldProps {
+export interface GiftTagsProps extends BaseProps, FieldProps {
   /** The tags. With it the string follows the prop; without it, it keeps its own. */
   value?: string[];
   defaultValue?: string[];
@@ -42,7 +42,7 @@ const TILT = [-5, 3, -2, 6, -4, 2, -6, 4];
  * ```
  */
 export const GiftTags = forwardRef<HTMLInputElement, GiftTagsProps>(function GiftTags(
-  { value, defaultValue, onChange, max, name, disabled, required, onBlur, tone = "plain", labels, ...base },
+  { value, defaultValue, onChange, max, name, disabled, required, onBlur, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -79,7 +79,7 @@ export const GiftTags = forwardRef<HTMLInputElement, GiftTagsProps>(function Gif
   };
 
   return (
-    <div {...root("gift-tags", { ...base, tone })} data-disabled={disabled || undefined}>
+    <div {...root("gift-tags", base)} data-disabled={disabled || undefined}>
       <label className="bk-gt-label" htmlFor={`${id}-in`}>
         {say.label}
       </label>

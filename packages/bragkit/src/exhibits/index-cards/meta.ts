@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "099",
@@ -29,7 +29,6 @@ export const meta: ExhibitMeta = {
       ],
       description: "The cards once loaded.",
     },
-    tone: toneProp("plain", "the top line"),
     labels: labelsProp("Partial<IndexCardsLabels>", { loading: "Loading" }),
   },
   example: { loading: true, count: 2 },

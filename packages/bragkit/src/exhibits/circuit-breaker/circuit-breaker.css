@@ -1,7 +1,6 @@
 /* No. 090 Circuit Breaker: an error with a retry. Flip the tripped switch back up to try again. */
 .bk-circuit-breaker { display: inline-flex; align-items: center; gap: 1.1em; width: 18em; max-width: 100%; }
-.bk-circuit-breaker[data-tone="plain"] { --bk-a: var(--bk-accent, #f08c00); }
-.bk-circuit-breaker:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-circuit-breaker { --bk-a: var(--bk-accent, #f08c00); }
 
 /* The fuse box: grey steel with two screws, and one breaker in it. */
 .bk-cb2-box { position: relative; flex: none; display: grid; place-items: center; width: 5.4em; height: 7.4em; border-radius: calc(var(--bk-radius) * 0.4); background: linear-gradient(#d9dce0, #b4b9c0); box-shadow: inset 0 1px 0 #ffffff, inset 0 -0.15em 0.2em rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.08), 0 0.5em 0.8em -0.4em var(--bk-shade), 0 1.2em 1.6em -1em var(--bk-shade); }

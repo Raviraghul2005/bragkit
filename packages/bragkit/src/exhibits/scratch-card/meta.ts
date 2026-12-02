@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "026",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     note: { type: "string", placeholder: "Code SCRATCH at checkout", description: "A line under the prize." },
     revealed: { type: "boolean", default: false, description: "Starts scratched off." },
     threshold: { type: "number", default: 0.5, min: 0.2, max: 0.9, step: 0.05, description: "How much has to be scratched off before the rest falls away." },
-    tone: toneProp("plain", "the card"),
     onReveal: { type: "function", shape: "(prize: string) => void", description: "Called once, when the prize shows." },
     labels: labelsProp("Partial<ScratchCardLabels>", { scratch: "Scratch here", reveal: "Scratch it off", revealed: "Revealed: {prize}" }),
   },

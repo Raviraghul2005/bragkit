@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, useId, useState } from "react";
-import { fill, root, safeHref, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fill, root, safeHref, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useControlled } from "../../internal/form";
 
 export type Billing = "monthly" | "yearly";
@@ -110,7 +110,7 @@ const PLANS: PricingPlan[] = [
   },
 ];
 
-export interface MenuBoardProps extends BaseProps, ToneProps {
+export interface MenuBoardProps extends BaseProps {
   /** The plans, left to right. Three is usual; one to four fit side by side. */
   plans?: PricingPlan[];
   /** An ISO currency code for numbers: "USD", "EUR", "INR". Default "USD". */
@@ -206,7 +206,6 @@ export function MenuBoard({
   layout = "cards",
   footnote,
   level = 3,
-  tone = "plain",
   labels,
   ...base
 }: MenuBoardProps) {
@@ -221,7 +220,7 @@ export function MenuBoard({
   const period: Billing = hasYearly ? shown : "monthly";
 
   return (
-    <div {...root("menu-board", { ...base, tone })} data-layout={layout} style={{ ...base.style, "--bk-mb-n": Math.max(1, Math.min(plans.length, 4)) } as BragStyle}>
+    <div {...root("menu-board", base)} data-layout={layout} style={{ ...withColor(base), "--bk-mb-n": Math.max(1, Math.min(plans.length, 4)) } as BragStyle}>
       {hasYearly && priced ? (
         <div className="bk-mb-switch" role="radiogroup" aria-label={say.billing}>
           {(["monthly", "yearly"] as const).map((p) => (

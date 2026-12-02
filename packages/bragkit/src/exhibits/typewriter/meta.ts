@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "045",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
     text: { type: "string", default: "Your order is on its way. It left the warehouse this morning and should reach you on Thursday.", description: "What gets typed. Line breaks are kept." },
     speed: { type: "number", default: 32, min: 4, max: 120, step: 1, description: "Letters per second." },
     animate: { type: "boolean", default: true, description: "Type it out when it comes into view." },
-    tone: toneProp("plain", "the machine"),
     onComplete: { type: "function", shape: "() => void", description: "Called when the last letter is typed." },
   },
   example: { text: "Your order is on its way. It left the warehouse this morning and should reach you on Thursday." },

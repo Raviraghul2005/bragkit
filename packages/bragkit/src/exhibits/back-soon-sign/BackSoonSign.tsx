@@ -1,6 +1,6 @@
 "use client";
 
-import { fit, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fit, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -11,7 +11,7 @@ export interface BackSoonSignLabels {
 
 const LABELS: BackSoonSignLabels = { willReturn: "Will return at" };
 
-export interface BackSoonSignProps extends BaseProps, ToneProps {
+export interface BackSoonSignProps extends BaseProps {
   /** The return time, "14:30" or "2:30". The hands point to it. Default "14:30". */
   at?: string;
   /** The time as you want it read and printed, "2:30 pm". Default: `at` as given. */
@@ -43,7 +43,7 @@ export function handAngles(at: string): { hour: number; minute: number } | null 
  * <BackSoonSign at="14:30" note="We are updating the shop." />
  * ```
  */
-export function BackSoonSign({ at = "14:30", atLabel, title = "Back soon", note, level = 2, tone = "plain", labels, ...base }: BackSoonSignProps) {
+export function BackSoonSign({ at = "14:30", atLabel, title = "Back soon", note, level = 2, labels, ...base }: BackSoonSignProps) {
   const say = words(LABELS, labels);
   const [ref, phase] = useReveal<HTMLDivElement>();
   const angles = handAngles(at) ?? { hour: 0, minute: 0 };
@@ -51,7 +51,7 @@ export function BackSoonSign({ at = "14:30", atLabel, title = "Back soon", note,
   const Heading = `h${level}` as "h2";
 
   return (
-    <div {...root("back-soon-sign", { ...base, tone })} ref={ref} data-phase={phase}>
+    <div {...root("back-soon-sign", base)} ref={ref} data-phase={phase}>
       <span className="bk-bs-hook" aria-hidden="true" />
       <div className="bk-bs-sign">
         <span className="bk-bs-string" aria-hidden="true" />

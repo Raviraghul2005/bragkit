@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "037",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
     count: { type: "number", default: 2, min: 0, max: 120, step: 1, description: "How many items are in the bag." },
     label: { type: "string", default: "Bag", description: "Printed on the bag." },
     href: { type: "string", placeholder: "/cart", description: "Makes the bag a link to your cart." },
-    tone: toneProp("plain", "the bag"),
     onClick: { type: "function", shape: "() => void", description: "Called when the bag is pressed." },
     labels: labelsProp("Partial<ShoppingBagLabels>", { bag: "Bag, {count} items", items: "items" }),
   },

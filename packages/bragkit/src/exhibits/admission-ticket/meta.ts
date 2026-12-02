@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "027",
@@ -22,7 +22,6 @@ export const meta: ExhibitMeta = {
     seat: { type: "string", placeholder: "C14", description: "Printed large on the stub." },
     number: { type: "string", default: "000184", description: "The ticket number." },
     torn: { type: "boolean", default: false, description: "Show the stub already torn off." },
-    tone: toneProp("plain", "the ticket"),
     onTear: { type: "function", shape: "() => void", description: "Called when a visitor tears the stub off." },
     labels: labelsProp("Partial<AdmissionTicketLabels>", { caption: "Admission", admit: "Admit one", date: "Date", time: "Doors", place: "Place", seat: "Seat", no: "No. {number}", tear: "Tear off the stub", torn: "Stub torn off" }),
   },

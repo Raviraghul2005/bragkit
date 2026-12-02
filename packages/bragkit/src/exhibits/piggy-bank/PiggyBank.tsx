@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { clamp, fill, money, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, fill, money, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -16,7 +16,7 @@ export interface PiggyBankLabels {
 
 const LABELS: PiggyBankLabels = { add: "Add {amount}", progress: "{saved} of {goal}", reached: "Goal reached" };
 
-export interface PiggyBankProps extends BaseProps, ToneProps {
+export interface PiggyBankProps extends BaseProps {
   /** How much is saved. The pig also keeps its own total; a new value drops a coin when it is higher. Default 86. */
   saved?: number;
   /** The goal. Default 200. */
@@ -41,7 +41,7 @@ export interface PiggyBankProps extends BaseProps, ToneProps {
  * <PiggyBank label="New bike" saved={120} goal={400} currency="£" onDeposit={(n, total) => save(total)} />
  * ```
  */
-export function PiggyBank({ saved = 86, goal = 200, currency = "$", step = 5, label, onDeposit, tone = "plain", labels, ...base }: PiggyBankProps) {
+export function PiggyBank({ saved = 86, goal = 200, currency = "$", step = 5, label, onDeposit, labels, ...base }: PiggyBankProps) {
   const say = words(LABELS, labels);
   const [total, setTotal] = useState(saved);
   const [drops, setDrops] = useState(0);
@@ -70,7 +70,7 @@ export function PiggyBank({ saved = 86, goal = 200, currency = "$", step = 5, la
   const reached = Number.isFinite(total) && total >= g;
 
   return (
-    <div {...root("piggy-bank", { ...base, tone })} data-reached={reached || undefined}>
+    <div {...root("piggy-bank", base)} data-reached={reached || undefined}>
       {label ? <span className="bk-pb-label">{label}</span> : null}
       <div className="bk-pb-stage">
         {drops > 0 ? <span key={drops} className="bk-pb-coin" aria-hidden="true" /> : null}

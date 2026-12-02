@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "047",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
     channel: { type: "string", default: "CH 07", description: "On the little screen." },
     active: { type: "boolean", description: "Held down, from your own state." },
     disabled: { type: "boolean", default: false, description: "Can't be pressed." },
-    tone: toneProp("plain", "the key"),
     onPressStart: { type: "function", shape: "() => void", description: "Called when the key goes down." },
     onPressEnd: { type: "function", shape: "() => void", description: "Called when the key comes up." },
     labels: labelsProp("Partial<WalkieTalkieLabels>", { hold: "Hold to talk", ready: "Ready", talking: "Talking" }),

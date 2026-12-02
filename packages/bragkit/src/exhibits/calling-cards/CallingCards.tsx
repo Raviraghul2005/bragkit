@@ -1,4 +1,4 @@
-import { root, safeHref, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, safeHref, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 
 export interface CallingCard {
   /** Where it leads: "GitHub", "Email". */
@@ -8,7 +8,7 @@ export interface CallingCard {
   href: string;
 }
 
-export interface CallingCardsProps extends BaseProps, ToneProps {
+export interface CallingCardsProps extends BaseProps {
   /** One card per link. Three to five fan best. */
   links?: readonly CallingCard[];
   /** Small label under the cards. Default "Calling cards". */
@@ -27,11 +27,11 @@ const DEFAULT_LINKS: CallingCard[] = [
  * <CallingCards links={[{ label: "GitHub", handle: "@ada", href: "https://github.com/ada" }]} />
  * ```
  */
-export function CallingCards({ links = DEFAULT_LINKS, caption = "Calling cards", tone = "plain", style, ...base }: CallingCardsProps) {
+export function CallingCards({ links = DEFAULT_LINKS, caption = "Calling cards", style, ...base }: CallingCardsProps) {
   return (
     <div
-      {...root("calling-cards", { ...base, tone })}
-      style={{ "--bk-n": links.length, ...style } as BragStyle}
+      {...root("calling-cards", base)}
+      style={{ "--bk-n": links.length, ...withColor({ color: base.color, style }) } as BragStyle}
       role="group"
       aria-label={caption}
     >

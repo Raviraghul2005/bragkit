@@ -1,10 +1,10 @@
 "use client";
 
 import { forwardRef, useId, useState } from "react";
-import { root, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, type BaseProps } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 
-export interface TickBoxProps extends BaseProps, ToneProps, FieldProps {
+export interface TickBoxProps extends BaseProps, FieldProps {
   /** The words beside the box, which are also its name. Default "I agree to the terms". */
   label?: string;
   /** A smaller line under it. */
@@ -38,7 +38,6 @@ export const TickBox = forwardRef<HTMLInputElement, TickBoxProps>(function TickB
     disabled,
     required,
     onBlur,
-    tone = "plain",
     ...base
   },
   ref,
@@ -48,7 +47,7 @@ export const TickBox = forwardRef<HTMLInputElement, TickBoxProps>(function TickB
   const [fresh, setFresh] = useState(false);
 
   return (
-    <div {...root("tick-box", { ...base, tone })} data-on={on || undefined} data-fresh={fresh || undefined} data-disabled={disabled || undefined}>
+    <div {...root("tick-box", base)} data-on={on || undefined} data-fresh={fresh || undefined} data-disabled={disabled || undefined}>
       <span className="bk-tb-box">
         <input
           ref={ref}

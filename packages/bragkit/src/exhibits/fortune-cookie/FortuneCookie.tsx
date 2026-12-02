@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { root, safeHref, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, words, type BaseProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface FortuneCookieLabels {
@@ -70,7 +70,7 @@ export function readConsent(key = "bk-consent"): CookieConsent | null {
   }
 }
 
-export interface FortuneCookieProps extends BaseProps, ToneProps {
+export interface FortuneCookieProps extends BaseProps {
   /** The message. Default "We use cookies to see how the site is used." */
   message?: string;
   /** A link to your cookie policy. */
@@ -110,7 +110,6 @@ export function FortuneCookie({
   readFor = 2200,
   remember = "bk-consent",
   position = "inline",
-  tone = "plain",
   labels,
   ...base
 }: FortuneCookieProps) {
@@ -155,7 +154,7 @@ export function FortuneCookie({
 
   return (
     <section
-      {...root("fortune-cookie", { ...base, tone })}
+      {...root("fortune-cookie", base)}
       aria-label={say.region}
       data-cracked={choice === null ? undefined : ""}
       data-position={position === "inline" ? undefined : position}

@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 import { sampleContributions } from "./almanac";
 
 export const meta: ExhibitMeta = {
@@ -23,7 +23,6 @@ export const meta: ExhibitMeta = {
     href: { type: "string", placeholder: "https://github.com/you", description: "A link for the corner. Default with user: their GitHub profile." },
     unit: { type: "string", default: "contributions", description: "What is being counted." },
     caption: { type: "string", default: "Contributions", description: "Small heading." },
-    tone: toneProp("mint", "the ink (plain is black ink)"),
     labels: labelsProp("Partial<ContributionAlmanacLabels>", {"less": "Less", "more": "More", "longest": "Longest streak", "current": "Current streak", "busiest": "Busiest day", "best": "Best month", "day": "day", "days": "days"}),
   },
   example: { data: sampleContributions("2026-11-14"), href: "https://github.com" },

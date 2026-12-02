@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "018",
@@ -16,7 +16,6 @@ export const meta: ExhibitMeta = {
   props: {
     items: { type: "json", shape: "{ kind: DeskKind; label: string; href?: string }[]", description: "What is on your desk, left to right. Four to six fit best." },
     caption: { type: "string", default: "Desk setup", description: "Small label under the desk." },
-    tone: toneProp("apricot", "the light"),
   },
   example: {
     items: [

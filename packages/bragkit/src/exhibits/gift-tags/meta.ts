@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "093",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     max: { type: "number", min: 1, max: 50, step: 1, description: "The most tags allowed." },
     name: { type: "string", placeholder: "tags", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be changed." },
-    tone: toneProp("plain", "the string and the rings"),
     onChange: { type: "function", shape: "(tags: string[]) => void", description: "Called with the tags after a change." },
     labels: labelsProp("Partial<GiftTagsLabels>", {
       label: "Tags",

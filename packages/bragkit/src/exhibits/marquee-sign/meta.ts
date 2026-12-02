@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "088",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
     message: { type: "string", default: "Now showing: version 3", description: "The announcement." },
     note: { type: "string", placeholder: "See what's new", description: "A small line under it." },
     href: { type: "string", placeholder: "/changelog", description: "Makes the board a link." },
-    tone: toneProp("plain", "the frame"),
     onClose: { type: "function", shape: "() => void", description: "Shows a close button; called when it is pressed." },
     labels: labelsProp("Partial<MarqueeSignLabels>", { close: "Dismiss" }),
   },

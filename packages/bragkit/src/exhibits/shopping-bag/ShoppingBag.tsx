@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { fill, fit, root, safeHref, words, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
+import { fill, fit, root, safeHref, words, type BaseProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface ShoppingBagLabels {
@@ -13,7 +13,7 @@ export interface ShoppingBagLabels {
 
 const LABELS: ShoppingBagLabels = { bag: "Bag, {count} items", items: "items" };
 
-export interface ShoppingBagProps extends BaseProps, ToneProps {
+export interface ShoppingBagProps extends BaseProps {
   /** How many items are in the bag. When it goes up, an item drops in. Default 2. */
   count?: number;
   /** Printed on the bag. Default "Bag". */
@@ -34,7 +34,7 @@ export interface ShoppingBagProps extends BaseProps, ToneProps {
  * <ShoppingBag count={cart.length} href="/cart" />
  * ```
  */
-export function ShoppingBag({ count = 2, label = "Bag", href, onClick, tone = "plain", labels, ...base }: ShoppingBagProps) {
+export function ShoppingBag({ count = 2, label = "Bag", href, onClick, labels, ...base }: ShoppingBagProps) {
   const say = words(LABELS, labels);
   const n = Math.max(0, Math.round(Number.isFinite(count) ? count : 0));
   // Counts the arrivals, so each one replays the drop.
@@ -67,7 +67,7 @@ export function ShoppingBag({ count = 2, label = "Bag", href, onClick, tone = "p
   const name = fill(say.bag, { count: n });
 
   return (
-    <div {...root("shopping-bag", { ...base, tone })} data-drop={drop}>
+    <div {...root("shopping-bag", base)} data-drop={drop}>
       {href ? (
         <a className="bk-sb2-button" href={safeHref(href)} onClick={onClick}>
           {body}

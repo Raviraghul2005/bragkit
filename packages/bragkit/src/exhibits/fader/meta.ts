@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "071",
@@ -25,7 +25,6 @@ export const meta: ExhibitMeta = {
     unit: { type: "string", default: "", placeholder: "%", description: "After the number on the readout." },
     name: { type: "string", placeholder: "volume", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be moved." },
-    tone: toneProp("plain", "the LED and the level"),
     onChange: { type: "function", shape: "(value: number) => void", description: "Called with the new value." },
   },
   example: { label: "Volume", defaultValue: 70, unit: "%" },

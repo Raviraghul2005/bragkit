@@ -1,7 +1,6 @@
 /* No. 051 Clipboard: a checklist on a clipboard. A ticked item gets a pen check and a line through it. */
 .bk-clipboard { --bk-cb-top: #ececee; --bk-cb-bot: #d6d6da; --bk-cb-sh: var(--bk-shade); display: inline-block; width: 17em; color: var(--bk-on-case); }
-.bk-clipboard[data-tone="plain"] { --bk-a: var(--bk-accent, #2b3f8f); }
-.bk-clipboard:not([data-tone="plain"]) { --bk-cb-top: var(--bk-t-top); --bk-cb-bot: var(--bk-t); --bk-cb-sh: var(--bk-t-shade); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-clipboard { --bk-a: var(--bk-accent, #2b3f8f); }
 
 /* The board, the clip, and the sheet held under it. */
 .bk-cb-board { position: relative; padding: 1.6em 0.75em 0.8em; border-radius: calc(var(--bk-radius) * 1.1); background: linear-gradient(var(--bk-cb-top), var(--bk-cb-bot)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1px 0 rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.12), 0 1em 1.6em -0.8em var(--bk-cb-sh), 0 2.2em 3em -1.8em var(--bk-cb-sh); }

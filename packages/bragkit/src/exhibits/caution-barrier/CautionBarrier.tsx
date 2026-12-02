@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -12,7 +12,7 @@ export interface CautionBarrierLabels {
 
 const LABELS: CautionBarrierLabels = { close: "Dismiss" };
 
-export interface CautionBarrierProps extends BaseProps, ToneProps {
+export interface CautionBarrierProps extends BaseProps {
   /** Bold, on the board. Default "Heads up". */
   title?: string;
   /** The message, or your own content. */
@@ -41,7 +41,6 @@ export function CautionBarrier({
   open = true,
   onClose,
   urgency = "polite",
-  tone = "plain",
   labels,
   ...base
 }: CautionBarrierProps) {
@@ -59,7 +58,7 @@ export function CautionBarrier({
   if (phase === "gone") return null;
 
   return (
-    <div {...root("caution-barrier", { ...base, tone })} data-phase={phase} role={urgency === "assertive" ? "alert" : "status"}>
+    <div {...root("caution-barrier", base)} data-phase={phase} role={urgency === "assertive" ? "alert" : "status"}>
       <span className="bk-cr-post" aria-hidden="true" />
       <div className="bk-cr-boom">
         <span className="bk-cr-stripes" aria-hidden="true" />

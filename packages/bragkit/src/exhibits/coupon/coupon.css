@@ -1,17 +1,13 @@
 /* No. 034 Coupon: printed with a dashed cut line. Pressed, scissors run round it and it lifts out. */
 .bk-coupon { --bk-cp-top: #ffffff; --bk-cp-bot: #f4f3ef; --bk-cp-gap: 0.75em; position: relative; display: inline-grid; justify-items: center; width: 17em; color: var(--bk-on-case); }
-.bk-coupon[data-tone="plain"] { --bk-a: var(--bk-accent, var(--bk-on-case)); }
-.bk-coupon:not([data-tone="plain"]) { --bk-cp-top: var(--bk-t-top); --bk-cp-bot: var(--bk-t); }
-.bk-coupon[data-tone="cobalt"] { color: var(--bk-on-cobalt); }
+.bk-coupon { --bk-a: var(--bk-accent, var(--bk-on-case)); }
 
 /* The page it is printed on: a margin round the coupon, and the dashed line between. */
 .bk-cp-sheet { position: absolute; inset: 0; border-radius: calc(var(--bk-radius) * 0.4); background: linear-gradient(var(--bk-cp-top), var(--bk-cp-bot)); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.6em 1em -0.6em var(--bk-shade); transition: opacity 400ms, transform 400ms var(--bk-ease-settle); }
-.bk-coupon:not([data-tone="plain"]) .bk-cp-sheet { box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 0.6em 1em -0.6em var(--bk-t-shade); }
 .bk-cp-sheet::before { content: ""; position: absolute; inset: calc(var(--bk-cp-gap) - 1px); border: 1.5px dashed color-mix(in srgb, currentColor 45%, transparent); border-radius: calc(var(--bk-radius) * 0.3); }
 
 /* The scissors sit on the line. While cutting they run all the way round it. */
 .bk-cp-scissors { position: absolute; left: 0; top: 0; width: 1.4em; height: 1.4em; color: currentColor; offset-path: inset(var(--bk-cp-gap) round calc(var(--bk-radius) * 0.3)); offset-distance: 4%; offset-rotate: auto; background: var(--bk-cp-top); border-radius: 50%; }
-.bk-coupon:not([data-tone="plain"]) .bk-cp-scissors { background: var(--bk-cp-top); }
 .bk-cp-scissors svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transform: rotate(0deg); }
 .bk-coupon[data-state="cutting"] .bk-cp-scissors { animation: bk-cp-cut 1250ms cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; }
 @keyframes bk-cp-cut { from { offset-distance: 4%; } 92% { opacity: 1; } to { offset-distance: 104%; opacity: 0; } }
@@ -20,7 +16,6 @@
 .bk-cp-coupon { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0.35em; width: calc(100% - var(--bk-cp-gap) * 2); margin: var(--bk-cp-gap); padding: 1.1em 1em 1em; border-radius: calc(var(--bk-radius) * 0.3); color: inherit; text-align: center; transition: transform 520ms var(--bk-ease-lift), box-shadow 520ms var(--bk-ease-lift); }
 .bk-cp-coupon:hover { transform: translateY(-0.12em); }
 .bk-cp-offer { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.9em * var(--bk-cp-fit, 1)); line-height: 1; letter-spacing: -0.03em; color: var(--bk-a-text); }
-.bk-coupon:not([data-tone="plain"]) .bk-cp-offer { color: inherit; }
 .bk-cp-note { font-size: 0.875em; line-height: 1.35; opacity: 0.8; }
 .bk-cp-code { display: inline-flex; align-items: baseline; gap: 0.6em; margin-top: 0.45em; padding: 0.45em 0.8em; border-radius: 0.35em; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: color-mix(in srgb, currentColor 4%, transparent); font-family: var(--bk-font-mono); max-width: 100%; font-size: calc(0.9375em * var(--bk-cp-fit, 1)); font-weight: 500; letter-spacing: 0.1em; }
 .bk-cp-code small { font-size: 0.6em; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
@@ -30,7 +25,6 @@
 .bk-coupon[data-state="cut"] .bk-cp-sheet { opacity: 0; transform: translateY(0.4em) scale(0.98); }
 .bk-coupon[data-state="cut"] .bk-cp-scissors { opacity: 0; }
 .bk-coupon[data-state="cut"] .bk-cp-coupon { background: linear-gradient(var(--bk-cp-top), var(--bk-cp-bot)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(0, 0, 0, 0.1), 0 0.9em 1.3em -0.6em var(--bk-shade); transform: translateY(-0.35em) rotate(-1.5deg); }
-.bk-coupon:not([data-tone="plain"])[data-state="cut"] .bk-cp-coupon { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.9em 1.3em -0.6em var(--bk-t-shade); }
 
 .bk-cp-toast { position: absolute; left: 50%; bottom: -1.9em; transform: translateX(-50%); font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: var(--bk-ink-soft); }
 

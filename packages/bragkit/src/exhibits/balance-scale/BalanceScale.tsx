@@ -1,6 +1,6 @@
 "use client";
 
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 export interface BalanceSide {
@@ -10,7 +10,7 @@ export interface BalanceSide {
   display?: string;
 }
 
-export interface BalanceScaleProps extends BaseProps, ToneProps {
+export interface BalanceScaleProps extends BaseProps {
   left?: BalanceSide;
   right?: BalanceSide;
   /** Over the scale. */
@@ -46,7 +46,6 @@ export function BalanceScale({
   right = { label: "Us", value: 62 },
   title,
   maxTilt = 14,
-  tone = "plain",
   ...base
 }: BalanceScaleProps) {
   const [ref, phase] = useReveal<HTMLDivElement>();
@@ -65,7 +64,7 @@ export function BalanceScale({
   );
 
   return (
-    <div {...root("balance-scale", { ...base, tone })} ref={ref} data-phase={phase} style={{ ...base.style, "--bk-bl-tilt": `${angle}deg` } as BragStyle}>
+    <div {...root("balance-scale", base)} ref={ref} data-phase={phase} style={{ ...withColor(base), "--bk-bl-tilt": `${angle}deg` } as BragStyle}>
       {title ? <span className="bk-bl-title">{title}</span> : null}
       <div className="bk-bl-stage" aria-hidden="true">
         <span className="bk-bl-post" />

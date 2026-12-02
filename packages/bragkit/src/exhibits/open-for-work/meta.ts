@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "006",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     href: { type: "string", placeholder: "mailto:you@example.com", description: "Where the link under the sign goes." },
     linkLabel: { type: "string", default: "Say hello", description: "Text of that link." },
     onFlip: { type: "function", shape: "(open: boolean) => void", description: "Called when a visitor turns the sign over." },
-    tone: toneProp("mint", "the open side"),
     labels: labelsProp("Partial<OpenForWorkLabels>", {"openSmall": "Come in", "open": "Open", "openSub": "for work", "closedSmall": "Sorry", "closed": "Closed", "closedSub": "for now", "openSays": "Open for work", "closedSays": "Closed for now", "turn": "Turn the sign over."}),
   },
   example: { open: true, note: "Freelance, from January", href: "mailto:hello@example.com" },

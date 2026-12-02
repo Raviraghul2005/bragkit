@@ -1,7 +1,6 @@
 /* No. 094 Star Stickers: a star rating as gold star stickers. The chosen stars peel off and stick. */
 .bk-star-stickers { display: inline-grid; gap: 0.45em; }
-.bk-star-stickers[data-tone="plain"] { --bk-a: var(--bk-accent, #e0a81e); }
-.bk-star-stickers:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+.bk-star-stickers { --bk-a: var(--bk-accent, #e0a81e); }
 .bk-ss-label { font-size: 0.875em; font-weight: 500; color: var(--bk-ink); }
 
 /* The backing sheet: glossy waxed paper with the star shapes cut into it. */

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { clamp, fill, root, safeHref, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, fill, root, safeHref, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -12,7 +12,7 @@ export interface MapPinLabels {
 
 const LABELS: MapPinLabels = { drop: "Drop the pin on {place} again" };
 
-export interface MapPinProps extends BaseProps, ToneProps {
+export interface MapPinProps extends BaseProps {
   /** The place, on the label by the pin. Default "Studio". */
   place?: string;
   /** A small line under it: an address, opening hours. */
@@ -35,7 +35,7 @@ export interface MapPinProps extends BaseProps, ToneProps {
  * <MapPin place="Our studio" note="14 Mill Lane" href="https://maps.example.com/?q=..." />
  * ```
  */
-export function MapPin({ place = "Studio", note, href, x = 46, y = 52, tone = "plain", labels, ...base }: MapPinProps) {
+export function MapPin({ place = "Studio", note, href, x = 46, y = 52, labels, ...base }: MapPinProps) {
   const say = words(LABELS, labels);
   const [ref, phase] = useReveal<HTMLDivElement>();
   const [drops, setDrops] = useState(0);
@@ -52,7 +52,7 @@ export function MapPin({ place = "Studio", note, href, x = 46, y = 52, tone = "p
   );
 
   return (
-    <div {...root("map-pin", { ...base, tone })} ref={ref} data-phase={phase}>
+    <div {...root("map-pin", base)} ref={ref} data-phase={phase}>
       <div className="bk-mp2-cork">
         <div className="bk-mp2-map">
           <svg className="bk-mp2-draw" viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

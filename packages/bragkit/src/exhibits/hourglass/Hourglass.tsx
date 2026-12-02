@@ -1,4 +1,4 @@
-import { clamp, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, root, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface HourglassLabels {
@@ -8,7 +8,7 @@ export interface HourglassLabels {
 
 const LABELS: HourglassLabels = { loading: "Loading" };
 
-export interface HourglassProps extends BaseProps, ToneProps {
+export interface HourglassProps extends BaseProps {
   /** How far along, from 0 to 1. Leave it out for a glass that runs and turns over until you remove it. */
   progress?: number;
   /** How long one run of sand takes, in seconds, when there is no progress. Default 3. */
@@ -29,7 +29,7 @@ export interface HourglassProps extends BaseProps, ToneProps {
  * <Hourglass progress={0.4} caption labels={{ loading: "Exporting" }} />
  * ```
  */
-export function Hourglass({ progress, duration = 3, caption = false, tone = "plain", labels, ...base }: HourglassProps) {
+export function Hourglass({ progress, duration = 3, caption = false, labels, ...base }: HourglassProps) {
   const say = words(LABELS, labels);
   const known = typeof progress === "number" && Number.isFinite(progress);
   const p = known ? clamp(progress as number, 0, 1) : 0.5;
@@ -37,14 +37,14 @@ export function Hourglass({ progress, duration = 3, caption = false, tone = "pla
 
   return (
     <div
-      {...root("hourglass", { ...base, tone })}
+      {...root("hourglass", base)}
       data-mode={known ? "progress" : "loop"}
       role={known ? "progressbar" : "status"}
       aria-label={say.loading}
       aria-valuemin={known ? 0 : undefined}
       aria-valuemax={known ? 100 : undefined}
       aria-valuenow={known ? Math.round(p * 100) : undefined}
-      style={{ ...base.style, "--bk-hg-p": p, "--bk-hg-dur": `${seconds}s` } as BragStyle}
+      style={{ ...withColor(base), "--bk-hg-p": p, "--bk-hg-dur": `${seconds}s` } as BragStyle}
     >
       <span className="bk-hg-frame" aria-hidden="true">
         <span className="bk-hg-cap" data-end="top" />

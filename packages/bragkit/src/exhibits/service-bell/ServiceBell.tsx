@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useRef, useState } from "react";
-import { fill, root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { fill, root, words, type BaseProps } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -14,7 +14,7 @@ export interface ServiceBellLabels {
 
 const LABELS: ServiceBellLabels = { name: "Notifications, {count} new", none: "Notifications" };
 
-export interface ServiceBellProps extends BaseProps, ToneProps {
+export interface ServiceBellProps extends BaseProps {
   /** How many new things there are. When it goes up, the bell rings by itself. Default 3. */
   count?: number;
   /** Shown as "99+" above this. Default 99. */
@@ -35,7 +35,7 @@ export interface ServiceBellProps extends BaseProps, ToneProps {
  * ```
  */
 export const ServiceBell = forwardRef<HTMLButtonElement, ServiceBellProps>(function ServiceBell(
-  { count = 3, max = 99, onPress, tone = "plain", labels, ...base },
+  { count = 3, max = 99, onPress, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -53,7 +53,7 @@ export const ServiceBell = forwardRef<HTMLButtonElement, ServiceBellProps>(funct
   }, [n]);
 
   return (
-    <div {...root("service-bell", { ...base, tone })} data-ringing={rings > 0 || undefined}>
+    <div {...root("service-bell", base)} data-ringing={rings > 0 || undefined}>
       <button
         ref={ref}
         type="button"

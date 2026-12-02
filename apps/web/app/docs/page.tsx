@@ -96,7 +96,7 @@ const primitives = `import {
 } from "bragkit"
 
 <Hang drop={80} sway={2}>
-  <Case tone="mint">
+  <Case color="#138a63">
     <Placard number="070" title="My own" medium="React" />
   </Case>
 </Hang>
@@ -106,7 +106,7 @@ const primitives = `import {
 <LiveDot>Live</LiveDot>`;
 
 const primitiveRows: Array<[string, string]> = [
-  ["Case", "The candy gradient card with a tinted shadow and a lit top edge. Takes tone."],
+  ["Case", "The candy gradient card with a tinted shadow and a lit top edge. Takes color."],
   ["Placard", "A small label card. Takes number, title, medium and note."],
   ["Plinth", "Stands any child on a contact shadow. The child lifts when hovered."],
   ["Hang", "Hangs any child from a brass nail on a wire. Takes drop, sway and duration."],
@@ -160,8 +160,7 @@ export default function Docs() {
               --bk-radius. Try them on the <a href="/theming">theming page</a>.
             </p>
             <p>
-              Most components default to tone=&quot;plain&quot;, which is neutral and uses your accent. The five tones
-              (apricot, lilac, mint, rose, cobalt) colour the whole object. Paper, brass and leather keep their colour in
+              Every component takes one color prop (any CSS colour), the same as setting --bk-accent. Paper, brass and leather keep their colour in
               the dark, like real objects under a lamp. Motion stops for visitors who ask for less of it, and every
               component then shows its finished state.
             </p>
@@ -238,7 +237,7 @@ export default function Docs() {
           <div className="docs-copy">
             <span className="mono">On every component</span>
             <h2>Shared props</h2>
-            <p>Besides these, most components take tone, and the ones with fixed words take labels.</p>
+            <p>Besides these, the ones with fixed words take labels.</p>
           </div>
           <table className="props">
             <tbody>

@@ -104,7 +104,7 @@
   --bk-brass-face: linear-gradient(var(--bk-brass-hi), var(--bk-brass-mid) 46%, var(--bk-brass-lo));
   --bk-shadow-plate: inset 0 1px 0 rgba(255, 250, 230, 0.9), inset 0 -1px 0 rgba(80, 56, 10, 0.5), 0 1px 1px rgba(60, 40, 0, 0.25), 0 8px 16px -8px rgba(60, 40, 0, 0.45);
 
-  /* tones: top and bottom of the gradient, the tinted shadow, and the strong version for details. */
+  /* case colours: top and bottom of the gradient, the tinted shadow, and the strong version for details. The default colours of the few objects that are a coloured case (.bk-cased-*). */
   --bk-apricot-top: #ffeddf;
   --bk-apricot: #ffbe8f;
   --bk-apricot-shade: rgba(214, 110, 30, 0.3);

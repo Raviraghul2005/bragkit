@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "097",
@@ -21,7 +21,6 @@ export const meta: ExhibitMeta = {
     name: { type: "string", placeholder: "terms", description: "The field name in a form." },
     required: { type: "boolean", default: false, description: "The form will not send until it is ticked." },
     disabled: { type: "boolean", default: false, description: "Can't be ticked." },
-    tone: toneProp("plain", "the ink"),
     onChange: { type: "function", shape: "(checked: boolean) => void", description: "Called with the new state." },
   },
   example: { label: "Email me when it ships", description: "One email, no more.", defaultChecked: true },

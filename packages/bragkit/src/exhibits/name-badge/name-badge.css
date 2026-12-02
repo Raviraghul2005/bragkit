@@ -1,7 +1,6 @@
 /* No. 028 Name Badge: a badge in a clear sleeve on a lanyard. It tilts toward the pointer and swings. */
 .bk-name-badge { display: inline-grid; justify-items: center; width: 13em; color: var(--bk-on-case); }
-.bk-name-badge[data-tone="plain"] { --bk-a: var(--bk-accent, #26262b); }
-.bk-name-badge:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-name-badge { --bk-a: var(--bk-accent, #26262b); }
 
 /* The two straps of the lanyard, meeting at the clip. */
 .bk-nb-lanyard { position: relative; width: 6em; height: 3.4em; }
@@ -25,7 +24,6 @@
 .bk-nb-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.42) 42%, transparent 54%), radial-gradient(circle at var(--bk-gx, 20%) var(--bk-gy, 10%), rgba(255, 255, 255, 0.3), transparent 50%); }
 
 .bk-nb-card { display: grid; overflow: hidden; border-radius: calc(var(--bk-radius) * 0.4); background: linear-gradient(#ffffff, #f4f4f2); text-align: left; }
-.bk-name-badge:not([data-tone="plain"]) .bk-nb-card { background: linear-gradient(var(--bk-t-top), #ffffff 60%); }
 .bk-nb-event { padding: 0.75em 0.9em 0.65em; background: var(--bk-paint); color: var(--bk-on-paint); font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
 .bk-nb-event { padding: calc(0.75em / 0.5625) calc(0.9em / 0.5625) calc(0.65em / 0.5625); }
 .bk-nb-who { display: grid; gap: 0.1em; padding: 1.1em 0.9em 0.2em; }

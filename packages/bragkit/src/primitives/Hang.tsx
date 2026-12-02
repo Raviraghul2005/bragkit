@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { root, type BaseProps, type BragStyle } from "../internal/base";
+import { root, type BaseProps, type BragStyle, withColor } from "../internal/base";
 
 export interface HangProps extends BaseProps {
   /** Length of the wire in pixels. Default 96. */
@@ -16,7 +16,7 @@ export function Hang({ drop = 96, sway = 1.5, duration = 7, children, style, ...
   return (
     <div
       {...root("hang", base)}
-      style={{ "--bk-drop": `${drop}px`, "--bk-sway": `${sway}deg`, "--bk-sway-dur": `${duration}s`, ...style } as BragStyle}
+      style={{ "--bk-drop": `${drop}px`, "--bk-sway": `${sway}deg`, "--bk-sway-dur": `${duration}s`, ...withColor({ color: base.color, style }) } as BragStyle}
     >
       <span className="bk-hang-nail" aria-hidden="true" />
       <span className="bk-hang-wire" aria-hidden="true" />

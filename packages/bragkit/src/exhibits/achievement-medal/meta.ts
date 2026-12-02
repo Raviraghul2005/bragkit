@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "024",
@@ -18,7 +18,6 @@ export const meta: ExhibitMeta = {
     note: { type: "string", placeholder: "Practise seven days in a row", description: "What it is for." },
     unlocked: { type: "boolean", default: true, description: "Earned. Turning it true spins the medal once." },
     icon: { type: "enum", options: ["star", "bolt", "flame", "leaf", "heart", "book", "check", "flag", "moon", "trophy", "rocket", "globe"], default: "flame", description: "Struck on the medal." },
-    tone: toneProp("plain", "the ribbon"),
     labels: labelsProp("Partial<AchievementMedalLabels>", { locked: "Locked", unlocked: "Unlocked" }),
   },
   example: { title: "Seven-day streak", note: "Practised seven days in a row", icon: "flame", unlocked: true },

@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "059",
@@ -27,7 +27,6 @@ export const meta: ExhibitMeta = {
       description: "The figures, top to bottom.",
     },
     locale: { type: "string", default: "en-US", description: "How numbers are written." },
-    tone: toneProp("plain", "the labels and the lamp line"),
   },
   example: {
     stats: [

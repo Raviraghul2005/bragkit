@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "098",
@@ -26,7 +26,6 @@ export const meta: ExhibitMeta = {
     },
     fresh: { type: "number", default: 1, min: 0, max: 5, step: 1, description: "How many of the newest entries type in." },
     level: { type: "number", default: 2, min: 1, max: 6, step: 1, description: "The title's heading level." },
-    tone: toneProp("plain", "the margin and the titles"),
   },
   example: {},
   live: false,

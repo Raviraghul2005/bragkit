@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp, fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, fill, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -12,7 +12,7 @@ export interface GoalThermometerLabels {
 
 const LABELS: GoalThermometerLabels = { raised: "{value} of {goal}", goal: "Goal" };
 
-export interface GoalThermometerProps extends BaseProps, ToneProps {
+export interface GoalThermometerProps extends BaseProps {
   /** How much so far. Default 6200. */
   value?: number;
   /** The target. Default 10000. */
@@ -41,7 +41,6 @@ export function GoalThermometer({
   title = "New roof",
   currency = "$",
   format,
-  tone = "plain",
   labels,
   ...base
 }: GoalThermometerProps) {
@@ -62,7 +61,7 @@ export function GoalThermometer({
 
   return (
     <div
-      {...root("goal-thermometer", { ...base, tone })}
+      {...root("goal-thermometer", base)}
       ref={ref}
       data-phase={phase}
       role="meter"

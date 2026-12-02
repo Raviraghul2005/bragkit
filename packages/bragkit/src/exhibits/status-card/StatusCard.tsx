@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { clamp, root, type BaseProps, type ToneProps, words } from "../../internal/base";
+import { clamp, root, type BaseProps, words } from "../../internal/base";
 import { Flap } from "../../internal/Flap";
 import { useIsoLayoutEffect, useReveal } from "../../internal/hooks";
 import { boardLines, flapChar, settleTick } from "./board";
@@ -15,7 +15,7 @@ const LABELS: StatusCardLabels = {
   progress: "Progress",
 };
 
-export interface StatusCardProps extends BaseProps, ToneProps {
+export interface StatusCardProps extends BaseProps {
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<StatusCardLabels>;
   /** What you are working on. It is set in capitals on the board. Default "Something new". */
@@ -48,7 +48,6 @@ export function StatusCard({
   caption = "Now building",
   columns = 12,
   rows = 2,
-  tone = "apricot",
   labels,
   ...base
 }: StatusCardProps) {
@@ -78,7 +77,7 @@ export function StatusCard({
   const pct = progress === undefined ? null : Math.round(clamp(progress, 0, 100));
 
   return (
-    <div {...root("status-card", { ...base, tone })} ref={ref} role="group" aria-label={`${caption}: ${title}`}>
+    <div {...root("status-card", base, "bk-cased-apricot")} ref={ref} role="group" aria-label={`${caption}: ${title}`}>
       <div className="bk-sc-board">
         <div className="bk-sc-head">
           <span className="bk-sc-lamp" aria-hidden="true" />

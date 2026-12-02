@@ -1,8 +1,6 @@
 /* No. 032 Price Tag: a card tag on a string. It swings when touched. */
 .bk-price-tag { --bk-pt-top: #ffffff; --bk-pt-bot: #f1f1f2; display: inline-grid; justify-items: center; width: 10em; color: var(--bk-on-case); }
-.bk-price-tag[data-tone="plain"] { --bk-a: var(--bk-accent, #c2362f); }
-.bk-price-tag:not([data-tone="plain"]) { --bk-pt-top: var(--bk-t-top); --bk-pt-bot: var(--bk-t); }
-.bk-price-tag[data-tone="cobalt"] { color: var(--bk-on-cobalt); }
+.bk-price-tag { --bk-a: var(--bk-accent, #c2362f); }
 
 .bk-pt-nail { position: relative; z-index: 2; width: 0.7em; height: 0.7em; margin-bottom: -0.35em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--bk-brass-hi), var(--bk-brass-lo) 80%); box-shadow: 0 1px 2px rgba(51, 37, 10, 0.5); }
 .bk-pt-swing { display: grid; justify-items: center; transform-origin: 50% 0; }
@@ -25,19 +23,15 @@
 }
 /* The shadow follows the cut shape. */
 .bk-pt-swing { filter: drop-shadow(0 1px 1px rgba(22, 22, 20, 0.14)) drop-shadow(0 0.8em 0.8em var(--bk-shade)); }
-.bk-price-tag:not([data-tone="plain"]) .bk-pt-swing { filter: drop-shadow(0 1px 1px rgba(22, 22, 20, 0.12)) drop-shadow(0 0.8em 0.8em var(--bk-t-shade)); }
 .bk-pt-hole { position: absolute; top: 0.72em; left: 50%; width: 1.06em; height: 1.06em; margin-left: -0.53em; border-radius: 50%; border: 0.22em solid color-mix(in srgb, currentColor 12%, var(--bk-pt-top)); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 1px 1px rgba(0, 0, 0, 0.15); }
 a.bk-pt-tag:focus-visible { outline: none; }
 a.bk-pt-tag:focus-visible .bk-pt-price { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 
 .bk-pt-sale { padding: 0.25em 0.6em; border-radius: 0.3em; background: var(--bk-paint); color: var(--bk-on-paint); font-family: var(--bk-font-mono); font-size: 0.5625em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
-.bk-price-tag:not([data-tone="plain"]) .bk-pt-sale { background: var(--bk-on-case); color: var(--bk-pt-top); }
-.bk-price-tag[data-tone="cobalt"] .bk-pt-sale { background: #fff; color: var(--bk-cobalt); }
 .bk-pt-label { margin-top: 0.15em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.72; }
 .bk-pt-price { display: grid; justify-items: center; gap: 0.1em; margin-top: 0.25em; }
 .bk-pt-now { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: calc(1.9em * var(--bk-pt-fit, 1)); line-height: 1; letter-spacing: -0.03em; }
 .bk-price-tag[data-sale] .bk-pt-now { color: var(--bk-a-text); }
-.bk-price-tag:not([data-tone="plain"])[data-sale] .bk-pt-now { color: inherit; }
 .bk-pt-was { position: relative; font-family: var(--bk-font-mono); font-size: 0.8125em; text-decoration: none; opacity: 0.6; }
 /* The old price is crossed out by hand: one slightly slanted line. */
 .bk-pt-was::after { content: ""; position: absolute; left: -0.2em; right: -0.2em; top: 52%; height: 1.5px; background: currentColor; transform: rotate(-8deg); }

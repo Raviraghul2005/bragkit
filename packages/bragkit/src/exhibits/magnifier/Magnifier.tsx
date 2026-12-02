@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useId, useRef, useState, type FormEvent } from "react";
-import { root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 import { useIsoLayoutEffect } from "../../internal/hooks";
 
@@ -13,7 +13,7 @@ export interface MagnifierLabels {
 
 const LABELS: MagnifierLabels = { label: "Search", placeholder: "Search the shop" };
 
-export interface MagnifierProps extends BaseProps, ToneProps, FieldProps {
+export interface MagnifierProps extends BaseProps, FieldProps {
   /** The search text. With it the field follows the prop; without it, it keeps its own. */
   value?: string;
   defaultValue?: string;
@@ -34,7 +34,7 @@ export interface MagnifierProps extends BaseProps, ToneProps, FieldProps {
  * ```
  */
 export const Magnifier = forwardRef<HTMLInputElement, MagnifierProps>(function Magnifier(
-  { value, defaultValue, onChange, onSearch, name = "q", disabled, required, onBlur, tone = "plain", labels, ...base },
+  { value, defaultValue, onChange, onSearch, name = "q", disabled, required, onBlur, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -60,10 +60,10 @@ export const Magnifier = forwardRef<HTMLInputElement, MagnifierProps>(function M
 
   return (
     <form
-      {...root("magnifier", { ...base, tone })}
+      {...root("magnifier", base)}
       role="search"
       onSubmit={submit}
-      style={{ ...base.style, "--bk-mg-at": `${at}px` } as BragStyle}
+      style={{ ...withColor(base), "--bk-mg-at": `${at}px` } as BragStyle}
       data-empty={!text || undefined}
     >
       <label className="bk-sr" htmlFor={`${id}-q`}>

@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "049",
@@ -20,7 +20,6 @@ export const meta: ExhibitMeta = {
     links: { type: "json", shape: "{ label: string; href: string }[]", default: [{ label: "Home", href: "/" }], description: "The tear-off strips. Each one is a link." },
     strips: { type: "number", default: 6, min: 1, max: 10, step: 1, description: "How many strips at least." },
     level: { type: "number", default: 1, min: 1, max: 6, step: 1, description: "The title's heading level. Keep 1 on a 404 page." },
-    tone: toneProp("plain", "the paper"),
     onTear: { type: "function", shape: "(link: { label: string; href: string }) => void", description: "Called when a strip is torn off." },
     labels: labelsProp("Partial<MissingPosterLabels>", { caption: "Missing", address: "Address" }),
   },

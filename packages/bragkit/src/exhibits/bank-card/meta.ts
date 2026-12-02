@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "035",
@@ -21,7 +21,6 @@ export const meta: ExhibitMeta = {
     name: { type: "string", default: "A. Customer", description: "The cardholder." },
     expiry: { type: "string", default: "08/29", description: "Valid thru." },
     flipped: { type: "boolean", default: false, description: "Shows the back." },
-    tone: toneProp("plain", "the card (plain is graphite, or your accent)"),
     onFlip: { type: "function", shape: "(back: boolean) => void", description: "Called with the side now showing." },
     labels: labelsProp("Partial<BankCardLabels>", { turn: "Turn the card over", validThru: "Valid thru", cardholder: "Cardholder", security: "Security code", back: "This card is for display. Keep your real card details private." }),
   },

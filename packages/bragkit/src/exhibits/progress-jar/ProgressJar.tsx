@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { clamp, fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, fill, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -12,7 +12,7 @@ export interface ProgressJarLabels {
 
 const LABELS: ProgressJarLabels = { count: "{value} of {goal}" };
 
-export interface ProgressJarProps extends BaseProps, ToneProps {
+export interface ProgressJarProps extends BaseProps {
   /** How many so far. Default 18. */
   value?: number;
   /** How many make a full jar. Default 30. */
@@ -42,7 +42,7 @@ export function marbleCount(value: number, goal: number): number {
  * <ProgressJar value={18} goal={30} label="Lessons" />
  * ```
  */
-export function ProgressJar({ value = 18, goal = 30, label = "Lessons", tone = "plain", labels, ...base }: ProgressJarProps) {
+export function ProgressJar({ value = 18, goal = 30, label = "Lessons", labels, ...base }: ProgressJarProps) {
   const say = words(LABELS, labels);
   const [ref, phase] = useReveal<HTMLDivElement>();
   // A goal of zero or no number cannot be filled: 1 stands in. No number counts as nothing yet.
@@ -64,7 +64,7 @@ export function ProgressJar({ value = 18, goal = 30, label = "Lessons", tone = "
 
   return (
     <div
-      {...root("progress-jar", { ...base, tone })}
+      {...root("progress-jar", base)}
       ref={ref}
       role="meter"
       aria-label={label}

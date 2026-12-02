@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useRef, useState } from "react";
-import { fit, root, safeHref, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fit, root, safeHref, words, type BaseProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface LaunchButtonLabels {
@@ -15,7 +15,7 @@ export interface LaunchButtonLabels {
 
 const LABELS: LaunchButtonLabels = { lift: "Lift the safety cover", lower: "Close the safety cover", launched: "Launched" };
 
-export interface LaunchButtonProps extends BaseProps, ToneProps {
+export interface LaunchButtonProps extends BaseProps {
   /** On the plate under the button, and the button's name. Default "Launch". */
   label?: string;
   /** Go here after the press (after the button has lit). */
@@ -40,7 +40,7 @@ export interface LaunchButtonProps extends BaseProps, ToneProps {
  * ```
  */
 export const LaunchButton = forwardRef<HTMLButtonElement, LaunchButtonProps>(function LaunchButton(
-  { label = "Launch", href, cover = true, disabled, onLaunch, tone = "plain", labels, ...base },
+  { label = "Launch", href, cover = true, disabled, onLaunch, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -58,7 +58,7 @@ export const LaunchButton = forwardRef<HTMLButtonElement, LaunchButtonProps>(fun
   };
 
   return (
-    <div {...root("launch-button", { ...base, tone })} data-open={open || undefined} data-lit={lit || undefined} data-covered={cover || undefined}>
+    <div {...root("launch-button", base)} data-open={open || undefined} data-lit={lit || undefined} data-covered={cover || undefined}>
       <div className="bk-lb-plate">
         <span className="bk-lb-well" aria-hidden="true" />
         <button

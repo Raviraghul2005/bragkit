@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "062",
@@ -20,7 +20,6 @@ export const meta: ExhibitMeta = {
     defaultChecked: { type: "boolean", default: true, description: "Lit at the start." },
     name: { type: "string", placeholder: "light", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be pulled." },
-    tone: toneProp("plain", "the shade"),
     onChange: { type: "function", shape: "(on: boolean) => void", description: "Called after a pull. true is lit (light mode)." },
   },
   example: { label: "Light" },

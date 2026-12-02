@@ -1,6 +1,6 @@
 "use client";
 
-import { root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 export interface ScheduleItem {
@@ -25,7 +25,7 @@ export interface ScheduleBoardLabels {
 
 const LABELS: ScheduleBoardLabels = { time: "Time", session: "Session", status: "Status", now: "Now", next: "Next", done: "Done" };
 
-export interface ScheduleBoardProps extends BaseProps, ToneProps {
+export interface ScheduleBoardProps extends BaseProps {
   items?: ScheduleItem[];
   /** The heading on the board: "Today", "Main stage". Default "Today". */
   caption?: string;
@@ -47,13 +47,13 @@ const DEFAULT_ITEMS: ScheduleItem[] = [
  * <ScheduleBoard caption="Main stage" items={[{ time: "10:00", title: "Opening talk", status: "now" }]} />
  * ```
  */
-export function ScheduleBoard({ items = DEFAULT_ITEMS, caption = "Today", tone = "plain", labels, ...base }: ScheduleBoardProps) {
+export function ScheduleBoard({ items = DEFAULT_ITEMS, caption = "Today", labels, ...base }: ScheduleBoardProps) {
   const say = words(LABELS, labels);
   const [ref, phase] = useReveal<HTMLDivElement>();
   const word = (s?: string) => (s === "now" ? say.now : s === "next" ? say.next : s === "done" ? say.done : s ?? "");
 
   return (
-    <div {...root("schedule-board", { ...base, tone })} ref={ref} data-phase={phase}>
+    <div {...root("schedule-board", base)} ref={ref} data-phase={phase}>
       <div className="bk-sb-board">
         <div className="bk-sb-head">
           <span className="bk-sb-caption">{caption}</span>

@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "070",
@@ -20,7 +20,6 @@ export const meta: ExhibitMeta = {
     defaultChecked: { type: "boolean", default: false, description: "On at the start." },
     name: { type: "string", placeholder: "notifications", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be switched." },
-    tone: toneProp("plain", "the lamp"),
     onChange: { type: "function", shape: "(on: boolean) => void", description: "Called with the new state." },
   },
   example: { label: "Email notifications", description: "When someone replies to you", defaultChecked: true },

@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "044",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     sent: { type: "boolean", description: "Shows it sealed. Leave it out and it seals itself when pressed." },
     type: { type: "enum", options: ["submit", "button"], default: "submit", description: "The button type." },
     disabled: { type: "boolean", default: false, description: "Cannot be pressed." },
-    tone: toneProp("plain", "the envelope"),
     onSend: { type: "function", shape: "() => void", description: "Called when it is pressed." },
     labels: labelsProp("Partial<EnvelopeLabels>", { postmark: "Posted" }),
   },

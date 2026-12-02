@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "057",
@@ -21,7 +21,6 @@ export const meta: ExhibitMeta = {
     unit: { type: "string", default: "%", description: "After the number in the readout." },
     steps: { type: "number", default: 5, min: 1, max: 12, step: 1, description: "How many numbered steps on the scale." },
     mark: { type: "number", min: 0, max: 100, step: 1, description: "From here to the end, the scale is marked in the accent colour." },
-    tone: toneProp("plain", "the face"),
     format: { type: "function", shape: "(value: number) => string", description: "Turns the readout number into text." },
   },
   example: { value: 72, label: "Load", unit: "%", mark: 85 },

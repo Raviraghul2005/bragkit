@@ -1,11 +1,9 @@
 /* No. 042 Map Pin: a push pin on a paper map pinned to cork. The pin drops in and its label unfolds. */
 .bk-map-pin { --bk-mp2-paper: #f4f1e8; --bk-mp2-cork: #c9a679; display: inline-block; width: 18em; color: var(--bk-on-case); }
-.bk-map-pin[data-tone="plain"] { --bk-a: var(--bk-accent, #d6453d); }
-.bk-map-pin:not([data-tone="plain"]) { --bk-mp2-cork: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-map-pin { --bk-a: var(--bk-accent, #d6453d); }
 
 /* Cork round the edge, specked. */
 .bk-mp2-cork { position: relative; padding: 0.7em; border-radius: calc(var(--bk-radius) * 0.9); background: radial-gradient(circle at 20% 30%, rgba(90, 55, 20, 0.35) 0.06em, transparent 0.08em) 0 0 / 0.55em 0.55em, radial-gradient(circle at 70% 60%, rgba(255, 240, 210, 0.4) 0.05em, transparent 0.07em) 0 0 / 0.42em 0.42em, linear-gradient(color-mix(in srgb, var(--bk-mp2-cork) 85%, #fff), var(--bk-mp2-cork)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 2px rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.2), 0 1em 1.5em -0.8em var(--bk-shade), 0 2.2em 3em -1.8em var(--bk-shade); }
-.bk-map-pin:not([data-tone="plain"]) .bk-mp2-cork { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 2px rgba(0, 0, 0, 0.15), 0 1em 1.5em -0.8em var(--bk-t-shade), 0 2.2em 3em -1.8em var(--bk-t-shade); }
 
 /* The map: a drawn town, not a real place. */
 .bk-mp2-map { aspect-ratio: 200 / 130; overflow: hidden; border-radius: calc(var(--bk-radius) * 0.3); background: var(--bk-mp2-paper); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transform: rotate(-0.6deg); }

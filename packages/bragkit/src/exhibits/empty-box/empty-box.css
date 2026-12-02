@@ -1,7 +1,6 @@
 /* No. 052 Empty Box: an empty state. An open cardboard box whose flaps lift when pointed at. */
 .bk-empty-box { --bk-eb-card: #c9a46f; --bk-eb-card-lo: #b08c5a; --bk-eb-in: #7d6040; display: inline-grid; justify-items: center; gap: 0.4em; width: 16em; text-align: center; }
-.bk-empty-box[data-tone="plain"] { --bk-a: var(--bk-accent, var(--bk-lacquer)); }
-.bk-empty-box:not([data-tone="plain"]) { --bk-eb-card: var(--bk-t); --bk-eb-card-lo: color-mix(in srgb, var(--bk-t) 82%, #000); --bk-eb-in: color-mix(in srgb, var(--bk-t) 50%, #000); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-empty-box { --bk-a: var(--bk-accent, var(--bk-lacquer)); }
 
 .bk-eb-box { width: 10em; margin-bottom: 0.4em; overflow: visible; }
 .bk-eb-shadow { fill: var(--bk-shade); filter: blur(2px); }
@@ -27,7 +26,6 @@
 .bk-eb-title { margin: 0; font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.25em; line-height: 1.15; letter-spacing: -0.02em; color: var(--bk-ink); }
 .bk-eb-note { margin: 0; max-width: 15em; font-size: 0.875em; line-height: 1.45; color: var(--bk-ink-soft); }
 .bk-eb-action { margin-top: 0.7em; padding: 0.6em 1.1em; border-radius: calc(var(--bk-radius) * 0.85); background: var(--bk-paint); color: var(--bk-on-paint); font-size: 0.875em; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform var(--bk-dur-press); }
-.bk-empty-box:not([data-tone="plain"]) .bk-eb-action { color: #fff; }
 .bk-eb-action:active { transform: translateY(1px); }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useState } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps } from "../../internal/base";
 import { useControlled } from "../../internal/form";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -12,7 +12,7 @@ export interface WaxSealLabels {
 
 const LABELS: WaxSealLabels = { like: "Like" };
 
-export interface WaxSealProps extends BaseProps, ToneProps {
+export interface WaxSealProps extends BaseProps {
   /** Liked. With it the seal follows the prop; without it, it keeps its own state. */
   pressed?: boolean;
   /** Liked at the start when `pressed` is not given. Default `false`. */
@@ -35,7 +35,7 @@ export interface WaxSealProps extends BaseProps, ToneProps {
  * ```
  */
 export const WaxSeal = forwardRef<HTMLButtonElement, WaxSealProps>(function WaxSeal(
-  { pressed, defaultPressed = false, onChange, count, disabled, tone = "plain", labels, ...base },
+  { pressed, defaultPressed = false, onChange, count, disabled, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -46,7 +46,7 @@ export const WaxSeal = forwardRef<HTMLButtonElement, WaxSealProps>(function WaxS
   const shown = typeof count === "number" && Number.isFinite(count) ? Math.max(0, count + (on === start ? 0 : on ? 1 : -1)) : null;
 
   return (
-    <div {...root("wax-seal", { ...base, tone })} data-on={on || undefined} data-fresh={fresh || undefined}>
+    <div {...root("wax-seal", base)} data-on={on || undefined} data-fresh={fresh || undefined}>
       <button
         ref={ref}
         type="button"

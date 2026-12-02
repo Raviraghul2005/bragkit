@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "028",
@@ -20,7 +20,6 @@ export const meta: ExhibitMeta = {
     company: { type: "string", placeholder: "Northwind", description: "Where they work." },
     event: { type: "string", default: "Spring Meetup 2027", description: "The event, in the band at the top." },
     kind: { type: "string", default: "Attendee", description: "The kind of pass, in the strip at the bottom." },
-    tone: toneProp("plain", "the badge"),
   },
   example: { name: "Sam", surname: "Rivera", role: "Product designer", company: "Northwind", kind: "Speaker" },
   live: false,

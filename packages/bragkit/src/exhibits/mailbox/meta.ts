@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "076",
@@ -21,7 +21,6 @@ export const meta: ExhibitMeta = {
     name: { type: "string", default: "email", description: "The email field's name." },
     action: { type: "string", placeholder: "/api/subscribe", description: "Send the form here instead (a plain form post)." },
     disabled: { type: "boolean", default: false, description: "Can't be sent." },
-    tone: toneProp("plain", "the button and the mailbox"),
     onSubscribe: { type: "function", shape: "(email: string) => void | Promise<void>", description: "Called with the email." },
     labels: labelsProp("Partial<MailboxLabels>", {
       title: "Get the newsletter",

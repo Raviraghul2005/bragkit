@@ -1,6 +1,6 @@
 "use client";
 
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type BragStyle } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 export interface LogEntry {
@@ -18,7 +18,7 @@ const ENTRIES: LogEntry[] = [
   { date: "28 Oct", title: "v2.3", items: ["Team accounts"] },
 ];
 
-export interface LogbookProps extends BaseProps, ToneProps {
+export interface LogbookProps extends BaseProps {
   /** Newest first. */
   entries?: LogEntry[];
   /** How many of the newest entries type themselves in when the page comes into view. Default 1. */
@@ -37,13 +37,13 @@ export interface LogbookProps extends BaseProps, ToneProps {
  * <Logbook entries={releases} fresh={1} />
  * ```
  */
-export function Logbook({ entries = ENTRIES, fresh = 1, title = "Changelog", level = 2, tone = "plain", ...base }: LogbookProps) {
+export function Logbook({ entries = ENTRIES, fresh = 1, title = "Changelog", level = 2, ...base }: LogbookProps) {
   const [ref, phase] = useReveal<HTMLElement>();
   const Heading = `h${level}` as "h2";
   let line = 0;
 
   return (
-    <section {...root("logbook", { ...base, tone })} ref={ref} data-phase={phase}>
+    <section {...root("logbook", base)} ref={ref} data-phase={phase}>
       <div className="bk-lb2-page">
         <Heading className="bk-lb2-title">{title}</Heading>
         <ol className="bk-lb2-entries">

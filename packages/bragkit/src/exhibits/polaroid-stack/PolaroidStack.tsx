@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { root, safeHref, safeSrc, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, safeHref, safeSrc, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 
 export interface Polaroid {
   /** Written under the picture. */
   caption: string;
-  /** The picture. Without it the polaroid shows a small abstract print in the tone. */
+  /** The picture. Without it the polaroid shows a small abstract print in the colour. */
   src?: string;
   /** Describes the picture for people who cannot see it. Default: the caption. */
   alt?: string;
@@ -25,7 +25,7 @@ const LABELS: PolaroidStackLabels = {
   empty: "No photos yet.",
 };
 
-export interface PolaroidStackProps extends BaseProps, ToneProps {
+export interface PolaroidStackProps extends BaseProps {
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<PolaroidStackLabels>;
   /** The photos, top one first. Three to six stack best. */
@@ -45,7 +45,7 @@ const TILTS = [-3, 4, -6, 2, 6, -2];
  * <PolaroidStack photos={[{ src: "/shots/app.png", caption: "The app", href: "/projects/app" }]} />
  * ```
  */
-export function PolaroidStack({ photos = DEFAULT_PHOTOS, caption = "Polaroids", tone = "apricot", style, labels, ...base }: PolaroidStackProps) {
+export function PolaroidStack({ photos = DEFAULT_PHOTOS, caption = "Polaroids", style, labels, ...base }: PolaroidStackProps) {
   const say = words(LABELS, labels);
   // Which photo is on top, and which one was just dealt (so it can travel round to the back).
   const [top, setTop] = useState(0);
@@ -61,8 +61,8 @@ export function PolaroidStack({ photos = DEFAULT_PHOTOS, caption = "Polaroids", 
 
   return (
     <div
-      {...root("polaroid-stack", { ...base, tone })}
-      style={{ "--bk-n": count, ...style } as BragStyle}
+      {...root("polaroid-stack", base, "bk-cased-apricot")}
+      style={{ "--bk-n": count, ...withColor({ color: base.color, style }) } as BragStyle}
       role="group"
       aria-label={caption}
     >

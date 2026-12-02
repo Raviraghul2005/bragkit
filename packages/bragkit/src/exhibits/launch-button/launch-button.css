@@ -1,7 +1,6 @@
 /* No. 068 Launch Button: a big round button under a flip-up safety cover. Lift it, then press. */
 .bk-launch-button { display: inline-grid; justify-items: center; gap: 0.8em; padding-top: 0.6em; }
-.bk-launch-button[data-tone="plain"] { --bk-a: var(--bk-accent, #e0342b); }
-.bk-launch-button:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-launch-button { --bk-a: var(--bk-accent, #e0342b); }
 
 /* The base: a steel plate inside a frame of hazard stripes. */
 .bk-lb-plate { position: relative; display: grid; place-items: center; width: 11em; height: 11em; padding: 0.7em; border-radius: calc(var(--bk-radius) * 0.9); background: repeating-linear-gradient(-45deg, #f4c21b 0 0.62em, #1e1e21 0.62em 1.24em); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.5em -0.8em var(--bk-shade), 0 2.2em 2.8em -1.8em var(--bk-shade); perspective: 30em; }

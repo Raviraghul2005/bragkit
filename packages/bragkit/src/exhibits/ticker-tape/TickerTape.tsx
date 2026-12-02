@@ -1,4 +1,4 @@
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface TickerTapeLabels {
@@ -10,7 +10,7 @@ export interface TickerTapeLabels {
 
 const LABELS: TickerTapeLabels = { thinking: "Thinking", done: "Done" };
 
-export interface TickerTapeProps extends BaseProps, ToneProps {
+export interface TickerTapeProps extends BaseProps {
   /** Running: the tape feeds out. Default `true`. */
   active?: boolean;
   /** What it is doing now, printed on the tape: "Reading your file". Default: the thinking label. */
@@ -28,13 +28,13 @@ export interface TickerTapeProps extends BaseProps, ToneProps {
  * <TickerTape active={loading} status={step} />
  * ```
  */
-export function TickerTape({ active = true, status, tone = "plain", labels, ...base }: TickerTapeProps) {
+export function TickerTape({ active = true, status, labels, ...base }: TickerTapeProps) {
   const say = words(LABELS, labels);
   const text = (status || say.thinking).toUpperCase();
   const run = Array.from({ length: 4 }, () => text).join("  ·  ");
 
   return (
-    <div {...root("ticker-tape", { ...base, tone })} data-active={active || undefined}>
+    <div {...root("ticker-tape", base)} data-active={active || undefined}>
       <span className="bk-tt-machine" aria-hidden="true">
         <span className="bk-tt-dome">
           <span className="bk-tt-wheel" />

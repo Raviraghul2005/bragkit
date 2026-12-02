@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { fill, fit, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fill, fit, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface ScratchCardLabels {
@@ -15,7 +15,7 @@ export interface ScratchCardLabels {
 
 const LABELS: ScratchCardLabels = { scratch: "Scratch here", reveal: "Scratch it off", revealed: "Revealed: {prize}" };
 
-export interface ScratchCardProps extends BaseProps, ToneProps {
+export interface ScratchCardProps extends BaseProps {
   /** Printed at the top of the card. Default "Scratch to win". */
   title?: string;
   /** What is under the silver. Default "20% off". */
@@ -47,7 +47,6 @@ export function ScratchCard({
   revealed = false,
   threshold = 0.5,
   onReveal,
-  tone = "plain",
   labels,
   ...base
 }: ScratchCardProps) {
@@ -135,7 +134,7 @@ export function ScratchCard({
   const limit = Math.min(0.9, Math.max(0.2, threshold));
 
   return (
-    <div {...root("scratch-card", { ...base, tone })} data-open={open || undefined}>
+    <div {...root("scratch-card", base)} data-open={open || undefined}>
       <div className="bk-sc-card">
         <span className="bk-sc-title">{title}</span>
         <div className="bk-sc-window">

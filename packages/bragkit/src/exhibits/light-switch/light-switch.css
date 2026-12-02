@@ -1,7 +1,6 @@
 /* No. 070 Light Switch: a rocker on a wall plate. It snaps over and a small lamp lights when on. */
 .bk-light-switch { display: inline-flex; align-items: center; gap: 0.9em; max-width: 18em; }
-.bk-light-switch[data-tone="plain"] { --bk-a: var(--bk-accent, #ff9f1a); }
-.bk-light-switch:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-light-switch { --bk-a: var(--bk-accent, #ff9f1a); }
 
 /* The plate: off-white plastic with a screw above and below, lit from above. */
 .bk-ls-plate { position: relative; flex: none; display: grid; justify-items: center; align-content: space-between; width: 3.6em; height: 5.6em; padding: 0.35em 0; border-radius: calc(var(--bk-radius) * 0.5); background: linear-gradient(#fbfbf9, #e9e8e3); box-shadow: inset 0 1px 0 #ffffff, inset 0 -0.1em 0.15em rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.06), 0 0.3em 0.5em -0.2em var(--bk-shade), 0 0.9em 1.2em -0.8em var(--bk-shade); }

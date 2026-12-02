@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useRef, useState } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface WalkieTalkieLabels {
@@ -15,7 +15,7 @@ export interface WalkieTalkieLabels {
 
 const LABELS: WalkieTalkieLabels = { hold: "Hold to talk", ready: "Ready", talking: "Talking" };
 
-export interface WalkieTalkieProps extends BaseProps, ToneProps {
+export interface WalkieTalkieProps extends BaseProps {
   /** Shown on the little screen. Default "CH 07". */
   channel?: string;
   /** Held down. With it the key follows the prop (for example while your app is recording); without it, it follows the press. */
@@ -40,7 +40,7 @@ export interface WalkieTalkieProps extends BaseProps, ToneProps {
  * ```
  */
 export const WalkieTalkie = forwardRef<HTMLButtonElement, WalkieTalkieProps>(function WalkieTalkie(
-  { channel = "CH 07", active, disabled = false, onPressStart, onPressEnd, tone = "plain", labels, ...base },
+  { channel = "CH 07", active, disabled = false, onPressStart, onPressEnd, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -67,7 +67,7 @@ export const WalkieTalkie = forwardRef<HTMLButtonElement, WalkieTalkieProps>(fun
   });
 
   return (
-    <div {...root("walkie-talkie", { ...base, tone })} data-on={on || undefined}>
+    <div {...root("walkie-talkie", base)} data-on={on || undefined}>
       <span className="bk-wt-antenna" aria-hidden="true">
         <span className="bk-wt-waves" />
       </span>

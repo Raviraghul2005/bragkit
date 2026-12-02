@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "064",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     showText: { type: "boolean", default: true, description: "Show the text on the paper." },
     resetAfter: { type: "number", default: 2400, min: 0, max: 10000, step: 100, description: "How long the ink stays, in ms. 0 keeps it." },
     disabled: { type: "boolean", default: false, description: "Can't be pressed." },
-    tone: toneProp("plain", "the ink"),
     onCopy: { type: "function", shape: "(text: string, copied: boolean) => void", description: "Called after a press." },
     labels: labelsProp("Partial<RubberStampLabels>", { copy: "Copy {text}", copied: "Copied", failed: "Not copied" }),
   },

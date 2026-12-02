@@ -1,6 +1,6 @@
 "use client";
 
-import { fit, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fit, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 export interface PassportStamp {
@@ -33,7 +33,7 @@ const STAMPS: PassportStamp[] = [
 const TILT = [-9, 7, -4, 12, -13, 5, -7, 10];
 const SHAPES = ["round", "box", "oval", "tag"] as const;
 
-export interface PassportStampsProps extends BaseProps, ToneProps {
+export interface PassportStampsProps extends BaseProps {
   stamps?: PassportStamp[];
   /** A name for the list, for screen readers. Default "Places visited". */
   label?: string;
@@ -51,12 +51,12 @@ export interface PassportStampsProps extends BaseProps, ToneProps {
  * <PassportStamps stamps={[{ place: "Lisbon", date: "12 MAR 2026" }]} />
  * ```
  */
-export function PassportStamps({ stamps = STAMPS, label = "Places visited", pageNumber = 14, tone = "plain", labels, ...base }: PassportStampsProps) {
+export function PassportStamps({ stamps = STAMPS, label = "Places visited", pageNumber = 14, labels, ...base }: PassportStampsProps) {
   const say = words(LABELS, labels);
   const [ref, phase] = useReveal<HTMLDivElement>();
 
   return (
-    <div {...root("passport-stamps", { ...base, tone })} ref={ref} data-phase={phase}>
+    <div {...root("passport-stamps", base)} ref={ref} data-phase={phase}>
       <div className="bk-ps-page">
         <span className="bk-ps-head" aria-hidden="true">
           <span>{say.page}</span>

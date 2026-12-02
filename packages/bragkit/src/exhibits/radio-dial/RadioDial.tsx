@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useId, useRef, type PointerEvent } from "react";
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 
 export interface RadioStation {
@@ -19,7 +19,7 @@ const STATIONS: RadioStation[] = [
   { value: "deep", label: "Deep", note: "Thinks longer about hard problems" },
 ];
 
-export interface RadioDialProps extends BaseProps, ToneProps, FieldProps {
+export interface RadioDialProps extends BaseProps, FieldProps {
   /** The stations on the band, left to right. Two to eight. */
   stations?: RadioStation[];
   /** The tuned station's value. With it the dial follows the prop; without it, it keeps its own. */
@@ -47,7 +47,7 @@ export function stationAt(i: number, n: number): number {
  * ```
  */
 export const RadioDial = forwardRef<HTMLInputElement, RadioDialProps>(function RadioDial(
-  { stations = STATIONS, value, defaultValue, onChange, name, disabled, required, onBlur, label = "Model", tone = "plain", ...base },
+  { stations = STATIONS, value, defaultValue, onChange, name, disabled, required, onBlur, label = "Model", ...base },
   ref,
 ) {
   const id = useId();
@@ -77,9 +77,9 @@ export const RadioDial = forwardRef<HTMLInputElement, RadioDialProps>(function R
 
   return (
     <div
-      {...root("radio-dial", { ...base, tone })}
+      {...root("radio-dial", base)}
       data-disabled={disabled || undefined}
-      style={{ ...base.style, "--bk-rd-pos": `${pos}%`, "--bk-rd-turn": `${(pos - 50) * 5.4}deg` } as BragStyle}
+      style={{ ...withColor(base), "--bk-rd-pos": `${pos}%`, "--bk-rd-turn": `${(pos - 50) * 5.4}deg` } as BragStyle}
     >
       <div className="bk-rd-cabinet">
         <div

@@ -1,7 +1,6 @@
 /* No. 059 Flap Stats: a split-flap board of figures. Each figure rattles through the digits to its value. */
 .bk-flap-stats { display: inline-grid; gap: 0.6em; width: 18em; }
-.bk-flap-stats[data-tone="plain"] { --bk-a: var(--bk-accent, #f5b301); }
-.bk-flap-stats:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+.bk-flap-stats { --bk-a: var(--bk-accent, #f5b301); }
 .bk-fl-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; letter-spacing: -0.01em; color: var(--bk-fg); }
 
 /* The housing: a black metal board with a lamp line in the accent along the top. */

@@ -1,7 +1,6 @@
 /* No. 097 Tick Box: a checkbox on a paper form. Ticking draws a pen stroke in the box. */
 .bk-tick-box { display: inline-flex; align-items: flex-start; gap: 0.7em; max-width: 22em; }
-.bk-tick-box[data-tone="plain"] { --bk-a: var(--bk-accent, #1f4fb8); }
-.bk-tick-box:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-tick-box { --bk-a: var(--bk-accent, #1f4fb8); }
 
 /* The box: printed on the form, with the real checkbox over it (44px target with its margin). */
 .bk-tb-box { position: relative; flex: none; display: grid; place-items: center; width: 1.6em; height: 1.6em; margin: 0.05em 0; border: 1.5px solid var(--bk-ink); border-radius: calc(var(--bk-radius) * 0.2); background: var(--bk-plinth); }

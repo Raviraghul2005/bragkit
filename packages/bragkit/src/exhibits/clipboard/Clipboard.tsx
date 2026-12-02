@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { fill, root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { fill, root, words, type BaseProps } from "../../internal/base";
 
 export interface ClipboardItem {
   label: string;
@@ -19,7 +19,7 @@ export interface ClipboardLabels {
 
 const LABELS: ClipboardLabels = { count: "{done} of {total} done", allDone: "All done" };
 
-export interface ClipboardProps extends BaseProps, ToneProps {
+export interface ClipboardProps extends BaseProps {
   /** At the top of the sheet. Default "Getting started". */
   title?: string;
   items?: ClipboardItem[];
@@ -50,7 +50,6 @@ export function Clipboard({
   items = DEFAULT_ITEMS,
   onChange,
   readOnly = false,
-  tone = "plain",
   labels,
   ...base
 }: ClipboardProps) {
@@ -73,7 +72,7 @@ export function Clipboard({
   const all = list.length > 0 && done === list.length;
 
   return (
-    <div {...root("clipboard", { ...base, tone })} data-all={all || undefined}>
+    <div {...root("clipboard", base)} data-all={all || undefined}>
       <div className="bk-cb-board">
         <span className="bk-cb-clip" aria-hidden="true" />
         <div className="bk-cb-sheet">

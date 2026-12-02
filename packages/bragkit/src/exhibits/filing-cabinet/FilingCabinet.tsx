@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { root, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, type BaseProps } from "../../internal/base";
 
 export interface FilingItem {
   question: string;
@@ -18,7 +18,7 @@ const ITEMS: FilingItem[] = [
   { question: "Can I use it for client work?", answer: "Yes. Every plan includes commercial use." },
 ];
 
-export interface FilingCabinetProps extends BaseProps, ToneProps {
+export interface FilingCabinetProps extends BaseProps {
   /** The questions, top to bottom. */
   items?: FilingItem[];
   /** The questions open at the start: an index, a list of indexes, or -1 for none. Default 0 (the first). */
@@ -46,7 +46,7 @@ const asList = (v: number | number[] | undefined): number[] => (v === undefined 
  * <FilingCabinet items={[{ question: "Is it free?", answer: "Yes. MIT licence." }]} />
  * ```
  */
-export function FilingCabinet({ items = ITEMS, defaultOpen = 0, open: openProp, single = true, onToggle, footer, level = 3, tone = "plain", ...base }: FilingCabinetProps) {
+export function FilingCabinet({ items = ITEMS, defaultOpen = 0, open: openProp, single = true, onToggle, footer, level = 3, ...base }: FilingCabinetProps) {
   const id = useId();
   const [own, setOwn] = useState<number[]>(() => asList(openProp ?? defaultOpen));
   const shown = openProp ?? own;
@@ -73,7 +73,7 @@ export function FilingCabinet({ items = ITEMS, defaultOpen = 0, open: openProp, 
   };
 
   return (
-    <div {...root("filing-cabinet", { ...base, tone })} data-moved={moved || undefined}>
+    <div {...root("filing-cabinet", base)} data-moved={moved || undefined}>
       <div className="bk-fi-body">
         {items.map((item, i) => {
           const on = shown.includes(i);

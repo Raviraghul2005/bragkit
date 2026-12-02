@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { clamp, cssUrl, fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, cssUrl, fill, root, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface RecordPlayerLabels {
@@ -14,7 +14,7 @@ export interface RecordPlayerLabels {
 
 const LABELS: RecordPlayerLabels = { play: "Play {title}", pause: "Stop {title}", speed: "33" };
 
-export interface RecordPlayerProps extends BaseProps, ToneProps {
+export interface RecordPlayerProps extends BaseProps {
   /** Printed on the record's label. Default "Late Night". */
   title?: string;
   artist?: string;
@@ -45,7 +45,6 @@ export function RecordPlayer({
   progress = 0.25,
   playing = false,
   onToggle,
-  tone = "plain",
   labels,
   ...base
 }: RecordPlayerProps) {
@@ -54,7 +53,7 @@ export function RecordPlayer({
   useEffect(() => setOn(playing), [playing]);
 
   return (
-    <div {...root("record-player", { ...base, tone })} data-playing={on || undefined} style={{ ...base.style, "--bk-rp-p": clamp(progress, 0, 1) } as BragStyle}>
+    <div {...root("record-player", base)} data-playing={on || undefined} style={{ ...withColor(base), "--bk-rp-p": clamp(progress, 0, 1) } as BragStyle}>
       <div className="bk-rp-deck">
         <span className="bk-rp-platter" aria-hidden="true">
           <span className="bk-rp-record">

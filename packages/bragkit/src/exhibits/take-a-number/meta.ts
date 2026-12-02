@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "065",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     name: { type: "string", default: "email", description: "The email field's name." },
     action: { type: "string", placeholder: "/api/waitlist", description: "Send the form here instead (a plain form post)." },
     disabled: { type: "boolean", default: false, description: "Can't be sent." },
-    tone: toneProp("plain", "the machine"),
     onJoin: {
       type: "function",
       shape: "(email: string) => number | void | Promise<number | void>",

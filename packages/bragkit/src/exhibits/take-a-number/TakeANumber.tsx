@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useState, type FormEvent } from "react";
-import { fill, fit, root, safeHref, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fill, fit, root, safeHref, words, type BaseProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface TakeANumberLabels {
@@ -33,7 +33,7 @@ const LABELS: TakeANumberLabels = {
   error: "That didn't work. Please try again.",
 };
 
-export interface TakeANumberProps extends BaseProps, ToneProps {
+export interface TakeANumberProps extends BaseProps {
   /**
    * Called with the email when the form is sent. Return the visitor's place in line (or a promise
    * of it) and the ticket shows that number. Throw to show the error line.
@@ -63,7 +63,7 @@ export interface TakeANumberProps extends BaseProps, ToneProps {
  * ```
  */
 export const TakeANumber = forwardRef<HTMLInputElement, TakeANumberProps>(function TakeANumber(
-  { onJoin, next = 1, ticket, name = "email", action, locale = "en-US", disabled, tone = "plain", labels, ...base },
+  { onJoin, next = 1, ticket, name = "email", action, locale = "en-US", disabled, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -97,7 +97,7 @@ export const TakeANumber = forwardRef<HTMLInputElement, TakeANumberProps>(functi
   const shown = number === undefined ? "" : number.toLocaleString(locale);
 
   return (
-    <div {...root("take-a-number", { ...base, tone })} data-state={state}>
+    <div {...root("take-a-number", base)} data-state={state}>
       <div className="bk-tn-machine" aria-hidden="true">
         <span className="bk-tn-dome">
           <span className="bk-tn-sign">{say.sign}</span>

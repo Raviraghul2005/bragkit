@@ -52,6 +52,12 @@ export function describeExhibit(
       expect(out).toContain('data-bk-theme="dark"');
     });
 
+    it("takes its colour from the color prop", () => {
+      const out = html(Component, { ...meta.example, color: "#2563eb" });
+      expect(out).toContain("--bk-accent:#2563eb");
+      expect(out).not.toContain("data-tone");
+    });
+
     it("documents every example prop", () => {
       for (const name of Object.keys(meta.example)) expect(Object.keys(meta.props)).toContain(name);
     });

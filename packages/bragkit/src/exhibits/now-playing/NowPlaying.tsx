@@ -1,4 +1,4 @@
-import { clamp, root, safeHref, safeSrc, words, type Variant, type BaseProps, type ToneProps } from "../../internal/base";
+import { clamp, root, safeHref, safeSrc, words, type Variant, type BaseProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface NowPlayingLabels {
@@ -13,7 +13,7 @@ const LABELS: NowPlayingLabels = {
   progress: "Track progress",
 };
 
-export interface NowPlayingProps extends BaseProps, ToneProps {
+export interface NowPlayingProps extends BaseProps {
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<NowPlayingLabels>;
   /** The song title. Default "Untitled". */
@@ -28,7 +28,7 @@ export interface NowPlayingProps extends BaseProps, ToneProps {
   href?: string;
   /** Small heading above the title. Default "Now playing", or "Paused". */
   caption?: string;
-  /** Image URL for the sleeve. Without it the sleeve is drawn in CSS from the tone. */
+  /** Image URL for the sleeve. Without it the sleeve is drawn in CSS from the colour. */
   cover?: string;
   /** `full` (default): the sleeve with the record. `compact`: one row, a small sleeve beside the song, for a sidebar or a footer. */
   variant?: Variant;
@@ -49,7 +49,6 @@ export function NowPlaying({
   href,
   caption,
   cover,
-  tone = "lilac",
   variant = "full",
   labels,
   ...base
@@ -60,7 +59,7 @@ export function NowPlaying({
 
   return (
     <div
-      {...root("now-playing", { ...base, tone })}
+      {...root("now-playing", base, "bk-cased-lilac")}
       data-paused={paused ? "" : undefined}
       data-variant={variant}
       role="group"

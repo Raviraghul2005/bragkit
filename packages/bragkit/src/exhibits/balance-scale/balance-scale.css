@@ -1,7 +1,6 @@
 /* No. 060 Balance Scale: a steel balance with two pans. The beam tips toward the heavier side. */
 .bk-balance-scale { display: inline-grid; justify-items: center; gap: 0.6em; width: 18em; max-width: 100%; }
-.bk-balance-scale[data-tone="plain"] { --bk-a: var(--bk-accent, #2f6fdb); }
-.bk-balance-scale:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-balance-scale { --bk-a: var(--bk-accent, #2f6fdb); }
 .bk-bl-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; letter-spacing: -0.01em; color: var(--bk-fg); }
 
 .bk-bl-stage { position: relative; width: 17em; height: 11.5em; margin-top: 0.6em; --bk-bl-steel: linear-gradient(90deg, #8e939b, #e9ecef 35%, #b4b9c0 60%, #7d828a); }

@@ -1,7 +1,6 @@
 /* No. 098 Logbook: a changelog typed in a logbook. The newest entries type themselves in. */
 .bk-logbook { display: block; width: 24em; max-width: 100%; }
-.bk-logbook[data-tone="plain"] { --bk-a: var(--bk-accent, #b33a3a); }
-.bk-logbook:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-logbook { --bk-a: var(--bk-accent, #b33a3a); }
 
 /* The page: ruled, with a red margin line and the binding's shadow on the left. */
 .bk-lb2-page { padding: 1em 1.1em 1.2em 1.6em; border-radius: 0.2em calc(var(--bk-radius) * 0.4) calc(var(--bk-radius) * 0.4) 0.2em; background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), transparent 1em), linear-gradient(90deg, transparent 5.3em, color-mix(in srgb, var(--bk-paint) 55%, transparent) 5.3em calc(5.3em + 1px), transparent calc(5.3em + 1px)), #fcfbf6; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.6em 1em -0.6em var(--bk-shade), 0 1.5em 2.2em -1.5em var(--bk-shade); color: #26231d; }

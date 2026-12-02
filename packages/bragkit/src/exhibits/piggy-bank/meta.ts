@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "036",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     goal: { type: "number", default: 200, min: 1, max: 1000, step: 1, description: "The goal." },
     currency: { type: "string", default: "$", description: "Written before amounts." },
     step: { type: "number", default: 5, min: 0, max: 100, step: 1, description: "How much one press adds. 0 hides the button." },
-    tone: toneProp("plain", "the pig"),
     onDeposit: { type: "function", shape: "(amount: number, total: number) => void", description: "Called after a press." },
     labels: labelsProp("Partial<PiggyBankLabels>", { add: "Add {amount}", progress: "{saved} of {goal}", reached: "Goal reached" }),
   },

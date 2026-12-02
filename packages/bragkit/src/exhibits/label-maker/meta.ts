@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "087",
@@ -25,7 +25,6 @@ export const meta: ExhibitMeta = {
       ],
       description: "The features, top to bottom.",
     },
-    tone: toneProp("plain", "the tape"),
   },
   example: {},
   live: false,

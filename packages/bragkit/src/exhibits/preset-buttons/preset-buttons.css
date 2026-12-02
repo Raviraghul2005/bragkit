@@ -1,7 +1,6 @@
 /* No. 072 Preset Buttons: the preset keys of an old radio. Press one: it stays down, the others pop up. */
 .bk-preset-buttons { display: inline-grid; gap: 0.5em; width: calc(var(--bk-pb-n) * 3.6em + 1.2em); max-width: 18em; }
-.bk-preset-buttons[data-tone="plain"] { --bk-a: var(--bk-accent, #e2582a); }
-.bk-preset-buttons:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-preset-buttons { --bk-a: var(--bk-accent, #e2582a); }
 .bk-pk-label { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bk-fg-soft); }
 
 /* The black bezel the keys sit in. */

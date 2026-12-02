@@ -1,7 +1,6 @@
 /* No. 065 Take a Number: a waitlist on a deli ticket machine. Send your email; your ticket pops out. */
 .bk-take-a-number { display: inline-grid; justify-items: center; gap: 1em; width: 18em; }
-.bk-take-a-number[data-tone="plain"] { --bk-a: var(--bk-accent, #d7322b); }
-.bk-take-a-number:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-take-a-number { --bk-a: var(--bk-accent, #d7322b); }
 
 /* The machine: a glossy red dome with the sign, a slot, and a tongue of tickets. */
 .bk-tn-machine { position: relative; display: grid; justify-items: center; width: 11em; height: 11.4em; }

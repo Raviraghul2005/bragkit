@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, root, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface MetroLineLabels {
@@ -14,7 +14,7 @@ const LABELS: MetroLineLabels = { steps: "Steps", done: "done" };
 
 const STOPS = ["Cart", "Delivery", "Payment", "Confirm"];
 
-export interface MetroLineProps extends BaseProps, ToneProps {
+export interface MetroLineProps extends BaseProps {
   /** The station names, in order. Two to six. */
   steps?: string[];
   /** The station the train is at, from 0. Default 1. */
@@ -33,7 +33,7 @@ export interface MetroLineProps extends BaseProps, ToneProps {
  * <MetroLine steps={["Cart", "Delivery", "Payment", "Confirm"]} current={step} />
  * ```
  */
-export function MetroLine({ steps = STOPS, current = 1, onStep, tone = "plain", labels, ...base }: MetroLineProps) {
+export function MetroLine({ steps = STOPS, current = 1, onStep, labels, ...base }: MetroLineProps) {
   const say = words(LABELS, labels);
   const list = steps.slice(0, 6);
   const n = list.length;
@@ -41,7 +41,7 @@ export function MetroLine({ steps = STOPS, current = 1, onStep, tone = "plain", 
   const pos = (i: number) => (n <= 1 ? 50 : (100 * i) / (n - 1));
 
   return (
-    <nav {...root("metro-line", { ...base, tone })} aria-label={say.steps} style={{ ...base.style, "--bk-ml-n": n, "--bk-ml-at": `${pos(at)}%` } as BragStyle}>
+    <nav {...root("metro-line", base)} aria-label={say.steps} style={{ ...withColor(base), "--bk-ml-n": n, "--bk-ml-at": `${pos(at)}%` } as BragStyle}>
       <div className="bk-ml-map">
         <span className="bk-ml-track" aria-hidden="true">
           <span className="bk-ml-done" />

@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "039",
@@ -26,7 +26,6 @@ export const meta: ExhibitMeta = {
     gate: { type: "string", placeholder: "B12", description: "The gate." },
     seat: { type: "string", default: "14A", description: "The seat." },
     href: { type: "string", placeholder: "https://", description: "Makes the pass a link." },
-    tone: toneProp("plain", "the pass"),
     labels: labelsProp("Partial<BoardingPassLabels>", { caption: "Boarding pass", passenger: "Passenger", date: "Date", boards: "Boards", gate: "Gate", seat: "Seat", route: "{from} to {to}" }),
   },
   example: { from: "LIS", fromCity: "Lisbon", to: "NRT", toCity: "Tokyo", flight: "BK 1027", passenger: "A. Traveller", date: "12 Apr", gate: "B12", seat: "14A" },

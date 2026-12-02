@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps } from "../../internal/base";
 import { useMounted } from "../../internal/hooks";
 import { useControlled, type FieldProps } from "../../internal/form";
 
@@ -13,7 +13,7 @@ export interface WallCalendarLabels {
 
 const LABELS: WallCalendarLabels = { previous: "Previous month", next: "Next month" };
 
-export interface WallCalendarProps extends BaseProps, ToneProps, FieldProps {
+export interface WallCalendarProps extends BaseProps, FieldProps {
   /** The chosen day, "2026-06-12". With it the calendar follows the prop; without it, it keeps its own. */
   value?: string;
   defaultValue?: string;
@@ -80,7 +80,6 @@ export const WallCalendar = forwardRef<HTMLDivElement, WallCalendarProps>(functi
     disabled,
     required,
     onBlur,
-    tone = "plain",
     labels,
     ...base
   },
@@ -174,7 +173,7 @@ export const WallCalendar = forwardRef<HTMLDivElement, WallCalendarProps>(functi
   const longDay = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
   return (
-    <div {...root("wall-calendar", { ...base, tone })} ref={ref} data-disabled={disabled || undefined} role="group" aria-label={label}>
+    <div {...root("wall-calendar", base)} ref={ref} data-disabled={disabled || undefined} role="group" aria-label={label}>
       <span className="bk-wc-nail" aria-hidden="true" />
       <span className="bk-wc-rings" aria-hidden="true" />
       <div className="bk-wc-page">

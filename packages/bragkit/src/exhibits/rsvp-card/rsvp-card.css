@@ -1,12 +1,9 @@
 /* No. 031 RSVP Card: a printed invitation. Choosing an answer presses a rubber stamp onto it. */
 .bk-rsvp-card { --bk-rv-top: #fffdf7; --bk-rv-bot: #f5f0e4; display: inline-block; width: 18em; color: var(--bk-on-case); }
-.bk-rsvp-card[data-tone="plain"] { --bk-a: var(--bk-accent, #b42318); }
-.bk-rsvp-card:not([data-tone="plain"]) { --bk-rv-top: var(--bk-t-top); --bk-rv-bot: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
-.bk-rsvp-card[data-tone="cobalt"] { color: var(--bk-on-cobalt); --bk-a: var(--bk-accent, #ffffff); }
+.bk-rsvp-card { --bk-a: var(--bk-accent, #b42318); }
 
 /* Heavy card stock with a thin printed border inset from the edge. */
 .bk-rv-card { position: relative; display: grid; justify-items: center; gap: 0.45em; padding: 1.6em 1.3em 1.3em; border-radius: calc(var(--bk-radius) * 0.25); background: linear-gradient(var(--bk-rv-top), var(--bk-rv-bot)); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.7em 1.2em -0.7em var(--bk-shade), 0 1.8em 2.4em -1.6em var(--bk-shade); text-align: center; overflow: hidden; }
-.bk-rsvp-card:not([data-tone="plain"]) .bk-rv-card { box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 0.7em 1.2em -0.7em var(--bk-t-shade), 0 1.8em 2.4em -1.6em var(--bk-t-shade); }
 .bk-rv-card::before { content: ""; position: absolute; inset: 0.55em; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: calc(var(--bk-radius) * 0.15); pointer-events: none; }
 
 .bk-rv-invited { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }

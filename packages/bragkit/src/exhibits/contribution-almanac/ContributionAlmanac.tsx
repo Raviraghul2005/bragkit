@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FocusEvent, type PointerEvent } from "react";
-import { root, safeHref, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, safeHref, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { toDayKey, type DayInput } from "../../internal/days";
 import { useReveal } from "../../internal/hooks";
 import { useNow } from "../../internal/use-now";
@@ -33,7 +33,7 @@ const LABELS: ContributionAlmanacLabels = {
   days: "days",
 };
 
-export interface ContributionAlmanacProps extends BaseProps, ToneProps {
+export interface ContributionAlmanacProps extends BaseProps {
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<ContributionAlmanacLabels>;
   /** Your activity: one `{ date, count }` per day. Days that are missing count as zero. */
@@ -100,7 +100,6 @@ export function ContributionAlmanac({
   href,
   unit = "contributions",
   caption = "Contributions",
-  tone = "mint",
   style,
   labels,
   ...base
@@ -168,11 +167,11 @@ export function ContributionAlmanac({
 
   return (
     <div
-      {...root("contribution-almanac", { ...base, tone })}
+      {...root("contribution-almanac", base, "bk-cased-mint")}
       ref={ref}
       data-phase={phase}
       data-per={cols}
-      style={{ "--bk-ca-per": cols, ...style } as BragStyle}
+      style={{ "--bk-ca-per": cols, ...withColor({ color: base.color, style }) } as BragStyle}
     >
       <div className="bk-ca-card">
         <span className="bk-ca-pin" data-side="l" aria-hidden="true" />

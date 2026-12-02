@@ -1,12 +1,9 @@
 /* No. 061 Goal Thermometer: the fundraising thermometer on a board. The red line rises to the amount. */
 .bk-goal-thermometer { --bk-gt-top: #fdfcf8; --bk-gt-bot: #f1eee6; display: inline-block; width: 13em; color: var(--bk-on-case); }
-.bk-goal-thermometer[data-tone="plain"] { --bk-a: var(--bk-accent, #d63a3a); }
-.bk-goal-thermometer:not([data-tone="plain"]) { --bk-gt-top: var(--bk-t-top); --bk-gt-bot: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
-.bk-goal-thermometer[data-tone="cobalt"] { color: var(--bk-on-cobalt); --bk-a: var(--bk-accent, #ff6b6b); }
+.bk-goal-thermometer { --bk-a: var(--bk-accent, #d63a3a); }
 
 /* A painted board, with a thin frame line. */
 .bk-gt-board { position: relative; display: grid; justify-items: center; gap: 0.9em; padding: 1.1em 1em 1.1em; border-radius: calc(var(--bk-radius) * 0.6); background: linear-gradient(var(--bk-gt-top), var(--bk-gt-bot)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(0, 0, 0, 0.14), 0 0.9em 1.3em -0.7em var(--bk-shade), 0 2em 2.6em -1.6em var(--bk-shade); }
-.bk-goal-thermometer:not([data-tone="plain"]) .bk-gt-board { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 2px rgba(0, 0, 0, 0.1), 0 0.9em 1.3em -0.7em var(--bk-t-shade), 0 2em 2.6em -1.6em var(--bk-t-shade); }
 .bk-gt-board::before { content: ""; position: absolute; inset: 0.4em; border: 1px solid currentColor; border-radius: calc(var(--bk-radius) * 0.4); opacity: 0.12; pointer-events: none; }
 .bk-gt-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; letter-spacing: -0.015em; text-align: center; }
 

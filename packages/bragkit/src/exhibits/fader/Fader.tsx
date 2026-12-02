@@ -1,10 +1,10 @@
 "use client";
 
 import { forwardRef, useId } from "react";
-import { clamp, root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, root, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 
-export interface FaderProps extends BaseProps, ToneProps, FieldProps {
+export interface FaderProps extends BaseProps, FieldProps {
   /** The fader's name, printed on the panel. Default "Volume". */
   label?: string;
   /** With it the fader follows the prop; without it, it keeps its own value. */
@@ -52,7 +52,6 @@ export const Fader = forwardRef<HTMLInputElement, FaderProps>(function Fader(
     disabled,
     required,
     onBlur,
-    tone = "plain",
     ...base
   },
   ref,
@@ -67,7 +66,7 @@ export const Fader = forwardRef<HTMLInputElement, FaderProps>(function Fader(
   const spaces = Math.round(clamp(marks, 1, 20));
 
   return (
-    <div {...root("fader", { ...base, tone })} data-disabled={disabled || undefined} style={{ ...base.style, "--bk-fd-share": share } as BragStyle}>
+    <div {...root("fader", base)} data-disabled={disabled || undefined} style={{ ...withColor(base), "--bk-fd-share": share } as BragStyle}>
       <div className="bk-fd-panel">
         <span className="bk-fd-head">
           <label className="bk-fd-label" htmlFor={`${id}-range`}>

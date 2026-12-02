@@ -1,7 +1,6 @@
 /* No. 048 Back Soon Sign: a cardboard sign on a string, with a clock showing when you will be back. */
 .bk-back-soon-sign { display: inline-grid; justify-items: center; width: 15em; color: #1f1f22; }
-.bk-back-soon-sign[data-tone="plain"] { --bk-a: var(--bk-accent, #c8322b); }
-.bk-back-soon-sign:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-back-soon-sign { --bk-a: var(--bk-accent, #c8322b); }
 
 /* The hook on the door and the string the sign hangs from. */
 .bk-bs-hook { position: relative; z-index: 2; width: 0.8em; height: 0.8em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3f3f3, #9a9aa0 60%, #5c5c62); box-shadow: 0 0.15em 0.25em rgba(0, 0, 0, 0.35); }

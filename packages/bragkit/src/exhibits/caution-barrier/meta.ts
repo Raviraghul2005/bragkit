@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "100",
@@ -18,7 +18,6 @@ export const meta: ExhibitMeta = {
     message: { type: "string", default: "Payments are slow right now. We're on it.", description: "The message." },
     open: { type: "boolean", default: true, description: "Shown. False lifts it away." },
     urgency: { type: "enum", options: ["polite", "assertive"], default: "polite", description: "How screen readers announce it." },
-    tone: toneProp("plain", "the stripes"),
     onClose: { type: "function", shape: "() => void", description: "Shows a close button; called when it is pressed." },
     labels: labelsProp("Partial<CautionBarrierLabels>", { close: "Dismiss" }),
   },

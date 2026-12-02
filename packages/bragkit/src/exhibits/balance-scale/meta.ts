@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "060",
@@ -18,7 +18,6 @@ export const meta: ExhibitMeta = {
     left: { type: "json", shape: "{ label: string; value: number; display?: string }", default: { label: "Others", value: 38 }, description: "The left pan." },
     right: { type: "json", shape: "{ label: string; value: number; display?: string }", default: { label: "Us", value: 62 }, description: "The right pan." },
     maxTilt: { type: "number", default: 14, min: 4, max: 30, step: 1, description: "The steepest the beam tips, in degrees." },
-    tone: toneProp("plain", "the heavier side"),
   },
   example: { title: "Time saved per week", left: { label: "By hand", value: 2, display: "2 h" }, right: { label: "With us", value: 9, display: "9 h" } },
   live: false,

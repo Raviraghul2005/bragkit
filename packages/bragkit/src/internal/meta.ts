@@ -1,5 +1,3 @@
-import type { Tone } from "./base";
-
 /** The category slugs. Each is also a URL on the website: /components/<slug>. */
 export type Category = "controls" | "forms" | "landing" | "status" | "ai" | "shop" | "events" | "data" | "media" | "personal";
 
@@ -9,7 +7,6 @@ export type PropSpec =
   | { type: "number"; default?: number; min: number; max: number; step?: number; description: string }
   | { type: "boolean"; default?: boolean; description: string }
   | { type: "enum"; options: readonly string[]; default?: string; description: string }
-  | { type: "tone"; default?: Tone; description: string }
   /** Arrays and objects. `shape` is the TypeScript type, as text. */
   | { type: "json"; shape: string; default?: unknown; description: string }
   /** Callbacks. Documented, not editable on the site. */
@@ -49,12 +46,6 @@ export interface ExhibitMeta {
   /** True when it runs in the browser (interaction or timers); false when it is a server component. */
   client: boolean;
 }
-
-export const toneProp = (def: Tone, what = "the component"): PropSpec => ({
-  type: "tone",
-  default: def,
-  description: `Colour of ${what}.`,
-});
 
 /** Words a component shows that are not data, as one prop. Every key has an English default. */
 export const labelsProp = (shape: string, defaults: Record<string, string>): PropSpec => ({

@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useId, useState, type FormEvent } from "react";
-import { root, safeHref, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, words, type BaseProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface MailboxLabels {
@@ -35,7 +35,7 @@ const LABELS: MailboxLabels = {
   privacy: "Privacy policy",
 };
 
-export interface MailboxProps extends BaseProps, ToneProps {
+export interface MailboxProps extends BaseProps {
   /** Called with the email when the form is sent. Throw (or reject) to show the error line. */
   onSubscribe?: (email: string) => void | Promise<void>;
   /** Show it already subscribed: the flag up. */
@@ -62,7 +62,7 @@ export interface MailboxProps extends BaseProps, ToneProps {
  * ```
  */
 export const Mailbox = forwardRef<HTMLInputElement, MailboxProps>(function Mailbox(
-  { onSubscribe, subscribed = false, name = "email", action, disabled, privacyHref, tone = "plain", labels, ...base },
+  { onSubscribe, subscribed = false, name = "email", action, disabled, privacyHref, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -88,7 +88,7 @@ export const Mailbox = forwardRef<HTMLInputElement, MailboxProps>(function Mailb
   const up = state === "done";
 
   return (
-    <div {...root("mailbox", { ...base, tone })} data-up={up || undefined} data-posted={posted || undefined}>
+    <div {...root("mailbox", base)} data-up={up || undefined} data-posted={posted || undefined}>
       <div className="bk-mx-scene" aria-hidden="true">
         {posted ? <span className="bk-mx-letter" /> : null}
         <span className="bk-mx-box">

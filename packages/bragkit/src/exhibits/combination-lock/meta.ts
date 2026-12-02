@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "063",
@@ -29,7 +29,6 @@ export const meta: ExhibitMeta = {
     required: { type: "boolean", default: false, description: "The form will not send until it is filled." },
     disabled: { type: "boolean", default: false, description: "Can't be typed in." },
     finish: finishProp("a bike lock: a painted body with a window of cream number drums and a steel shackle that springs open."),
-    tone: toneProp("plain", "the box you are typing in and the padlock"),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called with the code after every change." },
     onComplete: { type: "function", shape: "(value: string) => void", description: "Called once every box is filled." },
     onResend: { type: "function", shape: "() => void", description: "Shows a Resend code button that calls it." },

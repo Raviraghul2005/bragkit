@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "101",
@@ -22,7 +22,6 @@ export const meta: ExhibitMeta = {
     },
     value: { type: "number", min: 0, max: 20, step: 1, description: "The slide shown, from 0." },
     defaultValue: { type: "number", default: 0, min: 0, max: 20, step: 1, description: "The slide at the start." },
-    tone: toneProp("plain", "nothing: the projector is beige"),
     onChange: { type: "function", shape: "(index: number) => void", description: "Called with the new slide's index." },
     labels: labelsProp("Partial<SlideProjectorLabels>", {
       previous: "Previous slide",

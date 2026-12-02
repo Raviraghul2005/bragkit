@@ -1,7 +1,6 @@
 /* No. 089 Hourglass: a loader. The sand runs down; when the top is empty the glass turns over. */
 .bk-hourglass { display: inline-grid; justify-items: center; gap: 0.6em; }
-.bk-hourglass[data-tone="plain"] { --bk-a: var(--bk-accent, #d9a441); }
-.bk-hourglass:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+.bk-hourglass { --bk-a: var(--bk-accent, #d9a441); }
 
 /* The frame: two turned wooden caps joined by three dowels (two show). */
 .bk-hg-frame { position: relative; display: block; width: 4.6em; height: 7.6em; }

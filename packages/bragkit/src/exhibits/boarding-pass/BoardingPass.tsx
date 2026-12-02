@@ -1,4 +1,4 @@
-import { fill, root, safeHref, words, type Variant, type BaseProps, type ToneProps } from "../../internal/base";
+import { fill, root, safeHref, words, type Variant, type BaseProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface BoardingPassLabels {
@@ -22,7 +22,7 @@ const LABELS: BoardingPassLabels = {
   route: "{from} to {to}",
 };
 
-export interface BoardingPassProps extends BaseProps, ToneProps {
+export interface BoardingPassProps extends BaseProps {
   /** The airport code you leave from. Default "LIS". */
   from?: string;
   fromCity?: string;
@@ -65,7 +65,6 @@ export function BoardingPass({
   gate,
   seat = "14A",
   href,
-  tone = "plain",
   variant = "full",
   labels,
   ...base
@@ -119,7 +118,7 @@ export function BoardingPass({
   );
 
   return (
-    <div {...root("boarding-pass", { ...base, tone })} data-variant={variant}>
+    <div {...root("boarding-pass", base)} data-variant={variant}>
       {href ? (
         <a className="bk-bp-pass" href={safeHref(href)}>
           {pass}

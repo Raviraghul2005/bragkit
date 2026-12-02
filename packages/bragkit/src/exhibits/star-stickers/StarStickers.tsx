@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useId, useState } from "react";
-import { clamp, fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, fill, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -16,7 +16,7 @@ const LABELS: StarStickersLabels = { label: "Rating", star: "{n} of {max} stars"
 
 const TILT = [-8, 5, -3, 7, -6, 4, -5, 6, -4, 3];
 
-export interface StarStickersProps extends BaseProps, ToneProps, FieldProps {
+export interface StarStickersProps extends BaseProps, FieldProps {
   /** Stars given, from 0 to max. With it the sheet follows the prop; without it, it keeps its own. */
   value?: number;
   defaultValue?: number;
@@ -37,7 +37,7 @@ export interface StarStickersProps extends BaseProps, ToneProps, FieldProps {
  * ```
  */
 export const StarStickers = forwardRef<HTMLInputElement, StarStickersProps>(function StarStickers(
-  { value, defaultValue, onChange, max = 5, name, disabled, required, onBlur, tone = "plain", labels, ...base },
+  { value, defaultValue, onChange, max = 5, name, disabled, required, onBlur, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -49,7 +49,7 @@ export const StarStickers = forwardRef<HTMLInputElement, StarStickersProps>(func
   const [from, setFrom] = useState<number | null>(null);
 
   return (
-    <div {...root("star-stickers", { ...base, tone })} data-disabled={disabled || undefined}>
+    <div {...root("star-stickers", base)} data-disabled={disabled || undefined}>
       <span className="bk-ss-label" id={`${id}-label`}>
         {say.label}
       </span>

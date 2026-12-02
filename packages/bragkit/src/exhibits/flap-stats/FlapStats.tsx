@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { root, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, type BaseProps } from "../../internal/base";
 import { Flap } from "../../internal/Flap";
 import { useIsoLayoutEffect, useReveal } from "../../internal/hooks";
 
@@ -17,7 +17,7 @@ const STATS: FlapStat[] = [
   { label: "Countries", value: 42 },
 ];
 
-export interface FlapStatsProps extends BaseProps, ToneProps {
+export interface FlapStatsProps extends BaseProps {
   stats?: FlapStat[];
   /** Over the board. */
   title?: string;
@@ -41,7 +41,7 @@ export function figure(value: number | string, locale = "en-US"): string {
  * <FlapStats stats={[{ label: "Users", value: users }, { label: "Uptime", value: "99.9%" }]} />
  * ```
  */
-export function FlapStats({ stats = STATS, title, locale = "en-US", tone = "plain", ...base }: FlapStatsProps) {
+export function FlapStats({ stats = STATS, title, locale = "en-US", ...base }: FlapStatsProps) {
   const [ref, phase] = useReveal<HTMLDivElement>();
   const finals = stats.map((s) => figure(s.value, locale));
   // While it runs, the board shows scrambled digits that settle column by column.
@@ -73,7 +73,7 @@ export function FlapStats({ stats = STATS, title, locale = "en-US", tone = "plai
           .join("");
 
   return (
-    <div {...root("flap-stats", { ...base, tone })} ref={ref}>
+    <div {...root("flap-stats", base)} ref={ref}>
       {title ? <span className="bk-fl-title">{title}</span> : null}
       <dl className="bk-fl-board">
         {stats.map((s, row) => (

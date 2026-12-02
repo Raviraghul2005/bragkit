@@ -1,7 +1,6 @@
 /* No. 044 Envelope: a send button. The letter slides in, the flap folds shut, a postmark lands. */
 .bk-envelope { --bk-ev-top: #fdfcf9; --bk-ev-bot: #efece4; --bk-ev-in: #dedad0; --bk-ev-shade: var(--bk-shade); display: inline-block; width: 15em; color: var(--bk-on-case); }
-.bk-envelope[data-tone="plain"] { --bk-a: var(--bk-accent, #2f3a5c); }
-.bk-envelope:not([data-tone="plain"]) { --bk-ev-top: var(--bk-t-top); --bk-ev-bot: var(--bk-t); --bk-ev-in: color-mix(in srgb, var(--bk-t) 75%, #000); --bk-ev-shade: var(--bk-t-shade); }
+.bk-envelope { --bk-a: var(--bk-accent, #2f3a5c); }
 
 .bk-ev-button { position: relative; display: block; width: 100%; height: 13em; perspective: 40em; color: inherit; filter: drop-shadow(0 1px 1px rgba(22, 22, 20, 0.12)) drop-shadow(0 0.7em 0.8em var(--bk-ev-shade)); }
 .bk-ev-button:disabled { cursor: not-allowed; opacity: 0.6; }
@@ -30,7 +29,6 @@
 
 /* The postmark: two rings, the word, and three wavy cancel lines. */
 .bk-ev-mark { white-space: nowrap; position: absolute; z-index: 4; right: 0.9em; top: 6.2em; display: grid; place-content: center; justify-items: center; width: 4.3em; height: 4.3em; border-radius: 50%; border: 2px solid var(--bk-paint); box-shadow: inset 0 0 0 0.25em transparent, inset 0 0 0 calc(0.25em + 1px) var(--bk-paint); color: var(--bk-a-text); font-family: var(--bk-font-mono); font-size: 0.75em; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transform: rotate(-14deg) scale(1.5); transition: opacity 160ms, transform 360ms var(--bk-ease-lift); pointer-events: none; mix-blend-mode: multiply; }
-.bk-envelope:not([data-tone="plain"]) .bk-ev-mark { --bk-a: var(--bk-accent, var(--bk-on-case)); }
 .bk-ev-mark > span { font-size: calc(1em * var(--bk-ev-mark-fit, 1)); }
 .bk-ev-mark small { font-size: 0.62em; letter-spacing: 0.14em; opacity: 0.8; }
 .bk-ev-mark::after { content: ""; position: absolute; right: 100%; top: 50%; width: 3.6em; height: 1.6em; margin-top: -0.8em; background: radial-gradient(ellipse 0.55em 0.3em at 50% 0, transparent 0.38em, var(--bk-paint) 0.39em 0.5em, transparent 0.51em) 0 0 / 1.1em 0.55em repeat; opacity: 0.8; }

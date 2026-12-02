@@ -1,7 +1,6 @@
 /* No. 093 Gift Tags: a tag input as paper tags on a string. A new tag drops on and swings. */
 .bk-gift-tags { display: grid; gap: 0.4em; width: 22em; max-width: 100%; }
-.bk-gift-tags[data-tone="plain"] { --bk-a: var(--bk-accent, #b85c38); }
-.bk-gift-tags:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-gift-tags { --bk-a: var(--bk-accent, #b85c38); }
 .bk-gt-label { font-size: 0.875em; font-weight: 500; color: var(--bk-ink); }
 
 /* The line: a field with a string along each row; the tags hang from it. */

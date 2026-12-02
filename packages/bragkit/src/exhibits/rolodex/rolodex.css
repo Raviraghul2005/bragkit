@@ -1,7 +1,6 @@
 /* No. 075 Rolodex: a select as a rotary card file. The cards flip forward or back to the chosen one. */
 .bk-rolodex { display: inline-grid; gap: 0.5em; width: 17em; }
-.bk-rolodex[data-tone="plain"] { --bk-a: var(--bk-accent, #c2410c); }
-.bk-rolodex:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-rolodex { --bk-a: var(--bk-accent, #c2410c); }
 .bk-rx-label { font-family: var(--bk-font-mono); font-size: 0.6875em; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bk-fg-soft); }
 
 .bk-rx-file { position: relative; display: grid; grid-template-columns: 1.5em 1fr 1.5em; align-items: end; padding-bottom: 1.1em; }

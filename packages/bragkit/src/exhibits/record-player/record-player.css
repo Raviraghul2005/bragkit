@@ -1,11 +1,9 @@
 /* No. 054 Record Player: a turntable. Started, the tonearm swings onto the record and the platter spins. */
 .bk-record-player { --bk-rp-top: #3a3a40; --bk-rp-bot: #222226; display: inline-grid; gap: 0.95em; width: 18em; }
-.bk-record-player[data-tone="plain"] { --bk-a: var(--bk-accent, #e8e2d2); }
-.bk-record-player:not([data-tone="plain"]) { --bk-rp-top: var(--bk-t-top); --bk-rp-bot: var(--bk-t); --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-record-player { --bk-a: var(--bk-accent, #e8e2d2); }
 
 /* The plinth. Lengths below are measured from its top-left corner. */
 .bk-rp-deck { position: relative; width: 18em; height: 13em; border-radius: calc(var(--bk-radius) * 0.9); background: linear-gradient(var(--bk-rp-top), var(--bk-rp-bot)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 3px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1.1em 1.7em -0.9em var(--bk-shade), 0 2.4em 3.2em -1.9em var(--bk-shade); }
-.bk-record-player:not([data-tone="plain"]) .bk-rp-deck { box-shadow: inset 0 1px 0 var(--bk-t-rim), inset 0 -2px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.18), 0 1.1em 1.7em -0.9em var(--bk-t-shade), 0 2.4em 3.2em -1.9em var(--bk-t-shade); }
 
 /* The platter, centred at 6.6em × 6.5em, with the record on it. */
 .bk-rp-platter { position: absolute; left: 1em; top: 0.9em; width: 11.2em; height: 11.2em; border-radius: 50%; background: radial-gradient(circle, #2b2b2f 68%, #9a9aa2 69% 71%, #4b4b52 72%); box-shadow: 0 0.3em 0.6em rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
@@ -36,7 +34,6 @@
 .bk-rp-start:active { transform: translateY(0.15em); }
 .bk-rp-speed { position: absolute; left: 12.7em; top: 11.32em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.55); }
 .bk-rp-speed { left: calc(12.6em / 0.625); top: calc(11.35em / 0.625); }
-.bk-record-player:not([data-tone="plain"]) .bk-rp-speed { color: var(--bk-on-case); opacity: 0.6; }
 
 .bk-rp-caption { display: grid; gap: 0.15em; }
 .bk-rp-title { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.125em; line-height: 1.1; letter-spacing: -0.015em; color: var(--bk-ink); }

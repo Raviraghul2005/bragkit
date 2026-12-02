@@ -1,7 +1,6 @@
 /* No. 092 Magnifier: a search field with a magnifying glass that slides to the end of your words. */
 .bk-magnifier { --bk-mg-pad: 1em; display: block; width: 20em; max-width: 100%; padding: 0.2em 0 1.4em; }
-.bk-magnifier[data-tone="plain"] { --bk-a: var(--bk-accent, #2a2b30); }
-.bk-magnifier:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-magnifier { --bk-a: var(--bk-accent, #2a2b30); }
 
 /* The field: a strip of paper with the text on it. */
 .bk-mg-paper { position: relative; display: block; border-radius: calc(var(--bk-radius) * 0.6); background: linear-gradient(#ffffff, #f7f6f2); box-shadow: inset 0 0 0 1px var(--bk-hairline), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0.5em 0.9em -0.5em var(--bk-shade); }

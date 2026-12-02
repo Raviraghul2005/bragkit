@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useId, useState } from "react";
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 
 export interface GearOption {
@@ -16,7 +16,7 @@ const OPTIONS: GearOption[] = [
   { value: "yearly", label: "Yearly" },
 ];
 
-export interface GearShiftProps extends BaseProps, ToneProps, FieldProps {
+export interface GearShiftProps extends BaseProps, FieldProps {
   /** Two to four positions, left to right. */
   options?: GearOption[];
   /** The chosen value. With it the lever follows the prop; without it, it keeps its own. */
@@ -49,7 +49,7 @@ const RAD = Math.PI / 180;
  * ```
  */
 export const GearShift = forwardRef<HTMLInputElement, GearShiftProps>(function GearShift(
-  { options = OPTIONS, value, defaultValue, onChange, label = "Billing", name, disabled, required, onBlur, tone = "plain", ...base },
+  { options = OPTIONS, value, defaultValue, onChange, label = "Billing", name, disabled, required, onBlur, ...base },
   ref,
 ) {
   const id = useId();
@@ -68,9 +68,9 @@ export const GearShift = forwardRef<HTMLInputElement, GearShiftProps>(function G
 
   return (
     <div
-      {...root("gear-shift", { ...base, tone })}
+      {...root("gear-shift", base)}
       data-disabled={disabled || undefined}
-      style={{ ...base.style, "--bk-gs-turn": `${leverAngle(index, n)}deg` } as BragStyle}
+      style={{ ...withColor(base), "--bk-gs-turn": `${leverAngle(index, n)}deg` } as BragStyle}
     >
       <svg className="bk-gs-gate" viewBox="0 0 16 9.6" aria-hidden="true">
         <path d={`M${a.x} ${a.y}A6 6 0 0 1 ${b.x} ${b.y}`} />

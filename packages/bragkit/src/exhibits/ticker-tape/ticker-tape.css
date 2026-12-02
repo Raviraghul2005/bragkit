@@ -1,7 +1,6 @@
 /* No. 081 Ticker Tape: a stock ticker under a glass dome. While it waits, the tape feeds out. */
 .bk-ticker-tape { display: flex; align-items: flex-end; width: 18em; max-width: 100%; height: 6.2em; }
-.bk-ticker-tape[data-tone="plain"] { --bk-a: var(--bk-accent, #3d4f7c); }
-.bk-ticker-tape:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-ticker-tape { --bk-a: var(--bk-accent, #3d4f7c); }
 
 .bk-tt-machine { position: relative; z-index: 2; flex: none; display: grid; justify-items: center; width: 5.4em; }
 /* The glass dome with the type wheel inside. */

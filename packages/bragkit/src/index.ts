@@ -2,7 +2,7 @@
 // is also its own entry (bragkit/now-playing), so bundlers only ship what you import.
 // Styles: import "bragkit/styles.css" once.
 
-export type { BaseProps, BragStyle, Theme, Tone, ToneProps, Variant } from "./internal/base";
+export type { BaseProps, BragStyle, Theme, Variant } from "./internal/base";
 export type { Category, ExhibitMeta, PropSpec } from "./internal/meta";
 
 // Primitives

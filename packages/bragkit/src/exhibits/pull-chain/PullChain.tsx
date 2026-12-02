@@ -1,11 +1,11 @@
 "use client";
 
 import { forwardRef, useRef, useState, type PointerEvent } from "react";
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 import { mergeRefs, useControlled, type FieldProps } from "../../internal/form";
 
-export interface PullChainProps extends BaseProps, ToneProps, FieldProps {
+export interface PullChainProps extends BaseProps, FieldProps {
   /** The lamp is lit. With it the lamp follows the prop; without it, it keeps its own state. */
   checked?: boolean;
   /** Lit at the start when `checked` is not given. Default `true`. */
@@ -34,7 +34,7 @@ const MAX_PULL = 56;
  * ```
  */
 export const PullChain = forwardRef<HTMLInputElement, PullChainProps>(function PullChain(
-  { checked, defaultChecked = true, onChange, label = "Light", value = "on", name, disabled, required, onBlur, tone = "plain", ...base },
+  { checked, defaultChecked = true, onChange, label = "Light", value = "on", name, disabled, required, onBlur, ...base },
   ref,
 ) {
   const [on, setOn] = useControlled(checked, defaultChecked, true, onChange);
@@ -79,11 +79,11 @@ export const PullChain = forwardRef<HTMLInputElement, PullChainProps>(function P
 
   return (
     <div
-      {...root("pull-chain", { ...base, tone })}
+      {...root("pull-chain", base)}
       data-on={on || undefined}
       data-disabled={disabled || undefined}
       data-held={pull > 0 || undefined}
-      style={{ ...base.style, "--bk-pc-pull": `${pull}px` } as BragStyle}
+      style={{ ...withColor(base), "--bk-pc-pull": `${pull}px` } as BragStyle}
     >
       <span className="bk-pc-cord" aria-hidden="true" />
       <span key={`l${snaps}`} className="bk-pc-lamp" data-snap={snaps > 0 || undefined} aria-hidden="true">

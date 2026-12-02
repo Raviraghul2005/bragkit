@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { fit, root, safeHref, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fit, root, safeHref, words, type BaseProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface MarqueeSignLabels {
@@ -11,7 +11,7 @@ export interface MarqueeSignLabels {
 
 const LABELS: MarqueeSignLabels = { close: "Dismiss" };
 
-export interface MarqueeSignProps extends BaseProps, ToneProps {
+export interface MarqueeSignProps extends BaseProps {
   /** The announcement, in the letter board. Default "Now showing: version 3". */
   message?: string;
   /** A small line under it. */
@@ -32,7 +32,7 @@ export interface MarqueeSignProps extends BaseProps, ToneProps {
  * <MarqueeSign message="Now showing: version 3" note="See what's new" href="/changelog" />
  * ```
  */
-export function MarqueeSign({ message = "Now showing: version 3", note, href, onClose, tone = "plain", labels, ...base }: MarqueeSignProps) {
+export function MarqueeSign({ message = "Now showing: version 3", note, href, onClose, labels, ...base }: MarqueeSignProps) {
   const say = words(LABELS, labels);
   const [shown, setShown] = useState(true);
   const link = safeHref(href);
@@ -48,7 +48,7 @@ export function MarqueeSign({ message = "Now showing: version 3", note, href, on
   );
 
   return (
-    <aside {...root("marquee-sign", { ...base, tone })} aria-label={message}>
+    <aside {...root("marquee-sign", base)} aria-label={message}>
       <span className="bk-mq-bulbs" aria-hidden="true" />
       {link ? (
         <a className="bk-mq-board" href={link}>

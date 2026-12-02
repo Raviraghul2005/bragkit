@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "082",
@@ -23,7 +23,6 @@ export const meta: ExhibitMeta = {
       description: "The answer so far.",
     },
     streaming: { type: "boolean", default: false, description: "Still printing." },
-    tone: toneProp("plain", "the ink"),
   },
   example: { label: "Answer" },
   live: false,

@@ -9,12 +9,11 @@
   --bk-ca-month-w: calc(6 * var(--bk-ca-c) + 5 * var(--bk-ca-g));
   --bk-ca-ink: var(--bk-on-case);
   --bk-ca-soft: var(--bk-on-case-soft);
-  /* The ink: the strong colour of the tone, or plain black ink. */
+  /* The ink: the one colour (mint unless you set one). */
   --bk-ca-a: var(--bk-a);
   width: calc(var(--bk-ca-per, 6) * var(--bk-ca-month-w) + (var(--bk-ca-per, 6) - 1) * var(--bk-ca-gx) + 2 * var(--bk-ca-pad));
   max-width: 100%;
 }
-.bk-contribution-almanac[data-tone="plain"] { --bk-ca-a: var(--bk-accent, #26262a); }
 
 /* The card: printed paper, pinned to the wall at the top corners. */
 .bk-ca-card { container: bk-card / inline-size; position: relative; display: grid; gap: 1.15em; padding: 1.3em var(--bk-ca-pad) 1.25em; border-radius: calc(var(--bk-radius) * 0.467); color: var(--bk-ca-ink); background: linear-gradient(var(--bk-paper), var(--bk-paper-shade)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(9, 9, 11, 0.05), var(--bk-shadow-paper); }

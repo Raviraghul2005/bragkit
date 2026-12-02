@@ -60,7 +60,7 @@ export function BookAndPatrons() {
             <h3>Sign the guestbook.</h3>
             <p>Leave your name and a link to your site. You can add the same guestbook to your own.</p>
             <div className="book-floor">
-              <VisitorsBook entries={[]} tone="plain" caption="Guestbook" style={{ "--bk-scale": 0.8 }} />
+              <VisitorsBook entries={[]} caption="Guestbook" style={{ "--bk-scale": 0.8 }} />
             </div>
           </div>
           <a className="btn btn-l case-cta" href={site.signBook}>

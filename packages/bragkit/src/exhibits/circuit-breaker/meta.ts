@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "090",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     message: { type: "string", placeholder: "We couldn't load your orders.", description: "A line under the title." },
     status: { type: "enum", options: ["tripped", "retrying", "on"], default: "tripped", description: "Set it from your retry." },
     level: { type: "number", default: 2, min: 1, max: 6, step: 1, description: "The title's heading level." },
-    tone: toneProp("plain", "the flag and the lamp"),
     onRetry: { type: "function", shape: "() => void", description: "Called when the switch is flipped back up." },
     labels: labelsProp("Partial<CircuitBreakerLabels>", { retry: "Flip it back to try again", retrying: "Trying again…", on: "Back on", tripped: "Tripped" }),
   },

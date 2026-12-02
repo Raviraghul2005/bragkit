@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "016",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     viewBox: { type: "string", default: "0 0 300 100", description: "The viewBox of that path." },
     note: { type: "string", placeholder: "London, 1843", description: "Small line under the signature." },
     caption: { type: "string", default: "Signed", description: "Small label." },
-    tone: toneProp("cobalt", "the ink"),
   },
   example: { name: "Ada Lovelace", note: "London, 1843" },
   live: false,

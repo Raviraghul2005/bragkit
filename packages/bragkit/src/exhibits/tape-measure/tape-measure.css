@@ -1,7 +1,6 @@
 /* No. 078 Tape Measure: a progress bar as a steel tape pulled out of its case to the value. */
 .bk-tape-measure { display: grid; gap: 0.45em; width: 20em; max-width: 100%; min-width: 0; }
-.bk-tape-measure[data-tone="plain"] { --bk-a: var(--bk-accent, #f2bf1d); }
-.bk-tape-measure:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+.bk-tape-measure { --bk-a: var(--bk-accent, #f2bf1d); }
 .bk-tm-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; font-size: 0.875em; color: var(--bk-ink-soft); }
 .bk-tm-head b { font-family: var(--bk-font-mono); font-weight: 600; color: var(--bk-ink); }
 

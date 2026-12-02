@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "083",
@@ -22,7 +22,6 @@ export const meta: ExhibitMeta = {
     name: { type: "string", placeholder: "password", description: "The field name in a form." },
     required: { type: "boolean", default: false, description: "The form will not send without one." },
     disabled: { type: "boolean", default: false, description: "Can't be typed in." },
-    tone: toneProp("plain", "the strong notches"),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called after every change." },
     onStrength: { type: "function", shape: "(score: number) => void", description: "Called when the strength changes, 0 to 4." },
     score: { type: "function", shape: "(password: string) => number", description: "Your own strength check, 0 to 4." },

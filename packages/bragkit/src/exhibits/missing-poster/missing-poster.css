@@ -1,11 +1,8 @@
 /* No. 049 Missing Poster: a 404 page as a poster. The strips at the bottom tear off and are links. */
 .bk-missing-poster { --bk-mp-top: #fefefc; --bk-mp-bot: #f4f2ec; display: inline-block; width: 17em; color: var(--bk-on-case); }
-.bk-missing-poster[data-tone="plain"] { --bk-a: var(--bk-accent, var(--bk-on-case)); }
-.bk-missing-poster:not([data-tone="plain"]) { --bk-mp-top: var(--bk-t-top); --bk-mp-bot: var(--bk-t); }
-.bk-missing-poster[data-tone="cobalt"] { color: var(--bk-on-cobalt); }
+.bk-missing-poster { --bk-a: var(--bk-accent, var(--bk-on-case)); }
 
 .bk-mp-paper { position: relative; display: grid; justify-items: center; gap: 0.55em; padding: 1.8em 1.3em 0; text-align: center; border-radius: calc(var(--bk-radius) * 0.1); background: linear-gradient(var(--bk-mp-top), var(--bk-mp-bot)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(0, 0, 0, 0.1), 0 0.8em 1.2em -0.7em var(--bk-shade); transform: rotate(0.8deg); }
-.bk-missing-poster:not([data-tone="plain"]) .bk-mp-paper { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.8em 1.2em -0.7em var(--bk-t-shade); }
 
 /* Two strips of tape at the top corners. */
 .bk-mp-tape { position: absolute; top: -0.55em; width: 3.4em; height: 1.2em; background: rgba(236, 226, 196, 0.72); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08); }
@@ -13,7 +10,6 @@
 .bk-mp-tape-r { right: -0.6em; transform: rotate(28deg); }
 
 .bk-mp-caption { font-family: var(--bk-display); font-stretch: var(--bk-display-stretch); font-weight: var(--bk-display-weight); font-size: 1.9em; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bk-a-text); }
-.bk-missing-poster:not([data-tone="plain"]) .bk-mp-caption { color: inherit; }
 .bk-mp-title { margin: 0.2em 0 0; font-family: var(--bk-font-sans); font-size: 1.125em; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: inherit; }
 .bk-mp-message { margin: 0; max-width: 13em; font-size: 0.8125em; line-height: 1.45; opacity: 0.8; }
 .bk-mp-path { display: grid; gap: 0.3em; justify-items: center; margin: 0.35em 0 0; padding: 0.55em 0.8em; max-width: 100%; border: 1px dashed color-mix(in srgb, currentColor 30%, transparent); border-radius: 0.3em; }

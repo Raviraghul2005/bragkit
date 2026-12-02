@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { root, safeHref, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, words, type BaseProps } from "../../internal/base";
 import { prefersReducedMotion, useIsoLayoutEffect } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -25,7 +25,7 @@ export interface ToastAction {
 /** Where it sits. inline: where you put it. The others fix it to that corner of the window. */
 export type ToastPosition = "inline" | "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
 
-export interface PaperPlaneProps extends BaseProps, ToneProps {
+export interface PaperPlaneProps extends BaseProps {
   /** Bold, at the top of the note. */
   title?: string;
   /** The note's text, or your own content. */
@@ -71,7 +71,6 @@ export function PaperPlane({
   action,
   position = "inline",
   urgency,
-  tone = "plain",
   labels,
   ...base
 }: PaperPlaneProps) {
@@ -118,7 +117,7 @@ export function PaperPlane({
 
   return (
     <div
-      {...root("paper-plane", { ...base, tone })}
+      {...root("paper-plane", base)}
       data-phase={phase}
       data-kind={kind}
       data-position={position === "inline" ? undefined : position}

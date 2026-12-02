@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "038",
@@ -35,7 +35,6 @@ export const meta: ExhibitMeta = {
     footnote: { type: "string", placeholder: "Prices in USD. Taxes may apply.", description: "A small line under the plans." },
     level: { type: "number", default: 3, min: 2, max: 6, description: "Heading level of each plan's name." },
     finish: finishProp("the plans become paper cards pinned to a black felt letter board in an oak frame, each price in white peg letters."),
-    tone: toneProp("plain", "the recommended plan, its badge and button"),
     onSelect: { type: "function", shape: '(id: string, billing: "monthly" | "yearly", plan: PricingPlan) => void', description: "Called when a plan's button is pressed." },
     onBillingChange: { type: "function", shape: '(billing: "monthly" | "yearly") => void', description: "Called when the visitor switches period." },
     labels: labelsProp("Partial<MenuBoardLabels>", {

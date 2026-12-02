@@ -1,7 +1,6 @@
 /* No. 084 Wall Calendar: a date picker on a nail. The chosen day gets a marker circle; months flip over. */
 .bk-wall-calendar { position: relative; display: inline-grid; justify-items: center; width: 18em; padding-top: 0.6em; }
-.bk-wall-calendar[data-tone="plain"] { --bk-a: var(--bk-accent, #d1342f); }
-.bk-wall-calendar:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-wall-calendar { --bk-a: var(--bk-accent, #d1342f); }
 
 /* The nail and the wire rings the pages hang on. */
 .bk-wc-nail { position: absolute; left: 50%; top: 0; z-index: 3; width: 0.55em; height: 0.55em; margin-left: -0.275em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3f3f3, #8a8d93 70%); box-shadow: 0 0.1em 0.15em rgba(0, 0, 0, 0.4); }

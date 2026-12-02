@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "040",
@@ -27,7 +27,6 @@ export const meta: ExhibitMeta = {
     },
     label: { type: "string", default: "Places visited", description: "A name for the list, for screen readers." },
     pageNumber: { type: "number", default: 14, min: 1, max: 99, step: 1, description: "The page number in the corner." },
-    tone: toneProp("plain", "nothing: the inks are the stamps' own"),
     labels: labelsProp("Partial<PassportStampsLabels>", { in: "Arrived", out: "Departed", page: "Visas" }),
   },
   example: {

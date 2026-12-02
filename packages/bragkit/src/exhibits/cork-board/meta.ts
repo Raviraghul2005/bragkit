@@ -1,4 +1,4 @@
-import { finishProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "095",
@@ -29,7 +29,6 @@ export const meta: ExhibitMeta = {
     layout: { type: "enum", options: ["grid", "single"], default: "grid", description: "grid: as many columns as fit. single: the first quote, large." },
     level: { type: "number", min: 2, max: 6, step: 1, description: "Make each name a heading at this level. Default: not headings." },
     finish: finishProp("coloured papers pinned a little crooked to a framed cork board."),
-    tone: toneProp("plain", "the initials' circle"),
   },
   example: {},
   live: false,

@@ -1,4 +1,4 @@
-import { root, safeHref, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, type BaseProps } from "../../internal/base";
 
 export interface EmptyBoxAction {
   label: string;
@@ -6,7 +6,7 @@ export interface EmptyBoxAction {
   onClick?: () => void;
 }
 
-export interface EmptyBoxProps extends BaseProps, ToneProps {
+export interface EmptyBoxProps extends BaseProps {
   /** Default "Nothing here yet". */
   title?: string;
   /** A line under it that says what to do. */
@@ -25,10 +25,10 @@ export interface EmptyBoxProps extends BaseProps, ToneProps {
  * <EmptyBox title="No orders yet" note="Your orders will show here." action={{ label: "Start shopping", href: "/shop" }} />
  * ```
  */
-export function EmptyBox({ title = "Nothing here yet", note, action, level = 2, tone = "plain", ...base }: EmptyBoxProps) {
+export function EmptyBox({ title = "Nothing here yet", note, action, level = 2, ...base }: EmptyBoxProps) {
   const Heading = `h${level}` as "h2";
   return (
-    <div {...root("empty-box", { ...base, tone })}>
+    <div {...root("empty-box", base)}>
       <svg className="bk-eb-box" viewBox="0 0 140 112" aria-hidden="true">
         <ellipse className="bk-eb-shadow" cx="70" cy="104" rx="50" ry="5" />
         <g className="bk-eb-flap bk-eb-back">

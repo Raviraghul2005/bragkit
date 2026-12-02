@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "015",
@@ -16,7 +16,6 @@ export const meta: ExhibitMeta = {
   props: {
     links: { type: "json", shape: "{ label: string; handle: string; href: string }[]", description: "One card per link. Three to five fan best." },
     caption: { type: "string", default: "Calling cards", description: "Small label under the cards." },
-    tone: toneProp("plain", "the stripe on each card"),
   },
   example: {
     links: [
@@ -25,7 +24,6 @@ export const meta: ExhibitMeta = {
       { label: "Mastodon", handle: "@ada@hachyderm.io", href: "https://hachyderm.io" },
       { label: "Website", handle: "ada.example.com", href: "https://example.com" },
     ],
-    tone: "cobalt",
   },
   live: false,
   client: false,

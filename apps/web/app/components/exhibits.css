@@ -247,40 +247,6 @@
   accent-color: var(--ink);
 }
 
-.xp-tones {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  min-height: 40px;
-}
-
-.xp-tone {
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(9, 9, 11, 0.12);
-  cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 4px -1px rgba(9, 9, 11, 0.2);
-  transition: transform var(--dur-lift) var(--ease-lift);
-}
-
-.xp-tone:hover {
-  transform: translateY(-2px);
-}
-
-.xp-tone[aria-pressed="true"] {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.xp-tone-apricot { background: linear-gradient(var(--apricot-top), var(--apricot)); }
-.xp-tone-lilac { background: linear-gradient(var(--lilac-top), var(--lilac)); }
-.xp-tone-mint { background: linear-gradient(var(--mint-top), var(--mint)); }
-.xp-tone-rose { background: linear-gradient(var(--rose-top), var(--rose)); }
-.xp-tone-cobalt { background: linear-gradient(var(--cobalt-top), var(--cobalt)); }
-.xp-tone-plain { background: linear-gradient(135deg, #ffffff 50%, #18181b 50%); }
-
 .xp-code {
   display: grid;
   justify-items: start;
@@ -971,7 +937,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ix-open,
   .xp-walk a:hover,
-  .xp-tone:hover,
   .xp-back:hover {
     transform: none;
   }
@@ -1539,7 +1504,7 @@
 .xp-seg button[aria-pressed="true"] { background: var(--wall); color: var(--ink); box-shadow: var(--shadow-placard); }
 .xp-presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .xp-preset { width: 28px; height: 28px; border-radius: 50%; background: var(--xp-c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
-.xp-preset:first-child { background: conic-gradient(#ffbe8f, #cdb9ff, #9be5c9, #ffadc9, #ffbe8f); }
+.xp-preset:first-child { background: linear-gradient(135deg, #ffffff 50%, #18181b 50%); }
 .xp-preset[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
 .xp-picker { position: relative; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); }
 .xp-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }

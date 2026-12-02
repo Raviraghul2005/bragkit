@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "005",
@@ -25,9 +25,8 @@ export const meta: ExhibitMeta = {
       description: "The keys, if you do not want rows. An item's group puts it in a row.",
     },
     columns: { type: "number", default: 10, min: 5, max: 16, step: 1, description: "How many keys fit across, at most. Fewer fit on a narrow screen." },
-    color: { type: "enum", options: ["brand", "ink"], default: "brand", description: "Each logo in its own colour, or all in one quiet colour." },
+    logos: { type: "enum", options: ["brand", "ink"], default: "brand", description: "Each logo in its own colour, or all in one quiet colour." },
     caption: { type: "string", default: "Tech stack", description: "Engraved on the case, and on the screen until a key is pressed." },
-    tone: toneProp("plain", "the case (plain is graphite)"),
   },
   example: {
     groups: {

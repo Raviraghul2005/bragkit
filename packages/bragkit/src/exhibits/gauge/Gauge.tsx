@@ -1,9 +1,9 @@
 "use client";
 
-import { clamp, fit, root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, fit, root, type BaseProps, type BragStyle } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
-export interface GaugeProps extends BaseProps, ToneProps {
+export interface GaugeProps extends BaseProps {
   /** Where the needle points. Default 72. */
   value?: number;
   /** The start of the scale. Default 0. */
@@ -59,7 +59,6 @@ export function Gauge({
   steps = 5,
   mark,
   format,
-  tone = "plain",
   ...base
 }: GaugeProps) {
   const [ref, phase] = useReveal<HTMLDivElement>();
@@ -80,7 +79,7 @@ export function Gauge({
 
   return (
     <div
-      {...root("gauge", { ...base, tone })}
+      {...root("gauge", base)}
       ref={ref}
       data-phase={phase}
       role="meter"

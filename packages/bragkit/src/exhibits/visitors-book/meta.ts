@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "019",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
     entries: { type: "json", shape: "{ name: string; note?: string; date?: string }[]", description: "The signatures, newest first. Dates like 2026-11-02 are shown as 2 Nov 2026." },
     onSign: { type: "function", shape: "(entry: { name: string; note: string }) => void | Promise<void>", description: "Called when a visitor signs. Shows the form. Save the entry yourself." },
     caption: { type: "string", default: "Visitors' book", description: "Small heading." },
-    tone: toneProp("rose", "the cover and the ribbon"),
     labels: labelsProp("Partial<VisitorsBookLabels>", {"empty": "The book is still empty.", "newer": "Newer signatures", "older": "Older signatures", "name": "Your name", "note": "A note", "notePlaceholder": "A note (optional)", "sign": "Sign", "justNow": "Just now", "signature": "signature", "signatures": "signatures"}),
   },
   example: {

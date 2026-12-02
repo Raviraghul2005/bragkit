@@ -1,7 +1,6 @@
 /* No. 047 Walkie-Talkie: a handset with a push-to-talk key. Held, the lamp lights and the grille pulses. */
 .bk-walkie-talkie { display: inline-grid; justify-items: center; width: 9.6em; padding-top: 0.2em; }
-.bk-walkie-talkie[data-tone="plain"] { --bk-a: var(--bk-accent, #f26b1d); }
-.bk-walkie-talkie:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-walkie-talkie { --bk-a: var(--bk-accent, #f26b1d); }
 
 /* The antenna, off to one side, with radio waves while talking. */
 .bk-wt-antenna { position: relative; justify-self: start; width: 1em; height: 3.2em; margin-left: 1.8em; margin-bottom: -0.3em; border-radius: 0.5em 0.5em 0.15em 0.15em; background: linear-gradient(90deg, #26272b, #45464c 45%, #1c1d20); box-shadow: 0 0.2em 0.3em rgba(0, 0, 0, 0.3); }

@@ -33,15 +33,11 @@ export function neighbours(slug: string): { prev: ExhibitMeta; next: ExhibitMeta
   return { prev: registry[(i - 1 + n) % n], next: registry[(i + 1) % n] };
 }
 
-const TONES = '"apricot" | "lilac" | "mint" | "rose" | "cobalt" | "plain"';
-
 /** The TypeScript type of a prop, as text for the props table. */
 export function typeText(spec: PropSpec): string {
   switch (spec.type) {
     case "enum":
       return spec.options.map((o) => `"${o}"`).join(" | ");
-    case "tone":
-      return TONES;
     case "json":
     case "function":
       return spec.shape;
@@ -58,6 +54,7 @@ export function defaultText(spec: PropSpec): string {
 /** Props every component takes, for the bottom of each props table. */
 export const sharedProps: Array<[name: string, type: string, note: string]> = [
   ["theme", '"light" | "dark" | "auto"', "Default: follows the page (dark under data-theme=\"dark\"). auto follows the system."],
+  ["color", "string", "The colour, as any CSS colour: color=\"#2563eb\". Painted parts take it, tinted parts a little of it. Same as setting --bk-accent."],
   ["className, style, id", "", "Passed to the outer element. style takes bragkit variables such as --bk-accent and --bk-scale."],
   ["--bk-scale", "CSS variable", "The size: 1 is normal, 0.8 smaller, 1.25 bigger. Set it in style or your CSS; the whole object scales."],
 ];
@@ -69,7 +66,7 @@ export const sharedProps: Array<[name: string, type: string, note: string]> = [
  * (public domain) on Currently Reading. The images live in `apps/web/public`, never in the package,
  * and the package examples stay free of them. They are ordinary values: the room's props panel
  * shows them and can clear them. Only add props here, never a value that overrides another
- * control (a fixed `color` would leave the tone swatches doing nothing).
+ * control (a fixed `color` would leave the colour swatches doing nothing).
  */
 const demoExtras: Record<string, Values> = {
   "now-playing": { cover: "/assets/now-playing-cover.png" },
@@ -106,7 +103,7 @@ ${indent}]`;
 }
 
 /** The JSX for the current values. Props that still have their default are left out. */
-export function codeFor(meta: ExhibitMeta, values: Values, extra: { theme?: string; accent?: string } = {}): string {
+export function codeFor(meta: ExhibitMeta, values: Values, extra: { theme?: string; color?: string } = {}): string {
   const parts: string[] = [];
   const specs: Record<string, PropSpec> = { ...meta.props, finish: meta.props.finish ?? { type: "enum", options: ["subtle", "full"], default: "subtle", description: "" } };
   for (const [name, spec] of Object.entries(specs)) {
@@ -120,7 +117,7 @@ export function codeFor(meta: ExhibitMeta, values: Values, extra: { theme?: stri
     else parts.push(`${name}={${literal(value, "  ")}}`);
   }
   if (extra.theme) parts.push(`theme="${extra.theme}"`);
-  if (extra.accent) parts.push(`style={{ "--bk-accent": "${extra.accent}" }}`);
+  if (extra.color) parts.push(`color="${extra.color}"`);
 
   const oneLine = parts.length ? `<${meta.component} ${parts.join(" ")} />` : `<${meta.component} />`;
   const tag = oneLine.length <= 58 && !oneLine.includes("\n") ? oneLine : `<${meta.component}\n  ${parts.join("\n  ")}\n/>`;

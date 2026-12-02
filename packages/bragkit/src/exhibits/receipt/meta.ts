@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "033",
@@ -22,7 +22,6 @@ export const meta: ExhibitMeta = {
     currency: { type: "string", default: "$", description: "Put before every number." },
     format: { type: "function", shape: "(amount: number) => string", description: "Turns a number into text, for your own currency rules." },
     footer: { type: "string", default: "Thank you", description: "The last line." },
-    tone: toneProp("plain", "the printer"),
     labels: labelsProp("Partial<ReceiptLabels>", { subtotal: "Subtotal", tax: "Tax", total: "Total" }),
   },
   example: {

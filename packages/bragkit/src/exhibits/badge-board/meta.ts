@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "023",
@@ -16,7 +16,6 @@ export const meta: ExhibitMeta = {
   props: {
     title: { type: "string", default: "Badges", description: "Over the board." },
     badges: { type: "json", shape: "{ label: string; icon?: string; earned?: boolean; color?: string }[]", description: "The pins." },
-    tone: toneProp("plain", "the felt"),
     labels: labelsProp("Partial<BadgeBoardLabels>", { count: "{earned} of {total}", earned: "earned", locked: "not yet earned" }),
   },
   example: {

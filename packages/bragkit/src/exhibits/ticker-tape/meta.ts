@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "081",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
   props: {
     active: { type: "boolean", default: true, description: "Running: the tape feeds out." },
     status: { type: "string", placeholder: "Reading your file", description: "What it is doing now, printed on the tape." },
-    tone: toneProp("plain", "the base"),
     labels: labelsProp("Partial<TickerTapeLabels>", { thinking: "Thinking", done: "Done" }),
   },
   example: { active: true, status: "Reading your file" },

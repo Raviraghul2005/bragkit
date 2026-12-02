@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "042",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     href: { type: "string", placeholder: "https://", description: "Makes the label a link." },
     x: { type: "number", default: 46, min: 0, max: 100, step: 1, description: "Where the pin sits across the map." },
     y: { type: "number", default: 52, min: 0, max: 100, step: 1, description: "Where the pin sits down the map." },
-    tone: toneProp("plain", "the pin (plain is red) and the board"),
     labels: labelsProp("Partial<MapPinLabels>", { drop: "Drop the pin on {place} again" }),
   },
   example: { place: "Our studio", note: "14 Mill Lane · Mon–Fri", x: 46, y: 56 },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { clamp, fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, fill, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface PunchCardLabels {
@@ -20,7 +20,7 @@ const LABELS: PunchCardLabels = {
   done: "Reward ready",
 };
 
-export interface PunchCardProps extends BaseProps, ToneProps {
+export interface PunchCardProps extends BaseProps {
   /** How many holes. Default 10, at most 20. */
   total?: number;
   /** How many are punched. The card also keeps its own count when you leave this alone. Default 0. */
@@ -55,7 +55,6 @@ export function PunchCard({
   title = "Ten coffees",
   reward = "The tenth one is on us",
   readOnly = false,
-  tone = "plain",
   labels,
   ...base
 }: PunchCardProps) {
@@ -92,7 +91,7 @@ export function PunchCard({
   const perRow = holes <= 6 ? holes : Math.ceil(holes / Math.ceil(holes / 7));
 
   return (
-    <div {...root("punch-card", { ...base, tone })} data-full={full || undefined}>
+    <div {...root("punch-card", base)} data-full={full || undefined}>
       <div className="bk-pc-card" key={chip ?? "rest"} data-pressed={chip === null ? undefined : ""} tabIndex={-1}>
         <div className="bk-pc-head">
           <span className="bk-label">{say.caption}</span>

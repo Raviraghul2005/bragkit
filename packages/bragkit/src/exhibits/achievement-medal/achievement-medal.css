@@ -1,7 +1,6 @@
 /* No. 024 Achievement Medal: a medal on a ribbon. Unlocked, it spins round and lands brass, face up. */
 .bk-achievement-medal { display: inline-grid; justify-items: center; gap: 1em; width: 13em; text-align: center; }
-.bk-achievement-medal[data-tone="plain"] { --bk-a: var(--bk-accent, #2b3f8f); }
-.bk-achievement-medal:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-achievement-medal { --bk-a: var(--bk-accent, #2b3f8f); }
 
 .bk-am-hang { display: grid; justify-items: center; transform-origin: 50% 0; perspective: 30em; }
 .bk-am-hang[data-spin="a"] { animation: bk-am-sway-a 1700ms var(--bk-ease-settle); }

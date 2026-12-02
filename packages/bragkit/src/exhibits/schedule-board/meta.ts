@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "030",
@@ -16,7 +16,6 @@ export const meta: ExhibitMeta = {
   props: {
     caption: { type: "string", default: "Today", description: "The heading on the board." },
     items: { type: "json", shape: "{ time: string; title: string; place?: string; status?: string }[]", description: "The sessions." },
-    tone: toneProp("plain", "the board"),
     labels: labelsProp("Partial<ScheduleBoardLabels>", { time: "Time", session: "Session", status: "Status", now: "Now", next: "Next", done: "Done" }),
   },
   example: {

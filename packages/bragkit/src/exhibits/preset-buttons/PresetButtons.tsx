@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useId, useState } from "react";
-import { fit, root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fit, root, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 
 export interface PresetOption {
@@ -18,7 +18,7 @@ const OPTIONS: PresetOption[] = [
   { value: "xl", label: "XL" },
 ];
 
-export interface PresetButtonsProps extends BaseProps, ToneProps, FieldProps {
+export interface PresetButtonsProps extends BaseProps, FieldProps {
   /** Two to six keys, left to right. */
   options?: PresetOption[];
   /** The pressed key's value. With it the keys follow the prop; without it, they keep their own. */
@@ -41,7 +41,7 @@ export interface PresetButtonsProps extends BaseProps, ToneProps, FieldProps {
  * ```
  */
 export const PresetButtons = forwardRef<HTMLInputElement, PresetButtonsProps>(function PresetButtons(
-  { options = OPTIONS, value, defaultValue, onChange, label = "Size", name, disabled, required, onBlur, tone = "plain", ...base },
+  { options = OPTIONS, value, defaultValue, onChange, label = "Size", name, disabled, required, onBlur, ...base },
   ref,
 ) {
   const id = useId();
@@ -51,7 +51,7 @@ export const PresetButtons = forwardRef<HTMLInputElement, PresetButtonsProps>(fu
   const [popped, setPopped] = useState<{ key: string; n: number } | null>(null);
 
   return (
-    <div {...root("preset-buttons", { ...base, tone })} data-disabled={disabled || undefined} style={{ ...base.style, "--bk-pb-n": list.length } as BragStyle}>
+    <div {...root("preset-buttons", base)} data-disabled={disabled || undefined} style={{ ...withColor(base), "--bk-pb-n": list.length } as BragStyle}>
       <span className="bk-pk-label" id={`${id}-label`}>
         {label}
       </span>

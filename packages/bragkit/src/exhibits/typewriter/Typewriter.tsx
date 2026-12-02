@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { clamp, root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, root, type BaseProps, type BragStyle } from "../../internal/base";
 import { useIsoLayoutEffect, useReveal } from "../../internal/hooks";
 
-export interface TypewriterProps extends BaseProps, ToneProps {
+export interface TypewriterProps extends BaseProps {
   /** What gets typed. Line breaks are kept. */
   text?: string;
   /** Letters per second. Default 32. */
@@ -25,7 +25,7 @@ const DEFAULT_TEXT = "Your order is on its way. It left the warehouse this morni
  * <Typewriter text={answer} onComplete={() => setDone(true)} />
  * ```
  */
-export function Typewriter({ text = DEFAULT_TEXT, speed = 32, onComplete, animate = true, tone = "plain", ...base }: TypewriterProps) {
+export function Typewriter({ text = DEFAULT_TEXT, speed = 32, onComplete, animate = true, ...base }: TypewriterProps) {
   const [ref, phase] = useReveal<HTMLDivElement>();
   // How many letters are typed. Null: all of them, the finished state (server, reduced motion, done).
   const [typed, setTyped] = useState<number | null>(null);
@@ -76,7 +76,7 @@ export function Typewriter({ text = DEFAULT_TEXT, speed = 32, onComplete, animat
   const shown = typed === null ? text : text.slice(0, typed);
 
   return (
-    <div {...root("typewriter", { ...base, tone })} ref={ref} data-typing={typed !== null || undefined}>
+    <div {...root("typewriter", base)} ref={ref} data-typing={typed !== null || undefined}>
       <div className="bk-tw-stage">
         <div className="bk-tw-paper" ref={paper}>
           <div className="bk-tw-ghost" ref={ghost} aria-hidden="true">

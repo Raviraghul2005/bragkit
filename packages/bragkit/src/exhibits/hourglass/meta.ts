@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "089",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
     progress: { type: "number", min: 0, max: 1, step: 0.05, description: "How far along. Leave it out to loop." },
     duration: { type: "number", default: 3, min: 1, max: 10, step: 0.5, description: "One run of sand, in seconds." },
     caption: { type: "boolean", default: false, description: "Show the loading word under the glass." },
-    tone: toneProp("plain", "the sand"),
     labels: labelsProp("Partial<HourglassLabels>", { loading: "Loading" }),
   },
   example: { caption: true },

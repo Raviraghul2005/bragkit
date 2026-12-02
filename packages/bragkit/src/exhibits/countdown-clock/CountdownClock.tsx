@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { fit, root, words, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
+import { fit, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { Flap } from "../../internal/Flap";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -16,7 +16,7 @@ export interface CountdownClockLabels {
 
 const LABELS: CountdownClockLabels = { days: "Days", hours: "Hours", minutes: "Min", seconds: "Sec", done: "It has started" };
 
-export interface CountdownClockProps extends BaseProps, ToneProps {
+export interface CountdownClockProps extends BaseProps {
   /** The moment it counts down to: a date, a timestamp, or text such as "2027-04-12T18:30:00Z". */
   to?: Date | number | string;
   /** A small heading on the board: "Doors open in". */
@@ -45,7 +45,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * <CountdownClock to="2027-04-12T18:30:00Z" caption="Doors open in" />
  * ```
  */
-export function CountdownClock({ to, caption = "Starts in", seconds = true, onComplete, tone = "plain", labels, ...base }: CountdownClockProps) {
+export function CountdownClock({ to, caption = "Starts in", seconds = true, onComplete, labels, ...base }: CountdownClockProps) {
   const say = words(LABELS, labels);
   const target = to === undefined ? NaN : new Date(to).getTime();
   // Null on the server and the first render: the visitor's clock is unknown there, so the board
@@ -94,7 +94,7 @@ export function CountdownClock({ to, caption = "Starts in", seconds = true, onCo
     : "";
 
   return (
-    <div {...root("countdown-clock", { ...base, tone })} data-done={left?.done || undefined} role="timer" aria-label={caption}>
+    <div {...root("countdown-clock", base)} data-done={left?.done || undefined} role="timer" aria-label={caption}>
       <div className="bk-cd-board">
         <div className="bk-cd-head">
           <span className="bk-cd-lamp" aria-hidden="true" />

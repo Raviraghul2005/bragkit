@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useRef, useState } from "react";
-import { root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -27,7 +27,7 @@ const LABELS: PadlockLabels = {
   hide: "Hide password",
 };
 
-export interface PadlockProps extends BaseProps, ToneProps, FieldProps {
+export interface PadlockProps extends BaseProps, FieldProps {
   /** The password. With it the field follows the prop; without it, it keeps its own. */
   value?: string;
   defaultValue?: string;
@@ -82,7 +82,6 @@ export const Padlock = forwardRef<HTMLInputElement, PadlockProps>(function Padlo
     disabled,
     required,
     onBlur,
-    tone = "plain",
     labels,
     ...base
   },
@@ -103,7 +102,7 @@ export const Padlock = forwardRef<HTMLInputElement, PadlockProps>(function Padlo
   }, [s, onStrength]);
 
   return (
-    <div {...root("padlock", { ...base, tone })} data-score={s} style={{ ...base.style, "--bk-pl-s": s } as BragStyle}>
+    <div {...root("padlock", base)} data-score={s} style={{ ...withColor(base), "--bk-pl-s": s } as BragStyle}>
       <span className="bk-pl-lock" aria-hidden="true">
         <span className="bk-pl-shackle" />
         <span className="bk-pl-body">

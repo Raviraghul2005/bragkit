@@ -1,10 +1,10 @@
-import { root, safeHref, safeSrc, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, safeHref, safeSrc, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { isPale, shortName, toGroups, withLogo, type TechItem } from "./logic";
 
 export type { TechItem } from "./logic";
 export type { Logo } from "./logos";
 
-export interface TechKeyboardProps extends BaseProps, ToneProps {
+export interface TechKeyboardProps extends BaseProps {
   /** The keys, as items with their logo (`{ name, path, hex }`) or your own `icon` or `src`. */
   items?: readonly TechItem[];
   /** Or rows of keys by name: `{ Languages: [...], Tools: [...] }`. Each row gets a small label. */
@@ -12,7 +12,7 @@ export interface TechKeyboardProps extends BaseProps, ToneProps {
   /** How many keys fit across, at most. Fewer fit on a narrow screen. Default 10. */
   columns?: number;
   /** `brand`: each logo in its own colour. `ink`: every logo in one quiet colour. Default `brand`. */
-  color?: "brand" | "ink";
+  logos?: "brand" | "ink";
   /** Engraved on the case, and shown on the screen until a key is pressed. Default "Tech stack". */
   caption?: string;
 }
@@ -102,9 +102,8 @@ export function TechKeyboard({
   items,
   groups,
   columns = 10,
-  color = "brand",
+  logos = "brand",
   caption = "Tech stack",
-  tone = "plain",
   style,
   ...base
 }: TechKeyboardProps) {
@@ -114,9 +113,9 @@ export function TechKeyboard({
 
   return (
     <div
-      {...root("tech-stack", { ...base, tone })}
-      style={{ "--bk-kb-cols": cols, ...style } as BragStyle}
-      data-color={color}
+      {...root("tech-stack", base)}
+      style={{ "--bk-kb-cols": cols, ...withColor({ color: base.color, style }) } as BragStyle}
+      data-logos={logos}
       role="group"
       aria-label={caption}
     >
@@ -135,7 +134,7 @@ export function TechKeyboard({
               {row.label ? <span className="bk-kb-legend">{row.label}</span> : null}
               <ul className="bk-kb-keys" aria-label={row.label}>
                 {row.items.map((item, i) => (
-                  <Key key={`${item.name}-${i}`} item={item} color={color} />
+                  <Key key={`${item.name}-${i}`} item={item} color={logos} />
                 ))}
               </ul>
             </div>

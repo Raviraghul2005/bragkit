@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "075",
@@ -30,7 +30,6 @@ export const meta: ExhibitMeta = {
     defaultValue: { type: "string", placeholder: "lis", description: "The value at the start, when value is not given." },
     name: { type: "string", placeholder: "city", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be turned." },
-    tone: toneProp("plain", "the letter tab"),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called with the new value." },
     labels: labelsProp("Partial<RolodexLabels>", { previous: "Previous card", next: "Next card" }),
   },

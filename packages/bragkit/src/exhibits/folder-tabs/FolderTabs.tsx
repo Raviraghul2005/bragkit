@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useControlled } from "../../internal/form";
 
 export interface FolderTab {
@@ -19,7 +19,7 @@ const TABS: FolderTab[] = [
   { label: "Pricing", content: "Free and open source. MIT licence." },
 ];
 
-export interface FolderTabsProps extends BaseProps, ToneProps {
+export interface FolderTabsProps extends BaseProps {
   /** Two to five folders, back to front. */
   tabs?: FolderTab[];
   /** The open folder's value. With it the tabs follow the prop; without it, they keep their own. */
@@ -45,7 +45,7 @@ const keyOf = (t: FolderTab) => t.value ?? t.label;
  * <FolderTabs tabs={[{ label: "Overview", content: <Overview /> }, { label: "Specs", content: <Specs /> }]} />
  * ```
  */
-export function FolderTabs({ tabs = TABS, value, defaultValue, onChange, label, tone = "plain", ...base }: FolderTabsProps) {
+export function FolderTabs({ tabs = TABS, value, defaultValue, onChange, label, ...base }: FolderTabsProps) {
   const id = useId();
   const list = tabs.slice(0, 5);
   const [open, setOpen] = useControlled(value, defaultValue, list[0] ? keyOf(list[0]) : "", onChange);
@@ -76,7 +76,7 @@ export function FolderTabs({ tabs = TABS, value, defaultValue, onChange, label, 
   const current = list[index];
 
   return (
-    <div {...root("folder-tabs", { ...base, tone })} style={{ ...base.style, "--bk-ft-n": list.length } as BragStyle}>
+    <div {...root("folder-tabs", base)} style={{ ...withColor(base), "--bk-ft-n": list.length } as BragStyle}>
       <div ref={strip} className="bk-ft-tabs" role="tablist" aria-label={label} onKeyDown={onKey}>
         {list.map((t, i) => {
           const on = i === index;

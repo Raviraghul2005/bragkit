@@ -1,7 +1,6 @@
 /* No. 099 Index Cards: a loading skeleton as blank index cards. The words are written in when ready. */
 .bk-index-cards { display: block; width: 24em; max-width: 100%; }
-.bk-index-cards[data-tone="plain"] { --bk-a: var(--bk-accent, #c4473a); }
-.bk-index-cards:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-index-cards { --bk-a: var(--bk-accent, #c4473a); }
 .bk-ic-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5em, 1fr)); gap: 0.8em; }
 
 /* A ruled index card: a red line at the top, blue lines below. */

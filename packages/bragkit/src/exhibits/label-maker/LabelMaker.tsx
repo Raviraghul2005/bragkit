@@ -1,6 +1,6 @@
 "use client";
 
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type BragStyle } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
 export interface LabelItem {
@@ -18,7 +18,7 @@ const ITEMS: LabelItem[] = [
 
 const TILT = [-1.2, 0.8, -0.5, 1.4, -0.9, 0.6];
 
-export interface LabelMakerProps extends BaseProps, ToneProps {
+export interface LabelMakerProps extends BaseProps {
   /** The features, top to bottom. */
   items?: LabelItem[];
 }
@@ -31,12 +31,12 @@ export interface LabelMakerProps extends BaseProps, ToneProps {
  * <LabelMaker items={[{ label: "Fast setup", note: "One command and you're done." }]} />
  * ```
  */
-export function LabelMaker({ items = ITEMS, tone = "plain", ...base }: LabelMakerProps) {
+export function LabelMaker({ items = ITEMS, ...base }: LabelMakerProps) {
   const [ref, phase] = useReveal<HTMLUListElement>();
   let before = 0;
 
   return (
-    <ul {...root("label-maker", { ...base, tone })} ref={ref} data-phase={phase}>
+    <ul {...root("label-maker", base)} ref={ref} data-phase={phase}>
       {items.map((item, i) => {
         const letters = item.label.length;
         const start = before;

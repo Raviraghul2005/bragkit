@@ -1,12 +1,9 @@
 /* No. 057 Gauge: an analogue dial. The needle swings to the value with a small overshoot. */
 .bk-gauge { --bk-gg-face: #fbfaf6; --bk-gg-face-lo: #ecebe5; display: inline-block; width: 14em; color: var(--bk-on-case); }
-.bk-gauge[data-tone="plain"] { --bk-a: var(--bk-accent, #c2362f); }
-.bk-gauge:not([data-tone="plain"]) { --bk-gg-face: var(--bk-t-top); --bk-gg-face-lo: var(--bk-t); }
-.bk-gauge[data-tone="cobalt"] { color: var(--bk-on-cobalt); --bk-a: var(--bk-accent, #ffffff); }
+.bk-gauge { --bk-a: var(--bk-accent, #c2362f); }
 
 /* A steel bezel round a slightly domed face. */
 .bk-gg-bezel { position: relative; width: 100%; aspect-ratio: 1; padding: 0.7em; border-radius: 50%; background: linear-gradient(160deg, #fafafa, #b9b9bf 45%, #e4e4e7 70%, #8b8b93); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.5em -0.8em var(--bk-shade), 0 2.2em 3em -1.8em var(--bk-shade); }
-.bk-gauge:not([data-tone="plain"]) .bk-gg-bezel { box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2), 0 1em 1.5em -0.8em var(--bk-t-shade), 0 2.2em 3em -1.8em var(--bk-t-shade); }
 .bk-gg-face { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 50% 30%, var(--bk-gg-face), var(--bk-gg-face-lo)); box-shadow: inset 0 0.25em 0.6em rgba(0, 0, 0, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.6); }
 /* Light on the glass. */
 .bk-gg-bezel::after { content: ""; position: absolute; inset: 0.7em; border-radius: 50%; background: linear-gradient(165deg, rgba(255, 255, 255, 0.4), transparent 40%); pointer-events: none; }

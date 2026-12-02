@@ -1,7 +1,6 @@
 /* No. 073 Gear Shift: a gear lever in a gate. Choose a position and it throws across with a clunk. */
 .bk-gear-shift { position: relative; display: inline-block; width: 16em; height: 10.2em; border-radius: calc(var(--bk-radius) * 1.1); background: linear-gradient(#2c2d31, #1b1c1f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.5em -0.9em var(--bk-shade), 0 2.2em 2.8em -2em var(--bk-shade); overflow: hidden; }
-.bk-gear-shift[data-tone="plain"] { --bk-a: var(--bk-accent, #ff8a1f); }
-.bk-gear-shift:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t)); }
+.bk-gear-shift { --bk-a: var(--bk-accent, #ff8a1f); }
 
 /* The gate: an arc cut in the console with a notch for each position. */
 .bk-gs-gate { position: absolute; left: 0; top: 0; width: 16em; height: 9.6em; }

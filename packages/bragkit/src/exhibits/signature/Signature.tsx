@@ -1,9 +1,9 @@
 "use client";
 
-import { root, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, type BaseProps } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
-export interface SignatureProps extends BaseProps, ToneProps {
+export interface SignatureProps extends BaseProps {
   /** Your name, written in a script face. Default "Your name". */
   name?: string;
   /** Your real signature instead: the `d` of one SVG path. It is drawn as a pen stroke. */
@@ -37,13 +37,12 @@ export function Signature({
   viewBox = "0 0 300 100",
   note,
   caption = "Signed",
-  tone = "cobalt",
   ...base
 }: SignatureProps) {
   const [ref, phase] = useReveal<HTMLDivElement>();
 
   return (
-    <div {...root("signature", { ...base, tone })} ref={ref} data-phase={phase}>
+    <div {...root("signature", base, "bk-cased-cobalt")} ref={ref} data-phase={phase}>
       <div className="bk-sg-slip">
         <div className="bk-sg-ink" role="img" aria-label={`${caption}: ${name}`}>
           {path ? (

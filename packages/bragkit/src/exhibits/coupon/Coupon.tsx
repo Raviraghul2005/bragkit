@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { fill, fit, root, words, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
+import { fill, fit, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -16,7 +16,7 @@ export interface CouponLabels {
 
 const LABELS: CouponLabels = { copy: "Cut out and copy the code {code}", copied: "Code copied", failed: "Copy the code: {code}", code: "Code" };
 
-export interface CouponProps extends BaseProps, ToneProps {
+export interface CouponProps extends BaseProps {
   /** The code to copy. Default "SPRING20". */
   code?: string;
   /** The offer, large. Default "20% off". */
@@ -48,7 +48,6 @@ export function Coupon({
   expires,
   cut = false,
   onCopy,
-  tone = "plain",
   labels,
   ...base
 }: CouponProps) {
@@ -110,7 +109,7 @@ export function Coupon({
   };
 
   return (
-    <div {...root("coupon", { ...base, tone })} data-state={state}>
+    <div {...root("coupon", base)} data-state={state}>
       <span className="bk-cp-sheet" aria-hidden="true">
         <span className="bk-cp-scissors">
           <svg viewBox="0 0 24 24">

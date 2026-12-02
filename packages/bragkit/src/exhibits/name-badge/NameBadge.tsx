@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { fit, root, type BaseProps, type ToneProps, type BragStyle } from "../../internal/base";
+import { fit, root, type BaseProps, type BragStyle } from "../../internal/base";
 import { tiltToward, untilt } from "../../internal/hooks";
 
-export interface NameBadgeProps extends BaseProps, ToneProps {
+export interface NameBadgeProps extends BaseProps {
   /** The first name, printed large. Default "Sam". */
   name?: string;
   /** The rest of the name, under it. */
@@ -33,13 +33,12 @@ export function NameBadge({
   company,
   event = "Spring Meetup 2027",
   kind = "Attendee",
-  tone = "plain",
   ...base
 }: NameBadgeProps) {
   const [swings, setSwings] = useState(0);
 
   return (
-    <div {...root("name-badge", { ...base, tone })}>
+    <div {...root("name-badge", base)}>
       <span className="bk-nb-lanyard" aria-hidden="true">
         <span className="bk-nb-strap bk-nb-strap-l" />
         <span className="bk-nb-strap bk-nb-strap-r" />

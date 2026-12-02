@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface CardFanLabels {
@@ -15,7 +15,7 @@ const LABELS: CardFanLabels = { try: "Try", group: "Suggestions" };
 
 const CARDS = ["Plan a week of dinners", "Explain this error", "Write a kind reply", "Summarise this page"];
 
-export interface CardFanProps extends BaseProps, ToneProps {
+export interface CardFanProps extends BaseProps {
   /** Two to five suggestions, short. */
   suggestions?: string[];
   /** Called with the suggestion that was picked. Put it in your prompt box or send it. */
@@ -39,13 +39,13 @@ export function fanAngle(i: number, n: number): number {
  * <CardFan suggestions={ideas} onPick={(text) => setPrompt(text)} />
  * ```
  */
-export function CardFan({ suggestions = CARDS, onPick, tone = "plain", labels, ...base }: CardFanProps) {
+export function CardFan({ suggestions = CARDS, onPick, labels, ...base }: CardFanProps) {
   const say = words(LABELS, labels);
   const list = suggestions.slice(0, 5);
   const [picked, setPicked] = useState<{ i: number; n: number } | null>(null);
 
   return (
-    <div {...root("card-fan", { ...base, tone })} role="group" aria-label={say.group} style={{ ...base.style, "--bk-cf-n": list.length } as BragStyle}>
+    <div {...root("card-fan", base)} role="group" aria-label={say.group} style={{ ...withColor(base), "--bk-cf-n": list.length } as BragStyle}>
       {list.map((s, i) => (
         <button
           key={`${s}-${i}`}

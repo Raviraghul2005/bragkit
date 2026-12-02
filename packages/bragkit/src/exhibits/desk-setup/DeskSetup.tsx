@@ -1,4 +1,4 @@
-import { root, safeHref, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, type BaseProps } from "../../internal/base";
 import { BOX, DRAWINGS, type DeskKind } from "./drawings";
 
 export type { DeskKind } from "./drawings";
@@ -12,7 +12,7 @@ export interface DeskItem {
   href?: string;
 }
 
-export interface DeskSetupProps extends BaseProps, ToneProps {
+export interface DeskSetupProps extends BaseProps {
   /** What is on your desk, left to right. Four to six fit best. */
   items?: readonly DeskItem[];
   /** Small label under the desk. Default "Desk setup". */
@@ -32,9 +32,9 @@ const DEFAULT_ITEMS: DeskItem[] = [
  * <DeskSetup items={[{ kind: "keyboard", label: "Keychron K2" }, { kind: "mug", label: "Flat white" }]} />
  * ```
  */
-export function DeskSetup({ items = DEFAULT_ITEMS, caption = "Desk setup", tone = "apricot", ...base }: DeskSetupProps) {
+export function DeskSetup({ items = DEFAULT_ITEMS, caption = "Desk setup", ...base }: DeskSetupProps) {
   return (
-    <div {...root("desk-setup", { ...base, tone })} role="group" aria-label={caption}>
+    <div {...root("desk-setup", base, "bk-cased-apricot")} role="group" aria-label={caption}>
       <ul className="bk-dk-row">
         {items.map((item, i) => {
           const drawing = DRAWINGS[item.kind as DeskKind] ?? BOX;

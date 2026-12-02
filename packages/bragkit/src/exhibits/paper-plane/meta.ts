@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "069",
@@ -25,7 +25,6 @@ export const meta: ExhibitMeta = {
     duration: { type: "number", default: 5000, min: 0, max: 10000, step: 500, description: "Close by itself after this many ms (paused while pointed at or focused). 0 stays." },
     urgency: { type: "enum", options: ["polite", "assertive"], description: "How screen readers announce it. Default: assertive for errors." },
     finish: finishProp("cream writing paper with the folds pressed in, a painted edge, and a bigger plane."),
-    tone: toneProp("plain", "the info icon, the action, and the paper's edge (full)"),
     onClose: { type: "function", shape: "() => void", description: "Called when it is dismissed or closes itself." },
     labels: labelsProp("Partial<PaperPlaneLabels>", { close: "Dismiss" }),
   },

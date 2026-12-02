@@ -1,4 +1,4 @@
-/* bragkit base: the root of every exhibit and primitive, the tones, the sizes and the shared labels. */
+/* bragkit base: the root of every exhibit and primitive, the colours, the sizes and the shared labels. */
 
 /* A long word from your data (a name, an address, a code) breaks rather than spilling out of the object. */
 .bk {
@@ -35,7 +35,7 @@
 
 /* Size: one variable. --bk-scale: 0.8 is smaller, 1.25 bigger. Every length inside is in em. */
 
-/* The colour system. One colour in (--bk-accent, or the tone's deep colour), a full set out.
+/* The colour system. One colour in (the color prop or --bk-accent, else the component's own), a full set out.
    Each part of an object is one of three kinds:
      painted  takes the colour: buttons, badges, the active state. Use --bk-paint, -hi, -lo,
               -edge, with --bk-on-paint for the words on it (dark or light, whichever reads).
@@ -99,16 +99,36 @@
   --bk-shadow-paper: 0 1px 1px color-mix(in srgb, var(--bk-shade) 35%, transparent), 0 4px 10px -6px var(--bk-shade);
 }
 
-.bk[data-tone="apricot"] { --bk-t-top: var(--bk-apricot-top); --bk-t: var(--bk-apricot); --bk-t-shade: var(--bk-apricot-shade); --bk-t-deep: var(--bk-apricot-deep); }
-.bk[data-tone="lilac"] { --bk-t-top: var(--bk-lilac-top); --bk-t: var(--bk-lilac); --bk-t-shade: var(--bk-lilac-shade); --bk-t-deep: var(--bk-lilac-deep); }
-.bk[data-tone="mint"] { --bk-t-top: var(--bk-mint-top); --bk-t: var(--bk-mint); --bk-t-shade: var(--bk-mint-shade); --bk-t-deep: var(--bk-mint-deep); }
-.bk[data-tone="rose"] { --bk-t-top: var(--bk-rose-top); --bk-t: var(--bk-rose); --bk-t-shade: var(--bk-rose-shade); --bk-t-deep: var(--bk-rose-deep); }
-.bk[data-tone="cobalt"] { --bk-t-top: var(--bk-cobalt-top); --bk-t: var(--bk-cobalt); --bk-t-shade: var(--bk-cobalt-shade); --bk-t-deep: var(--bk-cobalt-deep); }
-.bk[data-tone="apricot"],
-.bk[data-tone="lilac"],
-.bk[data-tone="mint"],
-.bk[data-tone="rose"] { --bk-fg: var(--bk-on-case); --bk-fg-soft: var(--bk-on-case-soft); --bk-t-rim: rgba(255, 255, 255, 0.8); --bk-t-edge: rgba(255, 255, 255, 0.6); }
-.bk[data-tone="cobalt"] { --bk-fg: var(--bk-on-cobalt); --bk-fg-soft: #e6eaff; --bk-t-rim: rgba(255, 255, 255, 0.35); --bk-t-edge: rgba(255, 255, 255, 0.18); }
+/* Coloured cases. A few objects are a coloured card by default (the Now Playing sleeve, the
+   picture on a postcard): they add .bk-cased-<colour>. With a colour set (the color prop or
+   --bk-accent) the case is a light version of that colour; with none, --bk-case-* are undefined
+   (they read an unset variable) and the case keeps its own default colour. */
+.bk {
+  --bk-case-top: color-mix(in srgb, var(--bk-accent) 12%, #fff);
+  --bk-case: color-mix(in srgb, var(--bk-accent) 42%, #fff);
+  --bk-case-shade: color-mix(in srgb, var(--bk-accent) 30%, transparent);
+  --bk-case-dark-top: color-mix(in srgb, var(--bk-accent) 80%, #fff);
+  --bk-case-dark: color-mix(in srgb, var(--bk-accent) 85%, #000);
+}
+@supports (color: oklch(from red l c h)) {
+  .bk {
+    --bk-case-top: oklch(from var(--bk-accent) 0.955 min(calc(c * 0.3), 0.035) h);
+    --bk-case: oklch(from var(--bk-accent) 0.84 min(c, 0.1) h);
+    --bk-case-shade: oklch(from var(--bk-accent) 0.55 min(c, 0.16) h / 0.28);
+    --bk-case-dark-top: oklch(from var(--bk-accent) 0.52 min(c, 0.2) h);
+    --bk-case-dark: oklch(from var(--bk-accent) 0.42 min(c, 0.2) h);
+  }
+}
+.bk-cased-apricot { --bk-t-top: var(--bk-case-top, var(--bk-apricot-top)); --bk-t: var(--bk-case, var(--bk-apricot)); --bk-t-shade: var(--bk-case-shade, var(--bk-apricot-shade)); --bk-t-deep: var(--bk-apricot-deep); }
+.bk-cased-lilac { --bk-t-top: var(--bk-case-top, var(--bk-lilac-top)); --bk-t: var(--bk-case, var(--bk-lilac)); --bk-t-shade: var(--bk-case-shade, var(--bk-lilac-shade)); --bk-t-deep: var(--bk-lilac-deep); }
+.bk-cased-mint { --bk-t-top: var(--bk-case-top, var(--bk-mint-top)); --bk-t: var(--bk-case, var(--bk-mint)); --bk-t-shade: var(--bk-case-shade, var(--bk-mint-shade)); --bk-t-deep: var(--bk-mint-deep); }
+.bk-cased-rose { --bk-t-top: var(--bk-case-top, var(--bk-rose-top)); --bk-t: var(--bk-case, var(--bk-rose)); --bk-t-shade: var(--bk-case-shade, var(--bk-rose-shade)); --bk-t-deep: var(--bk-rose-deep); }
+.bk-cased-cobalt { --bk-t-top: var(--bk-case-dark-top, var(--bk-cobalt-top)); --bk-t: var(--bk-case-dark, var(--bk-cobalt)); --bk-t-shade: var(--bk-case-shade, var(--bk-cobalt-shade)); --bk-t-deep: var(--bk-cobalt-deep); }
+.bk-cased-apricot,
+.bk-cased-lilac,
+.bk-cased-mint,
+.bk-cased-rose { --bk-fg: var(--bk-on-case); --bk-fg-soft: var(--bk-on-case-soft); --bk-t-rim: rgba(255, 255, 255, 0.8); --bk-t-edge: rgba(255, 255, 255, 0.6); }
+.bk-cased-cobalt { --bk-fg: var(--bk-on-cobalt); --bk-fg-soft: #e6eaff; --bk-t-rim: rgba(255, 255, 255, 0.35); --bk-t-edge: rgba(255, 255, 255, 0.18); }
 
 :where(.bk) *,
 :where(.bk) *::before,

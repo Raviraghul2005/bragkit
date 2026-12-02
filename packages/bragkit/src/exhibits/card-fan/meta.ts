@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "096",
@@ -20,7 +20,6 @@ export const meta: ExhibitMeta = {
       default: ["Plan a week of dinners", "Explain this error", "Write a kind reply", "Summarise this page"],
       description: "Two to five suggestions.",
     },
-    tone: toneProp("plain", "the Try label"),
     onPick: { type: "function", shape: "(suggestion: string) => void", description: "Called with the picked suggestion." },
     labels: labelsProp("Partial<CardFanLabels>", { try: "Try", group: "Suggestions" }),
   },

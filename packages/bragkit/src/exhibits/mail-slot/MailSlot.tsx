@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useRef, useState, type DragEvent } from "react";
-import { fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fill, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { mergeRefs, type FieldProps } from "../../internal/form";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -64,7 +64,7 @@ export interface SlotFile {
   file?: File;
 }
 
-export interface MailSlotProps extends BaseProps, ToneProps, FieldProps {
+export interface MailSlotProps extends BaseProps, FieldProps {
   /** File types, as for an input: "image/*,.pdf". Shown under the title. */
   accept?: string;
   /** Allow more than one file. Default `false`. */
@@ -141,7 +141,7 @@ function FileIcon() {
  * ```
  */
 export const MailSlot = forwardRef<HTMLInputElement, MailSlotProps>(function MailSlot(
-  { accept, multiple = false, maxSize, maxFiles, hint, onFiles, onChange, onRemove, files: given, name, disabled, required, onBlur, tone = "plain", labels, ...base },
+  { accept, multiple = false, maxSize, maxFiles, hint, onFiles, onChange, onRemove, files: given, name, disabled, required, onBlur, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -216,7 +216,7 @@ export const MailSlot = forwardRef<HTMLInputElement, MailSlotProps>(function Mai
   const rows = [...list.map((f, i) => ({ f, i, away: false })), ...turnedAway.map((f, i) => ({ f, i, away: true }))];
 
   return (
-    <div {...root("mail-slot", { ...base, tone })} data-over={over || undefined} data-disabled={disabled || undefined}>
+    <div {...root("mail-slot", base)} data-over={over || undefined} data-disabled={disabled || undefined}>
       <div
         className="bk-ms-zone"
         onDragOver={(e) => {

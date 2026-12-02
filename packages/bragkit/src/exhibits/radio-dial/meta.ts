@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "055",
@@ -28,7 +28,6 @@ export const meta: ExhibitMeta = {
     value: { type: "string", placeholder: "balanced", description: "The tuned station's value." },
     name: { type: "string", placeholder: "model", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be tuned." },
-    tone: toneProp("plain", "the needle"),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called with the new value." },
   },
   example: { label: "Model", value: "balanced" },

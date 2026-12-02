@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { root, safeHref, safeSrc, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, safeHref, safeSrc, type BaseProps, type BragStyle } from "../../internal/base";
 
 export interface CorkNote {
   /** What they said. */
@@ -28,7 +28,7 @@ const TILT = [-2.2, 1.8, 1.2, -1.6, 2.4, -1.1];
 const PAPER = ["#fffdf6", "#fff4b8", "#e8f4ff", "#ffe9ef", "#eefbe9", "#fff1df"];
 const PINS = ["#d63a3a", "#2f6fdb", "#f2b01e", "#2a9d6c", "#8a4fd6", "#e8622c"];
 
-export interface CorkBoardProps extends BaseProps, ToneProps {
+export interface CorkBoardProps extends BaseProps {
   /** The testimonials, in reading order. */
   notes?: CorkNote[];
   /** A name for the list, for screen readers. Default "What people say". */
@@ -68,10 +68,10 @@ function Stars({ n }: { n: number }) {
  * <CorkBoard notes={[{ quote: "Lovely to use.", name: "Sam Okafor", role: "Founder", company: "Crumb", rating: 5 }]} />
  * ```
  */
-export function CorkBoard({ notes = NOTES, label = "What people say", layout = "grid", level, tone = "plain", ...base }: CorkBoardProps) {
+export function CorkBoard({ notes = NOTES, label = "What people say", layout = "grid", level, ...base }: CorkBoardProps) {
   const shown = layout === "single" ? notes.slice(0, 1) : notes;
   return (
-    <section {...root("cork-board", { ...base, tone })} aria-label={label} data-layout={layout}>
+    <section {...root("cork-board", base)} aria-label={label} data-layout={layout}>
       <ul className="bk-ck-notes">
         {shown.map((n, i) => {
           const href = safeHref(n.href);

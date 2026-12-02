@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useState } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps } from "../../internal/base";
 
 export type BreakerStatus = "tripped" | "retrying" | "on";
 
@@ -19,7 +19,7 @@ export interface CircuitBreakerLabels {
 
 const LABELS: CircuitBreakerLabels = { retry: "Flip it back to try again", retrying: "Trying again…", on: "Back on", tripped: "Tripped" };
 
-export interface CircuitBreakerProps extends BaseProps, ToneProps {
+export interface CircuitBreakerProps extends BaseProps {
   /** What went wrong, in plain words. Default "Something went wrong". */
   title?: string;
   /** A line under the title. */
@@ -44,7 +44,7 @@ export interface CircuitBreakerProps extends BaseProps, ToneProps {
  * ```
  */
 export const CircuitBreaker = forwardRef<HTMLButtonElement, CircuitBreakerProps>(function CircuitBreaker(
-  { title = "Something went wrong", message, status = "tripped", onRetry, level = 2, tone = "plain", labels, ...base },
+  { title = "Something went wrong", message, status = "tripped", onRetry, level = 2, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -60,7 +60,7 @@ export const CircuitBreaker = forwardRef<HTMLButtonElement, CircuitBreakerProps>
   const up = state !== "tripped";
 
   return (
-    <div {...root("circuit-breaker", { ...base, tone })} data-state={state}>
+    <div {...root("circuit-breaker", base)} data-state={state}>
       <div className="bk-cb2-box">
         <span className="bk-cb2-screw" aria-hidden="true" />
         <span className="bk-cb2-screw" aria-hidden="true" />

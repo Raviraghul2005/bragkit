@@ -1,7 +1,7 @@
 /* No. 007 Currently Reading: a book on a shelf, spine out. Touched, it tilts out to show its cover. */
 .bk-currently-reading { --bk-cr-cloth: var(--bk-paint); --bk-cr-ink: var(--bk-on-paint); display: grid; width: 16em; }
 /* By default the book is dark cloth with cream lettering, whatever the theme. */
-.bk-currently-reading[data-tone="plain"] { --bk-cr-cloth: var(--bk-accent, #2f2a26); }
+.bk-currently-reading { --bk-cr-cloth: var(--bk-accent, #2f2a26); }
 
 .bk-cr-row { display: flex; align-items: flex-end; gap: 0.14em; height: 10.4em; padding: 0 1.1em; perspective: 46em; perspective-origin: 30% 40%; }
 

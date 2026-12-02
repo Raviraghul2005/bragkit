@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "084",
@@ -24,7 +24,6 @@ export const meta: ExhibitMeta = {
     weekStartsOn: { type: "number", default: 1, min: 0, max: 1, step: 1, description: "1 starts weeks on Monday, 0 on Sunday." },
     name: { type: "string", placeholder: "date", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be changed." },
-    tone: toneProp("plain", "the marker and the header line"),
     onChange: { type: "function", shape: "(value: string) => void", description: "Called with the chosen day, YYYY-MM-DD." },
     labels: labelsProp("Partial<WallCalendarLabels>", { previous: "Previous month", next: "Next month" }),
   },

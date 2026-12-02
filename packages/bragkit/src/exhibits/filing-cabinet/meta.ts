@@ -1,4 +1,4 @@
-import { finishProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "077",
@@ -32,7 +32,6 @@ export const meta: ExhibitMeta = {
     footer: { type: "string", placeholder: "Still have questions? Write to us.", description: "Under the list. Can be your own content with a link." },
     level: { type: "number", default: 3, min: 2, max: 6, step: 1, description: "The heading level of each question." },
     finish: finishProp("a steel filing cabinet, one drawer per question, the question on a card in a holder and the answer in a manila folder."),
-    tone: toneProp("plain", "the open question's pull"),
     onToggle: { type: "function", shape: "(index: number, open: boolean, id: string) => void", description: "Called when a question opens or closes." },
   },
   example: {

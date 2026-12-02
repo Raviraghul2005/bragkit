@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { root, safeHref, safeSrc, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, safeSrc, type BaseProps } from "../../internal/base";
 
 export interface FilmFrame {
   /** Under the frame, and the picture's description. */
@@ -20,7 +20,7 @@ const FRAMES: FilmFrame[] = [
   { caption: "Low tide" },
 ];
 
-export interface FilmStripProps extends BaseProps, ToneProps {
+export interface FilmStripProps extends BaseProps {
   frames?: FilmFrame[];
   /** A name for the strip, for screen readers. Default "Photos". */
   label?: string;
@@ -36,7 +36,7 @@ export interface FilmStripProps extends BaseProps, ToneProps {
  * <FilmStrip frames={photos.map((p) => ({ caption: p.title, src: p.url }))} />
  * ```
  */
-export function FilmStrip({ frames = FRAMES, label = "Photos", onFrameChange, tone = "plain", ...base }: FilmStripProps) {
+export function FilmStrip({ frames = FRAMES, label = "Photos", onFrameChange, ...base }: FilmStripProps) {
   const track = useRef<HTMLDivElement>(null);
   const [lit, setLit] = useState(0);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
@@ -89,7 +89,7 @@ export function FilmStrip({ frames = FRAMES, label = "Photos", onFrameChange, to
   };
 
   return (
-    <div {...root("film-strip", { ...base, tone })}>
+    <div {...root("film-strip", base)}>
       <div className="bk-fs-box">
         <div
           ref={track}

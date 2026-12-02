@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "080",
@@ -17,7 +17,6 @@ export const meta: ExhibitMeta = {
   props: {
     count: { type: "number", default: 3, min: 0, max: 200, step: 1, description: "How many new things." },
     max: { type: "number", default: 99, min: 9, max: 999, step: 1, description: "Shown as max+ above this." },
-    tone: toneProp("plain", "the count tag"),
     onPress: { type: "function", shape: "() => void", description: "Called when the bell is pressed." },
     labels: labelsProp("Partial<ServiceBellLabels>", { name: "Notifications, {count} new", none: "Notifications" }),
   },

@@ -1,10 +1,10 @@
 "use client";
 
 import { forwardRef, useId } from "react";
-import { root, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, type BaseProps } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 
-export interface LightSwitchProps extends BaseProps, ToneProps, FieldProps {
+export interface LightSwitchProps extends BaseProps, FieldProps {
   /** The text beside the switch, which is also its name. Default "Notifications". */
   label?: string;
   /** A smaller line under the label. */
@@ -29,14 +29,14 @@ export interface LightSwitchProps extends BaseProps, ToneProps, FieldProps {
  * ```
  */
 export const LightSwitch = forwardRef<HTMLInputElement, LightSwitchProps>(function LightSwitch(
-  { label = "Notifications", description, checked, defaultChecked = false, onChange, value = "on", name, disabled, required, onBlur, tone = "plain", ...base },
+  { label = "Notifications", description, checked, defaultChecked = false, onChange, value = "on", name, disabled, required, onBlur, ...base },
   ref,
 ) {
   const id = useId();
   const [on, setOn] = useControlled(checked, defaultChecked, false, onChange);
 
   return (
-    <div {...root("light-switch", { ...base, tone })} data-on={on || undefined} data-disabled={disabled || undefined}>
+    <div {...root("light-switch", base)} data-on={on || undefined} data-disabled={disabled || undefined}>
       <span className="bk-ls-plate">
         <span className="bk-ls-screw" aria-hidden="true" />
         <span className="bk-ls-rocker" aria-hidden="true">

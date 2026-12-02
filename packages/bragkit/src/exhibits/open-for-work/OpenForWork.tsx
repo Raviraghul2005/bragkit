@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { root, safeHref, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, safeHref, words, type BaseProps } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface OpenForWorkLabels {
@@ -28,7 +28,7 @@ const LABELS: OpenForWorkLabels = {
   turn: "Turn the sign over.",
 };
 
-export interface OpenForWorkProps extends BaseProps, ToneProps {
+export interface OpenForWorkProps extends BaseProps {
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<OpenForWorkLabels>;
   /** Which side faces out: `true` shows OPEN, `false` shows CLOSED. Default `true`. */
@@ -56,7 +56,6 @@ export function OpenForWork({
   href,
   linkLabel = "Say hello",
   onFlip,
-  tone = "mint",
   labels,
   ...base
 }: OpenForWorkProps) {
@@ -76,7 +75,7 @@ export function OpenForWork({
   const says = showing ? say.openSays : say.closedSays;
 
   return (
-    <div {...root("open-for-work", { ...base, tone })} data-side={showing ? "open" : "closed"}>
+    <div {...root("open-for-work", base, "bk-cased-mint")} data-side={showing ? "open" : "closed"}>
       <span className="bk-ofw-nail" aria-hidden="true" />
       <div className="bk-ofw-swing" data-swing={turns === 0 ? undefined : turns % 2 ? "a" : "b"}>
         <svg className="bk-ofw-string" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">

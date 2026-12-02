@@ -1,4 +1,4 @@
-import { toneProp, type ExhibitMeta } from "../../internal/meta";
+import { type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "003",
@@ -24,7 +24,6 @@ export const meta: ExhibitMeta = {
     note: { type: "string", placeholder: "Default: a guess from the hour", description: "Line after the place." },
     caption: { type: "string", default: "Local time", description: "Small heading." },
     at: { type: "string", placeholder: "2026-06-21T06:40:00Z", description: "Show this moment instead of now. The clock then stands still." },
-    tone: toneProp("plain", "the window frame"),
   },
   example: { zone: "Europe/Lisbon" },
   live: true,

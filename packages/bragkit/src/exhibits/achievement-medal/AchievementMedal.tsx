@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 import { glyph, type Glyph } from "../../internal/glyphs";
 
@@ -13,7 +13,7 @@ export interface AchievementMedalLabels {
 
 const LABELS: AchievementMedalLabels = { locked: "Locked", unlocked: "Unlocked" };
 
-export interface AchievementMedalProps extends BaseProps, ToneProps {
+export interface AchievementMedalProps extends BaseProps {
   /** Default "Seven-day streak". */
   title?: string;
   /** What it is for: "Practise seven days in a row". */
@@ -39,7 +39,6 @@ export function AchievementMedal({
   note,
   unlocked = true,
   icon = "flame",
-  tone = "plain",
   labels,
   ...base
 }: AchievementMedalProps) {
@@ -56,7 +55,7 @@ export function AchievementMedal({
   const spin = unlocked ? (spins > 0 ? (spins % 2 ? "a" : "b") : phase === "run" ? "a" : undefined) : undefined;
 
   return (
-    <div {...root("achievement-medal", { ...base, tone })} ref={ref} data-unlocked={unlocked || undefined}>
+    <div {...root("achievement-medal", base)} ref={ref} data-unlocked={unlocked || undefined}>
       <div className="bk-am-hang" data-spin={spin}>
         <span className="bk-am-ribbon" aria-hidden="true">
           <span className="bk-am-tail bk-am-tail-l" />

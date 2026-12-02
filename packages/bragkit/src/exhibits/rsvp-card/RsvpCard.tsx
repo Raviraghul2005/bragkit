@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useId, useState } from "react";
-import { fit, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fit, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 
 export interface RsvpOption {
@@ -29,7 +29,7 @@ const OPTIONS: RsvpOption[] = [
   { value: "no", label: "Decline", stamp: "Regrets" },
 ];
 
-export interface RsvpCardProps extends BaseProps, ToneProps, FieldProps {
+export interface RsvpCardProps extends BaseProps, FieldProps {
   /** The event. Default "Summer party". */
   title?: string;
   /** When, as you want it printed. */
@@ -73,7 +73,6 @@ export const RsvpCard = forwardRef<HTMLInputElement, RsvpCardProps>(function Rsv
     required,
     onBlur,
     level = 2,
-    tone = "plain",
     labels,
     ...base
   },
@@ -89,7 +88,7 @@ export const RsvpCard = forwardRef<HTMLInputElement, RsvpCardProps>(function Rsv
   const stamp = picked ? (picked.stamp ?? picked.label) : "";
 
   return (
-    <div {...root("rsvp-card", { ...base, tone })} data-disabled={disabled || undefined}>
+    <div {...root("rsvp-card", base)} data-disabled={disabled || undefined}>
       <div className="bk-rv-card">
         <span className="bk-rv-invited">{say.invited}</span>
         <Heading className="bk-rv-title" style={{ "--bk-rv-fit": fit(title, 14, 2) } as BragStyle}>

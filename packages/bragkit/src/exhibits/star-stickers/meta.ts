@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "094",
@@ -20,7 +20,6 @@ export const meta: ExhibitMeta = {
     max: { type: "number", default: 5, min: 3, max: 10, step: 1, description: "How many stars." },
     name: { type: "string", placeholder: "rating", description: "The field name in a form." },
     disabled: { type: "boolean", default: false, description: "Can't be changed." },
-    tone: toneProp("plain", "the foil"),
     onChange: { type: "function", shape: "(value: number) => void", description: "Called with the new number of stars." },
     labels: labelsProp("Partial<StarStickersLabels>", { label: "Rating", star: "{n} of {max} stars" }),
   },

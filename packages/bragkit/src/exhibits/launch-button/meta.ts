@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "068",
@@ -18,7 +18,6 @@ export const meta: ExhibitMeta = {
     href: { type: "string", placeholder: "/signup", description: "Go here after the press." },
     cover: { type: "boolean", default: true, description: "There is a safety cover to lift first." },
     disabled: { type: "boolean", default: false, description: "Can't be pressed." },
-    tone: toneProp("plain", "the button"),
     onLaunch: { type: "function", shape: "() => void", description: "Called when the button is pressed." },
     labels: labelsProp("Partial<LaunchButtonLabels>", { lift: "Lift the safety cover", lower: "Close the safety cover", launched: "Launched" }),
   },

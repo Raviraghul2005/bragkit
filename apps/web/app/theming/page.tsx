@@ -49,8 +49,7 @@ export default function Theming() {
           <div>
             <h2 className="mono">Colours and dark mode</h2>
             <p>
-              The <code>tone</code> prop picks one of five colours for the object itself (apricot, lilac, mint,
-              rose, cobalt) or <code>plain</code>. Dark mode follows <code>data-theme=&quot;dark&quot;</code> on any
+              The <code>color</code> prop takes any CSS colour, the same as <code>--bk-accent</code>. Dark mode follows <code>data-theme=&quot;dark&quot;</code> on any
               parent, or the <code>theme</code> prop. Materials such as paper, brass and leather keep their colour in
               the dark, like real objects under a lamp.
             </p>

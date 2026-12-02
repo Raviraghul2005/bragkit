@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { root, words, type BaseProps, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps } from "../../internal/base";
 import { tiltToward, untilt } from "../../internal/hooks";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -23,7 +23,7 @@ const LABELS: BankCardLabels = {
   back: "This card is for display. Keep your real card details private.",
 };
 
-export interface BankCardProps extends BaseProps, ToneProps {
+export interface BankCardProps extends BaseProps {
   /** The card number. Only the last four digits are shown, unless `masked` is false. Default "4821". */
   number?: string;
   /** Show every digit you pass. Default `true` (hide all but the last four). */
@@ -68,7 +68,6 @@ export function BankCard({
   cvv = "•••",
   flipped = false,
   onFlip,
-  tone = "plain",
   labels,
   ...base
 }: BankCardProps) {
@@ -81,7 +80,7 @@ export function BankCard({
   const code = masked ? cvv.replace(/\d/g, "•") : cvv;
 
   return (
-    <div {...root("bank-card", { ...base, tone })} data-side={back ? "back" : "front"}>
+    <div {...root("bank-card", base)} data-side={back ? "back" : "front"}>
       <button
         ref={card}
         type="button"

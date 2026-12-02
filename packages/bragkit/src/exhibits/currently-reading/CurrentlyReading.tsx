@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { clamp, root, safeHref, safeSrc, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, root, safeHref, safeSrc, words, type BaseProps, type BragStyle } from "../../internal/base";
 
 /** A book that stands beside the one you are reading. */
 export interface ShelfBook {
@@ -22,7 +22,7 @@ const LABELS: CurrentlyReadingLabels = {
   read: "read",
 };
 
-export interface CurrentlyReadingProps extends BaseProps, ToneProps {
+export interface CurrentlyReadingProps extends BaseProps {
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<CurrentlyReadingLabels>;
   /** The book's title. Default "Untitled". */
@@ -33,8 +33,6 @@ export interface CurrentlyReadingProps extends BaseProps, ToneProps {
   progress?: number;
   /** A picture of the front cover, as an image URL. Without it the cover is plain cloth with the title. */
   cover?: string;
-  /** The colour of the spine and cloth cover, as any CSS colour. Default: from the tone. */
-  color?: string;
   /** Books that stand beside it, such as ones you have finished. Up to four; their titles go on the spines. */
   shelf?: readonly ShelfBook[];
   /** Makes the book a link, to the book or to your notes on it. */
@@ -77,7 +75,6 @@ export function CurrentlyReading({
   shelf = [],
   href,
   caption = "Currently reading",
-  tone = "plain",
   style,
   labels,
   ...base
@@ -107,7 +104,7 @@ export function CurrentlyReading({
 
   return (
     <div
-      {...root("currently-reading", { ...base, tone })}
+      {...root("currently-reading", base)}
       style={(color ? { "--bk-accent": color, ...style } : style) as BragStyle | undefined}
       role="group"
       aria-label={`${caption}: ${title}${author ? ` ${say.by} ${author}` : ""}, ${pct}% ${say.read}`}

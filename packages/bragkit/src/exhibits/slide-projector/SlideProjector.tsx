@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
-import { fill, root, safeSrc, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fill, root, safeSrc, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useControlled } from "../../internal/form";
 
 export interface Slide {
@@ -25,7 +25,7 @@ const LABELS: SlideProjectorLabels = { previous: "Previous slide", next: "Next s
 
 const SLIDES: Slide[] = [{ caption: "Summer, 1974" }, { caption: "The lake house" }, { caption: "Road trip west" }, { caption: "First snow" }];
 
-export interface SlideProjectorProps extends BaseProps, ToneProps {
+export interface SlideProjectorProps extends BaseProps {
   slides?: Slide[];
   /** The slide shown, from 0. With it the projector follows the prop; without it, it keeps its own. */
   value?: number;
@@ -44,7 +44,7 @@ export interface SlideProjectorProps extends BaseProps, ToneProps {
  * <SlideProjector slides={photos.map((p) => ({ caption: p.title, src: p.url }))} />
  * ```
  */
-export function SlideProjector({ slides = SLIDES, value, defaultValue, onChange, tone = "plain", labels, ...base }: SlideProjectorProps) {
+export function SlideProjector({ slides = SLIDES, value, defaultValue, onChange, labels, ...base }: SlideProjectorProps) {
   const say = words(LABELS, labels);
   const n = slides.length;
   const [i, setI] = useControlled(value, defaultValue, 0, onChange);
@@ -69,11 +69,11 @@ export function SlideProjector({ slides = SLIDES, value, defaultValue, onChange,
 
   return (
     <section
-      {...root("slide-projector", { ...base, tone })}
+      {...root("slide-projector", base)}
       aria-roledescription="carousel"
       aria-label={say.label}
       onKeyDown={onKey}
-      style={{ ...base.style, "--bk-sp-turn": `${(at * 360) / Math.max(1, n)}deg` } as BragStyle}
+      style={{ ...withColor(base), "--bk-sp-turn": `${(at * 360) / Math.max(1, n)}deg` } as BragStyle}
     >
       <div className="bk-sp-screen">
         <div key={at} className="bk-sp-slide" data-dir={dir || undefined}>

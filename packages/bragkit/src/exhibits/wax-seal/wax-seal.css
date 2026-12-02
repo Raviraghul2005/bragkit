@@ -1,7 +1,6 @@
 /* No. 085 Wax Seal: a like button. Pressed, the seal comes down into a puddle of wax with a heart in it. */
 .bk-wax-seal { display: inline-flex; align-items: center; gap: 0.55em; }
-.bk-wax-seal[data-tone="plain"] { --bk-a: var(--bk-accent, #b3192f); }
-.bk-wax-seal:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-wax-seal { --bk-a: var(--bk-accent, #b3192f); }
 
 .bk-ws-button { position: relative; display: grid; place-items: center; width: 3.4em; height: 3.4em; border-radius: 50%; cursor: pointer; }
 .bk-ws-button:disabled { cursor: default; opacity: 0.6; }

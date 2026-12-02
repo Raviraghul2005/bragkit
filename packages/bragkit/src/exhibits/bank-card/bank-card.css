@@ -1,8 +1,6 @@
 /* No. 035 Bank Card: a payment card. It tilts toward the pointer and turns over when pressed. */
 .bk-bank-card { --bk-bc-top: #45464d; --bk-bc-bot: #1c1d21; --bk-bc-ink: #f4f4f5; --bk-bc-sh: var(--bk-shade); display: inline-block; width: 18em; }
-.bk-bank-card[data-tone="plain"] { --bk-a: var(--bk-accent, #3a3b41); --bk-bc-top: var(--bk-paint-hi); --bk-bc-bot: color-mix(in oklab, var(--bk-paint) 70%, var(--bk-paint-lo)); --bk-bc-ink: var(--bk-on-paint); }
-.bk-bank-card:not([data-tone="plain"]) { --bk-bc-top: var(--bk-t-top); --bk-bc-bot: var(--bk-t); --bk-bc-ink: var(--bk-on-case); --bk-bc-sh: var(--bk-t-shade); }
-.bk-bank-card[data-tone="cobalt"] { --bk-bc-ink: var(--bk-on-cobalt); }
+.bk-bank-card { --bk-a: var(--bk-accent, #3a3b41); --bk-bc-top: var(--bk-paint-hi); --bk-bc-bot: color-mix(in oklab, var(--bk-paint) 70%, var(--bk-paint-lo)); --bk-bc-ink: var(--bk-on-paint); }
 
 .bk-bc-card { display: block; width: 100%; aspect-ratio: 85.6 / 54; perspective: 50em; color: var(--bk-bc-ink); border-radius: calc(var(--bk-radius) * 1); }
 .bk-bc-card:focus-visible { outline-offset: 4px; }
@@ -13,7 +11,6 @@
 .bk-bc-face { position: absolute; inset: 0; display: grid; overflow: hidden; border-radius: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden; text-align: left;
   background: repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 5px), linear-gradient(135deg, var(--bk-bc-top), var(--bk-bc-bot));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.25), 0 1em 1.6em -0.8em var(--bk-bc-sh), 0 2.2em 3em -1.8em var(--bk-bc-sh); }
-.bk-bank-card:not([data-tone="plain"]) .bk-bc-face { box-shadow: inset 0 1px 0 var(--bk-t-rim), 0 1px 2px rgba(0, 0, 0, 0.12), 0 1em 1.6em -0.8em var(--bk-bc-sh), 0 2.2em 3em -1.8em var(--bk-bc-sh); }
 /* The light that follows the pointer. */
 .bk-bc-sheen { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--bk-gx, 30%) var(--bk-gy, 0%), rgba(255, 255, 255, 0.24), transparent 55%); mix-blend-mode: soft-light; }
 
@@ -22,7 +19,6 @@
 .bk-bc-chip { align-self: center; width: 2.4em; height: 1.85em; border-radius: 0.35em; background: linear-gradient(90deg, transparent 32%, rgba(0, 0, 0, 0.22) 32% 34%, transparent 34% 66%, rgba(0, 0, 0, 0.22) 66% 68%, transparent 68%), linear-gradient(transparent 46%, rgba(0, 0, 0, 0.22) 46% 54%, transparent 54%), linear-gradient(135deg, #ebe6d6, #b9b2a0 55%, #d8d2c2); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18); }
 .bk-bc-wave { align-self: center; width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; opacity: 0.8; }
 .bk-bc-number { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 0.4em; font-family: var(--bk-font-mono); font-size: 1.05em; font-weight: 500; letter-spacing: 0.08em; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
-.bk-bank-card:not([data-tone="plain"]) .bk-bc-number { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4); }
 .bk-bc-row { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1em; margin-top: 0.35em; }
 .bk-bc-field { display: grid; min-width: 0; overflow: hidden; font-size: 0.75em; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
 .bk-bc-value { overflow: hidden; text-overflow: ellipsis; }

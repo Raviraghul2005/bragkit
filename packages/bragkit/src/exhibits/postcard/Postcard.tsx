@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { root, type BaseProps, type ToneProps, words, fill } from "../../internal/base";
+import { root, type BaseProps, words, fill } from "../../internal/base";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
 export interface PostcardLabels {
@@ -16,7 +16,7 @@ const LABELS: PostcardLabels = {
   turn: "Turn the postcard over",
 };
 
-export interface PostcardProps extends BaseProps, ToneProps {
+export interface PostcardProps extends BaseProps {
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<PostcardLabels>;
   /** Where you are, printed on the front. Default "Somewhere nice". */
@@ -44,7 +44,6 @@ export function Postcard({
   email,
   from,
   flipped = false,
-  tone = "apricot",
   labels,
   ...base
 }: PostcardProps) {
@@ -53,7 +52,7 @@ export function Postcard({
   const flip = () => setBack((b) => !b);
 
   return (
-    <div {...root("postcard", { ...base, tone })} data-side={back ? "back" : "front"}>
+    <div {...root("postcard", base, "bk-cased-apricot")} data-side={back ? "back" : "front"}>
       <div className="bk-pc-card">
         <button
           type="button"

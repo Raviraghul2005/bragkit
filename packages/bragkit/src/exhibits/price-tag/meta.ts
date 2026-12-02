@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "032",
@@ -20,7 +20,6 @@ export const meta: ExhibitMeta = {
     currency: { type: "string", default: "$", description: "Put before a number price." },
     note: { type: "string", placeholder: "Free returns", description: "A small line under the price." },
     href: { type: "string", placeholder: "https://", description: "Makes the tag a link." },
-    tone: toneProp("plain", "the tag"),
     labels: labelsProp("Partial<PriceTagLabels>", { sale: "Sale", was: "was {price}", now: "now {price}" }),
   },
   example: { label: "Linen shirt", price: 48, was: 64, note: "Free returns" },

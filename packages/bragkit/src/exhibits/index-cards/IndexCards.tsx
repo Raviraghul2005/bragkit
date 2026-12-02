@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, words, type BaseProps, type BragStyle } from "../../internal/base";
 
 export interface IndexCard {
   title: string;
@@ -22,7 +22,7 @@ const CARDS: IndexCard[] = [
   { title: "Forms", text: "Every control is a real input underneath." },
 ];
 
-export interface IndexCardsProps extends BaseProps, ToneProps {
+export interface IndexCardsProps extends BaseProps {
   /** The cards to show once loaded. */
   cards?: IndexCard[];
   /** Still loading: blank cards with pencil lines where the words will go. Default `false`. */
@@ -47,7 +47,7 @@ export interface IndexCardsProps extends BaseProps, ToneProps {
  * <IndexCards loading={!posts} cards={posts?.map((p) => ({ title: p.title, text: p.summary }))} />
  * ```
  */
-export function IndexCards({ cards = CARDS, loading = false, count, lines = 2, media = false, tone = "plain", labels, ...base }: IndexCardsProps) {
+export function IndexCards({ cards = CARDS, loading = false, count, lines = 2, media = false, labels, ...base }: IndexCardsProps) {
   const say = words(LABELS, labels);
   const was = useRef(loading);
   const [arrived, setArrived] = useState(false);
@@ -59,7 +59,7 @@ export function IndexCards({ cards = CARDS, loading = false, count, lines = 2, m
   const n = loading ? Math.max(1, count ?? (cards.length || 3)) : cards.length;
 
   return (
-    <div {...root("index-cards", { ...base, tone })} aria-busy={loading || undefined} data-loading={loading || undefined} data-arrived={arrived || undefined}>
+    <div {...root("index-cards", base)} aria-busy={loading || undefined} data-loading={loading || undefined} data-arrived={arrived || undefined}>
       {loading ? (
         <span className="bk-sr" role="status">
           {say.loading}

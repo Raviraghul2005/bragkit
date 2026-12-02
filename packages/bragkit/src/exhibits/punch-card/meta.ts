@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "022",
@@ -19,7 +19,6 @@ export const meta: ExhibitMeta = {
     total: { type: "number", default: 10, min: 3, max: 20, step: 1, description: "How many holes." },
     value: { type: "number", default: 0, min: 0, max: 20, step: 1, description: "How many are punched." },
     readOnly: { type: "boolean", default: false, description: "Show the holes without letting visitors punch them." },
-    tone: toneProp("plain", "the card"),
     onChange: { type: "function", shape: "(value: number) => void", description: "Called with the new count after a punch." },
     onComplete: { type: "function", shape: "() => void", description: "Called once when the last hole is punched." },
     labels: labelsProp("Partial<PunchCardLabels>", { caption: "Loyalty card", punch: "Punch hole {n} of {total}", status: "{value} of {total} punched", done: "Reward ready" }),

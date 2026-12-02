@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useRef, useState } from "react";
-import { clamp, fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, fill, root, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { mergeRefs, useControlled, type FieldProps } from "../../internal/form";
 
 export type LockStatus = "locked" | "open" | "wrong";
@@ -30,7 +30,7 @@ const LABELS: CombinationLockLabels = {
   resendIn: "Resend in {seconds}s",
 };
 
-export interface CombinationLockProps extends BaseProps, ToneProps, FieldProps {
+export interface CombinationLockProps extends BaseProps, FieldProps {
   /** How many characters. Default 6, from 3 to 8. */
   length?: number;
   /** `digits` (default), `letters` or `both`. Digits bring up the number keyboard on phones. */
@@ -103,7 +103,6 @@ export const CombinationLock = forwardRef<HTMLInputElement, CombinationLockProps
     required,
     onBlur,
     autoFocus,
-    tone = "plain",
     labels,
     ...base
   },
@@ -155,8 +154,8 @@ export const CombinationLock = forwardRef<HTMLInputElement, CombinationLockProps
 
   return (
     <div
-      {...root("combination-lock", { ...base, tone })}
-      style={{ ...base.style, "--bk-cl-n": n } as BragStyle}
+      {...root("combination-lock", base)}
+      style={{ ...withColor(base), "--bk-cl-n": n } as BragStyle}
       data-status={state}
       data-disabled={disabled || undefined}
       data-focus={focused || undefined}

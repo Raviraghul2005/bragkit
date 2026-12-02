@@ -1,4 +1,4 @@
-import { finishProp, labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { finishProp, labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "067",
@@ -31,7 +31,6 @@ export const meta: ExhibitMeta = {
     position: { type: "enum", options: ["inline", "bottom", "bottom-left", "bottom-right"], default: "inline", description: "inline, a bar along the bottom of the window, or a bottom corner." },
     readFor: { type: "number", default: 2200, min: 0, max: 8000, step: 100, description: "How long the fortune shows before onDone, in ms." },
     finish: finishProp("the cookie is the centrepiece of the card, and the fortune unrolls on a paper slip."),
-    tone: toneProp("plain", "the switches that are on"),
     onChoice: { type: "function", shape: "(accepted: boolean, choices: Record<string, boolean>) => void", description: "Called at once with the choice and the purposes allowed." },
     onDone: { type: "function", shape: "() => void", description: "Called when the fortune has been read." },
     labels: labelsProp("Partial<FortuneCookieLabels>", {

@@ -1,7 +1,6 @@
 /* No. 082 Printout: an answer on continuous dot-matrix paper. It prints line by line. */
 .bk-printout { display: block; width: 24em; max-width: 100%; min-width: 0; }
-.bk-printout[data-tone="plain"] { --bk-a: var(--bk-accent, #1f2a24); }
-.bk-printout:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-printout { --bk-a: var(--bk-accent, #1f2a24); }
 
 /* The paper: green-bar continuous stationery with tractor-feed holes down both edges. */
 .bk-po-sheet { position: relative; padding: 1em 2.4em 1.4em; background: radial-gradient(circle, var(--bk-wall, #ffffff) 0 0.22em, rgba(0, 0, 0, 0.12) 0.23em 0.27em, transparent 0.28em) 0.55em 0.3em / 0.9em 1.05em repeat-y, radial-gradient(circle, var(--bk-wall, #ffffff) 0 0.22em, rgba(0, 0, 0, 0.12) 0.23em 0.27em, transparent 0.28em) calc(100% - 0.55em) 0.3em / 0.9em 1.05em repeat-y, linear-gradient(90deg, transparent 1.6em, rgba(0, 0, 0, 0.08) 1.6em calc(1.6em + 1px), transparent calc(1.6em + 1px) calc(100% - 1.6em - 1px), rgba(0, 0, 0, 0.08) calc(100% - 1.6em - 1px) calc(100% - 1.6em), transparent calc(100% - 1.6em)), repeating-linear-gradient(transparent 0 2.1em, rgba(120, 190, 140, 0.16) 2.1em 4.2em), #fdfdf8; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 0.6em 1em -0.6em var(--bk-shade), 0 1.4em 2em -1.4em var(--bk-shade); color: var(--bk-a-text); }

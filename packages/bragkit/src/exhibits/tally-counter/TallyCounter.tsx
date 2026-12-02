@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useId, useState, type KeyboardEvent } from "react";
-import { clamp, fill, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { clamp, fill, root, words, type BaseProps, type BragStyle, withColor } from "../../internal/base";
 import { useControlled, type FieldProps } from "../../internal/form";
 
 /** The words it shows. Every one has an English default; pass your own to translate. */
@@ -15,7 +15,7 @@ export interface TallyCounterLabels {
 
 const LABELS: TallyCounterLabels = { decrease: "One less", increase: "One more", reset: "Reset", status: "{value} {unit}" };
 
-export interface TallyCounterProps extends BaseProps, ToneProps, FieldProps {
+export interface TallyCounterProps extends BaseProps, FieldProps {
   /** The number. With it the stepper follows the prop; without it, it keeps its own. */
   value?: number;
   /** The number it starts with when `value` is not given. Default 0 (or min, if higher). */
@@ -70,7 +70,6 @@ export const TallyCounter = forwardRef<HTMLInputElement, TallyCounterProps>(func
     disabled,
     required,
     onBlur,
-    tone = "plain",
     labels,
     noReset,
     ...base
@@ -108,7 +107,7 @@ export const TallyCounter = forwardRef<HTMLInputElement, TallyCounterProps>(func
   const padded = abs.padStart(wheels, "0");
 
   return (
-    <div {...root("tally-counter", { ...base, tone })} data-disabled={disabled || undefined} style={{ ...base.style, "--bk-tc-n": abs.length } as BragStyle}>
+    <div {...root("tally-counter", base)} data-disabled={disabled || undefined} style={{ ...withColor(base), "--bk-tc-n": abs.length } as BragStyle}>
       {label ? (
         <label className="bk-tc-label" htmlFor={`${id}-n`}>
           {label}

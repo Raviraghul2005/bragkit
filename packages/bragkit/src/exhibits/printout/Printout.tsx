@@ -1,9 +1,9 @@
 "use client";
 
-import { root, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { root, type BaseProps, type BragStyle } from "../../internal/base";
 import { useReveal } from "../../internal/hooks";
 
-export interface PrintoutProps extends BaseProps, ToneProps {
+export interface PrintoutProps extends BaseProps {
   /** The answer. Pass the text so far while it streams in; blank lines start a new paragraph. */
   text?: string;
   /** Still printing: the print head sits at the end of the text. Default `false`. */
@@ -24,13 +24,13 @@ const TEXT =
  * <Printout text={answer} streaming={!done} />
  * ```
  */
-export function Printout({ text = TEXT, streaming = false, label = "Answer", tone = "plain", ...base }: PrintoutProps) {
+export function Printout({ text = TEXT, streaming = false, label = "Answer", ...base }: PrintoutProps) {
   const [ref, phase] = useReveal<HTMLElement>();
   const paragraphs = text.split(/\n\s*\n/);
 
   return (
     <article
-      {...root("printout", { ...base, tone })}
+      {...root("printout", base)}
       ref={ref}
       data-phase={streaming ? "static" : phase}
       data-streaming={streaming || undefined}

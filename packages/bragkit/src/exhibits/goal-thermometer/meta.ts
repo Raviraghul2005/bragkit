@@ -1,4 +1,4 @@
-import { labelsProp, toneProp, type ExhibitMeta } from "../../internal/meta";
+import { labelsProp, type ExhibitMeta } from "../../internal/meta";
 
 export const meta: ExhibitMeta = {
   number: "061",
@@ -18,7 +18,6 @@ export const meta: ExhibitMeta = {
     value: { type: "number", default: 6200, min: 0, max: 20000, step: 100, description: "How much so far." },
     goal: { type: "number", default: 10000, min: 100, max: 20000, step: 100, description: "The target." },
     currency: { type: "string", default: "$", description: "Put before every amount." },
-    tone: toneProp("plain", "the board"),
     format: { type: "function", shape: "(amount: number) => string", description: "Turns an amount into text." },
     labels: labelsProp("Partial<GoalThermometerLabels>", { raised: "{value} of {goal}", goal: "Goal" }),
   },

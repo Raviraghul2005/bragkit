@@ -1,7 +1,6 @@
 /* No. 083 Padlock: a password field. The shackle comes down as the password gets stronger. */
 .bk-padlock { display: flex; align-items: flex-end; gap: 0.85em; width: 18em; max-width: 100%; }
-.bk-padlock[data-tone="plain"] { --bk-a: var(--bk-accent, #3b6fd8); }
-.bk-padlock:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
+.bk-padlock { --bk-a: var(--bk-accent, #3b6fd8); }
 
 /* The padlock: a brushed steel shackle that lowers in four steps into a dark body. */
 .bk-pl-lock { position: relative; flex: none; display: grid; justify-items: center; width: 3.2em; height: 5.2em; }

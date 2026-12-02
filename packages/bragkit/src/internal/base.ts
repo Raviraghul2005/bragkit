@@ -1,7 +1,5 @@
 import type { CSSProperties } from "react";
 
-/** Colour of an exhibit. Tones keep their colours in the dark theme; `plain` follows it. */
-export type Tone = "apricot" | "lilac" | "mint" | "rose" | "cobalt" | "plain";
 export type Theme = "light" | "dark" | "auto";
 /** A different layout of the same object. Only some components have one; their docs say what it changes. */
 export type Variant = "full" | "compact";
@@ -28,11 +26,11 @@ export interface BaseProps {
   id?: string;
   /** `subtle` (default) fits any site; `full` shows more of the real object. Both do the whole job. */
   finish?: Finish;
-}
-
-export interface ToneProps {
-  /** `apricot`, `lilac`, `mint`, `rose`, `cobalt` or `plain`. */
-  tone?: Tone;
+  /**
+   * The component's colour, as any CSS colour: `color="#2563eb"`. The painted parts take it and the
+   * tinted parts a little of it; words on it stay readable. The same as setting `--bk-accent` in CSS.
+   */
+  color?: string;
 }
 
 export function cx(...parts: Array<string | false | null | undefined>): string {
@@ -40,15 +38,20 @@ export function cx(...parts: Array<string | false | null | undefined>): string {
 }
 
 /** The attributes of an exhibit's root element. */
-export function root(name: string, props: BaseProps & ToneProps, extra?: string) {
+export function root(name: string, props: BaseProps, extra?: string) {
   return {
     id: props.id,
     className: cx("bk", `bk-${name}`, extra, props.className),
-    style: props.style,
-    "data-tone": props.tone,
+    style: withColor(props),
     "data-bk-theme": props.theme,
     "data-finish": props.finish ?? "subtle",
   };
+}
+
+/** The inline style of a root: the `color` prop as `--bk-accent`, then the caller's own style on top. */
+export function withColor(props: { color?: string; style?: BragStyle }): BragStyle | undefined {
+  if (!props.color) return props.style;
+  return { "--bk-accent": props.color, ...props.style };
 }
 
 export function clamp(value: number, min: number, max: number): number {

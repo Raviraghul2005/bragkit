@@ -1,7 +1,6 @@
 /* No. 029 Countdown Clock: a split-flap clock counting down. The digits flip every second. */
 .bk-countdown-clock { --bk-cd-top: var(--bk-night-top); --bk-cd: var(--bk-night); display: inline-block; width: max-content; max-width: 100%; color: var(--bk-on-night); }
-.bk-countdown-clock[data-tone="plain"] { --bk-a: var(--bk-accent, #f5b544); }
-.bk-countdown-clock:not([data-tone="plain"]) { --bk-cd-top: color-mix(in srgb, var(--bk-t-deep) 70%, #000); --bk-cd: color-mix(in srgb, var(--bk-t-deep) 45%, #000); --bk-a: var(--bk-accent, var(--bk-t)); }
+.bk-countdown-clock { --bk-a: var(--bk-accent, #f5b544); }
 
 .bk-cd-board { display: grid; gap: 0.8em; padding: 0.85em 1em 0.8em; border-radius: calc(var(--bk-radius) * 1); background: linear-gradient(var(--bk-cd-top), var(--bk-cd)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.3), 0 1em 1.6em -0.8em var(--bk-shade), 0 2.2em 3em -1.8em var(--bk-shade); }
 .bk-cd-head { display: flex; align-items: center; gap: 0.6em; font-family: var(--bk-font-mono); font-size: 0.625em; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; }

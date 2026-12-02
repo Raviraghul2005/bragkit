@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { fit, root, words, type BaseProps, type BragStyle, type ToneProps } from "../../internal/base";
+import { fit, root, words, type BaseProps, type BragStyle } from "../../internal/base";
 import { prefersReducedMotion } from "../../internal/hooks";
 import { useControlled, type FieldProps } from "../../internal/form";
 
@@ -33,7 +33,7 @@ const CARDS: RolodexCard[] = [
   { value: "par", label: "Paris", note: "France" },
 ];
 
-export interface RolodexProps extends BaseProps, ToneProps, FieldProps {
+export interface RolodexProps extends BaseProps, FieldProps {
   /** The cards, in the order they turn. Alphabetical works best: typing a letter jumps to it. */
   options?: RolodexCard[];
   /** The chosen card's value. With it the rolodex follows the prop; without it, it keeps its own. */
@@ -58,7 +58,7 @@ export interface RolodexProps extends BaseProps, ToneProps, FieldProps {
  * ```
  */
 export const Rolodex = forwardRef<HTMLDivElement, RolodexProps>(function Rolodex(
-  { options = CARDS, value, defaultValue, onChange, label = "City", name, disabled, required, onBlur, tone = "plain", labels, ...base },
+  { options = CARDS, value, defaultValue, onChange, label = "City", name, disabled, required, onBlur, labels, ...base },
   ref,
 ) {
   const say = words(LABELS, labels);
@@ -121,7 +121,7 @@ export const Rolodex = forwardRef<HTMLDivElement, RolodexProps>(function Rolodex
   const behind = [1, 2, 3].map((k) => options[shown + k]).filter(Boolean);
 
   return (
-    <div {...root("rolodex", { ...base, tone })} data-disabled={disabled || undefined}>
+    <div {...root("rolodex", base)} data-disabled={disabled || undefined}>
       <span className="bk-rx-label" id={`${id}-label`}>
         {label}
       </span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { root, type BaseProps, type ToneProps, words } from "../../internal/base";
+import { root, type BaseProps, words } from "../../internal/base";
 
 export interface BookEntry {
   name: string;
@@ -38,7 +38,7 @@ const LABELS: VisitorsBookLabels = {
   signatures: "signatures",
 };
 
-export interface VisitorsBookProps extends BaseProps, ToneProps {
+export interface VisitorsBookProps extends BaseProps {
   /** The words it shows, to translate them. Any key left out keeps its English default. */
   labels?: Partial<VisitorsBookLabels>;
   /** The signatures, newest first. */
@@ -95,7 +95,7 @@ function Page({ entries, fresh, side }: { entries: readonly BookEntry[]; fresh: 
  * <VisitorsBook entries={entries} onSign={(entry) => save(entry)} />
  * ```
  */
-export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book", tone = "rose", labels, ...base }: VisitorsBookProps) {
+export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book", labels, ...base }: VisitorsBookProps) {
   const say = words(LABELS, labels);
   // Signatures added in this visit, shown before the saved ones.
   const [added, setAdded] = useState<BookEntry[]>([]);
@@ -140,7 +140,7 @@ export function VisitorsBook({ entries = [], onSign, caption = "Visitors' book",
   };
 
   return (
-    <div {...root("visitors-book", { ...base, tone })} role="group" aria-label={caption}>
+    <div {...root("visitors-book", base, "bk-cased-rose")} role="group" aria-label={caption}>
       <div className="bk-vb-book">
         <Page side="left" entries={leftEntries} fresh={fresh} key={`l${added.length}`} />
         <Page side="right" entries={rightEntries} fresh={false} />
