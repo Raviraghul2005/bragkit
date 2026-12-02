@@ -87,11 +87,15 @@ export const PullChain = forwardRef<HTMLInputElement, PullChainProps>(function P
     >
       <span className="bk-pc-cord" aria-hidden="true" />
       <span key={`l${snaps}`} className="bk-pc-lamp" data-snap={snaps > 0 || undefined} aria-hidden="true">
+        <span className="bk-pc-beam" />
+        <span className="bk-pc-glow" />
         <span className="bk-pc-shade" />
+        <span className="bk-pc-lining" />
+        <span className="bk-pc-socket" />
         <span className="bk-pc-bulb">
           <span className="bk-pc-filament" />
+          <span className="bk-pc-glint" />
         </span>
-        <span className="bk-pc-beam" />
       </span>
       <span className="bk-pc-chain-wrap">
         <span key={snaps} className="bk-pc-chain" data-snap={snaps > 0 ? kind : undefined}>

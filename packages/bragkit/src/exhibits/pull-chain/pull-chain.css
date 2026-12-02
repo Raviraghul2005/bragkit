@@ -3,12 +3,14 @@
 .bk-pull-chain[data-tone="plain"] { --bk-a: var(--bk-accent, #2f3237); }
 .bk-pull-chain:not([data-tone="plain"]) { --bk-a: var(--bk-accent, var(--bk-t-deep)); }
 
-/* The flex coming down from the ceiling. */
-.bk-pc-cord { position: absolute; left: 50%; top: 0; width: 0.14em; height: 3.2em; margin-left: -0.07em; background: #2a2a2e; }
+/* The flex coming down from the ceiling: a braided fabric cord. */
+.bk-pc-cord { position: absolute; left: 50%; top: 0; width: 0.16em; height: 3.25em; margin-left: -0.08em; border-radius: 0.08em; background: repeating-linear-gradient(-35deg, #2b2b30 0 0.09em, #45454c 0.09em 0.16em); }
 [data-theme="dark"] .bk-pc-cord,
-[data-bk-theme="dark"] .bk-pc-cord { background: #6b6b72; }
+.bk-pull-chain[data-bk-theme="dark"] .bk-pc-cord { background: repeating-linear-gradient(-35deg, #5d5d65 0 0.09em, #85858d 0.09em 0.16em); }
 
-/* The lamp: an enamel dome shade, the bulb under it, and the light it throws when lit. */
+/* The lamp, seen from a little below: an enamel dome, the white lining through its opening, the
+   socket going up into it, and the bulb hanging in front of the lining. Lit, the bulb glows, the
+   lining takes its warm light and a soft cone falls below. */
 .bk-pc-lamp { position: absolute; left: 50%; top: 3em; width: 8em; height: 8em; margin-left: -4em; transform-origin: 50% 0; }
 .bk-pc-lamp[data-snap] { animation: bk-pc-swing 1.6s var(--bk-ease-settle); }
 @keyframes bk-pc-swing {
@@ -16,17 +18,40 @@
   50% { transform: rotate(1.5deg); }
   75% { transform: rotate(-0.6deg); }
 }
-.bk-pc-shade { position: absolute; left: 0; top: 0; z-index: 2; width: 8em; height: 3.7em; border-radius: 4em 4em 0.5em 0.5em / 3.7em 3.7em 0.5em 0.5em; background: radial-gradient(ellipse 60% 70% at 38% 20%, color-mix(in srgb, var(--bk-paint) 55%, white), transparent 70%), linear-gradient(color-mix(in srgb, var(--bk-paint) 85%, white), var(--bk-paint) 55%, color-mix(in srgb, var(--bk-paint) 70%, black)); box-shadow: inset 0 -0.2em 0 color-mix(in srgb, var(--bk-paint) 60%, black), 0 0.5em 0.8em -0.4em rgba(0, 0, 0, 0.35); }
-/* The fitting at the top, where the cord goes in. */
-.bk-pc-shade::before { content: ""; position: absolute; left: 50%; top: -0.55em; width: 1.3em; height: 0.75em; margin-left: -0.65em; border-radius: 0.3em 0.3em 0 0; background: linear-gradient(90deg, #4a4a50, #9a9aa2 45%, #3a3a40); }
-/* The white enamel inside, seen at the rim. */
-.bk-pc-shade::after { content: ""; position: absolute; left: 0.25em; right: 0.25em; bottom: -0.35em; height: 0.8em; border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #fffdf5, #d9d6cc); transition: background 200ms; }
-.bk-pull-chain:not([data-on]) .bk-pc-shade::after { background: radial-gradient(ellipse at 50% 30%, #c9c7c0, #8e8c86); }
 
-.bk-pc-bulb { position: absolute; left: 50%; top: 3.05em; z-index: 1; width: 2.5em; height: 2.6em; margin-left: -1.25em; border-radius: 50% 50% 48% 48%; background: radial-gradient(circle at 40% 35%, #ffffff, #fff1b8 30%, #ffcf5c 75%); box-shadow: 0 0 1.4em 0.4em rgba(255, 205, 90, 0.75), 0 0 4em 1.6em rgba(255, 196, 70, 0.28); transition: background 180ms, box-shadow 220ms; }
-.bk-pull-chain:not([data-on]) .bk-pc-bulb { background: radial-gradient(circle at 40% 35%, #ffffff, #e9eaec 45%, #c6c9ce); box-shadow: inset 0 -0.2em 0.3em rgba(0, 0, 0, 0.12), 0 0.15em 0.25em rgba(0, 0, 0, 0.18); }
-.bk-pc-filament { position: absolute; left: 50%; top: 0.9em; width: 0.9em; height: 0.5em; margin-left: -0.45em; border: 0.08em solid #b8860b; border-top: 0; border-radius: 0 0 0.5em 0.5em; opacity: 0.8; }
-.bk-pull-chain:not([data-on]) .bk-pc-filament { border-color: #8a8d93; opacity: 0.6; }
+/* The dome: painted enamel lit from above, a soft highlight, darker toward the rim. */
+.bk-pc-shade { position: absolute; left: 0; top: 0; z-index: 1; width: 8em; height: 3.6em; border-radius: 4em 4em 0.6em 0.6em / 3.6em 3.6em 0.6em 0.6em; background: radial-gradient(ellipse 34% 30% at 34% 22%, rgba(255, 255, 255, 0.55), transparent 70%), radial-gradient(ellipse 80% 90% at 50% 0%, var(--bk-paint-hi), var(--bk-paint) 55%, var(--bk-paint-lo) 100%); box-shadow: inset 0 0.08em 0 rgba(255, 255, 255, 0.35), inset 0 -0.35em 0.4em -0.2em rgba(0, 0, 0, 0.28), 0 0.6em 0.9em -0.5em rgba(0, 0, 0, 0.35); }
+/* The fitting at the top, where the cord goes in. */
+.bk-pc-shade::before { content: ""; position: absolute; left: 50%; top: -0.5em; width: 1.25em; height: 0.7em; margin-left: -0.625em; border-radius: 0.35em 0.35em 0.1em 0.1em; background: linear-gradient(90deg, #3c3c42, #a3a3ab 42%, #6a6a72 60%, #34343a); box-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.3); }
+/* The rolled steel lip round the opening. */
+.bk-pc-shade::after { content: ""; position: absolute; left: 0.02em; right: 0.02em; bottom: -0.04em; height: 0.3em; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: linear-gradient(var(--bk-paint-lo), color-mix(in oklab, var(--bk-paint-lo) 70%, #000)); }
+
+/* The lining, seen through the opening: warm and bright when lit, grey in the shadow when not. */
+.bk-pc-lining { position: absolute; left: 0.18em; right: 0.18em; top: 3.12em; z-index: 2; height: 0.95em; border-radius: 50%; background: radial-gradient(ellipse 55% 75% at 50% 35%, #fffaf0, #f3e7c9 55%, #d6c9a8); box-shadow: inset 0 0.12em 0.2em rgba(120, 90, 30, 0.25), 0 0 0 0.06em color-mix(in oklab, var(--bk-paint-lo) 60%, #000); transition: background 220ms; }
+[data-theme="dark"] .bk-pull-chain:not([data-on]) .bk-pc-lining,
+.bk-pull-chain[data-bk-theme="dark"]:not([data-on]) .bk-pc-lining { background: radial-gradient(ellipse 55% 75% at 50% 70%, #7d7c78, #5f5e5a 60%, #474643); }
+.bk-pull-chain:not([data-on]) .bk-pc-lining { background: radial-gradient(ellipse 55% 75% at 50% 70%, #c9c8c3, #a6a5a0 60%, #858480); box-shadow: inset 0 0.2em 0.3em rgba(0, 0, 0, 0.35), 0 0 0 0.06em color-mix(in oklab, var(--bk-paint-lo) 60%, #000); }
+
+/* The socket: a dark holder going up into the shade, and the bulb's threaded brass base under it. */
+.bk-pc-socket { position: absolute; left: 50%; top: 3.15em; z-index: 3; width: 1em; height: 0.62em; margin-left: -0.5em; border-radius: 0.12em 0.12em 0.08em 0.08em; background: linear-gradient(90deg, #1e1e22, #55555c 40%, #2a2a2f 70%, #18181b); }
+.bk-pc-socket::after { content: ""; position: absolute; left: 0.1em; right: 0.1em; top: 100%; height: 0.36em; border-radius: 0 0 0.12em 0.12em; background: repeating-linear-gradient(-8deg, #e2c27a 0 0.06em, #8f6a24 0.06em 0.12em), #b48a3c; box-shadow: inset 0.06em 0 0.06em rgba(0, 0, 0, 0.35), inset -0.06em 0 0.06em rgba(0, 0, 0, 0.35); }
+
+/* The bulb: an A-shaped glass bulb hanging in front of the lining, with its filament. */
+.bk-pc-bulb { position: absolute; left: 50%; top: 4.02em; z-index: 4; width: 2.3em; height: 2.75em; margin-left: -1.15em; border-radius: 36% 36% 50% 50% / 26% 26% 74% 74%; background: radial-gradient(ellipse 70% 60% at 50% 60%, #fffbe8, #ffe9a3 45%, #ffc94d 100%); box-shadow: inset 0 -0.25em 0.4em rgba(255, 170, 40, 0.45), 0 0 1.1em 0.25em rgba(255, 206, 92, 0.8), 0 0 3em 1em rgba(255, 196, 70, 0.32); transition: background 180ms, box-shadow 220ms; }
+.bk-pull-chain:not([data-on]) .bk-pc-bulb { background: radial-gradient(ellipse 80% 70% at 45% 40%, rgba(255, 255, 255, 0.95), rgba(236, 238, 241, 0.92) 50%, rgba(196, 200, 206, 0.95) 100%); box-shadow: inset 0 -0.3em 0.45em rgba(0, 0, 0, 0.14), inset 0.15em 0 0.3em rgba(255, 255, 255, 0.7), 0 0.2em 0.35em rgba(0, 0, 0, 0.22); }
+/* In a dark room an unlit bulb is grey glass that only catches a little light at its edge. */
+[data-theme="dark"] .bk-pull-chain:not([data-on]) .bk-pc-bulb,
+.bk-pull-chain[data-bk-theme="dark"]:not([data-on]) .bk-pc-bulb { background: radial-gradient(ellipse 80% 70% at 45% 40%, rgba(200, 203, 208, 0.9), rgba(150, 154, 160, 0.9) 55%, rgba(105, 108, 114, 0.95) 100%); box-shadow: inset 0 -0.3em 0.45em rgba(0, 0, 0, 0.3), inset 0.15em 0 0.3em rgba(255, 255, 255, 0.25), 0 0.2em 0.35em rgba(0, 0, 0, 0.5); }
+[data-theme="dark"] .bk-pull-chain:not([data-on]) .bk-pc-glint,
+.bk-pull-chain[data-bk-theme="dark"]:not([data-on]) .bk-pc-glint { opacity: 0.45; }
+/* The filament on its two wires. */
+.bk-pc-filament { position: absolute; left: 50%; top: 0.1em; width: 0.8em; height: 1.35em; margin-left: -0.4em; background: linear-gradient(#9a7a3a, #9a7a3a) 0.12em 0 / 0.05em 0.95em no-repeat, linear-gradient(#9a7a3a, #9a7a3a) 0.63em 0 / 0.05em 0.95em no-repeat; }
+.bk-pc-filament::after { content: ""; position: absolute; left: 0.1em; right: 0.1em; top: 0.85em; height: 0.42em; border: 0.07em solid #ff9d1c; border-top: 0; border-radius: 0 0 0.4em 0.4em; box-shadow: 0 0.06em 0.2em rgba(255, 160, 40, 0.9); }
+.bk-pull-chain:not([data-on]) .bk-pc-filament { opacity: 0.55; background: linear-gradient(#8a8d93, #8a8d93) 0.12em 0 / 0.05em 0.95em no-repeat, linear-gradient(#8a8d93, #8a8d93) 0.63em 0 / 0.05em 0.95em no-repeat; }
+.bk-pull-chain:not([data-on]) .bk-pc-filament::after { border-color: #6f7278; box-shadow: none; }
+/* A highlight on the glass, from the light above. */
+.bk-pc-glint { position: absolute; left: 0.42em; top: 0.75em; width: 0.32em; height: 0.85em; border-radius: 50%; background: rgba(255, 255, 255, 0.85); filter: blur(0.04em); transform: rotate(14deg); }
+.bk-pull-chain[data-on] .bk-pc-glint { opacity: 0.55; }
 /* The bulb flickers as it comes on. */
 .bk-pull-chain[data-on] .bk-pc-lamp[data-snap] .bk-pc-bulb { animation: bk-pc-flicker 420ms steps(1, end); }
 @keyframes bk-pc-flicker {
@@ -36,38 +61,46 @@
   48% { filter: none; }
 }
 
-/* The light it throws: a soft cone under the shade. */
-.bk-pc-beam { position: absolute; left: -1em; right: -1em; top: 3.4em; height: 11em; z-index: 0; background: linear-gradient(rgba(255, 214, 110, 0.4), rgba(255, 214, 110, 0.12) 55%, transparent); clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); pointer-events: none; transition: opacity 220ms; }
-.bk-pull-chain:not([data-on]) .bk-pc-beam { opacity: 0; }
+/* The light it throws: a warm halo round the bulb and a soft cone below. Kept faint on a light
+   page, where real lamplight barely shows, and fuller in the dark. */
+.bk-pc-glow { position: absolute; left: 50%; top: 2.6em; z-index: 0; width: 9em; height: 7em; margin-left: -4.5em; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 210, 110, 0.38), rgba(255, 210, 110, 0.12) 55%, transparent); pointer-events: none; transition: opacity 260ms; }
+.bk-pc-beam { position: absolute; left: -1.2em; right: -1.2em; top: 3.6em; height: 11em; z-index: 0; background: linear-gradient(rgba(255, 214, 110, 0.28), rgba(255, 214, 110, 0.08) 55%, transparent); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); pointer-events: none; transition: opacity 260ms; }
+[data-theme="dark"] .bk-pc-beam,
+.bk-pull-chain[data-bk-theme="dark"] .bk-pc-beam { background: linear-gradient(rgba(255, 214, 110, 0.42), rgba(255, 214, 110, 0.14) 55%, transparent); }
+.bk-pull-chain:not([data-on]) .bk-pc-beam,
+.bk-pull-chain:not([data-on]) .bk-pc-glow { opacity: 0; }
 
-/* The beaded chain hangs from inside the shade; the knob on the end is what you pull. */
-.bk-pc-chain-wrap { position: absolute; left: 7.3em; top: 5.9em; z-index: 3; width: 1.4em; }
+/* The ball chain comes out of the shade by the bulb; the wooden pull on the end is what you hold. */
+.bk-pc-chain-wrap { position: absolute; left: 6.95em; top: 6.45em; z-index: 5; width: 1.4em; }
 .bk-pc-chain { position: absolute; left: 0; top: 0; display: grid; justify-items: center; width: 1.4em; }
-.bk-pc-beads { display: block; width: 0.42em; height: calc(5.4em + var(--bk-pc-pull)); background: radial-gradient(circle at 45% 40%, #f3f3f5, #9b9ea5 55%, #5f6269 80%, transparent 82%) 0 0 / 0.42em 0.46em repeat-y; transition: height 520ms var(--bk-ease-lift); }
+.bk-pc-beads { display: block; width: 0.34em; height: calc(5em + var(--bk-pc-pull)); background: radial-gradient(circle at 38% 34%, #ffffff 0 8%, #d4d6da 22%, #8e9198 58%, #55585e 74%, transparent 76%) 50% 0 / 0.34em 0.44em repeat-y, linear-gradient(#7b7e85, #7b7e85) 50% 0 / 0.06em 100% no-repeat; transition: height 520ms var(--bk-ease-lift); }
 .bk-pull-chain[data-held] .bk-pc-beads { transition: none; }
-.bk-pc-pull { display: grid; place-items: center; width: 2.75em; height: 3.4em; margin-top: -0.5em; cursor: grab; touch-action: none; }
+.bk-pc-pull { display: grid; justify-items: center; align-content: start; width: 2.75em; height: 3.4em; margin-top: -0.05em; cursor: grab; touch-action: none; }
 .bk-pull-chain[data-held] .bk-pc-pull { cursor: grabbing; }
 .bk-pull-chain[data-disabled] .bk-pc-pull { cursor: default; }
-.bk-pc-knob { width: 0.95em; height: 1.7em; border-radius: 0.5em 0.5em 0.45em 0.45em / 0.4em 0.4em 0.9em 0.9em; background: linear-gradient(90deg, #8b5a2b, #d49a5e 40%, #a86c34 70%, #7a4b20); box-shadow: inset 0 0.1em 0 rgba(255, 255, 255, 0.35), 0 0.2em 0.3em rgba(0, 0, 0, 0.3); }
+/* A turned wooden pull, narrow at the top and round at the bottom, on a little brass cap. */
+.bk-pc-knob { position: relative; width: 0.95em; height: 1.75em; margin-top: 0.2em; border-radius: 40% 40% 50% 50% / 30% 30% 70% 70%; background: radial-gradient(ellipse 30% 60% at 35% 45%, rgba(255, 230, 190, 0.55), transparent 70%), linear-gradient(90deg, #6e4119, #b97b3f 35%, #d9a065 50%, #a2682f 75%, #5f3613); box-shadow: inset 0 -0.15em 0.2em rgba(0, 0, 0, 0.25), 0 0.25em 0.35em rgba(0, 0, 0, 0.3); }
+.bk-pc-knob::before { content: ""; position: absolute; left: 50%; top: -0.22em; width: 0.42em; height: 0.28em; margin-left: -0.21em; border-radius: 0.14em 0.14em 0.06em 0.06em; background: linear-gradient(90deg, #7a5a1e, #e6c77a 45%, #8f6a24); }
 .bk-pull-chain:has(.bk-pc-input:focus-visible) .bk-pc-knob { outline: 2px solid var(--bk-focus, var(--bk-ink)); outline-offset: 4px; }
 
 /* After a pull the chain springs back: from rest for a click, from where it was for a drag. */
 .bk-pc-chain[data-snap="click"] .bk-pc-beads { animation: bk-pc-yank 640ms var(--bk-ease-settle); }
 .bk-pc-chain[data-snap="release"] .bk-pc-beads { animation: bk-pc-spring 640ms var(--bk-ease-settle); }
 @keyframes bk-pc-yank {
-  0% { height: 5.4em; }
-  22% { height: 7em; }
-  52% { height: 4.9em; }
-  76% { height: 5.6em; }
+  0% { height: 5em; }
+  22% { height: 6.6em; }
+  52% { height: 4.5em; }
+  76% { height: 5.2em; }
 }
 @keyframes bk-pc-spring {
-  0% { height: 7.2em; }
-  40% { height: 4.8em; }
-  70% { height: 5.6em; }
+  0% { height: 6.8em; }
+  40% { height: 4.4em; }
+  70% { height: 5.2em; }
 }
 
 /* The real control: a checkbox with the switch role, kept off screen. */
 .bk-pc-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; opacity: 0; }
 
-/* Colour system: this object is light in both themes, so its tinted colours are worked out for a light surface. */
-.bk-pull-chain { --bk-dark: 0; }
+/* In the dark the dome's top catches a little of the room's light, so a dark shade still shows its shape. */
+[data-theme="dark"] .bk-pc-shade,
+.bk-pull-chain[data-bk-theme="dark"] .bk-pc-shade { box-shadow: inset 0 0.08em 0 rgba(255, 255, 255, 0.4), inset 0 -0.35em 0.4em -0.2em rgba(0, 0, 0, 0.35), 0 -0.05em 0.6em -0.1em rgba(255, 255, 255, 0.08); }
