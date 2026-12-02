@@ -20,7 +20,6 @@ const columns: { title: string; links: FootLink[] }[] = [
   {
     title: "Developers",
     links: [
-      { label: "Docs", href: "/docs" },
       { label: "GitHub", href: site.repo, external: true },
       { label: "Issues", href: site.issues, external: true },
     ],

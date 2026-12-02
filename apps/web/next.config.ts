@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
       { source: "/components/cassette", destination: "/components/record-player", permanent: true },
       { source: "/components/kettle", destination: "/components/hourglass", permanent: true },
       { source: "/components/sticky-note", destination: "/components/paper-plane", permanent: true },
+      // The cleanup round (CLEANUP.md) removed these pages. Old links go to the nearest page.
+      { source: "/build", destination: "/", permanent: true },
+      { source: "/theming", destination: "/components", permanent: true },
+      { source: "/docs", destination: "/components", permanent: true },
+      { source: "/docs/:path*", destination: "/components", permanent: true },
     ];
   },
 };

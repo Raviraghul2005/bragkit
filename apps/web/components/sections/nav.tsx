@@ -7,11 +7,8 @@ import { VisitorPill } from "../visitor-count";
 export function Nav({ home = "" }: { home?: string }) {
   const links = [
     { label: "Components", href: "/components" },
-    { label: "Build a page", href: "/build" },
-    { label: "Theming", href: "/theming" },
     { label: "Install", href: `${home}#developers` },
     { label: "FAQ", href: `${home}#faq` },
-    { label: "Docs", href: "/docs" },
   ];
   return (
     <div className="wrap nav-wrap">

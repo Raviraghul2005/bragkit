@@ -7,9 +7,7 @@
 <p align="center">
   React components that feel like real objects.<br>
   <a href="https://bragkit.vercel.app">Website</a> ·
-  <a href="https://bragkit.vercel.app/components">All components</a> ·
-  <a href="https://bragkit.vercel.app/theming">Theming</a> ·
-  <a href="https://bragkit.vercel.app/docs">Docs</a>
+  <a href="https://bragkit.vercel.app/components">All components</a>
 </p>
 
 Bragkit is a kit of React components that look and move like real objects: a lamp you pull for dark mode, a combination lock for one-time codes, a deli ticket machine for your waitlist, a letter board for your prices, a fortune cookie for the cookie banner, a ticket you tear, a receipt that prints. The everyday parts of a site, rebuilt as objects, with real inputs underneath. Each one is lit from above, stands on its own shadow and does one thing when you touch it. They are for any site that wants to feel alive: shops, events, apps, AI tools, blogs and portfolios. One import each, no account, no keys.
@@ -218,7 +216,7 @@ Three CSS variables carry across every component:
 
 Any accent works: from that one colour each component works out its painted parts, the readable colour for words on them (dark or light), a soft tint and a tinted shadow, so yellow, near-white and near-black look as deliberate as blue. Only the parts that would be painted on the real object take the colour; paper, brass and steel stay themselves.
 
-Set them on `:root`, on any element, or on one component through `style`; for the colour of one component, `color="#2563eb"` does the same. Every other colour, font and curve is a `--bk-` variable too, and every class starts with `bk-`, so nothing collides with your own styles. Try them at [bragkit.vercel.app/theming](https://bragkit.vercel.app/theming).
+Set them on `:root`, on any element, or on one component through `style`; for the colour of one component, `color="#2563eb"` does the same. Every other colour, font and curve is a `--bk-` variable too, and every class starts with `bk-`, so nothing collides with your own styles.
 
 Put `data-theme="dark"` on any parent for the dark theme, or pass `theme="dark"`. Paper, brass and leather keep their colour in the dark, like real objects under a lamp. Animations stop for visitors who turn motion off, and every component then shows its finished state.
 

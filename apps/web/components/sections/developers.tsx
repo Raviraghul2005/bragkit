@@ -32,8 +32,8 @@ export function Developers() {
             </ul>
             <div className="cta-row" style={{ marginTop: 12, justifyContent: "flex-start" }}>
               <CopyPlate />
-              <a className="btn btn-p" href="/docs">
-                Read the docs
+              <a className="btn btn-p" href="/components">
+                See all components
               </a>
             </div>
           </div>

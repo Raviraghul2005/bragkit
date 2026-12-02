@@ -28,9 +28,6 @@ export default function Exhibits() {
             </p>
             <div className="cta-row ix-cta">
               <CopyPlate />
-              <a className="btn btn-p" href="/docs">
-                Read the docs
-              </a>
             </div>
           </div>
         </header>
